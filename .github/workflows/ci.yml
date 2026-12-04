@@ -2,9 +2,6 @@ name: CI
 
 on:
   pull_request:
-  # Temporary, to check the workflow before the pull request exists.
-  push:
-    branches: [fase-2-datamodel]
 
 permissions:
   contents: read
