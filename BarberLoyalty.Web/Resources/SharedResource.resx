@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="AppName" xml:space="preserve">
+    <value>BarberLoyalty</value>
+  </data>
+  <data name="MainNavigation" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="NavScan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="NavTestQr" xml:space="preserve">
+    <value>Test QR code</value>
+  </data>
+
+  <data name="ScanTitle" xml:space="preserve">
+    <value>Scan test</value>
+  </data>
+  <data name="ScanIntro" xml:space="preserve">
+    <value>Press Scan and point the camera at a QR code.</value>
+  </data>
+  <data name="ScanButton" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="StopButton" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="CameraPreviewLabel" xml:space="preserve">
+    <value>Camera preview</value>
+  </data>
+  <data name="ScanStarting" xml:space="preserve">
+    <value>Starting the camera…</value>
+  </data>
+  <data name="ScanSearching" xml:space="preserve">
+    <value>Point the camera at the QR code.</value>
+  </data>
+  <data name="ScanDone" xml:space="preserve">
+    <value>QR code found.</value>
+  </data>
+  <data name="ScanResultLabel" xml:space="preserve">
+    <value>Scanned text</value>
+  </data>
+  <data name="CameraDenied" xml:space="preserve">
+    <value>Camera access was denied. Allow camera access for this app and try again.</value>
+  </data>
+  <data name="CameraNotFound" xml:space="preserve">
+    <value>No camera was found on this device.</value>
+  </data>
+  <data name="CameraInUse" xml:space="preserve">
+    <value>The camera could not be started. Close other apps that use it and try again.</value>
+  </data>
+  <data name="CameraUnsupported" xml:space="preserve">
+    <value>The camera is not available here. Open the app over HTTPS in Safari or Chrome.</value>
+  </data>
+  <data name="CameraError" xml:space="preserve">
+    <value>Something went wrong with the camera. Try again.</value>
+  </data>
+  <data name="ScannerError" xml:space="preserve">
+    <value>The QR code scanner could not be loaded. Check your connection and reload the page.</value>
+  </data>
+
+  <data name="TestQrTitle" xml:space="preserve">
+    <value>Test QR code</value>
+  </data>
+  <data name="TestQrIntro" xml:space="preserve">
+    <value>Show this page on another screen and scan the code with your phone.</value>
+  </data>
+  <data name="TestQrImageLabel" xml:space="preserve">
+    <value>Test QR code</value>
+  </data>
+  <data name="TestQrTextLabel" xml:space="preserve">
+    <value>The scanner should show this text:</value>
+  </data>
+  <data name="TestQrNewCode" xml:space="preserve">
+    <value>New code</value>
+  </data>
+</root>
