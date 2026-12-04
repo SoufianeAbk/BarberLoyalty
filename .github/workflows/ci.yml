@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  # Temporary, to check the workflow before the pull request exists.
+  push:
+    branches: [fase-2-datamodel]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    # The tests use SQL Server LocalDB, which only exists on Windows.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Start SQL Server LocalDB
+        run: sqllocaldb start MSSQLLocalDB
+
+      - name: Build
+        run: dotnet build --configuration Release
+
+      - name: Test
+        run: dotnet test --configuration Release --no-build
