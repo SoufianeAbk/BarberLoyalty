@@ -13,6 +13,8 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+// UI texts live in Resources/SharedResource.resx.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 var app = builder.Build();
 
@@ -29,6 +31,8 @@ else
 }
 
 app.UseHttpsRedirection();
+// English only for now, whatever language the server or the browser uses.
+app.UseRequestLocalization("en");
 app.UseRouting();
 
 app.UseAuthorization();
