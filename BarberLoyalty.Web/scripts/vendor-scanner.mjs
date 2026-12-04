@@ -1,0 +1,25 @@
+// Copies the QR scanner library from node_modules into wwwroot, so that the app serves every
+// file itself instead of loading anything from a CDN. The copies are committed to Git, so
+// `dotnet build` does not need Node.
+//
+// After changing the barcode-detector version in package.json: npm install && npm run vendor
+
+import { copyFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const projectRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+const files = [
+  ["node_modules/barcode-detector/dist/iife/ponyfill.js", "wwwroot/lib/barcode-detector/ponyfill.js"],
+  ["node_modules/barcode-detector/LICENSE", "wwwroot/lib/barcode-detector/LICENSE"],
+  ["node_modules/zxing-wasm/dist/reader/zxing_reader.wasm", "wwwroot/lib/zxing-wasm/zxing_reader.wasm"],
+  ["node_modules/zxing-wasm/LICENSE", "wwwroot/lib/zxing-wasm/LICENSE"],
+];
+
+for (const [from, to] of files) {
+  const target = join(projectRoot, to);
+  mkdirSync(dirname(target), { recursive: true });
+  copyFileSync(join(projectRoot, from), target);
+  console.log(`${from} -> ${to}`);
+}

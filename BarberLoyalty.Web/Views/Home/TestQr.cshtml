@@ -1,0 +1,19 @@
+@model TestQrViewModel
+@{
+    ViewData["Title"] = L["TestQrTitle"].Value;
+}
+
+<div class="scan-page text-center">
+    <h1 class="h3">@L["TestQrTitle"]</h1>
+    <p class="text-secondary">@L["TestQrIntro"]</p>
+
+    @* The SVG is generated on the server from a server-generated text. *@
+    <div class="qr-code mb-3" role="img" aria-label="@L["TestQrImageLabel"]">
+        @Html.Raw(Model.Svg)
+    </div>
+
+    <p class="mb-1">@L["TestQrTextLabel"]</p>
+    <p class="scan-text"><code id="expected-text">@Model.Text</code></p>
+
+    <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="TestQr">@L["TestQrNewCode"]</a>
+</div>

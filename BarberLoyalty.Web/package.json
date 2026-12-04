@@ -1,0 +1,10 @@
+{
+  "name": "barberloyalty-web",
+  "private": true,
+  "scripts": {
+    "vendor": "node scripts/vendor-scanner.mjs"
+  },
+  "dependencies": {
+    "barcode-detector": "3.2.5"
+  }
+}
