@@ -1,0 +1,26 @@
+namespace BarberLoyalty.Web.Data;
+
+// A change the admin made by hand. Every change is kept, so it is the log of manual changes.
+public class PointAdjustment
+{
+    public int Id { get; set; }
+
+    public required string CustomerId { get; set; }
+
+    public DateTimeOffset CreatedAt { get; set; }
+
+    public PointAdjustmentKind Kind { get; set; }
+
+    // Correction: the number of points added (negative: removed).
+    // PaperCard: the number of points the card was set to.
+    public int Value { get; set; }
+}
+
+public enum PointAdjustmentKind
+{
+    // Fixes a mistake.
+    Correction = 1,
+
+    // Moves the points of a paper card into the app.
+    PaperCard = 2,
+}
