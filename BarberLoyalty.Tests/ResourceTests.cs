@@ -8,14 +8,18 @@ namespace BarberLoyalty.Tests;
 
 public partial class ResourceTests
 {
-    [GeneratedRegex("""\bL\["(?<key>\w+)"\]""")]
+    // L["Key"] and L["Key", value].
+    [GeneratedRegex("""\bL\["(?<key>\w+)"[\],]""")]
     private static partial Regex TextKey();
 
     [Fact]
-    public void Every_text_used_in_a_view_is_in_the_resource_file()
+    public void Every_text_used_by_a_page_is_in_the_resource_file()
     {
-        var keys = Directory
-            .EnumerateFiles(Path.Combine(TestPaths.WebProject, "Views"), "*.cshtml", SearchOption.AllDirectories)
+        // Views and controllers, in the main site and in its areas.
+        var keys = new[] { "Areas", "Controllers", "Views" }
+            .Select(folder => Path.Combine(TestPaths.WebProject, folder))
+            .Where(Directory.Exists)
+            .SelectMany(folder => Directory.EnumerateFiles(folder, "*.cs*", SearchOption.AllDirectories))
             .SelectMany(file => TextKey().Matches(File.ReadAllText(file)))
             .Select(match => match.Groups["key"].Value)
             .Distinct()
@@ -28,6 +32,6 @@ public partial class ResourceTests
             .Create(typeof(SharedResource));
 
         Assert.NotEmpty(keys);
-        Assert.DoesNotContain(keys, key => localizer[key].ResourceNotFound);
+        Assert.Empty(keys.Where(key => localizer[key].ResourceNotFound));
     }
 }

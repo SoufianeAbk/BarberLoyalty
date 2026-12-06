@@ -25,6 +25,18 @@ html {
   margin: 0 auto;
 }
 
+/* Sign-in and admin pages: one narrow column, for a phone or a tablet at the counter. */
+.narrow-page {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.code-input {
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
 .camera {
   overflow: hidden;
   margin-bottom: 1rem;

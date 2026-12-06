@@ -25,6 +25,55 @@
   <data name="NavTestQr" xml:space="preserve">
     <value>Test QR code</value>
   </data>
+  <data name="NavNewVisit" xml:space="preserve">
+    <value>New visit</value>
+  </data>
+  <data name="NavCustomers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInIntro" xml:space="preserve">
+    <value>Enter your email address. We send you a code to sign in with.</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email address</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="SendCode" xml:space="preserve">
+    <value>Send code</value>
+  </data>
+  <data name="CodeTitle" xml:space="preserve">
+    <value>Enter your code</value>
+  </data>
+  <data name="CodeSent" xml:space="preserve">
+    <value>If {0} can sign in, we sent it a code. The code works for 10 minutes.</value>
+  </data>
+  <data name="CodeLabel" xml:space="preserve">
+    <value>6-digit code</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SendNewCode" xml:space="preserve">
+    <value>Send a new code</value>
+  </data>
+  <data name="CodeNotValid" xml:space="preserve">
+    <value>That code is not right or no longer works. Check it, or ask for a new code.</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>No access</value>
+  </data>
+  <data name="AccessDeniedText" xml:space="preserve">
+    <value>This page is for the shop owner. Sign out, then sign in with the owner's email address.</value>
+  </data>
 
   <data name="ScanTitle" xml:space="preserve">
     <value>Scan test</value>
