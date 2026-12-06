@@ -1,6 +1,61 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+﻿@model PrivacyViewModel
+@{
+    ViewData["Title"] = L["PrivacyTitle"].Value;
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="text-page policy">
+    <h1 class="h3">@L["PrivacyTitle"]</h1>
+    <p class="lead">@L["PrivacyIntro"]</p>
+    <p class="text-secondary small">@L["PrivacyUpdated"]</p>
+
+    <section aria-labelledby="privacy-who">
+        <h2 id="privacy-who" class="h5">@L["PrivacyWhoTitle"]</h2>
+        <p id="privacy-shop">@(Model.ShopName is null ? L["PrivacyWhoUnnamed"] : L["PrivacyWhoNamed", Model.ShopName])</p>
+        @if (Model.ContactEmail is null)
+        {
+            <p id="privacy-contact">@L["PrivacyQuestionsInShop"]</p>
+        }
+        else
+        {
+            <p id="privacy-contact">@L["PrivacyQuestions"] <a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a>.</p>
+        }
+    </section>
+
+    <section aria-labelledby="privacy-keep">
+        <h2 id="privacy-keep" class="h5">@L["PrivacyKeepTitle"]</h2>
+        <p class="mb-2">@L["PrivacyKeepIntro"]</p>
+        <ul>
+            <li>@L["PrivacyKeepName"]</li>
+            <li>@L["PrivacyKeepEmail"]</li>
+            <li>@L["PrivacyKeepVisits"]</li>
+            <li>@L["PrivacyKeepChanges"]</li>
+        </ul>
+        <p>@L["PrivacyNotKept"]</p>
+    </section>
+
+    <section aria-labelledby="privacy-why">
+        <h2 id="privacy-why" class="h5">@L["PrivacyWhyTitle"]</h2>
+        <p>@L["PrivacyWhyText"]</p>
+    </section>
+
+    <section aria-labelledby="privacy-see">
+        <h2 id="privacy-see" class="h5">@L["PrivacySeeTitle"]</h2>
+        <p>@L["PrivacySeeText"]</p>
+    </section>
+
+    <section aria-labelledby="privacy-cookies">
+        <h2 id="privacy-cookies" class="h5">@L["PrivacyCookiesTitle"]</h2>
+        <p>@L["PrivacyCookiesText"]</p>
+    </section>
+
+    <section aria-labelledby="privacy-how-long">
+        <h2 id="privacy-how-long" class="h5">@L["PrivacyHowLongTitle"]</h2>
+        <p>@L["PrivacyHowLongText"]</p>
+    </section>
+
+    <section aria-labelledby="privacy-choices">
+        <h2 id="privacy-choices" class="h5">@L["PrivacyChoicesTitle"]</h2>
+        <p>@L["PrivacyDeleteText"]</p>
+        <p>@L["PrivacyRightsText"]</p>
+    </section>
+</div>

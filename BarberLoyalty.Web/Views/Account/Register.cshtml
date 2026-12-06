@@ -26,5 +26,13 @@
         <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">@L["SignInTitle"]</a>
     </p>
 
-    <p class="text-secondary small" data-install-hint>@L["InstallHint"]</p>
+    <p class="text-secondary small">
+        @L["RegisterPrivacyNote"]
+        <a asp-controller="Home" asp-action="Privacy">@L["FooterPrivacy"]</a>
+    </p>
+
+    <p class="text-secondary small" data-install-hint>
+        @L["InstallHint"]
+        <a asp-controller="Home" asp-action="Install">@L["InstallLink"]</a>
+    </p>
 </div>

@@ -31,6 +31,25 @@ html {
   margin: 0 auto;
 }
 
+/* Pages with text to read, such as the installation steps and the privacy policy:
+   wider than a form, still easy to read on a phone. */
+.text-page {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.install-steps {
+  padding-left: 1.25rem;
+}
+
+.install-steps li + li {
+  margin-top: 0.5rem;
+}
+
+.policy section {
+  margin-top: 1.5rem;
+}
+
 .code-input {
   font-size: 1.5rem;
   letter-spacing: 0.3em;

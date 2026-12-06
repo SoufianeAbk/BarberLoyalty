@@ -12,7 +12,7 @@ public sealed record CustomerDetails(
 
 // The customers as the admin sees them. The admin's own account is not a customer.
 public sealed class CustomerService(
-    ApplicationDbContext db, UserManager<ApplicationUser> users, AdminAccount admin)
+    ApplicationDbContext db, UserManager<ApplicationUser> users, AdminAccount admin, SignInCodeStore codes)
 {
     // Sorted by name. A search text looks in the names and the email addresses.
     public async Task<IReadOnlyList<CustomerSummary>> ListAsync(
@@ -78,8 +78,10 @@ public sealed class CustomerService(
             history);
     }
 
-    // Removes the account for good. The database removes the visits and manual changes with it.
-    // False when there is no customer with this id.
+    // Removes the account for good. The database removes the visits and manual changes with it,
+    // and a sign-in code that was still waiting for the address is forgotten too.
+    // False when there is no customer with this id. Both the customer and the admin delete
+    // accounts through this, so the same data goes either way.
     public async Task<bool> DeleteAsync(string id)
     {
         var customer = await users.FindByIdAsync(id);
@@ -93,6 +95,11 @@ public sealed class CustomerService(
         {
             throw new InvalidOperationException(
                 "The customer could not be deleted: " + string.Join(" ", result.Errors.Select(e => e.Description)));
+        }
+
+        if (customer.Email is { } email)
+        {
+            codes.Forget(users.NormalizeEmail(email));
         }
 
         return true;

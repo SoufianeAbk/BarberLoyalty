@@ -371,4 +371,198 @@
   <data name="CardToGoMany" xml:space="preserve">
     <value>{0} more visits, then your next haircut is free.</value>
   </data>
+
+  <data name="FooterNavigation" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="FooterInstall" xml:space="preserve">
+    <value>Install the app</value>
+  </data>
+  <data name="FooterPrivacy" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="BackToStart" xml:space="preserve">
+    <value>Back to the start</value>
+  </data>
+
+  <data name="InstallTitle" xml:space="preserve">
+    <value>Install the app</value>
+  </data>
+  <data name="InstallLink" xml:space="preserve">
+    <value>How to install the app</value>
+  </data>
+  <data name="InstallIntro" xml:space="preserve">
+    <value>Put BarberLoyalty on your Home Screen. It then opens like any other app, and your card is one tap away.</value>
+  </data>
+  <data name="InstalledNote" xml:space="preserve">
+    <value>You are using the installed app, so there is nothing to install.</value>
+  </data>
+  <data name="InstallIphoneTitle" xml:space="preserve">
+    <value>iPhone</value>
+  </data>
+  <data name="InstallIphoneStep1" xml:space="preserve">
+    <value>Open this website in Safari.</value>
+  </data>
+  <data name="InstallIphoneStep2" xml:space="preserve">
+    <value>Tap the Share button, the square with an arrow pointing up.</value>
+  </data>
+  <data name="InstallIphoneStep3" xml:space="preserve">
+    <value>Scroll down and tap “Add to Home Screen”.</value>
+  </data>
+  <data name="InstallIphoneStep4" xml:space="preserve">
+    <value>Keep “Open as Web App” switched on, then tap Add.</value>
+  </data>
+  <data name="InstallIphoneStep5" xml:space="preserve">
+    <value>Open BarberLoyalty from your Home Screen.</value>
+  </data>
+  <data name="InstallAndroidTitle" xml:space="preserve">
+    <value>Android</value>
+  </data>
+  <data name="InstallAndroidStep1" xml:space="preserve">
+    <value>Open this website in Chrome.</value>
+  </data>
+  <data name="InstallAndroidStep2" xml:space="preserve">
+    <value>Tap the menu, the three dots at the top right.</value>
+  </data>
+  <data name="InstallAndroidStep3" xml:space="preserve">
+    <value>Tap “Install app” and confirm.</value>
+  </data>
+  <data name="InstallAndroidStep4" xml:space="preserve">
+    <value>Open BarberLoyalty from your Home Screen or your list of apps.</value>
+  </data>
+  <data name="InstallAccountTitle" xml:space="preserve">
+    <value>Create your account inside the installed app</value>
+  </data>
+  <data name="InstallAccountText" xml:space="preserve">
+    <value>Open the app from your Home Screen first, and create your account there. On an iPhone, the installed app and Safari do not share their sign-in, so you would have to sign in again inside the app.</value>
+  </data>
+  <data name="InstallAccountExisting" xml:space="preserve">
+    <value>Already have an account? Open the app and sign in with the same email address. Your card is kept on our server, so nothing is lost.</value>
+  </data>
+  <data name="InstallCameraText" xml:space="preserve">
+    <value>The first time you scan, the app asks to use your camera. Choose Allow. On an iPhone it may ask again.</value>
+  </data>
+
+  <data name="RegisterPrivacyNote" xml:space="preserve">
+    <value>We only keep what your loyalty card needs: your name, email address and visits.</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="PrivacyIntro" xml:space="preserve">
+    <value>BarberLoyalty is the digital loyalty card of one barbershop. It replaces the paper card. This page explains which data the app keeps, why, and what you can do about it.</value>
+  </data>
+  <data name="PrivacyUpdated" xml:space="preserve">
+    <value>Last updated: 6 December 2026</value>
+  </data>
+  <data name="PrivacyWhoTitle" xml:space="preserve">
+    <value>Who is responsible</value>
+  </data>
+  <data name="PrivacyWhoNamed" xml:space="preserve">
+    <value>{0} is responsible for the data in this app.</value>
+  </data>
+  <data name="PrivacyWhoUnnamed" xml:space="preserve">
+    <value>The barbershop that gave you this app is responsible for the data in it.</value>
+  </data>
+  <data name="PrivacyQuestions" xml:space="preserve">
+    <value>Questions about your data? Email</value>
+  </data>
+  <data name="PrivacyQuestionsInShop" xml:space="preserve">
+    <value>Questions about your data? Ask the barber in the shop.</value>
+  </data>
+  <data name="PrivacyKeepTitle" xml:space="preserve">
+    <value>What the app keeps</value>
+  </data>
+  <data name="PrivacyKeepIntro" xml:space="preserve">
+    <value>Only what the loyalty card needs:</value>
+  </data>
+  <data name="PrivacyKeepName" xml:space="preserve">
+    <value>your name</value>
+  </data>
+  <data name="PrivacyKeepEmail" xml:space="preserve">
+    <value>your email address</value>
+  </data>
+  <data name="PrivacyKeepVisits" xml:space="preserve">
+    <value>your visits: the date and time of each visit, and whether it was a free visit</value>
+  </data>
+  <data name="PrivacyKeepChanges" xml:space="preserve">
+    <value>changes the shop made to your points, for example to fix a mistake or to move your paper card: the date and the change</value>
+  </data>
+  <data name="PrivacyNotKept" xml:space="preserve">
+    <value>The app does not ask for a password, phone number, home address, date of birth, location or payment details. It uses the camera of your phone only to read the QR code, and no picture or video leaves your phone.</value>
+  </data>
+  <data name="PrivacyWhyTitle" xml:space="preserve">
+    <value>Why the app keeps it</value>
+  </data>
+  <data name="PrivacyWhyText" xml:space="preserve">
+    <value>Your name and email address let you sign in and tell the shop whose card it is. Your visits and point changes are the card itself: they decide your points and when your free haircut is due. The data is not used for anything else: no advertising, no tracking, and it is not sold.</value>
+  </data>
+  <data name="PrivacySeeTitle" xml:space="preserve">
+    <value>Who can see it</value>
+  </data>
+  <data name="PrivacySeeText" xml:space="preserve">
+    <value>The shop owner can see your name, email address, visits and point changes, and can fix your points or delete your account. Other customers cannot see anything about you. The company that hosts the app stores the data for the shop, and the service that sends the sign-in emails receives your email address and your code. They only do this to run the app.</value>
+  </data>
+  <data name="PrivacyCookiesTitle" xml:space="preserve">
+    <value>Cookies and storage on your phone</value>
+  </data>
+  <data name="PrivacyCookiesText" xml:space="preserve">
+    <value>The app uses a cookie to keep you signed in. It stays valid for about half a year while you use the app, or until you sign out. Another cookie protects the forms against misuse. Both are needed for the app to work, so there is no cookie banner. The app has no advertising cookies, no tracking and no analytics. The installed app also keeps one page on your phone, the “You are offline” page, which holds nothing personal.</value>
+  </data>
+  <data name="PrivacyHowLongTitle" xml:space="preserve">
+    <value>How long it is kept</value>
+  </data>
+  <data name="PrivacyHowLongText" xml:space="preserve">
+    <value>Until you or the shop delete your account. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address. That is only kept in its memory, not in the database.</value>
+  </data>
+  <data name="PrivacyChoicesTitle" xml:space="preserve">
+    <value>Your choices</value>
+  </data>
+  <data name="PrivacyDeleteText" xml:space="preserve">
+    <value>You can delete your account yourself at any time: open My card and choose “Delete my account”. Your name, email address, visits and point changes are then removed for good.</value>
+  </data>
+  <data name="PrivacyRightsText" xml:space="preserve">
+    <value>You can ask the shop for a copy of your data, or to have it corrected. If you think your data is not handled well, you can complain to the data protection authority in your country.</value>
+  </data>
+
+  <data name="AccountSectionTitle" xml:space="preserve">
+    <value>Your account</value>
+  </data>
+  <data name="AccountSignedInAs" xml:space="preserve">
+    <value>Signed in as {0}</value>
+  </data>
+  <data name="DeleteAccountLink" xml:space="preserve">
+    <value>Delete my account</value>
+  </data>
+  <data name="DeleteAccountTitle" xml:space="preserve">
+    <value>Delete your account?</value>
+  </data>
+  <data name="DeleteAccountWarning" xml:space="preserve">
+    <value>This removes your name, your email address, all your visits and your points for good. It cannot be undone. If you come back later, you start with a new card at 0 points.</value>
+  </data>
+  <data name="DeleteAccountConfirm" xml:space="preserve">
+    <value>Delete my account for good</value>
+  </data>
+  <data name="AccountDeletedTitle" xml:space="preserve">
+    <value>Your account was deleted</value>
+  </data>
+  <data name="AccountDeletedText" xml:space="preserve">
+    <value>Your name, email address, visits and points were removed. You can create a new account at any time.</value>
+  </data>
+
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>Sorry, that did not work. Try again in a moment. If it keeps happening, tell the shop.</value>
+  </data>
+  <data name="ErrorRequestId" xml:space="preserve">
+    <value>If you ask for help, mention this code:</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="NotFoundText" xml:space="preserve">
+    <value>This page does not exist. Check the address, or go back to the start.</value>
+  </data>
 </root>
