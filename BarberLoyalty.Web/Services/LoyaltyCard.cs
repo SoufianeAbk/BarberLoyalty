@@ -20,15 +20,28 @@ public static class LoyaltyCard
         _ => throw new ArgumentOutOfRangeException(nameof(adjustment), adjustment.Kind, "Unknown kind of change."),
     };
 
-    // The points on the card now: the whole history, in the order it happened.
-    public static int Points(IEnumerable<Visit> visits, IEnumerable<PointAdjustment> adjustments)
+    // The whole history in the order it happened, with the points after each entry.
+    public static IEnumerable<CardEvent> History(
+        IEnumerable<Visit> visits, IEnumerable<PointAdjustment> adjustments)
     {
-        return visits
+        var points = 0;
+        var entries = visits
             .Select(visit => (At: visit.VisitedAt, Adjustment: (PointAdjustment?)null))
             .Concat(adjustments.Select(adjustment => (At: adjustment.CreatedAt, Adjustment: (PointAdjustment?)adjustment)))
-            .OrderBy(entry => entry.At)
-            .Aggregate(0, (points, entry) => entry.Adjustment is null
-                ? AfterVisit(points)
-                : AfterAdjustment(points, entry.Adjustment));
+            .OrderBy(entry => entry.At);
+
+        foreach (var (at, adjustment) in entries)
+        {
+            var isFreeVisit = adjustment is null && IsFreeVisit(points);
+            points = adjustment is null ? AfterVisit(points) : AfterAdjustment(points, adjustment);
+            yield return new CardEvent(at, adjustment, isFreeVisit, points);
+        }
     }
+
+    // The points on the card now.
+    public static int Points(IEnumerable<Visit> visits, IEnumerable<PointAdjustment> adjustments) =>
+        History(visits, adjustments).LastOrDefault()?.PointsAfter ?? 0;
 }
+
+// One entry in the history of a card: a visit, or a manual change when Adjustment is filled.
+public sealed record CardEvent(DateTimeOffset At, PointAdjustment? Adjustment, bool IsFreeVisit, int PointsAfter);

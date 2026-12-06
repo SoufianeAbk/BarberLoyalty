@@ -25,6 +25,18 @@ html {
   margin: 0 auto;
 }
 
+/* Sign-in and admin pages: one narrow column, for a phone or a tablet at the counter. */
+.narrow-page {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.code-input {
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
 .camera {
   overflow: hidden;
   margin-bottom: 1rem;
@@ -50,6 +62,40 @@ html {
   font-size: 1.25rem;
   overflow-wrap: anywhere;
   user-select: text;
+}
+
+/* The code of a visit, big enough to scan from the counter. */
+.visit-qr svg {
+  max-width: 24rem;
+}
+
+.backup-code {
+  font-family: var(--bs-font-monospace);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* Its result, readable at a glance. */
+.result-name {
+  font-size: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.result-progress {
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.result-progress.is-free {
+  font-size: 2.25rem;
+  color: var(--bs-success);
+}
+
+.dev-tools {
+  padding: 1rem;
+  border: 1px dashed var(--bs-border-color);
+  border-radius: 0.5rem;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

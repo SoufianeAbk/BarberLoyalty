@@ -1,0 +1,24 @@
+@model CodeViewModel
+@{
+    ViewData["Title"] = L["CodeTitle"].Value;
+}
+
+<div class="narrow-page">
+    <h1 class="h3">@L["CodeTitle"]</h1>
+    <p class="text-secondary">@L["CodeSent", Model.Email ?? ""]</p>
+
+    <form method="post" asp-controller="Account" asp-action="Code">
+        <input type="hidden" name="Email" value="@Model.Email" />
+        <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+        <label for="Code" class="form-label">@L["CodeLabel"]</label>
+        <input id="Code" name="Code" class="form-control form-control-lg code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required autofocus />
+        <span asp-validation-for="Code" class="text-danger d-block"></span>
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">@L["SignInButton"]</button>
+    </form>
+
+    <form method="post" asp-controller="Account" asp-action="Login" class="mt-2 text-center">
+        <input type="hidden" name="Email" value="@Model.Email" />
+        <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+        <button type="submit" class="btn btn-link">@L["SendNewCode"]</button>
+    </form>
+</div>

@@ -1,0 +1,111 @@
+using System.Collections.Concurrent;
+using BarberLoyalty.Web;
+using BarberLoyalty.Web.Data;
+using BarberLoyalty.Web.Services;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace BarberLoyalty.Tests;
+
+// The whole app as Program starts it, on a free port and with its own LocalDB database.
+// The sign-in codes are caught instead of sent.
+public sealed class RunningApp : IAsyncLifetime
+{
+    public const string AdminEmail = "admin@example.test";
+
+    private readonly string environment;
+    private readonly CapturedCodes codes = new();
+    private WebApplication? app;
+    private Browser? admin;
+
+    // xUnit uses this one.
+    public RunningApp()
+        : this("Development")
+    {
+    }
+
+    internal RunningApp(string environment) => this.environment = environment;
+
+    public IServiceScope CreateScope() => app!.Services.CreateScope();
+
+    // A new visitor with no cookies.
+    internal Browser NewBrowser() => new(app!.Urls.First(), codes);
+
+    // The browser of the signed-in admin, shared by the tests: an address gets only a few codes.
+    internal async Task<Browser> AdminAsync()
+    {
+        if (admin is null)
+        {
+            admin = NewBrowser();
+            await admin.SignInAsync(AdminEmail);
+        }
+
+        return admin;
+    }
+
+    internal string? CodeSentTo(string email) => codes.For(email);
+
+    public async Task InitializeAsync()
+    {
+        var connectionString =
+            $@"Server=(localdb)\MSSQLLocalDB;Database=BarberLoyaltyTests-{Guid.NewGuid():N};" +
+            "Trusted_Connection=True;Connect Timeout=60";
+
+        // The settings given here win over the files and secrets of the developer.
+        app = BarberLoyaltyApp.Create(
+            new WebApplicationOptions
+            {
+                ApplicationName = typeof(BarberLoyaltyApp).Assembly.GetName().Name,
+                ContentRootPath = TestPaths.WebProject,
+                EnvironmentName = environment,
+                Args =
+                [
+                    $"--ConnectionStrings:DefaultConnection={connectionString}",
+                    $"--Admin:Email={AdminEmail}",
+                    "--urls=http://127.0.0.1:0",
+                    "--Logging:LogLevel:Default=Warning",
+                ],
+            },
+            services => services.AddSingleton<ISignInCodeSender>(codes));
+
+        await using (var scope = app.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.MigrateAsync();
+        }
+
+        await app.StartAsync();
+    }
+
+    public async Task DisposeAsync()
+    {
+        if (app is null)
+        {
+            return;
+        }
+
+        admin?.Dispose();
+        await app.StopAsync();
+
+        await using (var scope = app.Services.CreateAsyncScope())
+        {
+            await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.EnsureDeletedAsync();
+        }
+
+        await app.DisposeAsync();
+    }
+}
+
+// Keeps the last code for each address, like a mailbox.
+internal sealed class CapturedCodes : ISignInCodeSender
+{
+    private readonly ConcurrentDictionary<string, string> codes = new(StringComparer.OrdinalIgnoreCase);
+
+    public Task SendAsync(string email, string code)
+    {
+        codes[email] = code;
+        return Task.CompletedTask;
+    }
+
+    public string? For(string email) => codes.GetValueOrDefault(email);
+}

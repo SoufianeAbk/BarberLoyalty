@@ -14,14 +14,51 @@ public static class ServiceRegistration
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(connectionString));
 
-        services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
-            .AddEntityFrameworkStores<ApplicationDbContext>();
+        // Accounts without passwords: people sign in with a code sent by email.
+        services.AddAuthentication(IdentityConstants.ApplicationScheme)
+            .AddIdentityCookies();
+        services.AddIdentityCore<ApplicationUser>(options =>
+            {
+                // Part of the database model: the existing migrations were made with this length.
+                options.Stores.MaxLengthForKeys = 128;
+                options.User.RequireUniqueEmail = true;
+                // The user name is the email address, which may hold characters outside the default list.
+                options.User.AllowedUserNameCharacters = "";
+            })
+            .AddSignInManager()
+            .AddEntityFrameworkStores<ApplicationDbContext>()
+            .AddClaimsPrincipalFactory<AdminClaimsPrincipalFactory>();
+
+        services.ConfigureApplicationCookie(options =>
+        {
+            options.LoginPath = "/Account/Login";
+            options.AccessDeniedPath = "/Account/AccessDenied";
+            // Stay signed in: the cookie lasts half a year and is renewed while the app is used.
+            options.ExpireTimeSpan = TimeSpan.FromDays(180);
+            options.SlidingExpiration = true;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        });
 
         services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<AdminAccount>();
+        services.AddSingleton<SignInCodeStore>();
+        services.AddScoped<SignInService>();
         services.AddSingleton<BackupCodeAttemptLimiter>();
         services.AddScoped<CardService>();
         services.AddScoped<VisitService>();
+        services.AddScoped<CustomerService>();
+
+        // The live result on the admin screen.
+        services.AddSignalR();
+        services.AddSingleton<IVisitNotifier, SignalRVisitNotifier>();
 
         return services;
     }
+
+    // The code appears in the console on a developer's computer, and nowhere else.
+    public static IServiceCollection AddSignInCodeSender(
+        this IServiceCollection services, IHostEnvironment environment) =>
+        environment.IsDevelopment()
+            ? services.AddSingleton<ISignInCodeSender, ConsoleSignInCodeSender>()
+            : services.AddSingleton<ISignInCodeSender, MissingSignInCodeSender>();
 }

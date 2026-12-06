@@ -1,0 +1,87 @@
+@model VisitCodeViewModel
+@{
+    ViewData["Title"] = L["ScanCodeTitle"].Value;
+    var visit = Model.Visit;
+    var codeWorks = visit is null && Model.SecondsLeft > 0;
+}
+
+<div id="visit" class="narrow-page text-center"
+     data-token-id="@Model.TokenId"
+     data-seconds-left="@Model.SecondsLeft"
+     data-state="@(visit is not null ? "result" : codeWorks ? "code" : "expired")"
+     data-max-points="@LoyaltyCard.MaxPoints"
+     data-hub-url="@Url.Content("~/hubs/admin")"
+     data-status-url="@Url.Action("Status", new { id = Model.TokenId })"
+     data-msg-time-left="@L["TimeLeft"]"
+     data-msg-points="@L["PointsOfMax"]"
+     data-msg-free="@L["FreeVisit"]"
+     data-msg-offline="@L["LiveConnectionLost"]">
+
+    <section id="visit-code" hidden="@(!codeWorks)">
+        <h1 class="h3">@L["ScanCodeTitle"]</h1>
+        @* The SVG is generated on the server from a server-generated code. *@
+        <div class="qr-code visit-qr mb-3" role="img" aria-label="@L["VisitQrImageLabel"]">
+            @Html.Raw(Model.QrSvg)
+        </div>
+        <p class="mb-0">@L["BackupCodeLabel"]</p>
+        <p class="backup-code">@Model.BackupCode</p>
+        <p id="countdown" class="text-secondary" role="timer">@L["TimeLeft", Model.SecondsLeft]</p>
+    </section>
+
+    <section id="visit-result" class="visit-result" role="status" hidden="@(visit is null)">
+        <h1 class="h4 text-secondary">@L["VisitRecordedTitle"]</h1>
+        <p id="result-name" class="result-name">@visit?.CustomerName</p>
+        <p id="result-progress" class="result-progress @(visit?.IsFreeVisit == true ? "is-free" : null)">
+            @if (visit is not null)
+            {
+                @(visit.IsFreeVisit ? L["FreeVisit"] : L["PointsOfMax", visit.Points, LoyaltyCard.MaxPoints])
+            }
+        </p>
+    </section>
+
+    <section id="visit-expired" hidden="@(visit is not null || codeWorks)">
+        <h1 class="h3">@L["CodeExpiredTitle"]</h1>
+        <p class="text-secondary">@L["CodeExpiredText"]</p>
+    </section>
+
+    <p id="live-status" class="text-secondary small" role="status"></p>
+
+    <form method="post" asp-action="New">
+        <button type="submit" id="new-visit-button" class="btn btn-lg w-100 @(codeWorks ? "btn-outline-primary" : "btn-primary")">@L["NewVisitButton"]</button>
+    </form>
+</div>
+
+@if (Model.TestCustomers is { } testCustomers)
+{
+    <aside class="narrow-page dev-tools mt-4">
+        <h2 class="h6">@L["DevToolsTitle"]</h2>
+        @if (testCustomers.Count == 0)
+        {
+            <form method="post" asp-controller="DevTools" asp-action="AddTestCustomers">
+                <input type="hidden" name="returnUrl" value="@Url.Action("Show", new { id = Model.TokenId })" />
+                <button type="submit" class="btn btn-outline-secondary">@L["DevAddCustomers"]</button>
+            </form>
+        }
+        else
+        {
+            <form id="dev-scan" method="post" asp-controller="DevTools" asp-action="Scan" data-msg-result="@L["DevScanResult"]">
+                <input type="hidden" name="tokenId" value="@Model.TokenId" />
+                <label for="customerId" class="form-label">@L["DevCustomerLabel"]</label>
+                <select id="customerId" name="customerId" class="form-select">
+                    @foreach (var customer in testCustomers)
+                    {
+                        var label = customer.Name.Length > 0 ? customer.Name : customer.Email;
+                        <option value="@customer.Id">@($"{label} ({customer.Points}/{LoyaltyCard.MaxPoints})")</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-outline-secondary mt-2">@L["DevScanButton"]</button>
+                <p id="dev-scan-result" class="mt-2 mb-0" role="status"></p>
+            </form>
+        }
+    </aside>
+}
+
+@section Scripts {
+    <script src="~/lib/signalr/signalr.min.js" asp-append-version="true"></script>
+    <script src="~/js/admin-visit.js" asp-append-version="true"></script>
+}

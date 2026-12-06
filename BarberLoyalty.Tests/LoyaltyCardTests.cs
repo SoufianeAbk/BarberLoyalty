@@ -51,6 +51,18 @@ public class LoyaltyCardTests
     }
 
     [Fact]
+    public void The_history_shows_every_entry_in_order_with_the_points_after_it()
+    {
+        PointAdjustment[] changes = [ChangeOn(0, PointAdjustmentKind.PaperCard, 7)];
+
+        var history = LoyaltyCard.History([VisitOn(2), VisitOn(1)], changes).ToList();
+
+        Assert.Equal([Start, Start.AddDays(1), Start.AddDays(2)], history.Select(entry => entry.At));
+        Assert.Equal([(false, 7), (true, 0), (false, 1)], history.Select(entry => (entry.IsFreeVisit, entry.PointsAfter)));
+        Assert.Equal([changes[0], null, null], history.Select(entry => entry.Adjustment));
+    }
+
+    [Fact]
     public void A_paper_card_replaces_the_points_there_were()
     {
         var points = LoyaltyCard.Points(VisitsOnDays(3), [ChangeOn(10, PointAdjustmentKind.PaperCard, 5)]);

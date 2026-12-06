@@ -1,6 +1,7 @@
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Services;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace BarberLoyalty.Tests;
 
@@ -21,13 +22,16 @@ internal sealed class TestShop
     // Monday 15 June 2026, 10:00 in Brussels.
     public FakeClock Clock { get; } = new(new DateTimeOffset(2026, 6, 15, 8, 0, 0, TimeSpan.Zero));
 
-    public async Task<string> AddCustomerAsync()
+    // What the admin screen was told.
+    public RecordingNotifier Screen { get; } = new();
+
+    public async Task<string> AddCustomerAsync(string name = "Test customer")
     {
         await using var db = database.CreateContext();
         var email = $"{Guid.NewGuid():N}@example.com";
         var customer = new ApplicationUser
         {
-            Name = "Test customer",
+            Name = name,
             UserName = email,
             NormalizedUserName = email.ToUpperInvariant(),
             Email = email,
@@ -93,9 +97,17 @@ internal sealed class TestShop
         Tick();
     }
 
+    // What the admin screen finds out when it asks about a code.
+    public async Task<CodeState?> CodeStateAsync(int tokenId)
+    {
+        await using var db = database.CreateContext();
+        return await VisitsOn(db).GetCodeStateAsync(tokenId);
+    }
+
     private CardService CardsOn(ApplicationDbContext db) => new(db, Clock);
 
-    private VisitService VisitsOn(ApplicationDbContext db) => new(db, CardsOn(db), limiter, Clock);
+    private VisitService VisitsOn(ApplicationDbContext db) =>
+        new(db, CardsOn(db), limiter, Clock, Screen, NullLogger<VisitService>.Instance);
 
     private void Tick() => Clock.Advance(TimeSpan.FromSeconds(1));
 }

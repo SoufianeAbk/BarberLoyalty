@@ -25,6 +25,208 @@
   <data name="NavTestQr" xml:space="preserve">
     <value>Test QR code</value>
   </data>
+  <data name="NavNewVisit" xml:space="preserve">
+    <value>New visit</value>
+  </data>
+  <data name="NavCustomers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInIntro" xml:space="preserve">
+    <value>Enter your email address. We send you a code to sign in with.</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email address</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="SendCode" xml:space="preserve">
+    <value>Send code</value>
+  </data>
+  <data name="CodeTitle" xml:space="preserve">
+    <value>Enter your code</value>
+  </data>
+  <data name="CodeSent" xml:space="preserve">
+    <value>If {0} can sign in, we sent it a code. The code works for 10 minutes.</value>
+  </data>
+  <data name="CodeLabel" xml:space="preserve">
+    <value>6-digit code</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SendNewCode" xml:space="preserve">
+    <value>Send a new code</value>
+  </data>
+  <data name="CodeNotValid" xml:space="preserve">
+    <value>That code is not right or no longer works. Check it, or ask for a new code.</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>No access</value>
+  </data>
+  <data name="AccessDeniedText" xml:space="preserve">
+    <value>This page is for the shop owner. Sign out, then sign in with the owner's email address.</value>
+  </data>
+
+  <data name="NewVisitTitle" xml:space="preserve">
+    <value>New visit</value>
+  </data>
+  <data name="NewVisitIntro" xml:space="preserve">
+    <value>Press the button before the customer pays. They scan the code with the app.</value>
+  </data>
+  <data name="NewVisitButton" xml:space="preserve">
+    <value>New visit</value>
+  </data>
+  <data name="ScanCodeTitle" xml:space="preserve">
+    <value>Scan this code</value>
+  </data>
+  <data name="VisitQrImageLabel" xml:space="preserve">
+    <value>QR code for this visit</value>
+  </data>
+  <data name="BackupCodeLabel" xml:space="preserve">
+    <value>Camera not working? Type this code:</value>
+  </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value>Time left: {0} s</value>
+  </data>
+  <data name="VisitRecordedTitle" xml:space="preserve">
+    <value>Visit recorded</value>
+  </data>
+  <data name="PointsOfMax" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="FreeVisit" xml:space="preserve">
+    <value>FREE haircut + gift</value>
+  </data>
+  <data name="CodeExpiredTitle" xml:space="preserve">
+    <value>This code has expired</value>
+  </data>
+  <data name="CodeExpiredText" xml:space="preserve">
+    <value>No scan came in time. Make a new code.</value>
+  </data>
+  <data name="LiveConnectionLost" xml:space="preserve">
+    <value>No live connection. The screen checks every few seconds instead.</value>
+  </data>
+
+  <data name="CustomersTitle" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>Search by name or email</value>
+  </data>
+  <data name="SearchButton" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="NoCustomers" xml:space="preserve">
+    <value>No customers yet.</value>
+  </data>
+  <data name="NoSearchResults" xml:space="preserve">
+    <value>No customer matches this search.</value>
+  </data>
+  <data name="BackToCustomers" xml:space="preserve">
+    <value>All customers</value>
+  </data>
+  <data name="CardHeading" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="NextVisitFree" xml:space="preserve">
+    <value>The next visit is free: haircut + gift.</value>
+  </data>
+  <data name="CorrectTitle" xml:space="preserve">
+    <value>Fix a mistake</value>
+  </data>
+  <data name="RemovePoint" xml:space="preserve">
+    <value>Remove 1 point</value>
+  </data>
+  <data name="AddPoint" xml:space="preserve">
+    <value>Add 1 point</value>
+  </data>
+  <data name="PointsChanged" xml:space="preserve">
+    <value>Points changed.</value>
+  </data>
+  <data name="PointsOutOfRange" xml:space="preserve">
+    <value>Nothing changed: a card holds 0 to {0} points.</value>
+  </data>
+  <data name="PaperCardTitle" xml:space="preserve">
+    <value>Move a paper card</value>
+  </data>
+  <data name="PaperCardLabel" xml:space="preserve">
+    <value>Points on the paper card</value>
+  </data>
+  <data name="PaperCardButton" xml:space="preserve">
+    <value>Set points</value>
+  </data>
+  <data name="PaperCardSaved" xml:space="preserve">
+    <value>Points set from the paper card.</value>
+  </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="NoHistory" xml:space="preserve">
+    <value>No visits or changes yet.</value>
+  </data>
+  <data name="HistoryDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="HistoryDateFormat" xml:space="preserve">
+    <value>d MMM yyyy, HH:mm</value>
+  </data>
+  <data name="HistoryWhat" xml:space="preserve">
+    <value>What</value>
+  </data>
+  <data name="HistoryVisit" xml:space="preserve">
+    <value>Visit</value>
+  </data>
+  <data name="HistoryFreeVisit" xml:space="preserve">
+    <value>Free visit</value>
+  </data>
+  <data name="HistoryCorrection" xml:space="preserve">
+    <value>Manual change: {0}</value>
+  </data>
+  <data name="HistoryPaperCard" xml:space="preserve">
+    <value>Paper card: set to {0}</value>
+  </data>
+  <data name="DeleteCustomer" xml:space="preserve">
+    <value>Delete customer</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Delete {0}?</value>
+  </data>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>This removes the account with all its visits and point changes. It cannot be undone.</value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>Delete for good</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CustomerDeleted" xml:space="preserve">
+    <value>Customer deleted.</value>
+  </data>
+
+  <data name="DevToolsTitle" xml:space="preserve">
+    <value>Test tools (only on a developer's computer)</value>
+  </data>
+  <data name="DevAddCustomers" xml:space="preserve">
+    <value>Add test customers</value>
+  </data>
+  <data name="DevCustomerLabel" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="DevScanButton" xml:space="preserve">
+    <value>Simulate scan</value>
+  </data>
+  <data name="DevScanResult" xml:space="preserve">
+    <value>Scan result: {0}</value>
+  </data>
 
   <data name="ScanTitle" xml:space="preserve">
     <value>Scan test</value>

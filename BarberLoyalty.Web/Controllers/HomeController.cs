@@ -30,6 +30,8 @@ namespace BarberLoyalty.Web.Controllers
             return View();
         }
 
+        // Also shows when a form post failed, whatever came with that post.
+        [IgnoreAntiforgeryToken]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

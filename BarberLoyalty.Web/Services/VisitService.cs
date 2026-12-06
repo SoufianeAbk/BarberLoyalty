@@ -17,9 +17,17 @@ public enum VisitStatus
 // Points (after the visit) and IsFreeVisit only mean something when the status is Accepted.
 public sealed record VisitResult(VisitStatus Status, int Points = 0, bool IsFreeVisit = false);
 
+// A code on the admin screen: how long it still works, and the visit that was made with it.
+public sealed record CodeState(VisitToken Token, TimeSpan TimeLeft, RecordedVisit? Visit);
+
 // The visit flow: the admin creates a code, and a customer redeems it.
 public sealed class VisitService(
-    ApplicationDbContext db, CardService cards, BackupCodeAttemptLimiter limiter, TimeProvider clock)
+    ApplicationDbContext db,
+    CardService cards,
+    BackupCodeAttemptLimiter limiter,
+    TimeProvider clock,
+    IVisitNotifier notifier,
+    ILogger<VisitService> logger)
 {
     public static readonly TimeSpan CodeLifetime = TimeSpan.FromSeconds(60);
 
@@ -42,6 +50,26 @@ public sealed class VisitService(
         db.VisitTokens.Add(token);
         await db.SaveChangesAsync(cancellationToken);
         return token;
+    }
+
+    // For the admin screen. Null when there is no code with this id.
+    public async Task<CodeState?> GetCodeStateAsync(int tokenId, CancellationToken cancellationToken = default)
+    {
+        var token = await db.VisitTokens.AsNoTracking()
+            .SingleOrDefaultAsync(t => t.Id == tokenId, cancellationToken);
+        if (token is null)
+        {
+            return null;
+        }
+
+        var timeLeft = token.ExpiresAt - clock.GetUtcNow();
+        var visit = await db.Visits.AsNoTracking()
+            .SingleOrDefaultAsync(v => v.VisitTokenId == tokenId, cancellationToken);
+
+        return new CodeState(
+            token,
+            timeLeft > TimeSpan.Zero ? timeLeft : TimeSpan.Zero,
+            visit is null ? null : await DescribeAsync(visit, cancellationToken));
     }
 
     // A scanned QR code.
@@ -100,7 +128,8 @@ public sealed class VisitService(
         var pointsBefore = await cards.GetPointsAsync(customerId, cancellationToken);
 
         token.UsedAt = now;
-        db.Visits.Add(new Visit { CustomerId = customerId, VisitedAt = now, Day = day, VisitTokenId = token.Id });
+        var visit = new Visit { CustomerId = customerId, VisitedAt = now, Day = day, VisitTokenId = token.Id };
+        db.Visits.Add(visit);
 
         try
         {
@@ -126,10 +155,52 @@ public sealed class VisitService(
             throw;
         }
 
-        return new VisitResult(
+        var result = new VisitResult(
             VisitStatus.Accepted,
             LoyaltyCard.AfterVisit(pointsBefore),
             LoyaltyCard.IsFreeVisit(pointsBefore));
+        await TellAdminAsync(visit, result);
+        return result;
+    }
+
+    // The visit is stored. A failure here must not turn the scan into an error: the admin
+    // screen also asks for the result itself.
+    private async Task TellAdminAsync(Visit visit, VisitResult result)
+    {
+        try
+        {
+            var name = await NameOfAsync(visit.CustomerId, CancellationToken.None);
+            await notifier.VisitRecordedAsync(
+                new RecordedVisit(visit.VisitTokenId, name, result.Points, result.IsFreeVisit));
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(
+                exception, "The admin screen was not told about the visit with code {TokenId}.", visit.VisitTokenId);
+        }
+    }
+
+    // A visit with the result it had when it was made, whatever changed on the card since.
+    private async Task<RecordedVisit> DescribeAsync(Visit visit, CancellationToken cancellationToken)
+    {
+        var pointsBefore = await cards.GetPointsBeforeAsync(visit.CustomerId, visit.VisitedAt, cancellationToken);
+
+        return new RecordedVisit(
+            visit.VisitTokenId,
+            await NameOfAsync(visit.CustomerId, cancellationToken),
+            LoyaltyCard.AfterVisit(pointsBefore),
+            LoyaltyCard.IsFreeVisit(pointsBefore));
+    }
+
+    // The name the admin sees. An account without a name shows its email address.
+    private async Task<string> NameOfAsync(string customerId, CancellationToken cancellationToken)
+    {
+        var customer = await db.Users.AsNoTracking()
+            .Where(user => user.Id == customerId)
+            .Select(user => new { user.Name, user.Email })
+            .SingleAsync(cancellationToken);
+
+        return customer.Name.Length > 0 ? customer.Name : customer.Email ?? "";
     }
 
     private Task<bool> HasVisitedOnAsync(string customerId, DateOnly day, CancellationToken cancellationToken) =>

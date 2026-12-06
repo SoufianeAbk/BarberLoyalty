@@ -1,0 +1,9 @@
+@* The outcome of the last action. *@
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+@if (TempData["Warning"] is string warning)
+{
+    <div class="alert alert-warning" role="alert">@warning</div>
+}
