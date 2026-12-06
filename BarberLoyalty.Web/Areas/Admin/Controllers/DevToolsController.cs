@@ -5,11 +5,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BarberLoyalty.Web.Areas.Admin.Controllers;
 
-// Test tools for a developer's computer, for as long as customers cannot register and scan.
+// Test tools for a developer's computer: made-up customers to try the counter screen with.
 // Everywhere else these actions do not exist.
 [DevelopmentOnly]
-public sealed class DevToolsController(
-    UserManager<ApplicationUser> users, CardService cards, VisitService visits) : AdminController
+public sealed class DevToolsController(UserManager<ApplicationUser> users, CardService cards) : AdminController
 {
     // Made-up people, with an empty, a started and a full card.
     private static readonly (string Name, string Email, int Points)[] TestCustomers =
@@ -44,20 +43,5 @@ public sealed class DevToolsController(
         }
 
         return Url.IsLocalUrl(returnUrl) ? LocalRedirect(returnUrl) : RedirectToAction("Index", "Visits");
-    }
-
-    // What a customer's phone will do from phase 4 on: redeem the code on the screen.
-    [HttpPost]
-    public async Task<IActionResult> Scan(int tokenId, string? customerId, CancellationToken cancellationToken)
-    {
-        if (customerId is null
-            || await users.FindByIdAsync(customerId) is null
-            || await visits.GetCodeStateAsync(tokenId, cancellationToken) is not { } state)
-        {
-            return NotFound();
-        }
-
-        var result = await visits.RedeemQrCodeAsync(customerId, state.Token.Code, cancellationToken);
-        return Json(new { status = result.Status.ToString() });
     }
 }

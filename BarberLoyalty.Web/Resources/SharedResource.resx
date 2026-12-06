@@ -22,8 +22,11 @@
   <data name="NavScan" xml:space="preserve">
     <value>Scan</value>
   </data>
-  <data name="NavTestQr" xml:space="preserve">
-    <value>Test QR code</value>
+  <data name="NavCard" xml:space="preserve">
+    <value>My card</value>
+  </data>
+  <data name="NavRegister" xml:space="preserve">
+    <value>Register</value>
   </data>
   <data name="NavNewVisit" xml:space="preserve">
     <value>New visit</value>
@@ -252,21 +255,12 @@
   <data name="DevAddCustomers" xml:space="preserve">
     <value>Add test customers</value>
   </data>
-  <data name="DevCustomerLabel" xml:space="preserve">
-    <value>Customer</value>
-  </data>
-  <data name="DevScanButton" xml:space="preserve">
-    <value>Simulate scan</value>
-  </data>
-  <data name="DevScanResult" xml:space="preserve">
-    <value>Scan result: {0}</value>
-  </data>
 
   <data name="ScanTitle" xml:space="preserve">
-    <value>Scan test</value>
+    <value>Scan your visit</value>
   </data>
   <data name="ScanIntro" xml:space="preserve">
-    <value>Press Scan and point the camera at a QR code.</value>
+    <value>Press Scan and point the camera at the QR code on the shop's screen.</value>
   </data>
   <data name="ScanButton" xml:space="preserve">
     <value>Scan</value>
@@ -283,11 +277,50 @@
   <data name="ScanSearching" xml:space="preserve">
     <value>Point the camera at the QR code.</value>
   </data>
-  <data name="ScanDone" xml:space="preserve">
-    <value>QR code found.</value>
+  <data name="ScanSending" xml:space="preserve">
+    <value>Checking the code…</value>
   </data>
-  <data name="ScanResultLabel" xml:space="preserve">
-    <value>Scanned text</value>
+  <data name="ScanUseBackup" xml:space="preserve">
+    <value>Or type the backup code below.</value>
+  </data>
+  <data name="ScanNetworkError" xml:space="preserve">
+    <value>The server could not be reached. Check your connection and try again.</value>
+  </data>
+  <data name="ScanSignedOut" xml:space="preserve">
+    <value>You are signed out. Sign in again to scan.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Something went wrong. Try again.</value>
+  </data>
+  <data name="ScanUnknownCode" xml:space="preserve">
+    <value>This code is not valid. Check it, or ask for a new one.</value>
+  </data>
+  <data name="ScanExpired" xml:space="preserve">
+    <value>This code has expired. Ask the barber for a new one.</value>
+  </data>
+  <data name="ScanAlreadyUsed" xml:space="preserve">
+    <value>This code was already used. Ask the barber for a new one.</value>
+  </data>
+  <data name="ScanAlreadyVisitedToday" xml:space="preserve">
+    <value>You already have a visit today. Come back another day.</value>
+  </data>
+  <data name="ScanTooManyAttempts" xml:space="preserve">
+    <value>Too many attempts. Wait a few minutes, or scan the QR code instead.</value>
+  </data>
+  <data name="BackToCard" xml:space="preserve">
+    <value>Back to my card</value>
+  </data>
+  <data name="CameraIphoneHint" xml:space="preserve">
+    <value>On an iPhone, the app may ask for camera access again. Choose Allow.</value>
+  </data>
+  <data name="BackupSectionTitle" xml:space="preserve">
+    <value>No camera, or it does not work?</value>
+  </data>
+  <data name="BackupInputLabel" xml:space="preserve">
+    <value>Type the backup code shown under the QR code</value>
+  </data>
+  <data name="BackupSubmit" xml:space="preserve">
+    <value>Check code</value>
   </data>
   <data name="CameraDenied" xml:space="preserve">
     <value>Camera access was denied. Allow camera access for this app and try again.</value>
@@ -308,19 +341,34 @@
     <value>The QR code scanner could not be loaded. Check your connection and reload the page.</value>
   </data>
 
-  <data name="TestQrTitle" xml:space="preserve">
-    <value>Test QR code</value>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Your loyalty card</value>
   </data>
-  <data name="TestQrIntro" xml:space="preserve">
-    <value>Show this page on another screen and scan the code with your phone.</value>
+  <data name="WelcomeText" xml:space="preserve">
+    <value>Get a point at every visit. After 7 points, your next haircut is free, with a gift.</value>
   </data>
-  <data name="TestQrImageLabel" xml:space="preserve">
-    <value>Test QR code</value>
+  <data name="CardTitle" xml:space="preserve">
+    <value>My card</value>
   </data>
-  <data name="TestQrTextLabel" xml:space="preserve">
-    <value>The scanner should show this text:</value>
+  <data name="CardGreeting" xml:space="preserve">
+    <value>Hi, {0}</value>
   </data>
-  <data name="TestQrNewCode" xml:space="preserve">
-    <value>New code</value>
+  <data name="OfflineTitle" xml:space="preserve">
+    <value>You are offline</value>
+  </data>
+  <data name="OfflineText" xml:space="preserve">
+    <value>BarberLoyalty needs an internet connection to show your card and to record your visit. Check your connection and try again.</value>
+  </data>
+  <data name="OfflineRetry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="StampFree" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="CardToGoOne" xml:space="preserve">
+    <value>1 more visit, then your next haircut is free.</value>
+  </data>
+  <data name="CardToGoMany" xml:space="preserve">
+    <value>{0} more visits, then your next haircut is free.</value>
   </data>
 </root>

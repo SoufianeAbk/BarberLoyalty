@@ -51,36 +51,6 @@
     </form>
 </div>
 
-@if (Model.TestCustomers is { } testCustomers)
-{
-    <aside class="narrow-page dev-tools mt-4">
-        <h2 class="h6">@L["DevToolsTitle"]</h2>
-        @if (testCustomers.Count == 0)
-        {
-            <form method="post" asp-controller="DevTools" asp-action="AddTestCustomers">
-                <input type="hidden" name="returnUrl" value="@Url.Action("Show", new { id = Model.TokenId })" />
-                <button type="submit" class="btn btn-outline-secondary">@L["DevAddCustomers"]</button>
-            </form>
-        }
-        else
-        {
-            <form id="dev-scan" method="post" asp-controller="DevTools" asp-action="Scan" data-msg-result="@L["DevScanResult"]">
-                <input type="hidden" name="tokenId" value="@Model.TokenId" />
-                <label for="customerId" class="form-label">@L["DevCustomerLabel"]</label>
-                <select id="customerId" name="customerId" class="form-select">
-                    @foreach (var customer in testCustomers)
-                    {
-                        var label = customer.Name.Length > 0 ? customer.Name : customer.Email;
-                        <option value="@customer.Id">@($"{label} ({customer.Points}/{LoyaltyCard.MaxPoints})")</option>
-                    }
-                </select>
-                <button type="submit" class="btn btn-outline-secondary mt-2">@L["DevScanButton"]</button>
-                <p id="dev-scan-result" class="mt-2 mb-0" role="status"></p>
-            </form>
-        }
-    </aside>
-}
-
 @section Scripts {
     <script src="~/lib/signalr/signalr.min.js" asp-append-version="true"></script>
     <script src="~/js/admin-visit.js" asp-append-version="true"></script>

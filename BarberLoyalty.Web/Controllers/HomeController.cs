@@ -1,41 +1,61 @@
+using System.Diagnostics;
+using System.Security.Claims;
+using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Models;
 using BarberLoyalty.Web.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
-using System.Security.Cryptography;
 
-namespace BarberLoyalty.Web.Controllers
+namespace BarberLoyalty.Web.Controllers;
+
+public class HomeController(CustomerService customers, SignInManager<ApplicationUser> signInManager) : Controller
 {
-    public class HomeController : Controller
+    // The start page of the app. A customer sees their card, the owner goes to the counter
+    // screen, and anyone else is asked to register or sign in. It is personal, so never cached.
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        // No characters that look alike (0/O, 1/I), so the text is easy to compare by eye.
-        private const string TestCodeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-
-        // Phase 1: the scan test page.
-        public IActionResult Index()
+        if (User.Identity?.IsAuthenticated != true)
         {
-            return View();
+            return View("Welcome");
         }
 
-        // Phase 1: a random text to check the scanner with. It is not a visit token.
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult TestQr()
+        if (User.IsInRole(AdminAccount.Role))
         {
-            var text = "BARBERLOYALTY-TEST-" + RandomNumberGenerator.GetString(TestCodeAlphabet, 6);
-            return View(new TestQrViewModel(text, QrCodeSvg.Render(text)));
+            return RedirectToAction("Index", "Visits", new { area = "Admin" });
         }
 
-        public IActionResult Privacy()
+        var card = User.FindFirstValue(ClaimTypes.NameIdentifier) is { } id
+            ? await customers.FindAsync(id, cancellationToken)
+            : null;
+
+        if (card is null)
         {
-            return View();
+            // Signed in with an account that is gone, for example because the shop deleted it.
+            await signInManager.SignOutAsync();
+            return RedirectToAction(nameof(Index));
         }
 
-        // Also shows when a form post failed, whatever came with that post.
-        [IgnoreAntiforgeryToken]
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        return View("Card", card);
+    }
+
+    public IActionResult Privacy()
+    {
+        return View();
+    }
+
+    // Shown by the service worker (wwwroot/sw.js) when the app is opened without a connection.
+    // It is the same for everyone and holds nothing personal, so the phone may keep a copy.
+    public IActionResult Offline()
+    {
+        return View();
+    }
+
+    // Also shows when a form post failed, whatever came with that post.
+    [IgnoreAntiforgeryToken]
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }

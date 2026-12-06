@@ -1,0 +1,68 @@
+@using BarberLoyalty.Web.Data
+@model CustomerDetails
+@{
+    ViewData["Title"] = L["CardTitle"].Value;
+    var name = Model.Name.Length > 0 ? Model.Name : Model.Email;
+    var full = LoyaltyCard.IsFreeVisit(Model.Points);
+    var toGo = LoyaltyCard.MaxPoints - Model.Points;
+}
+
+<div class="narrow-page">
+    <h1 class="h3 text-break">@L["CardGreeting", name]</h1>
+
+    <section class="loyalty-card mb-3" aria-labelledby="card-heading">
+        <h2 id="card-heading" class="visually-hidden">@L["CardHeading"]</h2>
+
+        @* The stamps are a picture of the number below, so a screen reader skips them. *@
+        <ol class="stamps" aria-hidden="true">
+            @for (var stamp = 1; stamp <= LoyaltyCard.MaxPoints; stamp++)
+            {
+                <li class="stamp @(stamp <= Model.Points ? "is-filled" : null)">@stamp</li>
+            }
+            <li class="stamp stamp-free @(full ? "is-filled" : null)">@L["StampFree"]</li>
+        </ol>
+
+        <p id="points" class="result-progress text-center mb-0">@L["PointsOfMax", Model.Points, LoyaltyCard.MaxPoints]</p>
+        <p class="text-center mb-0 @(full ? "text-success fw-semibold" : "text-secondary")">
+            @(full ? L["NextVisitFree"] : toGo == 1 ? L["CardToGoOne"] : L["CardToGoMany", toGo])
+        </p>
+    </section>
+
+    <a class="btn btn-primary btn-lg w-100 mb-4" asp-controller="Scan" asp-action="Index">@L["ScanButton"]</a>
+
+    <section class="mb-4">
+        <h2 class="h5">@L["HistoryTitle"]</h2>
+        @if (Model.History.Count == 0)
+        {
+            <p class="text-secondary">@L["NoHistory"]</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (var entry in Model.History.Take(10))
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                        <span>
+                            <span class="d-block">
+                                @if (entry.Adjustment is null)
+                                {
+                                    @(entry.IsFreeVisit ? L["HistoryFreeVisit"] : L["HistoryVisit"])
+                                }
+                                else if (entry.Adjustment.Kind == PointAdjustmentKind.PaperCard)
+                                {
+                                    @L["HistoryPaperCard", entry.Adjustment.Value]
+                                }
+                                else
+                                {
+                                    @L["HistoryCorrection", entry.Adjustment.Value.ToString("+0;-0")]
+                                }
+                            </span>
+                            <span class="d-block small text-secondary">@ShopCalendar.InShopTime(entry.At).ToString(L["HistoryDateFormat"].Value)</span>
+                        </span>
+                        <span class="fs-5">@L["PointsOfMax", entry.PointsAfter, LoyaltyCard.MaxPoints]</span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+</div>

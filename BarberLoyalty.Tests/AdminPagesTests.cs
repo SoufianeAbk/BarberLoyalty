@@ -91,7 +91,8 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
     [Fact]
     public async Task The_admin_makes_a_code_and_sees_the_visit_arrive_live()
     {
-        var (customer, _) = await AddCustomerAsync("Lieve Test");
+        using var customer = app.NewBrowser();
+        await customer.RegisterAsync("Lieve Test", $"{Guid.NewGuid():N}@example.test");
         var admin = await app.AdminAsync();
 
         var start = await admin.PageAsync("/Admin/Visits");
@@ -107,10 +108,10 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
         var live = await LiveConnection.OpenAsync(admin);
 
-        // The test tool does what the customer's phone will do.
-        var scan = await admin.PostAsync(
-            "/Admin/DevTools/Scan", screen, ("tokenId", tokenId), ("customerId", customer));
-        Assert.Contains("Accepted", await scan.Content.ReadAsStringAsync());
+        // The customer's phone sends in the text of the QR code.
+        var scan = await customer.PostAsync(
+            "/Scan/Redeem", await customer.PageAsync("/Scan"), ("code", await CodeOfAsync(tokenId)));
+        Assert.Contains("\"status\":\"Accepted\"", await scan.Content.ReadAsStringAsync());
 
         var message = await live.ReceiveAsync("visitRecorded");
         Assert.Contains($"\"tokenId\":{tokenId}", message);
@@ -216,10 +217,8 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
             Assert.DoesNotContain("Add test customers", list);
 
             var added = await admin.PostAsync("/Admin/DevTools/AddTestCustomers", list);
-            var scanned = await admin.PostAsync("/Admin/DevTools/Scan", list, ("tokenId", "1"), ("customerId", "x"));
 
             Assert.Equal(HttpStatusCode.NotFound, added.StatusCode);
-            Assert.Equal(HttpStatusCode.NotFound, scanned.StatusCode);
         }
         finally
         {
@@ -239,6 +238,14 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
         Assert.True((await users.CreateAsync(customer)).Succeeded);
         return (customer.Id, email);
+    }
+
+    // The text in the QR code of a code on the admin screen, which the screen only shows as a picture.
+    private async Task<string> CodeOfAsync(string tokenId)
+    {
+        using var scope = app.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        return await db.VisitTokens.Where(token => token.Id == int.Parse(tokenId)).Select(token => token.Code).SingleAsync();
     }
 
     private async Task VisitAsync(string customer)

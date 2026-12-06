@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = L["ScanTitle"].Value;
+}
+
+<div class="scan-page">
+    <h1 class="h3">@L["ScanTitle"]</h1>
+    <p class="text-secondary">@L["ScanIntro"]</p>
+
+    <div id="scanner"
+         data-wasm-url="@Url.Content("~/lib/zxing-wasm/zxing_reader.wasm")"
+         data-redeem-url="@Url.Action("Redeem")"
+         data-backup-url="@Url.Action("RedeemBackup")"
+         data-msg-points="@L["PointsOfMax"]"
+         data-msg-free="@L["FreeVisit"]"
+         data-msg-starting="@L["ScanStarting"]"
+         data-msg-searching="@L["ScanSearching"]"
+         data-msg-sending="@L["ScanSending"]"
+         data-msg-use-backup="@L["ScanUseBackup"]"
+         data-msg-network="@L["ScanNetworkError"]"
+         data-msg-signed-out="@L["ScanSignedOut"]"
+         data-msg-failed="@L["ScanFailed"]"
+         data-msg-denied="@L["CameraDenied"]"
+         data-msg-not-found="@L["CameraNotFound"]"
+         data-msg-in-use="@L["CameraInUse"]"
+         data-msg-unsupported="@L["CameraUnsupported"]"
+         data-msg-camera-error="@L["CameraError"]"
+         data-msg-scanner-error="@L["ScannerError"]">
+
+        <button type="button" id="scan-button" class="btn btn-primary btn-lg w-100">@L["ScanButton"]</button>
+        <button type="button" id="stop-button" class="btn btn-outline-secondary btn-lg w-100" hidden>@L["StopButton"]</button>
+
+        <p id="scan-status" class="mt-3" role="status"></p>
+        <a id="sign-in-link" class="btn btn-primary w-100 mb-3" hidden
+           asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Index")">@L["SignInButton"]</a>
+
+        <div id="camera" class="camera" hidden>
+            @* playsinline keeps iPhone from opening the video full screen. *@
+            <video id="video" playsinline muted autoplay aria-label="@L["CameraPreviewLabel"]"></video>
+        </div>
+
+        <section id="result" class="card scan-result text-center mb-3" role="status" hidden>
+            <div class="card-body">
+                <h2 id="result-title" class="h5"></h2>
+                <p id="result-progress" class="result-progress" hidden></p>
+                <a class="btn btn-outline-primary" asp-controller="Home" asp-action="Index">@L["BackToCard"]</a>
+            </div>
+        </section>
+
+        <p class="text-secondary small">@L["CameraIphoneHint"]</p>
+
+        @* Works without the camera. A wrong or old code is refused after a few attempts. *@
+        <form id="backup-form" method="post" asp-action="RedeemBackup" class="mt-4">
+            <h2 class="h6">@L["BackupSectionTitle"]</h2>
+            <label for="backup-code" class="form-label">@L["BackupInputLabel"]</label>
+            <input id="backup-code" name="code" class="form-control form-control-lg code-input" maxlength="12"
+                   autocomplete="off" autocapitalize="characters" spellcheck="false" required />
+            <button type="submit" id="backup-submit" class="btn btn-outline-secondary btn-lg w-100 mt-2">@L["BackupSubmit"]</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/barcode-detector/ponyfill.js" asp-append-version="true"></script>
+    <script src="~/js/scan.js" asp-append-version="true"></script>
+}
