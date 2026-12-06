@@ -113,19 +113,4 @@
     document.addEventListener("visibilitychange", () => {
         if (!document.hidden) refresh();
     });
-
-    // Test tool on a developer's computer: scan without a phone. The result arrives like a real one.
-    const devScan = document.getElementById("dev-scan");
-    devScan?.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const output = document.getElementById("dev-scan-result");
-        try {
-            const response = await fetch(devScan.action, { method: "POST", body: new FormData(devScan) });
-            const result = response.ok ? (await response.json()).status : response.status;
-            output.textContent = format(devScan.dataset.msgResult, result);
-        } catch (error) {
-            console.error(error);
-            output.textContent = format(devScan.dataset.msgResult, error.message);
-        }
-    });
 })();

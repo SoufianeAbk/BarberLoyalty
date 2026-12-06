@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace BarberLoyalty.Web.Services;
 
-// Signing in with a code sent by email. There are no passwords.
+// Registering and signing in with a code sent by email. There are no passwords.
 public sealed class SignInService(
     UserManager<ApplicationUser> users, SignInCodeStore codes, ISignInCodeSender sender, AdminAccount admin)
 {
@@ -24,12 +24,36 @@ public sealed class SignInService(
         }
     }
 
+    // Sends a code to someone who registers. Nothing is stored about them yet: the account
+    // is made when they type the code, which proves that the address is theirs.
+    // An address that already has an account just gets a sign-in code and keeps its name,
+    // so nobody can find out who has an account. False when this address asked for too many
+    // codes today, whoever it belongs to.
+    public async Task<bool> RegisterAsync(string name, string email)
+    {
+        email = email.Trim();
+        name = CustomerName.Clean(name);
+        if (name.Length is 0 or > CustomerName.MaxLength)
+        {
+            throw new ArgumentException("A name has 1 to " + CustomerName.MaxLength + " characters.", nameof(name));
+        }
+
+        var isNew = await users.FindByEmailAsync(email) is null;
+        if (codes.Create(users.NormalizeEmail(email), isNew ? name : null) is not { } code)
+        {
+            return false;
+        }
+
+        await sender.SendAsync(email, code);
+        return true;
+    }
+
     // The account to sign in, or null when the code is not valid.
     public async Task<ApplicationUser?> VerifyAsync(string email, string code)
     {
         email = email.Trim();
 
-        if (codes.Verify(users.NormalizeEmail(email), code) != SignInCodeResult.Accepted)
+        if (codes.Verify(users.NormalizeEmail(email), code, out var name) != SignInCodeResult.Accepted)
         {
             return null;
         }
@@ -38,13 +62,14 @@ public sealed class SignInService(
 
         if (user is null)
         {
-            // The account of the admin is made the first time. Customers register first.
-            if (!admin.Matches(email))
+            // The account is made now: the admin's the first time, and a customer's
+            // after registering. Anyone else has to register first.
+            if (name is null && !admin.Matches(email))
             {
                 return null;
             }
 
-            user = new ApplicationUser { UserName = email, Email = email, EmailConfirmed = true };
+            user = new ApplicationUser { UserName = email, Email = email, EmailConfirmed = true, Name = name ?? "" };
             ThrowIfFailed(await users.CreateAsync(user));
         }
         else if (!user.EmailConfirmed)

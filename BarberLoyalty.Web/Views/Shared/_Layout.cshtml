@@ -32,13 +32,19 @@
                             <a class="nav-link text-dark" asp-area="Admin" asp-controller="Customers" asp-action="Index">@L["NavCustomers"]</a>
                         </li>
                     }
+                    else if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">@L["NavCard"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Scan" asp-action="Index">@L["NavScan"]</a>
+                        </li>
+                    }
                     else
                     {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">@L["NavScan"]</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="TestQr">@L["NavTestQr"]</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Register">@L["NavRegister"]</a>
                         </li>
                     }
                     <li class="nav-item">

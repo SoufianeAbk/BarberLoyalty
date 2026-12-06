@@ -72,6 +72,31 @@ public class SignInCodeStoreTests
     }
 
     [Fact]
+    public void The_name_of_a_registration_only_comes_back_with_the_right_code_and_only_once()
+    {
+        var code = codes.Create(Address, "Anna")!;
+
+        Assert.Equal(SignInCodeResult.Wrong, codes.Verify(Address, Not(code), out var nameForWrongCode));
+        Assert.Null(nameForWrongCode);
+
+        Assert.Equal(SignInCodeResult.Accepted, codes.Verify(Address, code, out var name));
+        Assert.Equal("Anna", name);
+
+        Assert.Equal(SignInCodeResult.Wrong, codes.Verify(Address, code, out var nameAgain));
+        Assert.Null(nameAgain);
+    }
+
+    [Fact]
+    public void A_code_without_a_name_replaces_the_name_of_an_earlier_one()
+    {
+        codes.Create(Address, "Anna");
+        var code = codes.Create(Address)!;
+
+        Assert.Equal(SignInCodeResult.Accepted, codes.Verify(Address, code, out var name));
+        Assert.Null(name);
+    }
+
+    [Fact]
     public void An_address_gets_10_codes_per_day()
     {
         for (var code = 1; code <= SignInCodeStore.MaxCodesPerPeriod; code++)
