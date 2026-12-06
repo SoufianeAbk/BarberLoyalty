@@ -110,4 +110,42 @@ public class SignInCodeStoreTests
         clock.Advance(TimeSpan.FromDays(1));
         Assert.NotNull(codes.Create(Address));
     }
+
+    [Fact]
+    public void Forgetting_an_address_removes_its_code_its_name_and_its_count()
+    {
+        var code = codes.Create(Address, "Anna")!;
+        var other = codes.Create("OTHER@EXAMPLE.TEST")!;
+
+        codes.Forget(Address);
+
+        // The code no longer works, and no name comes back for it.
+        Assert.Equal(SignInCodeResult.Wrong, codes.Verify(Address, code, out var name));
+        Assert.Null(name);
+        // Other addresses are not touched.
+        Assert.Equal(SignInCodeResult.Accepted, codes.Verify("OTHER@EXAMPLE.TEST", other));
+    }
+
+    [Fact]
+    public void Forgetting_an_address_that_has_no_code_does_nothing()
+    {
+        codes.Forget(Address);
+
+        Assert.NotNull(codes.Create(Address));
+    }
+
+    [Fact]
+    public void After_forgetting_an_address_it_starts_with_a_clean_count()
+    {
+        for (var code = 1; code <= SignInCodeStore.MaxCodesPerPeriod; code++)
+        {
+            Assert.NotNull(codes.Create(Address));
+        }
+
+        Assert.Null(codes.Create(Address));
+
+        codes.Forget(Address);
+
+        Assert.NotNull(codes.Create(Address));
+    }
 }

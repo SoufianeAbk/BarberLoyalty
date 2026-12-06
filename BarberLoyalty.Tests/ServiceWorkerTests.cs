@@ -87,6 +87,8 @@ public class ServiceWorkerTests(RunningApp app) : IClassFixture<RunningApp>
     {
         // The pages that give the advice mark it, and the script hides what is marked.
         Assert.Contains("[data-install-hint]", SiteScript);
+        // The installation page swaps its steps for a note that is only for the installed app.
+        Assert.Contains("[data-installed-only]", SiteScript);
         Assert.Contains("(display-mode: standalone)", SiteScript);
         Assert.Contains("navigator.standalone", SiteScript);
     }

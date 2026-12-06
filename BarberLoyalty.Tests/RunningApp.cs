@@ -15,6 +15,7 @@ public sealed class RunningApp : IAsyncLifetime
     public const string AdminEmail = "admin@example.test";
 
     private readonly string environment;
+    private readonly string[] settings;
     private readonly CapturedCodes codes = new();
     private WebApplication? app;
     private Browser? admin;
@@ -25,7 +26,16 @@ public sealed class RunningApp : IAsyncLifetime
     {
     }
 
-    internal RunningApp(string environment) => this.environment = environment;
+    // Settings are given as the app reads them from its arguments, for example "--Shop:Name=Knip".
+    internal RunningApp(string environment, params string[] settings)
+    {
+        this.environment = environment;
+        this.settings = settings;
+    }
+
+    // Services to swap after the ones of the app and the sign-in codes that are caught,
+    // for a test that needs something to go wrong.
+    internal Action<IServiceCollection>? ReplaceServices { get; init; }
 
     public IServiceScope CreateScope() => app!.Services.CreateScope();
 
@@ -65,9 +75,14 @@ public sealed class RunningApp : IAsyncLifetime
                     $"--Admin:Email={AdminEmail}",
                     "--urls=http://127.0.0.1:0",
                     "--Logging:LogLevel:Default=Warning",
+                    .. settings,
                 ],
             },
-            services => services.AddSingleton<ISignInCodeSender>(codes));
+            services =>
+            {
+                services.AddSingleton<ISignInCodeSender>(codes);
+                ReplaceServices?.Invoke(services);
+            });
 
         await using (var scope = app.Services.CreateAsyncScope())
         {
