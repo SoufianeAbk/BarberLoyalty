@@ -18,6 +18,7 @@ public static class BarberLoyaltyApp
         builder.Services.AddBarberLoyalty(connectionString);
         builder.Services.AddSignInCodeSender(builder.Environment);
         builder.Services.Configure<AdminOptions>(builder.Configuration.GetSection("Admin"));
+        builder.Services.Configure<ShopOptions>(builder.Configuration.GetSection("Shop"));
         builder.Services.AddDatabaseDeveloperPageExceptionFilter();
         // Every form post needs an antiforgery token.
         builder.Services.AddControllersWithViews(mvc =>
@@ -45,6 +46,12 @@ public static class BarberLoyaltyApp
             // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
             app.UseHsts();
         }
+
+        // An address that does not work shows a page of the app, not an empty screen. Only when
+        // a browser opens a page: scans, the live connection and the files of a page keep their
+        // plain answer. This runs before the localization and the routing below, because the
+        // page is made by running the app again for /Home/Status.
+        app.UseWhen(IsPageRequest, branch => branch.UseStatusCodePagesWithReExecute("/Home/Status", "?code={0}"));
 
         app.UseHttpsRedirection();
         // English only for now, whatever language the server or the browser uses.
@@ -75,4 +82,10 @@ public static class BarberLoyaltyApp
 
         return app;
     }
+
+    // A browser opening a page: a GET that asks for HTML. A fetch from a script does not.
+    private static bool IsPageRequest(HttpContext context) =>
+        HttpMethods.IsGet(context.Request.Method)
+        && context.Request.GetTypedHeaders().Accept
+            .Any(type => type.MediaType.Equals("text/html", StringComparison.OrdinalIgnoreCase));
 }

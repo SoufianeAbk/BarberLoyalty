@@ -75,6 +75,17 @@ public sealed class SignInCodeStore(TimeProvider clock)
         }
     }
 
+    // Forgets everything about an address: its code, the name that came with it and how many
+    // codes it asked for. This is for when the account of that address is deleted, so that
+    // nothing about the person stays behind. Whoever asks for codes again starts from scratch.
+    public void Forget(string address)
+    {
+        lock (gate)
+        {
+            entries.Remove(address);
+        }
+    }
+
     // Checks a typed code. The right code works once.
     public SignInCodeResult Verify(string address, string typed) => Verify(address, typed, out _);
 

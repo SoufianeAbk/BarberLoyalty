@@ -1,0 +1,57 @@
+@{
+    ViewData["Title"] = L["InstallTitle"].Value;
+}
+
+<div class="text-page">
+    <h1 class="h3">@L["InstallTitle"]</h1>
+    <p class="lead">@L["InstallIntro"]</p>
+
+    @* In the installed app there is nothing to install: site.js hides what is marked
+       data-install-hint and shows this note instead. *@
+    <p class="alert alert-success" data-installed-only hidden>@L["InstalledNote"]</p>
+
+    <div data-install-hint>
+        <section class="card mb-3" aria-labelledby="install-iphone">
+            <div class="card-body">
+                <h2 id="install-iphone" class="h5">@L["InstallIphoneTitle"]</h2>
+                <ol class="install-steps mb-0">
+                    <li>@L["InstallIphoneStep1"]</li>
+                    <li>@L["InstallIphoneStep2"]</li>
+                    <li>@L["InstallIphoneStep3"]</li>
+                    <li>@L["InstallIphoneStep4"]</li>
+                    <li>@L["InstallIphoneStep5"]</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="card mb-3" aria-labelledby="install-android">
+            <div class="card-body">
+                <h2 id="install-android" class="h5">@L["InstallAndroidTitle"]</h2>
+                <ol class="install-steps mb-0">
+                    <li>@L["InstallAndroidStep1"]</li>
+                    <li>@L["InstallAndroidStep2"]</li>
+                    <li>@L["InstallAndroidStep3"]</li>
+                    <li>@L["InstallAndroidStep4"]</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="mb-3" aria-labelledby="install-account">
+            <h2 id="install-account" class="h5">@L["InstallAccountTitle"]</h2>
+            <p>@L["InstallAccountText"]</p>
+            <p>@L["InstallAccountExisting"]</p>
+        </section>
+    </div>
+
+    <p>@L["InstallCameraText"]</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-primary btn-lg w-100" asp-controller="Home" asp-action="Index">@L["BackToStart"]</a>
+    }
+    else
+    {
+        <a class="btn btn-primary btn-lg w-100" asp-controller="Account" asp-action="Register">@L["RegisterButton"]</a>
+        <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-controller="Account" asp-action="Login">@L["SignInTitle"]</a>
+    }
+</div>

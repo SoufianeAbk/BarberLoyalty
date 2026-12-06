@@ -1,5 +1,6 @@
-﻿// Runs on every page: starts the service worker, and hides the advice to install the app
-// once the app is installed.
+﻿// Runs on every page: starts the service worker, and in the installed app hides the advice to
+// install it (what is marked data-install-hint) and shows what is only for the installed app
+// (what is marked data-installed-only).
 (() => {
     "use strict";
 
@@ -17,6 +18,10 @@
     if (installed) {
         for (const hint of document.querySelectorAll("[data-install-hint]")) {
             hint.hidden = true;
+        }
+
+        for (const note of document.querySelectorAll("[data-installed-only]")) {
+            note.hidden = false;
         }
     }
 })();

@@ -1,18 +1,22 @@
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Models;
 using BarberLoyalty.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 
 namespace BarberLoyalty.Web.Controllers;
 
-// Registering and signing in with a code sent by email. These pages are never cached.
+// Registering and signing in with a code sent by email, and deleting your own account.
+// These pages are never cached.
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public class AccountController(
     SignInService signIn,
     SignInManager<ApplicationUser> signInManager,
+    CustomerService customers,
     AdminAccount admin,
     IStringLocalizer<SharedResource> L) : Controller
 {
@@ -103,4 +107,51 @@ public class AccountController(
     }
 
     public IActionResult AccessDenied() => View();
+
+    // Deleting your own account, step 1: a page that says what goes. The owner has no card, and
+    // their account is not one a customer page can delete, so they are sent to the start page.
+    [Authorize]
+    [HttpGet]
+    public async Task<IActionResult> Delete(CancellationToken cancellationToken)
+    {
+        if (User.IsInRole(AdminAccount.Role))
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
+        var customer = User.FindFirstValue(ClaimTypes.NameIdentifier) is { } id
+            ? await customers.FindAsync(id, cancellationToken)
+            : null;
+
+        // The account is already gone, for example because the shop deleted it: the start page
+        // signs this phone out.
+        return customer is null ? RedirectToAction("Index", "Home") : View(customer);
+    }
+
+    // Step 2: delete it. The account is the one that is signed in, never one the request names,
+    // so nobody can delete the account of someone else. The visits and manual changes go with it.
+    [Authorize]
+    [HttpPost]
+    [ActionName("Delete")]
+    public async Task<IActionResult> DeleteConfirmed()
+    {
+        if (User.IsInRole(AdminAccount.Role))
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
+        if (User.FindFirstValue(ClaimTypes.NameIdentifier) is { } id)
+        {
+            // False when the account was already gone: the result for the customer is the same.
+            await customers.DeleteAsync(id);
+        }
+
+        await signInManager.SignOutAsync();
+        return RedirectToAction(nameof(Deleted));
+    }
+
+    // Step 3: the account is gone, so this page is open to everyone.
+    [HttpGet]
+    public IActionResult Deleted() =>
+        User.Identity?.IsAuthenticated == true ? RedirectToAction("Index", "Home") : View();
 }
