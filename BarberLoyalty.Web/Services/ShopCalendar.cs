@@ -7,5 +7,8 @@ public static class ShopCalendar
     private static readonly TimeZoneInfo Brussels = TimeZoneInfo.FindSystemTimeZoneById("Europe/Brussels");
 
     public static DateOnly DayOf(DateTimeOffset instant) =>
-        DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(instant, Brussels).DateTime);
+        DateOnly.FromDateTime(InShopTime(instant).DateTime);
+
+    // The same moment as the clock in the shop shows it.
+    public static DateTimeOffset InShopTime(DateTimeOffset instant) => TimeZoneInfo.ConvertTime(instant, Brussels);
 }

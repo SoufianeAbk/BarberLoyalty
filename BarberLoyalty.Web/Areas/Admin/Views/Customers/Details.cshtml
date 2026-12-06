@@ -1,0 +1,93 @@
+@model CustomerDetails
+@{
+    var name = Model.Name.Length > 0 ? Model.Name : Model.Email;
+    ViewData["Title"] = name;
+}
+
+<div class="narrow-page">
+    <p><a asp-action="Index">&larr; @L["BackToCustomers"]</a></p>
+    <h1 class="h3 text-break mb-0">@name</h1>
+    <p class="text-secondary text-break">@Model.Email</p>
+    <partial name="_Messages" />
+
+    <section class="text-center mb-4">
+        <h2 class="h6 text-secondary mb-0">@L["CardHeading"]</h2>
+        <p id="points" class="result-progress mb-0">@L["PointsOfMax", Model.Points, LoyaltyCard.MaxPoints]</p>
+        @if (LoyaltyCard.IsFreeVisit(Model.Points))
+        {
+            <p class="text-success fw-semibold">@L["NextVisitFree"]</p>
+        }
+    </section>
+
+    <section class="mb-4">
+        <h2 class="h5">@L["CorrectTitle"]</h2>
+        <form method="post" asp-action="Correct" asp-route-id="@Model.Id" class="d-flex gap-2">
+            <button type="submit" name="change" value="-1" class="btn btn-outline-secondary btn-lg flex-fill"
+                    disabled="@(Model.Points == 0)">@L["RemovePoint"]</button>
+            <button type="submit" name="change" value="1" class="btn btn-outline-secondary btn-lg flex-fill"
+                    disabled="@(Model.Points == LoyaltyCard.MaxPoints)">@L["AddPoint"]</button>
+        </form>
+    </section>
+
+    <section class="mb-4">
+        <h2 class="h5">@L["PaperCardTitle"]</h2>
+        <form method="post" asp-action="PaperCard" asp-route-id="@Model.Id">
+            <label for="points-select" class="form-label">@L["PaperCardLabel"]</label>
+            <div class="input-group">
+                <select id="points-select" name="points" class="form-select form-select-lg" required>
+                    <option value="" selected disabled>–</option>
+                    @for (var points = 0; points <= LoyaltyCard.MaxPoints; points++)
+                    {
+                        <option value="@points">@points</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-outline-secondary btn-lg">@L["PaperCardButton"]</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="mb-4">
+        <h2 class="h5">@L["HistoryTitle"]</h2>
+        @if (Model.History.Count == 0)
+        {
+            <p class="text-secondary">@L["NoHistory"]</p>
+        }
+        else
+        {
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th scope="col">@L["HistoryDate"]</th>
+                        <th scope="col">@L["HistoryWhat"]</th>
+                        <th scope="col" class="text-end">@L["CardHeading"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var entry in Model.History)
+                    {
+                        <tr>
+                            <td>@ShopCalendar.InShopTime(entry.At).ToString(L["HistoryDateFormat"].Value)</td>
+                            <td>
+                                @if (entry.Adjustment is null)
+                                {
+                                    @(entry.IsFreeVisit ? L["HistoryFreeVisit"] : L["HistoryVisit"])
+                                }
+                                else if (entry.Adjustment.Kind == PointAdjustmentKind.PaperCard)
+                                {
+                                    @L["HistoryPaperCard", entry.Adjustment.Value]
+                                }
+                                else
+                                {
+                                    @L["HistoryCorrection", entry.Adjustment.Value.ToString("+0;-0")]
+                                }
+                            </td>
+                            <td class="text-end">@L["PointsOfMax", entry.PointsAfter, LoyaltyCard.MaxPoints]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    <a class="btn btn-outline-danger w-100" asp-action="Delete" asp-route-id="@Model.Id">@L["DeleteCustomer"]</a>
+</div>

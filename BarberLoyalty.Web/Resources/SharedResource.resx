@@ -115,6 +115,103 @@
     <value>No live connection. The screen checks every few seconds instead.</value>
   </data>
 
+  <data name="CustomersTitle" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>Search by name or email</value>
+  </data>
+  <data name="SearchButton" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="NoCustomers" xml:space="preserve">
+    <value>No customers yet.</value>
+  </data>
+  <data name="NoSearchResults" xml:space="preserve">
+    <value>No customer matches this search.</value>
+  </data>
+  <data name="BackToCustomers" xml:space="preserve">
+    <value>All customers</value>
+  </data>
+  <data name="CardHeading" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="NextVisitFree" xml:space="preserve">
+    <value>The next visit is free: haircut + gift.</value>
+  </data>
+  <data name="CorrectTitle" xml:space="preserve">
+    <value>Fix a mistake</value>
+  </data>
+  <data name="RemovePoint" xml:space="preserve">
+    <value>Remove 1 point</value>
+  </data>
+  <data name="AddPoint" xml:space="preserve">
+    <value>Add 1 point</value>
+  </data>
+  <data name="PointsChanged" xml:space="preserve">
+    <value>Points changed.</value>
+  </data>
+  <data name="PointsOutOfRange" xml:space="preserve">
+    <value>Nothing changed: a card holds 0 to {0} points.</value>
+  </data>
+  <data name="PaperCardTitle" xml:space="preserve">
+    <value>Move a paper card</value>
+  </data>
+  <data name="PaperCardLabel" xml:space="preserve">
+    <value>Points on the paper card</value>
+  </data>
+  <data name="PaperCardButton" xml:space="preserve">
+    <value>Set points</value>
+  </data>
+  <data name="PaperCardSaved" xml:space="preserve">
+    <value>Points set from the paper card.</value>
+  </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="NoHistory" xml:space="preserve">
+    <value>No visits or changes yet.</value>
+  </data>
+  <data name="HistoryDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="HistoryDateFormat" xml:space="preserve">
+    <value>d MMM yyyy, HH:mm</value>
+  </data>
+  <data name="HistoryWhat" xml:space="preserve">
+    <value>What</value>
+  </data>
+  <data name="HistoryVisit" xml:space="preserve">
+    <value>Visit</value>
+  </data>
+  <data name="HistoryFreeVisit" xml:space="preserve">
+    <value>Free visit</value>
+  </data>
+  <data name="HistoryCorrection" xml:space="preserve">
+    <value>Manual change: {0}</value>
+  </data>
+  <data name="HistoryPaperCard" xml:space="preserve">
+    <value>Paper card: set to {0}</value>
+  </data>
+  <data name="DeleteCustomer" xml:space="preserve">
+    <value>Delete customer</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Delete {0}?</value>
+  </data>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>This removes the account with all its visits and point changes. It cannot be undone.</value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>Delete for good</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CustomerDeleted" xml:space="preserve">
+    <value>Customer deleted.</value>
+  </data>
+
   <data name="DevToolsTitle" xml:space="preserve">
     <value>Test tools (only on a developer's computer)</value>
   </data>

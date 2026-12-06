@@ -1,12 +1,18 @@
 using BarberLoyalty.Web.Data;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace BarberLoyalty.Web.Services;
 
 public sealed record CustomerSummary(string Id, string Name, string Email, int Points);
 
+// One customer with the history of their card, newest first.
+public sealed record CustomerDetails(
+    string Id, string Name, string Email, int Points, IReadOnlyList<CardEvent> History);
+
 // The customers as the admin sees them. The admin's own account is not a customer.
-public sealed class CustomerService(ApplicationDbContext db, AdminAccount admin)
+public sealed class CustomerService(
+    ApplicationDbContext db, UserManager<ApplicationUser> users, AdminAccount admin)
 {
     // Sorted by name. A search text looks in the names and the email addresses.
     public async Task<IReadOnlyList<CustomerSummary>> ListAsync(
@@ -42,6 +48,54 @@ public sealed class CustomerService(ApplicationDbContext db, AdminAccount admin)
                 customer.Email ?? "",
                 LoyaltyCard.Points(visits[customer.Id], adjustments[customer.Id])))
             .ToList();
+    }
+
+    // Null when there is no customer with this id.
+    public async Task<CustomerDetails?> FindAsync(string id, CancellationToken cancellationToken = default)
+    {
+        var customer = await Customers()
+            .Where(user => user.Id == id)
+            .Select(user => new { user.Id, user.Name, user.Email })
+            .SingleOrDefaultAsync(cancellationToken);
+        if (customer is null)
+        {
+            return null;
+        }
+
+        var visits = await db.Visits.AsNoTracking()
+            .Where(visit => visit.CustomerId == id)
+            .ToListAsync(cancellationToken);
+        var adjustments = await db.PointAdjustments.AsNoTracking()
+            .Where(adjustment => adjustment.CustomerId == id)
+            .ToListAsync(cancellationToken);
+        var history = LoyaltyCard.History(visits, adjustments).Reverse().ToList();
+
+        return new CustomerDetails(
+            customer.Id,
+            customer.Name,
+            customer.Email ?? "",
+            history.FirstOrDefault()?.PointsAfter ?? 0,
+            history);
+    }
+
+    // Removes the account for good. The database removes the visits and manual changes with it.
+    // False when there is no customer with this id.
+    public async Task<bool> DeleteAsync(string id)
+    {
+        var customer = await users.FindByIdAsync(id);
+        if (customer is null || admin.Matches(customer.Email))
+        {
+            return false;
+        }
+
+        var result = await users.DeleteAsync(customer);
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(
+                "The customer could not be deleted: " + string.Join(" ", result.Errors.Select(e => e.Description)));
+        }
+
+        return true;
     }
 
     private IQueryable<ApplicationUser> Customers()

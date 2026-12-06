@@ -1,0 +1,16 @@
+@model CustomerDetails
+@{
+    var name = Model.Name.Length > 0 ? Model.Name : Model.Email;
+    ViewData["Title"] = L["DeleteTitle", name].Value;
+}
+
+<div class="narrow-page">
+    <h1 class="h3 text-break">@L["DeleteTitle", name]</h1>
+    <p class="text-secondary text-break">@Model.Email</p>
+    <p>@L["DeleteWarning"]</p>
+
+    <form method="post" asp-action="Delete" asp-route-id="@Model.Id">
+        <button type="submit" class="btn btn-danger btn-lg w-100">@L["DeleteConfirm"]</button>
+    </form>
+    <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-action="Details" asp-route-id="@Model.Id">@L["Cancel"]</a>
+</div>
