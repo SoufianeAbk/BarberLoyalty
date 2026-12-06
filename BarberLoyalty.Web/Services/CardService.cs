@@ -7,13 +7,22 @@ namespace BarberLoyalty.Web.Services;
 // Manual changes are not visits, so they never count for the daily limit.
 public sealed class CardService(ApplicationDbContext db, TimeProvider clock)
 {
-    public async Task<int> GetPointsAsync(string customerId, CancellationToken cancellationToken = default)
+    public Task<int> GetPointsAsync(string customerId, CancellationToken cancellationToken = default) =>
+        PointsUntilAsync(customerId, DateTimeOffset.MaxValue, cancellationToken);
+
+    // The points the card had just before an earlier moment.
+    public Task<int> GetPointsBeforeAsync(
+        string customerId, DateTimeOffset moment, CancellationToken cancellationToken = default) =>
+        PointsUntilAsync(customerId, moment, cancellationToken);
+
+    private async Task<int> PointsUntilAsync(
+        string customerId, DateTimeOffset end, CancellationToken cancellationToken)
     {
         var visits = await db.Visits.AsNoTracking()
-            .Where(visit => visit.CustomerId == customerId)
+            .Where(visit => visit.CustomerId == customerId && visit.VisitedAt < end)
             .ToListAsync(cancellationToken);
         var adjustments = await db.PointAdjustments.AsNoTracking()
-            .Where(adjustment => adjustment.CustomerId == customerId)
+            .Where(adjustment => adjustment.CustomerId == customerId && adjustment.CreatedAt < end)
             .ToListAsync(cancellationToken);
 
         return LoyaltyCard.Points(visits, adjustments);

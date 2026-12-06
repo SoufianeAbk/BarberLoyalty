@@ -1,3 +1,4 @@
+using BarberLoyalty.Web.Hubs;
 using BarberLoyalty.Web.Services;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
@@ -54,6 +55,8 @@ public static class BarberLoyaltyApp
         app.UseAuthorization();
 
         app.MapStaticAssets();
+
+        app.MapHub<AdminHub>(AdminHub.Path);
 
         app.MapControllerRoute(
             name: "areas",

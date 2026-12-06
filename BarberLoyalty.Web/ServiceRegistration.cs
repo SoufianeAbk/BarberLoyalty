@@ -46,6 +46,11 @@ public static class ServiceRegistration
         services.AddSingleton<BackupCodeAttemptLimiter>();
         services.AddScoped<CardService>();
         services.AddScoped<VisitService>();
+        services.AddScoped<CustomerService>();
+
+        // The live result on the admin screen.
+        services.AddSignalR();
+        services.AddSingleton<IVisitNotifier, SignalRVisitNotifier>();
 
         return services;
     }

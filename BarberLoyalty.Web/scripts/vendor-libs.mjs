@@ -1,8 +1,8 @@
-// Copies the QR scanner library from node_modules into wwwroot, so that the app serves every
-// file itself instead of loading anything from a CDN. The copies are committed to Git, so
-// `dotnet build` does not need Node.
+// Copies the browser libraries from node_modules into wwwroot, so that the app serves every
+// file itself instead of loading anything from a CDN: the QR scanner and the SignalR client.
+// The copies are committed to Git, so `dotnet build` does not need Node.
 //
-// After changing the barcode-detector version in package.json: npm install && npm run vendor
+// After changing a version in package.json: npm install && npm run vendor
 
 import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -15,6 +15,8 @@ const files = [
   ["node_modules/barcode-detector/LICENSE", "wwwroot/lib/barcode-detector/LICENSE"],
   ["node_modules/zxing-wasm/dist/reader/zxing_reader.wasm", "wwwroot/lib/zxing-wasm/zxing_reader.wasm"],
   ["node_modules/zxing-wasm/LICENSE", "wwwroot/lib/zxing-wasm/LICENSE"],
+  ["node_modules/@microsoft/signalr/dist/browser/signalr.min.js", "wwwroot/lib/signalr/signalr.min.js"],
+  ["node_modules/@microsoft/signalr/LICENSE.txt", "wwwroot/lib/signalr/LICENSE.txt"],
 ];
 
 for (const [from, to] of files) {

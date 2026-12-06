@@ -32,6 +32,6 @@ public partial class ResourceTests
             .Create(typeof(SharedResource));
 
         Assert.NotEmpty(keys);
-        Assert.Empty(keys.Where(key => localizer[key].ResourceNotFound));
+        Assert.DoesNotContain(keys, key => localizer[key].ResourceNotFound);
     }
 }

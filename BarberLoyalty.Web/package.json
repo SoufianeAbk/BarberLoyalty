@@ -2,9 +2,10 @@
   "name": "barberloyalty-web",
   "private": true,
   "scripts": {
-    "vendor": "node scripts/vendor-scanner.mjs"
+    "vendor": "node scripts/vendor-libs.mjs"
   },
   "dependencies": {
+    "@microsoft/signalr": "11.0.0",
     "barcode-detector": "3.2.5"
   }
 }
