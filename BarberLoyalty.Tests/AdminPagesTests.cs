@@ -80,10 +80,12 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var visit = await admin.PostWithoutTokenAsync("/Admin/Visits/New");
         var login = await admin.PostWithoutTokenAsync("/Account/Login", ("Email", RunningApp.AdminEmail));
         var logout = await admin.PostWithoutTokenAsync("/Account/Logout");
+        var register = await admin.PostWithoutTokenAsync("/Account/Register", ("Name", "X"), ("Email", "x@example.test"));
 
         Assert.Equal(HttpStatusCode.BadRequest, visit.StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, login.StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, logout.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, register.StatusCode);
     }
 
     [Fact]

@@ -81,5 +81,17 @@ internal sealed partial class Browser(string address, CapturedCodes codes) : IDi
         return answer;
     }
 
+    // Registers a new customer with the code from the "email", and returns the answer to that code.
+    public async Task<HttpResponseMessage> RegisterAsync(string name, string email)
+    {
+        var form = await PageAsync("/Account/Register");
+        var codePage = await (await PostAsync("/Account/Register", form, ("Name", name), ("Email", email)))
+            .Content.ReadAsStringAsync();
+        var answer = await PostAsync(
+            "/Account/Code", codePage, ("Email", email), ("Name", name), ("Code", codes.For(email)!));
+        Assert.Equal(HttpStatusCode.Redirect, answer.StatusCode);
+        return answer;
+    }
+
     public void Dispose() => client.Dispose();
 }

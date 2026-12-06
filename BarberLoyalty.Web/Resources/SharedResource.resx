@@ -75,6 +75,40 @@
     <value>This page is for the shop owner. Sign out, then sign in with the owner's email address.</value>
   </data>
 
+  <data name="RegisterTitle" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="RegisterIntro" xml:space="preserve">
+    <value>Enter your name and email address. We send you a code to confirm the address. You do not need a password.</value>
+  </data>
+  <data name="RegisterButton" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Enter your name.</value>
+  </data>
+  <data name="NameTooLong" xml:space="preserve">
+    <value>Your name can have at most {0} characters.</value>
+  </data>
+  <data name="NewHere" xml:space="preserve">
+    <value>New here?</value>
+  </data>
+  <data name="HaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="TooManyCodes" xml:space="preserve">
+    <value>Too many codes were asked for this address today. Try again tomorrow.</value>
+  </data>
+  <data name="CodeSentRegister" xml:space="preserve">
+    <value>We sent a code to {0}. The code works for 10 minutes.</value>
+  </data>
+  <data name="InstallHint" xml:space="preserve">
+    <value>On an iPhone, first add this app to your Home Screen (Share, then Add to Home Screen) and create your account inside that app. Safari and the Home Screen app do not share their sign-in.</value>
+  </data>
+
   <data name="NewVisitTitle" xml:space="preserve">
     <value>New visit</value>
   </data>

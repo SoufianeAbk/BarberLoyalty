@@ -8,7 +8,7 @@ using Microsoft.Extensions.Localization;
 
 namespace BarberLoyalty.Web.Controllers;
 
-// Signing in with a code sent by email. These pages are never cached.
+// Registering and signing in with a code sent by email. These pages are never cached.
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public class AccountController(
     SignInService signIn,
@@ -18,6 +18,43 @@ public class AccountController(
 {
     [HttpGet]
     public IActionResult Login(string? returnUrl = null) => View(new LoginViewModel { ReturnUrl = returnUrl });
+
+    [HttpGet]
+    public IActionResult Register(string? returnUrl = null) =>
+        User.Identity?.IsAuthenticated == true
+            ? RedirectToAction("Index", "Home")
+            : View(new RegisterViewModel { ReturnUrl = returnUrl });
+
+    // Step 1 of registering: name and email address. Nothing is stored until the code is right.
+    [HttpPost]
+    public async Task<IActionResult> Register(RegisterViewModel model)
+    {
+        var name = CustomerName.Clean(model.Name);
+        var email = model.Email?.Trim() ?? "";
+
+        if (name.Length == 0)
+        {
+            ModelState.AddModelError(nameof(model.Name), L["NameRequired"]);
+        }
+        else if (name.Length > CustomerName.MaxLength)
+        {
+            ModelState.AddModelError(nameof(model.Name), L["NameTooLong", CustomerName.MaxLength]);
+        }
+
+        if (email.Length > 256 || !new EmailAddressAttribute().IsValid(email))
+        {
+            ModelState.AddModelError(nameof(model.Email), L["EmailInvalid"]);
+        }
+
+        if (ModelState.IsValid && !await signIn.RegisterAsync(name, email))
+        {
+            ModelState.AddModelError(nameof(model.Email), L["TooManyCodes"]);
+        }
+
+        return ModelState.IsValid
+            ? View("Code", new CodeViewModel { Email = email, Name = name, ReturnUrl = model.ReturnUrl })
+            : View(model);
+    }
 
     // Step 1: send a code. The next page is the same whether the address is known or not.
     [HttpPost]

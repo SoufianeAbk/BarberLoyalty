@@ -31,6 +31,10 @@ public sealed class SignInCodeStore(TimeProvider clock)
     {
         public string? Code { get; set; }
 
+        // The name of someone who is registering. It is kept with the code and only handed
+        // over when the code is right; nothing about them is stored before that.
+        public string? Name { get; set; }
+
         public DateTimeOffset ExpiresAt { get; set; }
 
         public int FailedAttempts { get; set; }
@@ -41,9 +45,10 @@ public sealed class SignInCodeStore(TimeProvider clock)
     private readonly Dictionary<string, Entry> entries = [];
     private readonly Lock gate = new();
 
-    // A new code for this address, which replaces the previous one.
+    // A new code for this address, which replaces the previous one. With a name, the address
+    // is registering: its account is made when the code turns out to be right.
     // Null when too many were asked for; the previous code then stays as it was.
-    public string? Create(string address)
+    public string? Create(string address, string? name = null)
     {
         var now = clock.GetUtcNow();
 
@@ -63,6 +68,7 @@ public sealed class SignInCodeStore(TimeProvider clock)
 
             entry.Created.Enqueue(now);
             entry.Code = RandomNumberGenerator.GetInt32(1_000_000).ToString("D6", CultureInfo.InvariantCulture);
+            entry.Name = name;
             entry.ExpiresAt = now + CodeLifetime;
             entry.FailedAttempts = 0;
             return entry.Code;
@@ -70,8 +76,12 @@ public sealed class SignInCodeStore(TimeProvider clock)
     }
 
     // Checks a typed code. The right code works once.
-    public SignInCodeResult Verify(string address, string typed)
+    public SignInCodeResult Verify(string address, string typed) => Verify(address, typed, out _);
+
+    // The name that came with the code is only given for the right code.
+    public SignInCodeResult Verify(string address, string typed, out string? name)
     {
+        name = null;
         var now = clock.GetUtcNow();
         var cleaned = Encoding.UTF8.GetBytes(typed.Replace(" ", ""));
 
@@ -84,6 +94,7 @@ public sealed class SignInCodeStore(TimeProvider clock)
 
             if (now >= entry.ExpiresAt)
             {
+                entry.Name = null;
                 return SignInCodeResult.Expired;
             }
 
@@ -101,15 +112,23 @@ public sealed class SignInCodeStore(TimeProvider clock)
             }
 
             entry.Code = null;
+            name = entry.Name;
+            entry.Name = null;
             return SignInCodeResult.Accepted;
         }
     }
 
-    // Forgets addresses without a recent code, so that the list does not keep growing.
+    // Forgets addresses without a recent code, so that the list does not keep growing,
+    // and the names of registrations whose code has run out.
     private void RemoveOld(DateTimeOffset now)
     {
         foreach (var (address, entry) in entries)
         {
+            if (now >= entry.ExpiresAt)
+            {
+                entry.Name = null;
+            }
+
             while (entry.Created.TryPeek(out var oldest) && now - oldest >= Period)
             {
                 entry.Created.Dequeue();

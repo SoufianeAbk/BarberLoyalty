@@ -1,0 +1,30 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = L["RegisterTitle"].Value;
+}
+
+<div class="narrow-page">
+    <h1 class="h3">@L["RegisterTitle"]</h1>
+    <p class="text-secondary">@L["RegisterIntro"]</p>
+
+    <form method="post" asp-controller="Account" asp-action="Register">
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <label asp-for="Name" class="form-label">@L["NameLabel"]</label>
+        <input asp-for="Name" class="form-control form-control-lg" autocomplete="name" autocapitalize="words" maxlength="100" required />
+        <span asp-validation-for="Name" class="text-danger d-block"></span>
+
+        <label asp-for="Email" class="form-label mt-3">@L["EmailLabel"]</label>
+        <input asp-for="Email" type="email" class="form-control form-control-lg" autocomplete="email" maxlength="256" required />
+        <span asp-validation-for="Email" class="text-danger d-block"></span>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">@L["SendCode"]</button>
+    </form>
+
+    <p class="text-center mt-3">
+        @L["HaveAccount"]
+        <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">@L["SignInTitle"]</a>
+    </p>
+
+    <p class="text-secondary small" data-install-hint>@L["InstallHint"]</p>
+</div>
