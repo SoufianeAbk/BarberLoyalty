@@ -97,6 +97,7 @@ internal sealed class TestShop
         Tick();
     }
 
+    // What the admin screen finds out when it asks about a code.
     public async Task<CodeState?> CodeStateAsync(int tokenId)
     {
         await using var db = database.CreateContext();
