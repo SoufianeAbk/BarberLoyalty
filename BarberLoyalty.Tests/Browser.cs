@@ -19,6 +19,14 @@ internal sealed partial class Browser(string address, CapturedCodes codes) : IDi
     [GeneratedRegex("""name="__RequestVerificationToken" type="hidden" value="(?<token>[^"]+)" """)]
     private static partial Regex AntiforgeryField();
 
+    // From now on this browser is behind the proxy of a server, which tells the app where the
+    // browser really is and that it used HTTPS.
+    public void ComesThroughProxy(string clientAddress)
+    {
+        client.DefaultRequestHeaders.Add("X-Forwarded-For", clientAddress);
+        client.DefaultRequestHeaders.Add("X-Forwarded-Proto", "https");
+    }
+
     public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request)
     {
         if (cookies.Count > 0)

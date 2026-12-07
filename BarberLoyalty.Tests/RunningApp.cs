@@ -75,6 +75,9 @@ public sealed class RunningApp : IAsyncLifetime
                     $"--Admin:Email={AdminEmail}",
                     "--urls=http://127.0.0.1:0",
                     "--Logging:LogLevel:Default=Warning",
+                    // Many tests ask for codes from this one computer.
+                    "--SignIn:CodeRequests:Per10Minutes=1000",
+                    "--SignIn:CodeRequests:PerDay=1000",
                     .. settings,
                 ],
             },
@@ -116,10 +119,10 @@ internal sealed class CapturedCodes : ISignInCodeSender
 {
     private readonly ConcurrentDictionary<string, string> codes = new(StringComparer.OrdinalIgnoreCase);
 
-    public Task SendAsync(string email, string code)
+    public Task<bool> SendAsync(string email, string code)
     {
         codes[email] = code;
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
 
     public string? For(string email) => codes.GetValueOrDefault(email);
