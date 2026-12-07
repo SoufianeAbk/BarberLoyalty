@@ -92,7 +92,7 @@ if (-not (az webapp list --resource-group $group --query "[?name=='$app'].name" 
     # Zo heet .NET 11 in "az webapp list-runtimes --os linux"; .NET 10 heet daar nog DOTNETCORE:10.0.
     az webapp create --name $app --resource-group $group --plan $plan --runtime 'dotnet:11' --https-only true -o none
 }
-az webapp identity assign --name $app --resource-group $group -o none
+$identity = az webapp identity assign --name $app --resource-group $group --query principalId -o tsv
 # WebSockets zijn nodig voor het live resultaat op het beheerscherm.
 az webapp config set --name $app --resource-group $group --web-sockets-enabled true `
     --min-tls-version 1.2 --ftps-state Disabled -o none
@@ -122,8 +122,13 @@ if ($free -ne 'true') {
 }
 
 Write-Host '4/5 De app toegang geven tot de database...'
+# De gebruiker voor de identiteit van de app, met haar client-id als SID. Zo hoeft de database die
+# niet op te zoeken in Microsoft Entra, waarvoor wie dit uitvoert daar leesrechten nodig heeft
+# (FROM EXTERNAL PROVIDER). Zie CREATE USER in de documentatie van Azure SQL.
+$clientId = az ad sp show --id $identity --query appId -o tsv
+$sid = '0x' + [Convert]::ToHexString(([guid]$clientId).ToByteArray())
 Invoke-DatabaseSql -Group $group -Server $sqlServer -Database $database -Sql @"
-IF DATABASE_PRINCIPAL_ID(N'$app') IS NULL CREATE USER [$app] FROM EXTERNAL PROVIDER;
+IF DATABASE_PRINCIPAL_ID(N'$app') IS NULL CREATE USER [$app] WITH SID = $sid, TYPE = E;
 ALTER ROLE db_datareader ADD MEMBER [$app];
 ALTER ROLE db_datawriter ADD MEMBER [$app];
 ALTER ROLE db_ddladmin ADD MEMBER [$app];
