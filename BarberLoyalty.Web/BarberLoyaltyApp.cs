@@ -1,7 +1,9 @@
+using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Hubs;
 using BarberLoyalty.Web.Services;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace BarberLoyalty.Web;
 
@@ -16,19 +18,31 @@ public static class BarberLoyaltyApp
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
         builder.Services.AddBarberLoyalty(connectionString);
-        builder.Services.AddSignInCodeSender(builder.Environment);
+        builder.Services.AddSignInCodeSender(builder.Environment, builder.Configuration);
         builder.Services.Configure<AdminOptions>(builder.Configuration.GetSection("Admin"));
         builder.Services.Configure<ShopOptions>(builder.Configuration.GetSection("Shop"));
+        builder.Services.Configure<CodeRequestLimits>(builder.Configuration.GetSection("SignIn:CodeRequests"));
         builder.Services.AddDatabaseDeveloperPageExceptionFilter();
         // Every form post needs an antiforgery token.
         builder.Services.AddControllersWithViews(mvc =>
             mvc.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+        // On a server, where every request is HTTPS, the cookie of that token is marked Secure.
+        builder.Services.AddAntiforgery(antiforgery =>
+            antiforgery.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest);
         // UI texts live in Resources/SharedResource.resx.
         builder.Services.AddLocalization(localization => localization.ResourcesPath = "Resources");
 
         replaceServices?.Invoke(builder.Services);
 
         var app = builder.Build();
+
+        // A server brings its own database up to date when it starts (see docs/deployment.md).
+        // On a developer's computer that is done by hand: dotnet ef database update.
+        if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
+        {
+            using var scope = app.Services.CreateScope();
+            scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.Migrate();
+        }
 
         if (app.Environment.IsDevelopment())
         {

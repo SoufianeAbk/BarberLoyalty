@@ -11,8 +11,9 @@ public static class ServiceRegistration
 {
     public static IServiceCollection AddBarberLoyalty(this IServiceCollection services, string connectionString)
     {
+        // Azure SQL can be asleep or busy for a moment: try again instead of failing.
         services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(connectionString));
+            options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 
         // Accounts without passwords: people sign in with a code sent by email.
         services.AddAuthentication(IdentityConstants.ApplicationScheme)
@@ -43,6 +44,7 @@ public static class ServiceRegistration
         services.AddSingleton<AdminAccount>();
         services.AddSingleton<SignInCodeStore>();
         services.AddScoped<SignInService>();
+        services.AddSingleton<CodeRequestLimiter>();
         services.AddSingleton<BackupCodeAttemptLimiter>();
         services.AddScoped<CardService>();
         services.AddScoped<VisitService>();
@@ -55,10 +57,28 @@ public static class ServiceRegistration
         return services;
     }
 
-    // The code appears in the console on a developer's computer, and nowhere else.
+    // The code appears in the console on a developer's computer, and nowhere else. A server
+    // sends it by email with Brevo, once its settings are there.
     public static IServiceCollection AddSignInCodeSender(
-        this IServiceCollection services, IHostEnvironment environment) =>
-        environment.IsDevelopment()
-            ? services.AddSingleton<ISignInCodeSender, ConsoleSignInCodeSender>()
-            : services.AddSingleton<ISignInCodeSender, MissingSignInCodeSender>();
+        this IServiceCollection services, IHostEnvironment environment, IConfiguration configuration)
+    {
+        if (environment.IsDevelopment())
+        {
+            return services.AddSingleton<ISignInCodeSender, ConsoleSignInCodeSender>();
+        }
+
+        var brevo = configuration.GetSection("Brevo");
+        if (string.IsNullOrWhiteSpace(brevo["ApiKey"]) || string.IsNullOrWhiteSpace(brevo["SenderEmail"]))
+        {
+            return services.AddSingleton<ISignInCodeSender, MissingSignInCodeSender>();
+        }
+
+        services.Configure<BrevoOptions>(brevo);
+        services.AddHttpClient<ISignInCodeSender, BrevoSignInCodeSender>(http =>
+        {
+            http.BaseAddress = BrevoSignInCodeSender.Address;
+            http.Timeout = TimeSpan.FromSeconds(15);
+        });
+        return services;
+    }
 }

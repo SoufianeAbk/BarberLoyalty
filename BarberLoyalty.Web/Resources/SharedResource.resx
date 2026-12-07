@@ -108,6 +108,24 @@
   <data name="CodeSentRegister" xml:space="preserve">
     <value>We sent a code to {0}. The code works for 10 minutes.</value>
   </data>
+  <data name="TooManyCodesNetwork" xml:space="preserve">
+    <value>Too many codes were asked for from this internet connection. Try again later.</value>
+  </data>
+  <data name="CodeNotSent" xml:space="preserve">
+    <value>We could not send the email. Try again in a few minutes, or tell the shop.</value>
+  </data>
+  <data name="CodeEmailSubject" xml:space="preserve">
+    <value>{0} is your sign-in code</value>
+  </data>
+  <data name="CodeEmailIntro" xml:space="preserve">
+    <value>Your sign-in code for {0}:</value>
+  </data>
+  <data name="CodeEmailValid" xml:space="preserve">
+    <value>It works once, for {0} minutes. Type it in the app.</value>
+  </data>
+  <data name="CodeEmailIgnore" xml:space="preserve">
+    <value>If you did not ask for this code, you can ignore this email.</value>
+  </data>
   <data name="InstallHint" xml:space="preserve">
     <value>On an iPhone, first add this app to your Home Screen (Share, then Add to Home Screen) and create your account inside that app. Safari and the Home Screen app do not share their sign-in.</value>
   </data>
@@ -453,7 +471,7 @@
     <value>BarberLoyalty is the digital loyalty card of one barbershop. It replaces the paper card. This page explains which data the app keeps, why, and what you can do about it.</value>
   </data>
   <data name="PrivacyUpdated" xml:space="preserve">
-    <value>Last updated: 6 December 2026</value>
+    <value>Last updated: 7 December 2026</value>
   </data>
   <data name="PrivacyWhoTitle" xml:space="preserve">
     <value>Who is responsible</value>
@@ -501,7 +519,7 @@
     <value>Who can see it</value>
   </data>
   <data name="PrivacySeeText" xml:space="preserve">
-    <value>The shop owner can see your name, email address, visits and point changes, and can fix your points or delete your account. Other customers cannot see anything about you. The company that hosts the app stores the data for the shop, and the service that sends the sign-in emails receives your email address and your code. They only do this to run the app.</value>
+    <value>The shop owner can see your name, email address, visits and point changes, and can fix your points or delete your account. Other customers cannot see anything about you. The app runs on Microsoft Azure in the European Union, so Microsoft stores the data for the shop. The sign-in emails are sent by Brevo, a French company, which receives your email address and your code. Both only do this to run the app.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies and storage on your phone</value>
@@ -513,7 +531,7 @@
     <value>How long it is kept</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Until you or the shop delete your account. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address. That is only kept in its memory, not in the database.</value>
+    <value>Until you or the shop delete your account. Backups of the database, kept in case something breaks, can still hold your data for up to 7 days after that. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address and from which internet address. That is only kept in its memory, not in the database. Brevo keeps its own record of the emails it sent, for as long as its rules say.</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
     <value>Your choices</value>
