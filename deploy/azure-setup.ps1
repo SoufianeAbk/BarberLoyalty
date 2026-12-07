@@ -9,7 +9,9 @@
 #>
 param(
     [string]$Name = 'barberloyalty',
-    [string]$Location = 'belgiumcentral'
+    [string]$Location = 'belgiumcentral',
+    # Azure biedt de gratis database niet aan in België (december 2026), in Frankrijk wel.
+    [string]$SqlLocation = 'francecentral'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -64,11 +66,12 @@ $suffix = $account.id.Replace('-', '').Substring(0, 6)
 $group = "$Name-rg"
 $plan = "$Name-plan"
 $app = "$Name-$suffix"
-$sqlServer = "$Name-sql-$suffix"
+# De plaats hoort bij de naam: een server kan niet verhuizen, dus een andere plaats is een andere server.
+$sqlServer = "$Name-sql-$suffix-$SqlLocation"
 $database = $Name
 
 Write-Host "Abonnement: $($account.name)"
-Write-Host "Dit maakt in $Location een gratis App Service (F1) en een gratis Azure SQL-database."
+Write-Host "Dit maakt een gratis App Service (F1) in $Location en een gratis Azure SQL-database in $SqlLocation."
 if ((Read-Host 'Doorgaan? (ja/nee)') -ne 'ja') { return }
 
 Write-Host '1/5 App Service...'
@@ -94,7 +97,7 @@ az webapp config set --name $app --resource-group $group --web-sockets-enabled t
 Write-Host '2/5 SQL-server (alleen aanmelden via Microsoft Entra, zonder wachtwoorden)...'
 if (-not (az sql server list --resource-group $group --query "[?name=='$sqlServer'].name" -o tsv)) {
     $me = az ad signed-in-user show -o json | ConvertFrom-Json
-    az sql server create --name $sqlServer --resource-group $group --location $Location `
+    az sql server create --name $sqlServer --resource-group $group --location $SqlLocation `
         --enable-ad-only-auth --external-admin-principal-type User `
         --external-admin-name $me.userPrincipalName --external-admin-sid $me.id `
         --minimal-tls-version 1.2 -o none

@@ -47,11 +47,13 @@ Het script toont je abonnement en maakt pas iets nadat je `ja` typt. Daarna vraa
 - de API-sleutel (je ziet niets terwijl je plakt)
 - de naam van de zaak en een contactadres voor het privacybeleid (mag leeg)
 
-Reken op 5 tot 10 minuten. Weigert Azure iets in België (`belgiumcentral`), probeer dan Nederland:
+Reken op 5 tot 10 minuten. De app komt in België (`belgiumcentral`) en de database in Frankrijk (`francecentral`), want Azure biedt de gratis database niet in België aan. Weigert Azure de database ook in Frankrijk, probeer dan Zweden:
 
 ```powershell
-pwsh deploy/azure-setup.ps1 -Location westeurope
+pwsh deploy/azure-setup.ps1 -SqlLocation swedencentral
 ```
+
+Een andere plaats voor de app kies je met `-Location`.
 
 Je kunt het script altijd opnieuw uitvoeren: wat al bestaat blijft, en een leeg antwoord verandert niets. Zo pas je later ook een instelling aan.
 
