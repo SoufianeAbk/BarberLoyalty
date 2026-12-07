@@ -83,7 +83,8 @@ if (-not (az appservice plan list --resource-group $group --query "[?name=='$pla
     az appservice plan create --name $plan --resource-group $group --location $Location --is-linux --sku F1 -o none
 }
 if (-not (az webapp list --resource-group $group --query "[?name=='$app'].name" -o tsv)) {
-    az webapp create --name $app --resource-group $group --plan $plan --runtime 'DOTNETCORE:11.0' --https-only true -o none
+    # Zo heet .NET 11 in "az webapp list-runtimes --os linux"; .NET 10 heet daar nog DOTNETCORE:10.0.
+    az webapp create --name $app --resource-group $group --plan $plan --runtime 'dotnet:11' --https-only true -o none
 }
 az webapp identity assign --name $app --resource-group $group -o none
 # WebSockets zijn nodig voor het live resultaat op het beheerscherm.
