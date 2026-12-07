@@ -19,9 +19,30 @@ public class BrevoSignInCodeSenderTests
     private readonly BrevoStandIn brevo = new();
     private readonly RecordingLog log = new();
 
+    [Theory]
+    [InlineData("nl", "493817 is je aanmeldcode", "Je aanmeldcode voor Knip &amp; Co:", "vervalt na 10 minuten")]
+    [InlineData("fr", "493817 est votre code de connexion", "Votre code de connexion pour Knip &amp; Co", "expire après 10 minutes")]
+    public async Task The_email_is_written_in_the_language_of_the_request(
+        string language, string subject, string intro, string lifetime)
+    {
+        using var spoken = new SpokenLanguage(language);
+
+        await Sender(shopName: "Knip & Co").SendAsync(Recipient, Code);
+
+        using var body = JsonDocument.Parse(brevo.Body);
+        Assert.Equal(subject, body.RootElement.GetProperty("subject").GetString());
+        // As Brevo gets it, with accents and no-break spaces written as HTML entities.
+        var html = WebUtility.HtmlDecode(body.RootElement.GetProperty("htmlContent").GetString()!);
+        Assert.Contains(WebUtility.HtmlDecode(intro), html);
+        Assert.Contains(lifetime, html);
+        Assert.Contains(">493817</p>", html);
+    }
+
     [Fact]
     public async Task The_code_goes_to_Brevo_with_the_key_and_the_sender_of_the_shop()
     {
+        using var english = new SpokenLanguage("en");
+
         var sent = await Sender(shopName: "Knip & Co").SendAsync(Recipient, Code);
 
         Assert.True(sent);

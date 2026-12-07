@@ -402,6 +402,9 @@
   <data name="BackToStart" xml:space="preserve">
     <value>Back to the start</value>
   </data>
+  <data name="LanguageSwitch" xml:space="preserve">
+    <value>Language</value>
+  </data>
 
   <data name="InstallTitle" xml:space="preserve">
     <value>Install the app</value>
@@ -525,7 +528,7 @@
     <value>Cookies and storage on your phone</value>
   </data>
   <data name="PrivacyCookiesText" xml:space="preserve">
-    <value>The app uses a cookie to keep you signed in. It stays valid for about half a year while you use the app, or until you sign out. Another cookie protects the forms against misuse. Both are needed for the app to work, so there is no cookie banner. The app has no advertising cookies, no tracking and no analytics. The installed app also keeps one page on your phone, the “You are offline” page, which holds nothing personal.</value>
+    <value>The app uses a cookie to keep you signed in. It stays valid for about half a year while you use the app, or until you sign out. A second cookie protects the forms against misuse. If you choose a language yourself, a third cookie remembers that choice for a year. The app needs these cookies to do what you ask, so there is no cookie banner. It has no advertising cookies, no tracking and no analytics. The installed app also keeps one page on your phone, the “You are offline” page, which holds nothing personal.</value>
   </data>
   <data name="PrivacyHowLongTitle" xml:space="preserve">
     <value>How long it is kept</value>

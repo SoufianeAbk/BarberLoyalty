@@ -54,7 +54,7 @@ public class HomeController(
         View(new PrivacyViewModel(Clean(shop.Value.Name), Clean(shop.Value.ContactEmail)));
 
     // Shown by the service worker (wwwroot/sw.js) when the app is opened without a connection.
-    // It is the same for everyone and holds nothing personal, so the phone may keep a copy.
+    // It holds nothing personal and differs only by language, so the phone may keep a copy.
     public IActionResult Offline()
     {
         return View();
