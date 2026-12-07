@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- French asks for a space before ? ! : and inside « ». It is written as &#160;, a space that
+     does not let the line break there. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="AppName" xml:space="preserve">
+    <value>BarberLoyalty</value>
+  </data>
+  <data name="MainNavigation" xml:space="preserve">
+    <value>Menu principal</value>
+  </data>
+  <data name="NavScan" xml:space="preserve">
+    <value>Scanner</value>
+  </data>
+  <data name="NavCard" xml:space="preserve">
+    <value>Ma carte</value>
+  </data>
+  <data name="NavRegister" xml:space="preserve">
+    <value>S’inscrire</value>
+  </data>
+  <data name="NavNewVisit" xml:space="preserve">
+    <value>Nouvelle visite</value>
+  </data>
+  <data name="NavCustomers" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Déconnexion</value>
+  </data>
+
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="SignInIntro" xml:space="preserve">
+    <value>Saisissez votre adresse e-mail. Nous vous envoyons un code pour vous connecter.</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Adresse e-mail</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Saisissez une adresse e-mail valide.</value>
+  </data>
+  <data name="SendCode" xml:space="preserve">
+    <value>Envoyer le code</value>
+  </data>
+  <data name="CodeTitle" xml:space="preserve">
+    <value>Saisissez votre code</value>
+  </data>
+  <data name="CodeSent" xml:space="preserve">
+    <value>Si {0} peut se connecter, nous lui avons envoyé un code. Le code est valable 10 minutes.</value>
+  </data>
+  <data name="CodeLabel" xml:space="preserve">
+    <value>Code à 6 chiffres</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="SendNewCode" xml:space="preserve">
+    <value>Envoyer un nouveau code</value>
+  </data>
+  <data name="CodeNotValid" xml:space="preserve">
+    <value>Ce code n’est pas correct ou ne fonctionne plus. Vérifiez-le ou demandez-en un nouveau.</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>Accès refusé</value>
+  </data>
+  <data name="AccessDeniedText" xml:space="preserve">
+    <value>Cette page est réservée au propriétaire du salon. Déconnectez-vous, puis connectez-vous avec l’adresse e-mail du propriétaire.</value>
+  </data>
+
+  <data name="RegisterTitle" xml:space="preserve">
+    <value>Créer un compte</value>
+  </data>
+  <data name="RegisterIntro" xml:space="preserve">
+    <value>Saisissez votre nom et votre adresse e-mail. Nous vous envoyons un code pour confirmer l’adresse. Vous n’avez pas besoin de mot de passe.</value>
+  </data>
+  <data name="RegisterButton" xml:space="preserve">
+    <value>Créer un compte</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Saisissez votre nom.</value>
+  </data>
+  <data name="NameTooLong" xml:space="preserve">
+    <value>Votre nom peut compter {0} caractères au maximum.</value>
+  </data>
+  <data name="NewHere" xml:space="preserve">
+    <value>Nouveau ici&#160;?</value>
+  </data>
+  <data name="HaveAccount" xml:space="preserve">
+    <value>Vous avez déjà un compte&#160;?</value>
+  </data>
+  <data name="TooManyCodes" xml:space="preserve">
+    <value>Trop de codes ont été demandés pour cette adresse aujourd’hui. Réessayez demain.</value>
+  </data>
+  <data name="CodeSentRegister" xml:space="preserve">
+    <value>Nous avons envoyé un code à {0}. Le code est valable 10 minutes.</value>
+  </data>
+  <data name="TooManyCodesNetwork" xml:space="preserve">
+    <value>Trop de codes ont été demandés depuis cette connexion Internet. Réessayez plus tard.</value>
+  </data>
+  <data name="CodeNotSent" xml:space="preserve">
+    <value>Nous n’avons pas pu envoyer l’e-mail. Réessayez dans quelques minutes ou signalez-le au salon.</value>
+  </data>
+  <data name="CodeEmailSubject" xml:space="preserve">
+    <value>{0} est votre code de connexion</value>
+  </data>
+  <data name="CodeEmailIntro" xml:space="preserve">
+    <value>Votre code de connexion pour {0}&#160;:</value>
+  </data>
+  <data name="CodeEmailValid" xml:space="preserve">
+    <value>Saisissez ce code dans l’application. Il ne fonctionne qu’une fois et expire après {0} minutes.</value>
+  </data>
+  <data name="CodeEmailIgnore" xml:space="preserve">
+    <value>Si vous n’avez pas demandé ce code, vous pouvez ignorer cet e-mail.</value>
+  </data>
+  <data name="InstallHint" xml:space="preserve">
+    <value>Sur un iPhone, ajoutez d’abord cette application à votre écran d’accueil (Partager, puis Sur l’écran d’accueil) et créez votre compte dans cette application. Safari et l’application de l’écran d’accueil ne partagent pas leur connexion.</value>
+  </data>
+
+  <data name="NewVisitTitle" xml:space="preserve">
+    <value>Nouvelle visite</value>
+  </data>
+  <data name="NewVisitIntro" xml:space="preserve">
+    <value>Appuyez sur le bouton avant que le client paie. Le client scanne le code avec l’application.</value>
+  </data>
+  <data name="NewVisitButton" xml:space="preserve">
+    <value>Nouvelle visite</value>
+  </data>
+  <data name="ScanCodeTitle" xml:space="preserve">
+    <value>Scannez ce code</value>
+  </data>
+  <data name="VisitQrImageLabel" xml:space="preserve">
+    <value>Code QR de cette visite</value>
+  </data>
+  <data name="BackupCodeLabel" xml:space="preserve">
+    <value>La caméra ne fonctionne pas&#160;? Saisissez ce code&#160;:</value>
+  </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value>Temps restant&#160;: {0} s</value>
+  </data>
+  <data name="VisitRecordedTitle" xml:space="preserve">
+    <value>Visite enregistrée</value>
+  </data>
+  <data name="PointsOfMax" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="FreeVisit" xml:space="preserve">
+    <value>Coupe GRATUITE + cadeau</value>
+  </data>
+  <data name="CodeExpiredTitle" xml:space="preserve">
+    <value>Ce code a expiré</value>
+  </data>
+  <data name="CodeExpiredText" xml:space="preserve">
+    <value>Aucun scan n’est arrivé à temps. Créez un nouveau code.</value>
+  </data>
+  <data name="LiveConnectionLost" xml:space="preserve">
+    <value>Pas de connexion en direct. L’écran vérifie lui-même toutes les quelques secondes.</value>
+  </data>
+
+  <data name="CustomersTitle" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>Chercher par nom ou adresse e-mail</value>
+  </data>
+  <data name="SearchButton" xml:space="preserve">
+    <value>Chercher</value>
+  </data>
+  <data name="NoCustomers" xml:space="preserve">
+    <value>Pas encore de clients.</value>
+  </data>
+  <data name="NoSearchResults" xml:space="preserve">
+    <value>Aucun client ne correspond à cette recherche.</value>
+  </data>
+  <data name="BackToCustomers" xml:space="preserve">
+    <value>Tous les clients</value>
+  </data>
+  <data name="CardHeading" xml:space="preserve">
+    <value>Carte</value>
+  </data>
+  <data name="NextVisitFree" xml:space="preserve">
+    <value>La prochaine visite est gratuite&#160;: coupe + cadeau.</value>
+  </data>
+  <data name="CorrectTitle" xml:space="preserve">
+    <value>Corriger une erreur</value>
+  </data>
+  <data name="RemovePoint" xml:space="preserve">
+    <value>Retirer 1 point</value>
+  </data>
+  <data name="AddPoint" xml:space="preserve">
+    <value>Ajouter 1 point</value>
+  </data>
+  <data name="PointsChanged" xml:space="preserve">
+    <value>Points modifiés.</value>
+  </data>
+  <data name="PointsOutOfRange" xml:space="preserve">
+    <value>Rien n’a changé&#160;: une carte compte de 0 à {0} points.</value>
+  </data>
+  <data name="PaperCardTitle" xml:space="preserve">
+    <value>Reprendre une carte en papier</value>
+  </data>
+  <data name="PaperCardLabel" xml:space="preserve">
+    <value>Points sur la carte en papier</value>
+  </data>
+  <data name="PaperCardButton" xml:space="preserve">
+    <value>Définir les points</value>
+  </data>
+  <data name="PaperCardSaved" xml:space="preserve">
+    <value>Points repris de la carte en papier.</value>
+  </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="NoHistory" xml:space="preserve">
+    <value>Pas encore de visites ni de modifications.</value>
+  </data>
+  <data name="HistoryDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="HistoryDateFormat" xml:space="preserve">
+    <value>d MMM yyyy, HH:mm</value>
+  </data>
+  <data name="HistoryWhat" xml:space="preserve">
+    <value>Détail</value>
+  </data>
+  <data name="HistoryVisit" xml:space="preserve">
+    <value>Visite</value>
+  </data>
+  <data name="HistoryFreeVisit" xml:space="preserve">
+    <value>Visite gratuite</value>
+  </data>
+  <data name="HistoryCorrection" xml:space="preserve">
+    <value>Modification manuelle&#160;: {0}</value>
+  </data>
+  <data name="HistoryPaperCard" xml:space="preserve">
+    <value>Carte en papier&#160;: mise à {0}</value>
+  </data>
+  <data name="DeleteCustomer" xml:space="preserve">
+    <value>Supprimer le client</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Supprimer {0}&#160;?</value>
+  </data>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>Le compte est supprimé avec toutes ses visites et modifications de points. Cette action est irréversible.</value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>Supprimer définitivement</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="CustomerDeleted" xml:space="preserve">
+    <value>Client supprimé.</value>
+  </data>
+
+  <data name="DevToolsTitle" xml:space="preserve">
+    <value>Outils de test (uniquement sur l’ordinateur d’un développeur)</value>
+  </data>
+  <data name="DevAddCustomers" xml:space="preserve">
+    <value>Ajouter des clients de test</value>
+  </data>
+
+  <data name="ScanTitle" xml:space="preserve">
+    <value>Scannez votre visite</value>
+  </data>
+  <data name="ScanIntro" xml:space="preserve">
+    <value>Appuyez sur Scanner et visez le code QR affiché sur l’écran du salon.</value>
+  </data>
+  <data name="ScanButton" xml:space="preserve">
+    <value>Scanner</value>
+  </data>
+  <data name="StopButton" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="CameraPreviewLabel" xml:space="preserve">
+    <value>Aperçu de la caméra</value>
+  </data>
+  <data name="ScanStarting" xml:space="preserve">
+    <value>Démarrage de la caméra…</value>
+  </data>
+  <data name="ScanSearching" xml:space="preserve">
+    <value>Visez le code QR.</value>
+  </data>
+  <data name="ScanSending" xml:space="preserve">
+    <value>Vérification du code…</value>
+  </data>
+  <data name="ScanUseBackup" xml:space="preserve">
+    <value>Ou saisissez le code de secours ci-dessous.</value>
+  </data>
+  <data name="ScanNetworkError" xml:space="preserve">
+    <value>Le serveur est injoignable. Vérifiez votre connexion et réessayez.</value>
+  </data>
+  <data name="ScanSignedOut" xml:space="preserve">
+    <value>Vous êtes déconnecté. Reconnectez-vous pour scanner.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Une erreur s’est produite. Réessayez.</value>
+  </data>
+  <data name="ScanUnknownCode" xml:space="preserve">
+    <value>Ce code n’est pas valable. Vérifiez-le ou demandez-en un nouveau.</value>
+  </data>
+  <data name="ScanExpired" xml:space="preserve">
+    <value>Ce code a expiré. Demandez-en un nouveau au coiffeur.</value>
+  </data>
+  <data name="ScanAlreadyUsed" xml:space="preserve">
+    <value>Ce code a déjà été utilisé. Demandez-en un nouveau au coiffeur.</value>
+  </data>
+  <data name="ScanAlreadyVisitedToday" xml:space="preserve">
+    <value>Vous avez déjà une visite aujourd’hui. Revenez un autre jour.</value>
+  </data>
+  <data name="ScanTooManyAttempts" xml:space="preserve">
+    <value>Trop de tentatives. Attendez quelques minutes ou scannez le code QR.</value>
+  </data>
+  <data name="BackToCard" xml:space="preserve">
+    <value>Retour à ma carte</value>
+  </data>
+  <data name="CameraIphoneHint" xml:space="preserve">
+    <value>Sur un iPhone, l’application peut redemander l’accès à la caméra. Choisissez Autoriser.</value>
+  </data>
+  <data name="BackupSectionTitle" xml:space="preserve">
+    <value>Pas de caméra, ou elle ne fonctionne pas&#160;?</value>
+  </data>
+  <data name="BackupInputLabel" xml:space="preserve">
+    <value>Saisissez le code de secours affiché sous le code QR</value>
+  </data>
+  <data name="BackupSubmit" xml:space="preserve">
+    <value>Vérifier le code</value>
+  </data>
+  <data name="CameraDenied" xml:space="preserve">
+    <value>L’accès à la caméra a été refusé. Autorisez cette application à utiliser la caméra et réessayez.</value>
+  </data>
+  <data name="CameraNotFound" xml:space="preserve">
+    <value>Aucune caméra n’a été trouvée sur cet appareil.</value>
+  </data>
+  <data name="CameraInUse" xml:space="preserve">
+    <value>La caméra n’a pas pu démarrer. Fermez les autres applications qui l’utilisent et réessayez.</value>
+  </data>
+  <data name="CameraUnsupported" xml:space="preserve">
+    <value>La caméra n’est pas disponible ici. Ouvrez l’application en HTTPS dans Safari ou Chrome.</value>
+  </data>
+  <data name="CameraError" xml:space="preserve">
+    <value>Un problème est survenu avec la caméra. Réessayez.</value>
+  </data>
+  <data name="ScannerError" xml:space="preserve">
+    <value>Le lecteur de code QR n’a pas pu être chargé. Vérifiez votre connexion et rechargez la page.</value>
+  </data>
+
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Votre carte de fidélité</value>
+  </data>
+  <data name="WelcomeText" xml:space="preserve">
+    <value>Vous recevez un point à chaque visite. Après 7 points, votre prochaine coupe est gratuite, avec un cadeau.</value>
+  </data>
+  <data name="CardTitle" xml:space="preserve">
+    <value>Ma carte</value>
+  </data>
+  <data name="CardGreeting" xml:space="preserve">
+    <value>Bonjour {0}</value>
+  </data>
+  <data name="OfflineTitle" xml:space="preserve">
+    <value>Vous êtes hors ligne</value>
+  </data>
+  <data name="OfflineText" xml:space="preserve">
+    <value>BarberLoyalty a besoin d’une connexion Internet pour afficher votre carte et enregistrer votre visite. Vérifiez votre connexion et réessayez.</value>
+  </data>
+  <data name="OfflineRetry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="StampFree" xml:space="preserve">
+    <value>Offert</value>
+  </data>
+  <data name="CardToGoOne" xml:space="preserve">
+    <value>Encore 1 visite, puis votre prochaine coupe est gratuite.</value>
+  </data>
+  <data name="CardToGoMany" xml:space="preserve">
+    <value>Encore {0} visites, puis votre prochaine coupe est gratuite.</value>
+  </data>
+
+  <data name="FooterNavigation" xml:space="preserve">
+    <value>Informations</value>
+  </data>
+  <data name="FooterInstall" xml:space="preserve">
+    <value>Installer l’application</value>
+  </data>
+  <data name="FooterPrivacy" xml:space="preserve">
+    <value>Politique de confidentialité</value>
+  </data>
+  <data name="BackToStart" xml:space="preserve">
+    <value>Retour à l’accueil</value>
+  </data>
+  <data name="LanguageSwitch" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+
+  <data name="InstallTitle" xml:space="preserve">
+    <value>Installer l’application</value>
+  </data>
+  <data name="InstallLink" xml:space="preserve">
+    <value>Comment installer l’application</value>
+  </data>
+  <data name="InstallIntro" xml:space="preserve">
+    <value>Placez BarberLoyalty sur votre écran d’accueil. Elle s’ouvre alors comme toute autre application, et votre carte est à portée de doigt.</value>
+  </data>
+  <data name="InstalledNote" xml:space="preserve">
+    <value>Vous utilisez l’application installée&#160;: il n’y a rien à installer.</value>
+  </data>
+  <data name="InstallIphoneTitle" xml:space="preserve">
+    <value>iPhone</value>
+  </data>
+  <data name="InstallIphoneStep1" xml:space="preserve">
+    <value>Ouvrez ce site dans Safari.</value>
+  </data>
+  <data name="InstallIphoneStep2" xml:space="preserve">
+    <value>Touchez le bouton Partager, le carré avec une flèche vers le haut.</value>
+  </data>
+  <data name="InstallIphoneStep3" xml:space="preserve">
+    <value>Faites défiler vers le bas et touchez «&#160;Sur l’écran d’accueil&#160;».</value>
+  </data>
+  <data name="InstallIphoneStep4" xml:space="preserve">
+    <value>Laissez «&#160;Ouvrir comme app web&#160;» activé, puis touchez Ajouter.</value>
+  </data>
+  <data name="InstallIphoneStep5" xml:space="preserve">
+    <value>Ouvrez BarberLoyalty depuis votre écran d’accueil.</value>
+  </data>
+  <data name="InstallAndroidTitle" xml:space="preserve">
+    <value>Android</value>
+  </data>
+  <data name="InstallAndroidStep1" xml:space="preserve">
+    <value>Ouvrez ce site dans Chrome.</value>
+  </data>
+  <data name="InstallAndroidStep2" xml:space="preserve">
+    <value>Touchez le menu, les trois points en haut à droite.</value>
+  </data>
+  <data name="InstallAndroidStep3" xml:space="preserve">
+    <value>Touchez «&#160;Installer l’application&#160;» et confirmez.</value>
+  </data>
+  <data name="InstallAndroidStep4" xml:space="preserve">
+    <value>Ouvrez BarberLoyalty depuis votre écran d’accueil ou la liste de vos applications.</value>
+  </data>
+  <data name="InstallAccountTitle" xml:space="preserve">
+    <value>Créez votre compte dans l’application installée</value>
+  </data>
+  <data name="InstallAccountText" xml:space="preserve">
+    <value>Ouvrez d’abord l’application depuis votre écran d’accueil et créez-y votre compte. Sur un iPhone, l’application installée et Safari ne partagent pas leur connexion&#160;: sinon, vous devriez vous reconnecter dans l’application.</value>
+  </data>
+  <data name="InstallAccountExisting" xml:space="preserve">
+    <value>Vous avez déjà un compte&#160;? Ouvrez l’application et connectez-vous avec la même adresse e-mail. Votre carte est conservée sur notre serveur, rien n’est perdu.</value>
+  </data>
+  <data name="InstallCameraText" xml:space="preserve">
+    <value>La première fois que vous scannez, l’application demande à utiliser votre caméra. Choisissez Autoriser. Sur un iPhone, la question peut revenir.</value>
+  </data>
+
+  <data name="RegisterPrivacyNote" xml:space="preserve">
+    <value>Nous ne conservons que ce dont votre carte de fidélité a besoin&#160;: votre nom, votre adresse e-mail et vos visites.</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>Politique de confidentialité</value>
+  </data>
+  <data name="PrivacyIntro" xml:space="preserve">
+    <value>BarberLoyalty est la carte de fidélité numérique d’un salon de barbier. Elle remplace la carte en papier. Cette page explique quelles données l’application conserve, pourquoi, et ce que vous pouvez faire à ce sujet.</value>
+  </data>
+  <data name="PrivacyUpdated" xml:space="preserve">
+    <value>Dernière mise à jour&#160;: 7 décembre 2026</value>
+  </data>
+  <data name="PrivacyWhoTitle" xml:space="preserve">
+    <value>Qui est responsable</value>
+  </data>
+  <data name="PrivacyWhoNamed" xml:space="preserve">
+    <value>{0} est responsable des données de cette application.</value>
+  </data>
+  <data name="PrivacyWhoUnnamed" xml:space="preserve">
+    <value>Le salon qui vous a donné cette application est responsable des données qu’elle contient.</value>
+  </data>
+  <data name="PrivacyQuestions" xml:space="preserve">
+    <value>Des questions sur vos données&#160;? Écrivez à</value>
+  </data>
+  <data name="PrivacyQuestionsInShop" xml:space="preserve">
+    <value>Des questions sur vos données&#160;? Posez-les au coiffeur, au salon.</value>
+  </data>
+  <data name="PrivacyKeepTitle" xml:space="preserve">
+    <value>Ce que l’application conserve</value>
+  </data>
+  <data name="PrivacyKeepIntro" xml:space="preserve">
+    <value>Uniquement ce dont la carte de fidélité a besoin&#160;:</value>
+  </data>
+  <data name="PrivacyKeepName" xml:space="preserve">
+    <value>votre nom</value>
+  </data>
+  <data name="PrivacyKeepEmail" xml:space="preserve">
+    <value>votre adresse e-mail</value>
+  </data>
+  <data name="PrivacyKeepVisits" xml:space="preserve">
+    <value>vos visites&#160;: la date et l’heure de chaque visite, et s’il s’agissait d’une visite gratuite</value>
+  </data>
+  <data name="PrivacyKeepChanges" xml:space="preserve">
+    <value>les modifications de vos points faites par le salon, par exemple pour corriger une erreur ou reprendre votre carte en papier&#160;: la date et la modification</value>
+  </data>
+  <data name="PrivacyNotKept" xml:space="preserve">
+    <value>L’application ne demande ni mot de passe, ni numéro de téléphone, ni adresse postale, ni date de naissance, ni localisation, ni données de paiement. Elle n’utilise la caméra de votre téléphone que pour lire le code QR, et aucune photo ni vidéo ne quitte votre téléphone.</value>
+  </data>
+  <data name="PrivacyWhyTitle" xml:space="preserve">
+    <value>Pourquoi l’application les conserve</value>
+  </data>
+  <data name="PrivacyWhyText" xml:space="preserve">
+    <value>Votre nom et votre adresse e-mail vous permettent de vous connecter et indiquent au salon à qui appartient la carte. Vos visites et les modifications de points sont la carte elle-même&#160;: elles déterminent vos points et le moment de votre coupe gratuite. Les données ne servent à rien d’autre&#160;: pas de publicité, pas de suivi, et elles ne sont pas vendues.</value>
+  </data>
+  <data name="PrivacySeeTitle" xml:space="preserve">
+    <value>Qui peut les voir</value>
+  </data>
+  <data name="PrivacySeeText" xml:space="preserve">
+    <value>Le propriétaire du salon peut voir votre nom, votre adresse e-mail, vos visites et les modifications de points, et peut corriger vos points ou supprimer votre compte. Les autres clients ne voient rien de vous. L’application fonctionne sur Microsoft Azure dans l’Union européenne&#160;: Microsoft stocke donc les données pour le salon. Les e-mails de connexion sont envoyés par Brevo, une entreprise française, qui reçoit votre adresse e-mail et votre code. Toutes deux le font uniquement pour faire fonctionner l’application.</value>
+  </data>
+  <data name="PrivacyCookiesTitle" xml:space="preserve">
+    <value>Cookies et stockage sur votre téléphone</value>
+  </data>
+  <data name="PrivacyCookiesText" xml:space="preserve">
+    <value>L’application utilise un cookie pour que vous restiez connecté. Il reste valable environ six mois tant que vous utilisez l’application, ou jusqu’à votre déconnexion. Un deuxième cookie protège les formulaires contre les abus. Si vous choisissez vous-même une langue, un troisième cookie retient ce choix pendant un an. L’application a besoin de ces cookies pour faire ce que vous lui demandez&#160;: il n’y a donc pas de bandeau cookies. Il n’y a ni cookies publicitaires, ni suivi, ni statistiques. L’application installée conserve aussi une page sur votre téléphone, la page «&#160;Vous êtes hors ligne&#160;», qui ne contient rien de personnel.</value>
+  </data>
+  <data name="PrivacyHowLongTitle" xml:space="preserve">
+    <value>Combien de temps elles sont conservées</value>
+  </data>
+  <data name="PrivacyHowLongText" xml:space="preserve">
+    <value>Jusqu’à ce que vous ou le salon supprimiez votre compte. Des sauvegardes de la base de données, au cas où quelque chose tomberait en panne, peuvent encore contenir vos données jusqu’à 7 jours après. Un code de connexion est valable 10 minutes. Pour éviter les abus, le serveur retient aussi pendant un jour combien de codes de connexion ont été demandés pour une adresse e-mail et depuis quelle adresse Internet. Cela reste uniquement dans sa mémoire, pas dans la base de données. Brevo tient son propre registre des e-mails envoyés, aussi longtemps que ses règles le prévoient.</value>
+  </data>
+  <data name="PrivacyChoicesTitle" xml:space="preserve">
+    <value>Vos choix</value>
+  </data>
+  <data name="PrivacyDeleteText" xml:space="preserve">
+    <value>Vous pouvez supprimer vous-même votre compte à tout moment&#160;: ouvrez Ma carte et choisissez «&#160;Supprimer mon compte&#160;». Votre nom, votre adresse e-mail, vos visites et les modifications de points sont alors effacés définitivement.</value>
+  </data>
+  <data name="PrivacyRightsText" xml:space="preserve">
+    <value>Vous pouvez demander au salon une copie de vos données ou leur correction. Si vous estimez que vos données ne sont pas bien traitées, vous pouvez introduire une plainte auprès de l’autorité de protection des données de votre pays.</value>
+  </data>
+
+  <data name="AccountSectionTitle" xml:space="preserve">
+    <value>Votre compte</value>
+  </data>
+  <data name="AccountSignedInAs" xml:space="preserve">
+    <value>Connecté en tant que {0}</value>
+  </data>
+  <data name="DeleteAccountLink" xml:space="preserve">
+    <value>Supprimer mon compte</value>
+  </data>
+  <data name="DeleteAccountTitle" xml:space="preserve">
+    <value>Supprimer votre compte&#160;?</value>
+  </data>
+  <data name="DeleteAccountWarning" xml:space="preserve">
+    <value>Votre nom, votre adresse e-mail, toutes vos visites et vos points sont effacés définitivement. Cette action est irréversible. Si vous revenez plus tard, vous commencez une nouvelle carte à 0 point.</value>
+  </data>
+  <data name="DeleteAccountConfirm" xml:space="preserve">
+    <value>Supprimer définitivement mon compte</value>
+  </data>
+  <data name="AccountDeletedTitle" xml:space="preserve">
+    <value>Votre compte a été supprimé</value>
+  </data>
+  <data name="AccountDeletedText" xml:space="preserve">
+    <value>Votre nom, votre adresse e-mail, vos visites et vos points ont été effacés. Vous pouvez créer un nouveau compte à tout moment.</value>
+  </data>
+
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Une erreur s’est produite</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>Désolé, cela n’a pas fonctionné. Réessayez dans un instant. Si cela continue, signalez-le au salon.</value>
+  </data>
+  <data name="ErrorRequestId" xml:space="preserve">
+    <value>Si vous demandez de l’aide, mentionnez ce code&#160;:</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Page introuvable</value>
+  </data>
+  <data name="NotFoundText" xml:space="preserve">
+    <value>Cette page n’existe pas. Vérifiez l’adresse ou retournez à l’accueil.</value>
+  </data>
+</root>

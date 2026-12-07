@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="AppName" xml:space="preserve">
+    <value>BarberLoyalty</value>
+  </data>
+  <data name="MainNavigation" xml:space="preserve">
+    <value>Hoofdmenu</value>
+  </data>
+  <data name="NavScan" xml:space="preserve">
+    <value>Scannen</value>
+  </data>
+  <data name="NavCard" xml:space="preserve">
+    <value>Mijn kaart</value>
+  </data>
+  <data name="NavRegister" xml:space="preserve">
+    <value>Registreren</value>
+  </data>
+  <data name="NavNewVisit" xml:space="preserve">
+    <value>Nieuw bezoek</value>
+  </data>
+  <data name="NavCustomers" xml:space="preserve">
+    <value>Klanten</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Afmelden</value>
+  </data>
+
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Aanmelden</value>
+  </data>
+  <data name="SignInIntro" xml:space="preserve">
+    <value>Vul je e-mailadres in. We sturen je een code om mee aan te melden.</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>E-mailadres</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Vul een geldig e-mailadres in.</value>
+  </data>
+  <data name="SendCode" xml:space="preserve">
+    <value>Code versturen</value>
+  </data>
+  <data name="CodeTitle" xml:space="preserve">
+    <value>Vul je code in</value>
+  </data>
+  <data name="CodeSent" xml:space="preserve">
+    <value>Als {0} kan aanmelden, hebben we er een code naartoe gestuurd. De code is 10 minuten geldig.</value>
+  </data>
+  <data name="CodeLabel" xml:space="preserve">
+    <value>Code van 6 cijfers</value>
+  </data>
+  <data name="SignInButton" xml:space="preserve">
+    <value>Aanmelden</value>
+  </data>
+  <data name="SendNewCode" xml:space="preserve">
+    <value>Nieuwe code versturen</value>
+  </data>
+  <data name="CodeNotValid" xml:space="preserve">
+    <value>Die code klopt niet of werkt niet meer. Kijk de code na, of vraag een nieuwe.</value>
+  </data>
+  <data name="AccessDeniedTitle" xml:space="preserve">
+    <value>Geen toegang</value>
+  </data>
+  <data name="AccessDeniedText" xml:space="preserve">
+    <value>Deze pagina is voor de eigenaar van de zaak. Meld je af en meld je dan aan met het e-mailadres van de eigenaar.</value>
+  </data>
+
+  <data name="RegisterTitle" xml:space="preserve">
+    <value>Account aanmaken</value>
+  </data>
+  <data name="RegisterIntro" xml:space="preserve">
+    <value>Vul je naam en e-mailadres in. We sturen je een code om het adres te bevestigen. Je hebt geen wachtwoord nodig.</value>
+  </data>
+  <data name="RegisterButton" xml:space="preserve">
+    <value>Account aanmaken</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Vul je naam in.</value>
+  </data>
+  <data name="NameTooLong" xml:space="preserve">
+    <value>Je naam mag hoogstens {0} tekens lang zijn.</value>
+  </data>
+  <data name="NewHere" xml:space="preserve">
+    <value>Nieuw hier?</value>
+  </data>
+  <data name="HaveAccount" xml:space="preserve">
+    <value>Heb je al een account?</value>
+  </data>
+  <data name="TooManyCodes" xml:space="preserve">
+    <value>Er zijn vandaag te veel codes voor dit adres aangevraagd. Probeer het morgen opnieuw.</value>
+  </data>
+  <data name="CodeSentRegister" xml:space="preserve">
+    <value>We hebben een code naar {0} gestuurd. De code is 10 minuten geldig.</value>
+  </data>
+  <data name="TooManyCodesNetwork" xml:space="preserve">
+    <value>Er zijn te veel codes aangevraagd via deze internetverbinding. Probeer het later opnieuw.</value>
+  </data>
+  <data name="CodeNotSent" xml:space="preserve">
+    <value>We konden de e-mail niet versturen. Probeer het over enkele minuten opnieuw, of meld het in de zaak.</value>
+  </data>
+  <data name="CodeEmailSubject" xml:space="preserve">
+    <value>{0} is je aanmeldcode</value>
+  </data>
+  <data name="CodeEmailIntro" xml:space="preserve">
+    <value>Je aanmeldcode voor {0}:</value>
+  </data>
+  <data name="CodeEmailValid" xml:space="preserve">
+    <value>Vul de code in de app in. De code werkt maar één keer en vervalt na {0} minuten.</value>
+  </data>
+  <data name="CodeEmailIgnore" xml:space="preserve">
+    <value>Heb je geen code gevraagd? Dan mag je deze e-mail negeren.</value>
+  </data>
+  <data name="InstallHint" xml:space="preserve">
+    <value>Zet deze app op een iPhone eerst op je beginscherm (Deel, dan Zet op beginscherm) en maak je account in die app aan. Safari en de app op het beginscherm delen hun aanmelding niet.</value>
+  </data>
+
+  <data name="NewVisitTitle" xml:space="preserve">
+    <value>Nieuw bezoek</value>
+  </data>
+  <data name="NewVisitIntro" xml:space="preserve">
+    <value>Druk op de knop vóór de klant betaalt. De klant scant de code met de app.</value>
+  </data>
+  <data name="NewVisitButton" xml:space="preserve">
+    <value>Nieuw bezoek</value>
+  </data>
+  <data name="ScanCodeTitle" xml:space="preserve">
+    <value>Scan deze code</value>
+  </data>
+  <data name="VisitQrImageLabel" xml:space="preserve">
+    <value>QR-code voor dit bezoek</value>
+  </data>
+  <data name="BackupCodeLabel" xml:space="preserve">
+    <value>Werkt de camera niet? Typ deze code:</value>
+  </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value>Nog {0} s</value>
+  </data>
+  <data name="VisitRecordedTitle" xml:space="preserve">
+    <value>Bezoek geregistreerd</value>
+  </data>
+  <data name="PointsOfMax" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="FreeVisit" xml:space="preserve">
+    <value>GRATIS knipbeurt + cadeau</value>
+  </data>
+  <data name="CodeExpiredTitle" xml:space="preserve">
+    <value>Deze code is verlopen</value>
+  </data>
+  <data name="CodeExpiredText" xml:space="preserve">
+    <value>Er is niet op tijd gescand. Maak een nieuwe code.</value>
+  </data>
+  <data name="LiveConnectionLost" xml:space="preserve">
+    <value>Geen liveverbinding. Het scherm kijkt nu om de paar seconden zelf na.</value>
+  </data>
+
+  <data name="CustomersTitle" xml:space="preserve">
+    <value>Klanten</value>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>Zoek op naam of e-mailadres</value>
+  </data>
+  <data name="SearchButton" xml:space="preserve">
+    <value>Zoeken</value>
+  </data>
+  <data name="NoCustomers" xml:space="preserve">
+    <value>Nog geen klanten.</value>
+  </data>
+  <data name="NoSearchResults" xml:space="preserve">
+    <value>Geen enkele klant past bij deze zoekopdracht.</value>
+  </data>
+  <data name="BackToCustomers" xml:space="preserve">
+    <value>Alle klanten</value>
+  </data>
+  <data name="CardHeading" xml:space="preserve">
+    <value>Kaart</value>
+  </data>
+  <data name="NextVisitFree" xml:space="preserve">
+    <value>Het volgende bezoek is gratis: knipbeurt + cadeau.</value>
+  </data>
+  <data name="CorrectTitle" xml:space="preserve">
+    <value>Een fout rechtzetten</value>
+  </data>
+  <data name="RemovePoint" xml:space="preserve">
+    <value>1 punt weghalen</value>
+  </data>
+  <data name="AddPoint" xml:space="preserve">
+    <value>1 punt toevoegen</value>
+  </data>
+  <data name="PointsChanged" xml:space="preserve">
+    <value>Punten aangepast.</value>
+  </data>
+  <data name="PointsOutOfRange" xml:space="preserve">
+    <value>Niets veranderd: een kaart heeft 0 tot {0} punten.</value>
+  </data>
+  <data name="PaperCardTitle" xml:space="preserve">
+    <value>Papieren kaart overzetten</value>
+  </data>
+  <data name="PaperCardLabel" xml:space="preserve">
+    <value>Punten op de papieren kaart</value>
+  </data>
+  <data name="PaperCardButton" xml:space="preserve">
+    <value>Punten instellen</value>
+  </data>
+  <data name="PaperCardSaved" xml:space="preserve">
+    <value>Punten overgenomen van de papieren kaart.</value>
+  </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>Geschiedenis</value>
+  </data>
+  <data name="NoHistory" xml:space="preserve">
+    <value>Nog geen bezoeken of wijzigingen.</value>
+  </data>
+  <data name="HistoryDate" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="HistoryDateFormat" xml:space="preserve">
+    <value>d MMM yyyy, HH:mm</value>
+  </data>
+  <data name="HistoryWhat" xml:space="preserve">
+    <value>Wat</value>
+  </data>
+  <data name="HistoryVisit" xml:space="preserve">
+    <value>Bezoek</value>
+  </data>
+  <data name="HistoryFreeVisit" xml:space="preserve">
+    <value>Gratis bezoek</value>
+  </data>
+  <data name="HistoryCorrection" xml:space="preserve">
+    <value>Handmatige wijziging: {0}</value>
+  </data>
+  <data name="HistoryPaperCard" xml:space="preserve">
+    <value>Papieren kaart: op {0} gezet</value>
+  </data>
+  <data name="DeleteCustomer" xml:space="preserve">
+    <value>Klant verwijderen</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>{0} verwijderen?</value>
+  </data>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>Het account verdwijnt met alle bezoeken en puntwijzigingen. Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="DeleteConfirm" xml:space="preserve">
+    <value>Definitief verwijderen</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="CustomerDeleted" xml:space="preserve">
+    <value>Klant verwijderd.</value>
+  </data>
+
+  <data name="DevToolsTitle" xml:space="preserve">
+    <value>Testhulpmiddelen (alleen op de computer van een ontwikkelaar)</value>
+  </data>
+  <data name="DevAddCustomers" xml:space="preserve">
+    <value>Testklanten toevoegen</value>
+  </data>
+
+  <data name="ScanTitle" xml:space="preserve">
+    <value>Scan je bezoek</value>
+  </data>
+  <data name="ScanIntro" xml:space="preserve">
+    <value>Druk op Scannen en richt de camera op de QR-code op het scherm in de zaak.</value>
+  </data>
+  <data name="ScanButton" xml:space="preserve">
+    <value>Scannen</value>
+  </data>
+  <data name="StopButton" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="CameraPreviewLabel" xml:space="preserve">
+    <value>Camerabeeld</value>
+  </data>
+  <data name="ScanStarting" xml:space="preserve">
+    <value>De camera start…</value>
+  </data>
+  <data name="ScanSearching" xml:space="preserve">
+    <value>Richt de camera op de QR-code.</value>
+  </data>
+  <data name="ScanSending" xml:space="preserve">
+    <value>De code wordt gecontroleerd…</value>
+  </data>
+  <data name="ScanUseBackup" xml:space="preserve">
+    <value>Of typ hieronder de reservecode.</value>
+  </data>
+  <data name="ScanNetworkError" xml:space="preserve">
+    <value>De server is niet bereikbaar. Controleer je verbinding en probeer opnieuw.</value>
+  </data>
+  <data name="ScanSignedOut" xml:space="preserve">
+    <value>Je bent afgemeld. Meld je opnieuw aan om te scannen.</value>
+  </data>
+  <data name="ScanFailed" xml:space="preserve">
+    <value>Er ging iets mis. Probeer opnieuw.</value>
+  </data>
+  <data name="ScanUnknownCode" xml:space="preserve">
+    <value>Deze code is niet geldig. Kijk de code na, of vraag een nieuwe.</value>
+  </data>
+  <data name="ScanExpired" xml:space="preserve">
+    <value>Deze code is verlopen. Vraag de kapper om een nieuwe.</value>
+  </data>
+  <data name="ScanAlreadyUsed" xml:space="preserve">
+    <value>Deze code is al gebruikt. Vraag de kapper om een nieuwe.</value>
+  </data>
+  <data name="ScanAlreadyVisitedToday" xml:space="preserve">
+    <value>Je hebt vandaag al een bezoek. Kom op een andere dag terug.</value>
+  </data>
+  <data name="ScanTooManyAttempts" xml:space="preserve">
+    <value>Te veel pogingen. Wacht enkele minuten, of scan de QR-code.</value>
+  </data>
+  <data name="BackToCard" xml:space="preserve">
+    <value>Terug naar mijn kaart</value>
+  </data>
+  <data name="CameraIphoneHint" xml:space="preserve">
+    <value>Op een iPhone kan de app opnieuw om toegang tot de camera vragen. Kies Sta toe.</value>
+  </data>
+  <data name="BackupSectionTitle" xml:space="preserve">
+    <value>Geen camera, of werkt die niet?</value>
+  </data>
+  <data name="BackupInputLabel" xml:space="preserve">
+    <value>Typ de reservecode die onder de QR-code staat</value>
+  </data>
+  <data name="BackupSubmit" xml:space="preserve">
+    <value>Code controleren</value>
+  </data>
+  <data name="CameraDenied" xml:space="preserve">
+    <value>Toegang tot de camera is geweigerd. Geef deze app toegang tot de camera en probeer opnieuw.</value>
+  </data>
+  <data name="CameraNotFound" xml:space="preserve">
+    <value>Op dit toestel is geen camera gevonden.</value>
+  </data>
+  <data name="CameraInUse" xml:space="preserve">
+    <value>De camera kon niet starten. Sluit andere apps die de camera gebruiken en probeer opnieuw.</value>
+  </data>
+  <data name="CameraUnsupported" xml:space="preserve">
+    <value>De camera is hier niet beschikbaar. Open de app via HTTPS in Safari of Chrome.</value>
+  </data>
+  <data name="CameraError" xml:space="preserve">
+    <value>Er ging iets mis met de camera. Probeer opnieuw.</value>
+  </data>
+  <data name="ScannerError" xml:space="preserve">
+    <value>De QR-scanner kon niet geladen worden. Controleer je verbinding en herlaad de pagina.</value>
+  </data>
+
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Jouw klantenkaart</value>
+  </data>
+  <data name="WelcomeText" xml:space="preserve">
+    <value>Je krijgt een punt bij elk bezoek. Na 7 punten is je volgende knipbeurt gratis, met een cadeau.</value>
+  </data>
+  <data name="CardTitle" xml:space="preserve">
+    <value>Mijn kaart</value>
+  </data>
+  <data name="CardGreeting" xml:space="preserve">
+    <value>Hallo, {0}</value>
+  </data>
+  <data name="OfflineTitle" xml:space="preserve">
+    <value>Je bent offline</value>
+  </data>
+  <data name="OfflineText" xml:space="preserve">
+    <value>BarberLoyalty heeft internet nodig om je kaart te tonen en je bezoek te registreren. Controleer je verbinding en probeer opnieuw.</value>
+  </data>
+  <data name="OfflineRetry" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="StampFree" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="CardToGoOne" xml:space="preserve">
+    <value>Nog 1 bezoek, dan is je volgende knipbeurt gratis.</value>
+  </data>
+  <data name="CardToGoMany" xml:space="preserve">
+    <value>Nog {0} bezoeken, dan is je volgende knipbeurt gratis.</value>
+  </data>
+
+  <data name="FooterNavigation" xml:space="preserve">
+    <value>Informatie</value>
+  </data>
+  <data name="FooterInstall" xml:space="preserve">
+    <value>App installeren</value>
+  </data>
+  <data name="FooterPrivacy" xml:space="preserve">
+    <value>Privacybeleid</value>
+  </data>
+  <data name="BackToStart" xml:space="preserve">
+    <value>Terug naar het begin</value>
+  </data>
+  <data name="LanguageSwitch" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+
+  <data name="InstallTitle" xml:space="preserve">
+    <value>App installeren</value>
+  </data>
+  <data name="InstallLink" xml:space="preserve">
+    <value>Zo installeer je de app</value>
+  </data>
+  <data name="InstallIntro" xml:space="preserve">
+    <value>Zet BarberLoyalty op je beginscherm. De app opent dan zoals elke andere app, en je kaart is maar één tik ver.</value>
+  </data>
+  <data name="InstalledNote" xml:space="preserve">
+    <value>Je gebruikt de geïnstalleerde app, dus er is niets meer te installeren.</value>
+  </data>
+  <data name="InstallIphoneTitle" xml:space="preserve">
+    <value>iPhone</value>
+  </data>
+  <data name="InstallIphoneStep1" xml:space="preserve">
+    <value>Open deze website in Safari.</value>
+  </data>
+  <data name="InstallIphoneStep2" xml:space="preserve">
+    <value>Tik op de deelknop, het vierkant met een pijl naar boven.</value>
+  </data>
+  <data name="InstallIphoneStep3" xml:space="preserve">
+    <value>Scrol omlaag en tik op “Zet op beginscherm”.</value>
+  </data>
+  <data name="InstallIphoneStep4" xml:space="preserve">
+    <value>Laat “Open als webapp” aanstaan en tik op Voeg toe.</value>
+  </data>
+  <data name="InstallIphoneStep5" xml:space="preserve">
+    <value>Open BarberLoyalty vanaf je beginscherm.</value>
+  </data>
+  <data name="InstallAndroidTitle" xml:space="preserve">
+    <value>Android</value>
+  </data>
+  <data name="InstallAndroidStep1" xml:space="preserve">
+    <value>Open deze website in Chrome.</value>
+  </data>
+  <data name="InstallAndroidStep2" xml:space="preserve">
+    <value>Tik op het menu, de drie puntjes rechtsboven.</value>
+  </data>
+  <data name="InstallAndroidStep3" xml:space="preserve">
+    <value>Tik op “App installeren” en bevestig.</value>
+  </data>
+  <data name="InstallAndroidStep4" xml:space="preserve">
+    <value>Open BarberLoyalty vanaf je startscherm of uit je lijst met apps.</value>
+  </data>
+  <data name="InstallAccountTitle" xml:space="preserve">
+    <value>Maak je account aan in de geïnstalleerde app</value>
+  </data>
+  <data name="InstallAccountText" xml:space="preserve">
+    <value>Open eerst de app vanaf je beginscherm en maak daar je account aan. Op een iPhone delen de geïnstalleerde app en Safari hun aanmelding niet, dus anders moet je je in de app opnieuw aanmelden.</value>
+  </data>
+  <data name="InstallAccountExisting" xml:space="preserve">
+    <value>Heb je al een account? Open de app en meld je aan met hetzelfde e-mailadres. Je kaart staat op onze server, dus er gaat niets verloren.</value>
+  </data>
+  <data name="InstallCameraText" xml:space="preserve">
+    <value>De eerste keer dat je scant, vraagt de app om je camera te gebruiken. Kies Sta toe. Op een iPhone kan die vraag terugkomen.</value>
+  </data>
+
+  <data name="RegisterPrivacyNote" xml:space="preserve">
+    <value>We bewaren alleen wat je klantenkaart nodig heeft: je naam, e-mailadres en bezoeken.</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>Privacybeleid</value>
+  </data>
+  <data name="PrivacyIntro" xml:space="preserve">
+    <value>BarberLoyalty is de digitale klantenkaart van één kapperszaak. Ze vervangt de papieren kaart. Op deze pagina lees je welke gegevens de app bewaart, waarom, en wat jij daaraan kunt doen.</value>
+  </data>
+  <data name="PrivacyUpdated" xml:space="preserve">
+    <value>Laatst bijgewerkt: 7 december 2026</value>
+  </data>
+  <data name="PrivacyWhoTitle" xml:space="preserve">
+    <value>Wie is verantwoordelijk</value>
+  </data>
+  <data name="PrivacyWhoNamed" xml:space="preserve">
+    <value>{0} is verantwoordelijk voor de gegevens in deze app.</value>
+  </data>
+  <data name="PrivacyWhoUnnamed" xml:space="preserve">
+    <value>De kapperszaak die je deze app gaf, is verantwoordelijk voor de gegevens erin.</value>
+  </data>
+  <data name="PrivacyQuestions" xml:space="preserve">
+    <value>Vragen over je gegevens? Mail naar</value>
+  </data>
+  <data name="PrivacyQuestionsInShop" xml:space="preserve">
+    <value>Vragen over je gegevens? Stel ze aan de kapper in de zaak.</value>
+  </data>
+  <data name="PrivacyKeepTitle" xml:space="preserve">
+    <value>Wat de app bewaart</value>
+  </data>
+  <data name="PrivacyKeepIntro" xml:space="preserve">
+    <value>Alleen wat de klantenkaart nodig heeft:</value>
+  </data>
+  <data name="PrivacyKeepName" xml:space="preserve">
+    <value>je naam</value>
+  </data>
+  <data name="PrivacyKeepEmail" xml:space="preserve">
+    <value>je e-mailadres</value>
+  </data>
+  <data name="PrivacyKeepVisits" xml:space="preserve">
+    <value>je bezoeken: de datum en het uur van elk bezoek, en of het een gratis bezoek was</value>
+  </data>
+  <data name="PrivacyKeepChanges" xml:space="preserve">
+    <value>wijzigingen die de zaak aan je punten deed, bijvoorbeeld om een fout recht te zetten of je papieren kaart over te zetten: de datum en de wijziging</value>
+  </data>
+  <data name="PrivacyNotKept" xml:space="preserve">
+    <value>De app vraagt geen wachtwoord, telefoonnummer, woonadres, geboortedatum, locatie of betaalgegevens. Ze gebruikt de camera van je telefoon alleen om de QR-code te lezen, en er verlaat geen foto of video je telefoon.</value>
+  </data>
+  <data name="PrivacyWhyTitle" xml:space="preserve">
+    <value>Waarom de app dat bewaart</value>
+  </data>
+  <data name="PrivacyWhyText" xml:space="preserve">
+    <value>Met je naam en e-mailadres meld je je aan en weet de zaak van wie de kaart is. Je bezoeken en puntwijzigingen zijn de kaart zelf: ze bepalen je punten en wanneer je gratis knipbeurt eraan komt. De gegevens worden voor niets anders gebruikt: geen reclame, geen tracking, en ze worden niet verkocht.</value>
+  </data>
+  <data name="PrivacySeeTitle" xml:space="preserve">
+    <value>Wie kan het zien</value>
+  </data>
+  <data name="PrivacySeeText" xml:space="preserve">
+    <value>De eigenaar van de zaak ziet je naam, e-mailadres, bezoeken en puntwijzigingen, en kan je punten rechtzetten of je account verwijderen. Andere klanten zien niets over jou. De app draait op Microsoft Azure in de Europese Unie, dus Microsoft bewaart de gegevens voor de zaak. De aanmeldmails worden verstuurd door Brevo, een Frans bedrijf, dat je e-mailadres en je code ontvangt. Beide doen dit alleen om de app te laten werken.</value>
+  </data>
+  <data name="PrivacyCookiesTitle" xml:space="preserve">
+    <value>Cookies en opslag op je telefoon</value>
+  </data>
+  <data name="PrivacyCookiesText" xml:space="preserve">
+    <value>De app gebruikt een cookie om je aangemeld te houden. Die blijft ongeveer een half jaar geldig zolang je de app gebruikt, of tot je je afmeldt. Een tweede cookie beschermt de formulieren tegen misbruik. Kies je zelf een taal, dan onthoudt een derde cookie die keuze een jaar lang. De app heeft deze cookies nodig om te doen wat je vraagt, dus er is geen cookiebanner. Er zijn geen reclamecookies, geen tracking en geen statistieken. De geïnstalleerde app bewaart ook één pagina op je telefoon, de pagina “Je bent offline”, waarop niets persoonlijks staat.</value>
+  </data>
+  <data name="PrivacyHowLongTitle" xml:space="preserve">
+    <value>Hoe lang het bewaard wordt</value>
+  </data>
+  <data name="PrivacyHowLongText" xml:space="preserve">
+    <value>Tot jij of de zaak je account verwijdert. Reservekopieën van de database, voor als er iets stukgaat, kunnen je gegevens daarna nog tot 7 dagen bevatten. Een aanmeldcode is 10 minuten geldig. Om misbruik tegen te gaan, onthoudt de server ook een dag lang hoeveel aanmeldcodes er voor een e-mailadres en vanaf welk internetadres gevraagd zijn. Dat staat alleen in het geheugen van de server, niet in de database. Brevo houdt zelf een overzicht bij van de verstuurde e-mails, zo lang als zijn eigen regels bepalen.</value>
+  </data>
+  <data name="PrivacyChoicesTitle" xml:space="preserve">
+    <value>Jouw keuzes</value>
+  </data>
+  <data name="PrivacyDeleteText" xml:space="preserve">
+    <value>Je kunt je account altijd zelf verwijderen: open Mijn kaart en kies “Mijn account verwijderen”. Je naam, e-mailadres, bezoeken en puntwijzigingen worden dan definitief gewist.</value>
+  </data>
+  <data name="PrivacyRightsText" xml:space="preserve">
+    <value>Je kunt de zaak om een kopie van je gegevens vragen, of vragen om ze te verbeteren. Vind je dat er niet goed met je gegevens wordt omgegaan, dan kun je klacht indienen bij de gegevensbeschermingsautoriteit van je land.</value>
+  </data>
+
+  <data name="AccountSectionTitle" xml:space="preserve">
+    <value>Je account</value>
+  </data>
+  <data name="AccountSignedInAs" xml:space="preserve">
+    <value>Aangemeld als {0}</value>
+  </data>
+  <data name="DeleteAccountLink" xml:space="preserve">
+    <value>Mijn account verwijderen</value>
+  </data>
+  <data name="DeleteAccountTitle" xml:space="preserve">
+    <value>Je account verwijderen?</value>
+  </data>
+  <data name="DeleteAccountWarning" xml:space="preserve">
+    <value>Je naam, je e-mailadres, al je bezoeken en je punten worden definitief gewist. Dit kan niet ongedaan worden gemaakt. Kom je later terug, dan begin je met een nieuwe kaart met 0 punten.</value>
+  </data>
+  <data name="DeleteAccountConfirm" xml:space="preserve">
+    <value>Mijn account definitief verwijderen</value>
+  </data>
+  <data name="AccountDeletedTitle" xml:space="preserve">
+    <value>Je account is verwijderd</value>
+  </data>
+  <data name="AccountDeletedText" xml:space="preserve">
+    <value>Je naam, e-mailadres, bezoeken en punten zijn gewist. Je kunt altijd een nieuw account aanmaken.</value>
+  </data>
+
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Er ging iets mis</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>Sorry, dat is niet gelukt. Probeer het straks opnieuw. Blijft het gebeuren, meld het dan in de zaak.</value>
+  </data>
+  <data name="ErrorRequestId" xml:space="preserve">
+    <value>Vraag je om hulp, vermeld dan deze code:</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Pagina niet gevonden</value>
+  </data>
+  <data name="NotFoundText" xml:space="preserve">
+    <value>Deze pagina bestaat niet. Controleer het adres, of ga terug naar het begin.</value>
+  </data>
+</root>

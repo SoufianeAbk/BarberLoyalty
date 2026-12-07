@@ -79,7 +79,24 @@ public class ServiceWorkerTests(RunningApp app) : IClassFixture<RunningApp>
 
         Assert.Matches("<script src=\"/js/site\\.js\\?v=[^\"]+\"></script>", page);
         Assert.Contains("navigator.serviceWorker", SiteScript);
-        Assert.Contains(".register(\"/sw.js\"", SiteScript);
+        Assert.Contains(".register(`/sw.js?lang=${language}`", SiteScript);
+        Assert.Contains("encodeURIComponent(document.documentElement.lang)", SiteScript);
+    }
+
+    [Fact]
+    public async Task Each_language_gets_the_worker_again_and_with_it_the_offline_page_in_that_language()
+    {
+        using var visitor = app.NewBrowser();
+        visitor.Speaks("nl-BE");
+
+        var worker = await visitor.PageAsync("/sw.js?lang=nl");
+        var offline = await visitor.PageAsync("/Home/Offline");
+
+        // The same script under another address, and the page it then stores is in Dutch.
+        Assert.Equal(Script.ReplaceLineEndings("\n"), worker.ReplaceLineEndings("\n"));
+        Assert.Contains("<html lang=\"nl\">", offline);
+        Assert.Contains("<h1>Je bent offline</h1>", offline);
+        Assert.Contains("<a href=\"/\">Opnieuw proberen</a>", offline);
     }
 
     [Fact]

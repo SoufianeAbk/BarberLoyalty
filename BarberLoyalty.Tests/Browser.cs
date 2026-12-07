@@ -19,6 +19,10 @@ internal sealed partial class Browser(string address, CapturedCodes codes) : IDi
     [GeneratedRegex("""name="__RequestVerificationToken" type="hidden" value="(?<token>[^"]+)" """)]
     private static partial Regex AntiforgeryField();
 
+    // From now on this browser asks for these languages, as the settings of a phone make it do,
+    // for example "nl-BE,nl;q=0.9".
+    public void Speaks(string languages) => client.DefaultRequestHeaders.Add("Accept-Language", languages);
+
     // From now on this browser is behind the proxy of a server, which tells the app where the
     // browser really is and that it used HTTPS.
     public void ComesThroughProxy(string clientAddress)

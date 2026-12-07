@@ -68,8 +68,8 @@ public static class BarberLoyaltyApp
         app.UseWhen(IsPageRequest, branch => branch.UseStatusCodePagesWithReExecute("/Home/Status", "?code={0}"));
 
         app.UseHttpsRedirection();
-        // English only for now, whatever language the server or the browser uses.
-        app.UseRequestLocalization("en");
+        // English, Dutch or French, whatever language the server itself uses.
+        app.UseRequestLocalization(Languages.RequestOptions());
         app.UseRouting();
 
         app.UseAuthentication();

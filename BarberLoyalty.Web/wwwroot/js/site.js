@@ -7,8 +7,12 @@
     // Only on https and on localhost; elsewhere the browser has no service workers.
     if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
+            // The worker keeps the offline page in the language of the app. Another language
+            // gives the script another address, so the browser installs the worker again and
+            // with it fetches that page anew.
+            const language = encodeURIComponent(document.documentElement.lang);
             navigator.serviceWorker
-                .register("/sw.js", { updateViaCache: "none" })
+                .register(`/sw.js?lang=${language}`, { updateViaCache: "none" })
                 .catch((error) => console.error("The service worker could not start.", error));
         });
     }
