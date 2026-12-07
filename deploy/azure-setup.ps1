@@ -55,8 +55,11 @@ function Invoke-DatabaseSql([string]$Group, [string]$Server, [string]$Database, 
     }
 }
 
+# Een terminal van vóór de installatie van Azure CLI kent az nog niet: neem dan de vaste map.
+$azureCli = Join-Path $env:ProgramFiles 'Microsoft SDKs\Azure\CLI2\wbin'
+if (-not (Get-Command az -ErrorAction Ignore) -and (Test-Path $azureCli)) { $env:Path += ";$azureCli" }
 if (-not (Get-Command az -ErrorAction Ignore)) {
-    throw 'Azure CLI ontbreekt. Voer uit: winget install -e --id Microsoft.AzureCLI. Open daarna een nieuwe terminal.'
+    throw 'Azure CLI ontbreekt. Installeer ze met: winget install -e --id Microsoft.AzureCLI'
 }
 
 try { $account = az account show -o json | ConvertFrom-Json }

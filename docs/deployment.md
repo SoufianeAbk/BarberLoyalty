@@ -88,7 +88,7 @@ Voer deze opdracht opnieuw uit na elke wijziging. Ze zet erop wat op dat moment 
 - **"We could not send the email".** Controleer de API-sleutel, het afzenderadres en stap 5. Een nieuw Brevo-account moet soms eerst door Brevo geactiveerd worden voor transactionele mail.
 - **Eerste pagina traag.** De gratis app en database gaan slapen als niemand ze gebruikt.
 - **Azure kent `dotnet:11` niet.** Werk Azure CLI bij met `az upgrade` en probeer opnieuw.
-- **`az` wordt niet herkend.** Open na de installatie een nieuwe terminal. Helpt dat niet, herstart dan de pc, of de app waarin je terminal draait.
+- **`az` wordt niet herkend.** De twee scripts vinden Azure CLI zelf. Voor losse `az`-opdrachten, zoals `az login`: open een nieuwe terminal, of herstart de app waarin je terminal draait.
 - **De logs bekijken.** Vervang `NAAM` door de naam van de app die het script toonde. De eerste opdracht is maar één keer nodig.
 
 ```powershell
