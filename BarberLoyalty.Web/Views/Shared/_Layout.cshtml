@@ -77,9 +77,10 @@
                 @RenderBody()
             </main>
         </div>
+        @await RenderSectionAsync("Art", required: false)
     </div>
 
-    <footer class="app-footer py-4 mt-4">
+    <footer class="app-footer mt-4">
         <nav class="container d-flex flex-wrap justify-content-center gap-3 small" aria-label="@L["FooterNavigation"]">
             <a class="link-secondary" asp-area="" asp-controller="Home" asp-action="Install">@L["FooterInstall"]</a>
             <a class="link-secondary" asp-area="" asp-controller="Home" asp-action="Privacy">@L["FooterPrivacy"]</a>
