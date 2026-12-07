@@ -96,6 +96,9 @@ $identity = az webapp identity assign --name $app --resource-group $group --quer
 # WebSockets zijn nodig voor het live resultaat op het beheerscherm.
 az webapp config set --name $app --resource-group $group --web-sockets-enabled true `
     --min-tls-version 1.2 --ftps-state Disabled -o none
+# Anders zet Azure zelf een cookie (ARRAffinity) die een bezoeker aan een server bindt. Er is maar
+# een server, en het privacybeleid noemt alleen de cookies van de app.
+az webapp update --name $app --resource-group $group --client-affinity-enabled false -o none
 
 Write-Host '2/5 SQL-server (alleen aanmelden via Microsoft Entra, zonder wachtwoorden)...'
 if (-not (az sql server list --resource-group $group --query "[?name=='$sqlServer'].name" -o tsv)) {
