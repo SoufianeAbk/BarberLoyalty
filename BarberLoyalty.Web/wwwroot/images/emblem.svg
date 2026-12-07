@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+  <!-- The emblem of the shop for the start page: the barber pole of the app icon, with scissors
+       on one side and a comb on the other. The same red and blue as the rest of the app. -->
+  <circle cx="160" cy="160" r="156" fill="#fff"/>
+  <circle cx="160" cy="160" r="143" fill="none" stroke="#cf0014" stroke-width="7"/>
+  <circle cx="160" cy="160" r="129" fill="none" stroke="#ea1524" stroke-width="3" stroke-dasharray="0.1 10" stroke-linecap="round"/>
+
+  <!-- scissors -->
+  <g transform="translate(86 162) rotate(10)">
+    <path d="M-12 18 4-70q5-3 6 3L-2 22z" fill="#cf0014"/>
+    <path d="M12 18-4-70q-5-3-6 3L2 22z" fill="#99000d"/>
+    <g fill="none" stroke="#99000d" stroke-width="8" stroke-linecap="round">
+      <path d="M-7 18-12 30M7 18 12 30"/>
+      <circle cx="-15" cy="42" r="12"/>
+      <circle cx="15" cy="42" r="12"/>
+    </g>
+    <circle cy="-15" r="3.5" fill="#fff"/>
+  </g>
+
+  <!-- comb -->
+  <g transform="translate(234 160) rotate(-10)" fill="#99000d">
+    <rect x="3" y="-68" width="15" height="136" rx="6"/>
+    <path d="M-14-62H4v5h-18zM-14-52H4v5h-18zM-14-42H4v5h-18zM-14-32H4v5h-18zM-14-22H4v5h-18zM-14-12H4v5h-18zM-14-2H4v5h-18zM-14 8H4v5h-18zM-14 18H4v5h-18zM-14 28H4v5h-18zM-14 38H4v5h-18zM-14 48H4v5h-18zM-14 57H4v5h-18z"/>
+  </g>
+
+  <!-- barber pole -->
+  <rect x="133" y="100" width="54" height="120" fill="#fff"/>
+  <clipPath id="tube">
+    <rect x="133" y="100" width="54" height="120"/>
+  </clipPath>
+  <g clip-path="url(#tube)">
+    <path fill="#0040ff" d="M133 108l54-27v15l-54 27zM133 138l54-27v15l-54 27zM133 168l54-27v15l-54 27zM133 198l54-27v15l-54 27zM133 228l54-27v15l-54 27zM133 258l54-27v15l-54 27z"/>
+    <rect x="141" y="100" width="9" height="120" fill="#fff" opacity="0.2"/>
+    <rect x="175" y="100" width="12" height="120" fill="#00104a" opacity="0.14"/>
+  </g>
+  <path d="M133 100v120M187 100v120" stroke="#d9d3d6" stroke-width="5"/>
+  <g fill="#cf0014">
+    <ellipse cx="160" cy="81" rx="19" ry="15"/>
+    <ellipse cx="160" cy="239" rx="19" ry="15"/>
+    <rect x="122" y="84" width="76" height="17" rx="6"/>
+    <rect x="122" y="219" width="76" height="17" rx="6"/>
+  </g>
+
+  <!-- stars in the open places -->
+  <g fill="#ea1524">
+    <path d="M160 39l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM160 259l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM90 68l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM230 68l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+  </g>
+</svg>

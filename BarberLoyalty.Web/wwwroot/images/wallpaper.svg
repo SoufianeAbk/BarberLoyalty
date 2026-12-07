@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Barber's tools, repeated as the wallpaper of the app. Drawn twice: red lines that show on
+       the white parts of a page and white lines that show on the red parts. Nothing crosses the
+       edge, so the tiles join without a seam. -->
+  <defs>
+    <g id="tools">
+      <!-- scissors -->
+      <g transform="translate(42 46) rotate(-24)">
+        <circle cx="-12" cy="14" r="7"/>
+        <circle cx="12" cy="14" r="7"/>
+        <path d="M-7 9 13-21M7 9-13-21"/>
+      </g>
+      <!-- comb -->
+      <g transform="translate(150 32) rotate(16)">
+        <rect x="-25" y="-9" width="50" height="9" rx="3"/>
+        <path d="M-20 0v10M-15 0v10M-10 0v10M-5 0v10M0 0v10M5 0v10M10 0v10M15 0v10M20 0v10"/>
+      </g>
+      <!-- barber pole -->
+      <g transform="translate(212 98) rotate(14)">
+        <path d="M-8-16H8v32H-8zM-11-16h22M-11 16h22M-5-16a5 5 0 0 1 10 0M-5 16a5 5 0 0 0 10 0M-8-4 8-13M-8 7 8-2M-5 16 8 9"/>
+      </g>
+      <!-- moustache -->
+      <path transform="translate(94 110) rotate(-8)" d="M0-2C-4-9-13-9-16-2c-2 4-7 4-9 1 0 8 9 11 16 9 5-1 8-4 9-6 1 2 4 5 9 6 7 2 16-1 16-9-2 3-7 3-9-1C13-9 4-9 0-2Z"/>
+      <!-- straight razor -->
+      <g transform="translate(178 174) rotate(-14)">
+        <path d="M4 0 22-17c5 2 6 7 3 11L12 5C9 7 5 4 4 0Z"/>
+        <path d="M5 2C0 11-13 15-25 7l3-4c9 5 17 3 22-4"/>
+      </g>
+      <!-- clippers -->
+      <g transform="translate(36 172) rotate(24)">
+        <path d="M-10-11h20L8 13c0 4-3 6-6 6h-4c-3 0-6-2-6-6zM-11-11v-5h22v5M-8-16v-5M-3-16v-5M3-16v-5M8-16v-5"/>
+        <circle cy="1" r="3"/>
+      </g>
+      <!-- shaving brush -->
+      <g transform="translate(112 206) rotate(-16)">
+        <path d="M-9-3c-5-9-2-19 9-19S14-12 9-3zM-9-3H9v5H-9zM-7 2c-1 5-4 6-4 10 0 5 5 8 11 8s11-3 11-8c0-4-3-5-4-10M-4-8v-8M0-8v-10M4-8v-8"/>
+      </g>
+      <!-- sparks in between -->
+      <path d="M100 42v10M95 47h10M158 104v8M154 108h8M64 118v8M60 122h8M222 212v10M217 217h10M140 146v8M136 150h8M16 100v8M12 104h8"/>
+    </g>
+  </defs>
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#tools" stroke="#cf0014" opacity="0.16"/>
+    <use href="#tools" stroke="#ffffff" opacity="0.14"/>
+  </g>
+</svg>
