@@ -2,10 +2,14 @@
     ViewData["Title"] = L["NewVisitTitle"].Value;
 }
 
-<div class="narrow-page text-center">
-    <h1 class="h3">@L["NewVisitTitle"]</h1>
-    <p class="text-secondary">@L["NewVisitIntro"]</p>
+@section Hero {
+    <div class="narrow-page text-center">
+        <h1 class="h3">@L["NewVisitTitle"]</h1>
+        <p class="text-secondary">@L["NewVisitIntro"]</p>
+    </div>
+}
 
+<div class="narrow-page text-center">
     <form method="post" asp-action="New">
         <button type="submit" class="btn btn-primary btn-lg w-100 py-4 fs-3">@L["NewVisitButton"]</button>
     </form>

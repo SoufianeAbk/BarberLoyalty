@@ -3,8 +3,13 @@
     ViewData["Title"] = L["CustomersTitle"].Value;
 }
 
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3">@L["CustomersTitle"]</h1>
+    </div>
+}
+
 <div class="narrow-page">
-    <h1 class="h3">@L["CustomersTitle"]</h1>
     <partial name="_Messages" />
 
     <form method="get" asp-action="Index" class="input-group mb-3" role="search">

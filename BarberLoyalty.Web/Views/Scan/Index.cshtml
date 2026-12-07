@@ -2,10 +2,14 @@
     ViewData["Title"] = L["ScanTitle"].Value;
 }
 
-<div class="scan-page">
-    <h1 class="h3">@L["ScanTitle"]</h1>
-    <p class="text-secondary">@L["ScanIntro"]</p>
+@section Hero {
+    <div class="scan-page">
+        <h1 class="h3">@L["ScanTitle"]</h1>
+        <p class="text-secondary">@L["ScanIntro"]</p>
+    </div>
+}
 
+<div class="scan-page">
     <div id="scanner"
          data-wasm-url="@Url.Content("~/lib/zxing-wasm/zxing_reader.wasm")"
          data-redeem-url="@Url.Action("Redeem")"

@@ -7,9 +7,13 @@
     var toGo = LoyaltyCard.MaxPoints - Model.Points;
 }
 
-<div class="narrow-page">
-    <h1 class="h3 text-break">@L["CardGreeting", name]</h1>
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3 text-break">@L["CardGreeting", name]</h1>
+    </div>
+}
 
+<div class="narrow-page">
     <section class="loyalty-card mb-3" aria-labelledby="card-heading">
         <h2 id="card-heading" class="visually-hidden">@L["CardHeading"]</h2>
 

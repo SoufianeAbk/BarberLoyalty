@@ -2,8 +2,13 @@
     ViewData["Title"] = L["AccessDeniedTitle"].Value;
 }
 
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3">@L["AccessDeniedTitle"]</h1>
+    </div>
+}
+
 <div class="narrow-page">
-    <h1 class="h3">@L["AccessDeniedTitle"]</h1>
     <p>@L["AccessDeniedText"]</p>
 
     <form method="post" asp-controller="Account" asp-action="Logout">

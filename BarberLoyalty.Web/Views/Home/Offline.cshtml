@@ -10,9 +10,10 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1f2937" />
+    <meta name="theme-color" content="#cf0014" />
     <title>@L["OfflineTitle"] - @L["AppName"]</title>
     <style>
+        /* The reds of css/site.css, written out: this page loads no other file. */
         body {
             margin: 0;
             min-height: 100vh;
@@ -22,18 +23,24 @@
             align-items: center;
             justify-content: center;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            color: #1f2937;
-            background: #fff;
+            color: #261619;
+            background: linear-gradient(180deg, #cf0014 0%, #ea1524 18%, #ef4450 34%, #f7949b 56%, #fde0e2 78%, #fff 94%);
             text-align: center;
         }
-        main { max-width: 22rem; }
-        h1 { margin: 0 0 .75rem; font-size: 1.5rem; }
-        p { margin: 0 0 1.5rem; color: #4b5563; line-height: 1.5; }
+        main {
+            max-width: 22rem;
+            padding: 2rem 1.5rem;
+            border-radius: 1.5rem;
+            background: #fff;
+            box-shadow: 0 1.5rem 3rem -1.5rem rgba(153, 0, 13, .5);
+        }
+        h1 { margin: 0 0 .75rem; font-size: 1.5rem; color: #99000d; }
+        p { margin: 0 0 1.5rem; color: #6f585c; line-height: 1.5; }
         a {
             display: block;
             padding: .85rem 1rem;
-            border-radius: .5rem;
-            background: #1f2937;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #b50010 0%, #de0a1b 55%, #ea1524 100%);
             color: #fff;
             font-weight: 600;
             text-decoration: none;

@@ -2,10 +2,14 @@
     ViewData["Title"] = L["InstallTitle"].Value;
 }
 
-<div class="text-page">
-    <h1 class="h3">@L["InstallTitle"]</h1>
-    <p class="lead">@L["InstallIntro"]</p>
+@section Hero {
+    <div class="text-page">
+        <h1 class="h3">@L["InstallTitle"]</h1>
+        <p class="lead">@L["InstallIntro"]</p>
+    </div>
+}
 
+<div class="text-page">
     @* In the installed app there is nothing to install: site.js hides what is marked
        data-install-hint and shows this note instead. *@
     <p class="alert alert-success" data-installed-only hidden>@L["InstalledNote"]</p>
