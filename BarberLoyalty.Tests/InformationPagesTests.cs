@@ -245,10 +245,11 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         try
         {
             using var visitor = production.NewBrowser();
-            var login = await visitor.PageAsync("/Account/Login");
+            var form = await visitor.PageAsync("/Account/Register");
 
-            // The owner's address can sign in, so the app tries to send a code, and that fails.
-            var response = await visitor.PostAsync("/Account/Login", login, ("Email", RunningApp.AdminEmail));
+            // Registering waits for the email, and sending it blows up.
+            var response = await visitor.PostAsync(
+                "/Account/Register", form, ("Name", "Nina"), ("Email", "nina@example.test"));
             var page = Decode(await response.Content.ReadAsStringAsync());
 
             Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
@@ -329,7 +330,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
     // A mail service that is down.
     private sealed class FailingSender : ISignInCodeSender
     {
-        public Task SendAsync(string email, string code) =>
+        public Task<bool> SendAsync(string email, string code) =>
             throw new InvalidOperationException("The mail server exploded: secret details of the failure.");
     }
 

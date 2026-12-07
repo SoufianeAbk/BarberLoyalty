@@ -3,6 +3,14 @@ using Microsoft.AspNetCore.Identity;
 
 namespace BarberLoyalty.Web.Services;
 
+// What became of asking for a code while registering.
+public enum CodeRequestResult
+{
+    Sent,
+    TooMany,
+    NotSent,
+}
+
 // Registering and signing in with a code sent by email. There are no passwords.
 public sealed class SignInService(
     UserManager<ApplicationUser> users, SignInCodeStore codes, ISignInCodeSender sender, AdminAccount admin)
@@ -20,16 +28,18 @@ public sealed class SignInService(
 
         if (codes.Create(users.NormalizeEmail(email)) is { } code)
         {
-            await sender.SendAsync(email, code);
+            // Not awaited: sending takes a moment, and a slower answer for an address with an
+            // account would give it away. The sender logs its own failures.
+            _ = sender.SendAsync(email, code);
         }
     }
 
     // Sends a code to someone who registers. Nothing is stored about them yet: the account
     // is made when they type the code, which proves that the address is theirs.
     // An address that already has an account just gets a sign-in code and keeps its name,
-    // so nobody can find out who has an account. False when this address asked for too many
-    // codes today, whoever it belongs to.
-    public async Task<bool> RegisterAsync(string name, string email)
+    // so nobody can find out who has an account. TooMany when this address asked for too many
+    // codes today, and NotSent when the email could not be sent, whoever the address belongs to.
+    public async Task<CodeRequestResult> RegisterAsync(string name, string email)
     {
         email = email.Trim();
         name = CustomerName.Clean(name);
@@ -41,11 +51,10 @@ public sealed class SignInService(
         var isNew = await users.FindByEmailAsync(email) is null;
         if (codes.Create(users.NormalizeEmail(email), isNew ? name : null) is not { } code)
         {
-            return false;
+            return CodeRequestResult.TooMany;
         }
 
-        await sender.SendAsync(email, code);
-        return true;
+        return await sender.SendAsync(email, code) ? CodeRequestResult.Sent : CodeRequestResult.NotSent;
     }
 
     // The account to sign in, or null when the code is not valid.

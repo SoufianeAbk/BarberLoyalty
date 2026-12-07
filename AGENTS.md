@@ -71,6 +71,7 @@ Do one phase at a time, then stop and wait for the owner's approval.
 4. Customer registration and sign-in, loyalty card, scanner.
 5. Installation instructions, privacy page, account deletion, polish.
 6. Deployment to Azure. Ask which email service to use, and ask before creating anything that costs money.
+7. Dutch and French translations, before customers use the app.
 
 ## Working rules
 

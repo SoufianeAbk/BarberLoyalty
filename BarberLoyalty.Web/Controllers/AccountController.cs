@@ -15,6 +15,7 @@ namespace BarberLoyalty.Web.Controllers;
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public class AccountController(
     SignInService signIn,
+    CodeRequestLimiter codeRequests,
     SignInManager<ApplicationUser> signInManager,
     CustomerService customers,
     AdminAccount admin,
@@ -50,9 +51,22 @@ public class AccountController(
             ModelState.AddModelError(nameof(model.Email), L["EmailInvalid"]);
         }
 
-        if (ModelState.IsValid && !await signIn.RegisterAsync(name, email))
+        if (ModelState.IsValid && !MayAskForACode())
         {
-            ModelState.AddModelError(nameof(model.Email), L["TooManyCodes"]);
+            ModelState.AddModelError(nameof(model.Email), L["TooManyCodesNetwork"]);
+        }
+
+        if (ModelState.IsValid)
+        {
+            switch (await signIn.RegisterAsync(name, email))
+            {
+                case CodeRequestResult.TooMany:
+                    ModelState.AddModelError(nameof(model.Email), L["TooManyCodes"]);
+                    break;
+                case CodeRequestResult.NotSent:
+                    ModelState.AddModelError(nameof(model.Email), L["CodeNotSent"]);
+                    break;
+            }
         }
 
         return ModelState.IsValid
@@ -68,6 +82,12 @@ public class AccountController(
         if (email.Length > 256 || !new EmailAddressAttribute().IsValid(email))
         {
             ModelState.AddModelError(nameof(model.Email), L["EmailInvalid"]);
+            return View(model);
+        }
+
+        if (!MayAskForACode())
+        {
+            ModelState.AddModelError(nameof(model.Email), L["TooManyCodesNetwork"]);
             return View(model);
         }
 
@@ -154,4 +174,7 @@ public class AccountController(
     [HttpGet]
     public IActionResult Deleted() =>
         User.Identity?.IsAuthenticated == true ? RedirectToAction("Index", "Home") : View();
+
+    // Counts this request for a code against the internet connection it comes from.
+    private bool MayAskForACode() => codeRequests.TryUse(HttpContext.Connection.RemoteIpAddress);
 }
