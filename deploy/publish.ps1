@@ -1,0 +1,30 @@
+#Requires -Version 7.4
+<#
+.SYNOPSIS
+    Test de app, bouwt ze en zet ze op Azure. Voer eerst deploy/azure-setup.ps1 uit.
+.DESCRIPTION
+    Zet op Azure wat er nu in deze map staat. Zie docs/deployment.md.
+#>
+param([string]$Name = 'barberloyalty')
+
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+
+$root = Split-Path $PSScriptRoot -Parent
+$group = "$Name-rg"
+$app = az webapp list --resource-group $group --query '[0].name' -o tsv
+if (-not $app) { throw "Geen app gevonden in $group. Voer eerst ./deploy/azure-setup.ps1 uit." }
+
+dotnet test "$root/BarberLoyalty.slnx" --configuration Release
+
+$work = Join-Path ([IO.Path]::GetTempPath()) 'barberloyalty-publish'
+if (Test-Path $work) { Remove-Item $work -Recurse -Force }
+dotnet publish "$root/BarberLoyalty.Web" --configuration Release --output "$work/site"
+$zip = "$work/site.zip"
+[System.IO.Compression.ZipFile]::CreateFromDirectory("$work/site", $zip)
+
+az webapp deploy --resource-group $group --name $app --src-path $zip --type zip -o none
+
+$address = az webapp show --resource-group $group --name $app --query defaultHostName -o tsv
+Write-Host "Klaar: https://$address"
+Write-Host 'De eerste keer openen kan een minuut duren.'
