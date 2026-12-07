@@ -3,10 +3,14 @@
     ViewData["Title"] = L["SignInTitle"].Value;
 }
 
-<div class="narrow-page">
-    <h1 class="h3">@L["SignInTitle"]</h1>
-    <p class="text-secondary">@L["SignInIntro"]</p>
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3">@L["SignInTitle"]</h1>
+        <p class="text-secondary">@L["SignInIntro"]</p>
+    </div>
+}
 
+<div class="narrow-page">
     <form method="post" asp-controller="Account" asp-action="Login">
         <input type="hidden" asp-for="ReturnUrl" />
         <label asp-for="Email" class="form-label">@L["EmailLabel"]</label>

@@ -7,7 +7,8 @@
 // nothing personal or outdated can be shown from the phone's memory.
 "use strict";
 
-const CACHE = "offline-v1";
+// The number goes up when the offline page changes, so that phones that have it fetch it anew.
+const CACHE = "offline-v3";
 const OFFLINE_URL = "/Home/Offline";
 
 self.addEventListener("install", (event) => {

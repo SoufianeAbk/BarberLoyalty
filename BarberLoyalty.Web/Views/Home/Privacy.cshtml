@@ -3,9 +3,14 @@
     ViewData["Title"] = L["PrivacyTitle"].Value;
 }
 
+@section Hero {
+    <div class="text-page">
+        <h1 class="h3">@L["PrivacyTitle"]</h1>
+        <p class="lead">@L["PrivacyIntro"]</p>
+    </div>
+}
+
 <div class="text-page policy">
-    <h1 class="h3">@L["PrivacyTitle"]</h1>
-    <p class="lead">@L["PrivacyIntro"]</p>
     <p class="text-secondary small">@L["PrivacyUpdated"]</p>
 
     <section aria-labelledby="privacy-who">

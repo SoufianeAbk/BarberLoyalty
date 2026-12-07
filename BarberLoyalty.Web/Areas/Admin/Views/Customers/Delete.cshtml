@@ -4,9 +4,14 @@
     ViewData["Title"] = L["DeleteTitle", name].Value;
 }
 
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3 text-break">@L["DeleteTitle", name]</h1>
+        <p class="text-secondary text-break">@Model.Email</p>
+    </div>
+}
+
 <div class="narrow-page">
-    <h1 class="h3 text-break">@L["DeleteTitle", name]</h1>
-    <p class="text-secondary text-break">@Model.Email</p>
     <p>@L["DeleteWarning"]</p>
 
     <form method="post" asp-action="Delete" asp-route-id="@Model.Id">

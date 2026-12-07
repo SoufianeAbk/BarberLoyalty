@@ -5,10 +5,14 @@
     var registering = Model.Name is not null;
 }
 
-<div class="narrow-page">
-    <h1 class="h3">@L["CodeTitle"]</h1>
-    <p class="text-secondary">@(registering ? L["CodeSentRegister", Model.Email ?? ""] : L["CodeSent", Model.Email ?? ""])</p>
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3">@L["CodeTitle"]</h1>
+        <p class="text-secondary text-break">@(registering ? L["CodeSentRegister", Model.Email ?? ""] : L["CodeSent", Model.Email ?? ""])</p>
+    </div>
+}
 
+<div class="narrow-page">
     <form method="post" asp-controller="Account" asp-action="Code">
         <input type="hidden" name="Email" value="@Model.Email" />
         <input type="hidden" name="Name" value="@Model.Name" />

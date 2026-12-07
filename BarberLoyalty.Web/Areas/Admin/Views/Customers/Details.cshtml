@@ -4,10 +4,15 @@
     ViewData["Title"] = name;
 }
 
+@section Hero {
+    <div class="narrow-page">
+        <p class="mb-2"><a asp-action="Index">&larr; @L["BackToCustomers"]</a></p>
+        <h1 class="h3 text-break mb-0">@name</h1>
+        <p class="text-secondary text-break">@Model.Email</p>
+    </div>
+}
+
 <div class="narrow-page">
-    <p><a asp-action="Index">&larr; @L["BackToCustomers"]</a></p>
-    <h1 class="h3 text-break mb-0">@name</h1>
-    <p class="text-secondary text-break">@Model.Email</p>
     <partial name="_Messages" />
 
     <section class="text-center mb-4">

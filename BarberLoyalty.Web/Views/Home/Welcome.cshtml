@@ -2,10 +2,14 @@
     ViewData["Title"] = L["WelcomeTitle"].Value;
 }
 
-<div class="narrow-page text-center">
-    <h1 class="h2">@L["WelcomeTitle"]</h1>
-    <p class="lead">@L["WelcomeText"]</p>
+@section Hero {
+    <div class="narrow-page text-center">
+        <h1 class="h2">@L["WelcomeTitle"]</h1>
+        <p class="lead">@L["WelcomeText"]</p>
+    </div>
+}
 
+<div class="narrow-page text-center">
     <a class="btn btn-primary btn-lg w-100" asp-controller="Account" asp-action="Register">@L["RegisterButton"]</a>
     <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-controller="Account" asp-action="Login">@L["SignInTitle"]</a>
 
