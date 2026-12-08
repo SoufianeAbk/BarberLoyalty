@@ -49,6 +49,7 @@ public static class ServiceRegistration
         services.AddScoped<CardService>();
         services.AddScoped<VisitService>();
         services.AddScoped<CustomerService>();
+        services.AddScoped<BookingService>();
 
         // The live result on the admin screen.
         services.AddSignalR();
@@ -67,18 +68,44 @@ public static class ServiceRegistration
             return services.AddSingleton<ISignInCodeSender, ConsoleSignInCodeSender>();
         }
 
-        var brevo = configuration.GetSection("Brevo");
-        if (string.IsNullOrWhiteSpace(brevo["ApiKey"]) || string.IsNullOrWhiteSpace(brevo["SenderEmail"]))
+        if (!HasBrevo(configuration))
         {
             return services.AddSingleton<ISignInCodeSender, MissingSignInCodeSender>();
         }
 
-        services.Configure<BrevoOptions>(brevo);
-        services.AddHttpClient<ISignInCodeSender, BrevoSignInCodeSender>(http =>
-        {
-            http.BaseAddress = BrevoSignInCodeSender.Address;
-            http.Timeout = TimeSpan.FromSeconds(15);
-        });
+        services.Configure<BrevoOptions>(configuration.GetSection("Brevo"));
+        services.AddHttpClient<ISignInCodeSender, BrevoSignInCodeSender>(UseBrevo);
         return services;
+    }
+
+    // The emails about appointments go the same way as the sign-in codes.
+    public static IServiceCollection AddAppointmentMailer(
+        this IServiceCollection services, IHostEnvironment environment, IConfiguration configuration)
+    {
+        if (environment.IsDevelopment())
+        {
+            return services.AddSingleton<IAppointmentMailer, ConsoleAppointmentMailer>();
+        }
+
+        if (!HasBrevo(configuration))
+        {
+            return services.AddSingleton<IAppointmentMailer, MissingAppointmentMailer>();
+        }
+
+        services.Configure<BrevoOptions>(configuration.GetSection("Brevo"));
+        services.AddHttpClient<IAppointmentMailer, BrevoAppointmentMailer>(UseBrevo);
+        return services;
+    }
+
+    private static bool HasBrevo(IConfiguration configuration)
+    {
+        var brevo = configuration.GetSection("Brevo");
+        return !string.IsNullOrWhiteSpace(brevo["ApiKey"]) && !string.IsNullOrWhiteSpace(brevo["SenderEmail"]);
+    }
+
+    private static void UseBrevo(HttpClient http)
+    {
+        http.BaseAddress = BrevoEmail.Address;
+        http.Timeout = TimeSpan.FromSeconds(15);
     }
 }

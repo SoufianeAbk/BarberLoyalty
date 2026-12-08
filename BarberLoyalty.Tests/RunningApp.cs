@@ -56,6 +56,9 @@ public sealed class RunningApp : IAsyncLifetime
 
     internal string? CodeSentTo(string email) => codes.For(email);
 
+    // The emails about appointments, which are caught like the sign-in codes.
+    internal RecordingMailer Mail { get; } = new();
+
     public async Task InitializeAsync()
     {
         var connectionString =
@@ -84,6 +87,7 @@ public sealed class RunningApp : IAsyncLifetime
             services =>
             {
                 services.AddSingleton<ISignInCodeSender>(codes);
+                services.AddSingleton<IAppointmentMailer>(Mail);
                 ReplaceServices?.Invoke(services);
             });
 

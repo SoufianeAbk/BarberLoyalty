@@ -1,0 +1,65 @@
+@model OpeningHoursForm
+@{
+    ViewData["Title"] = L["OpeningHoursTitle"].Value;
+    var calendar = System.Globalization.CultureInfo.CurrentUICulture.DateTimeFormat;
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <p class="mb-2"><a asp-action="Index">&larr; @L["AgendaTitle"]</a></p>
+        <h1 class="h3">@L["OpeningHoursTitle"]</h1>
+        <p class="text-secondary">@L["OpeningHoursIntro"]</p>
+    </div>
+}
+
+<div class="narrow-page">
+    <partial name="_Messages" />
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-warning" role="alert">@L["OpeningHoursWrong"]</div>
+    }
+
+    <form method="post" asp-action="Hours">
+        <label asp-for="Minutes" class="form-label">@L["AppointmentLength"]</label>
+        <select asp-for="Minutes" class="form-select form-select-lg mb-3">
+            @foreach (var minutes in Agenda.Lengths)
+            {
+                <option value="@minutes">@L["MinutesOption", minutes]</option>
+            }
+        </select>
+
+        @for (var i = 0; i < Model.Days.Count; i++)
+        {
+            var day = Model.Days[i];
+            var wrong = ViewData.ModelState[$"Days[{i}]"]?.Errors.Count > 0;
+            <fieldset class="card p-3 mb-2 @(wrong ? "border-warning border-2" : null)">
+                <input type="hidden" name="Days[@i].Day" value="@day.Day" />
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" asp-for="Days[i].Open" />
+                    <label class="form-check-label fw-semibold first-capital d-block" asp-for="Days[i].Open">@calendar.GetDayName(day.Day)</label>
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label small mb-0" for="opens-@i">@L["OpensLabel"]</label>
+                        <input type="time" class="form-control" id="opens-@i" name="Days[@i].Opens" value="@day.Opens?.ToString("HH:mm")" />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small mb-0" for="closes-@i">@L["ClosesLabel"]</label>
+                        <input type="time" class="form-control" id="closes-@i" name="Days[@i].Closes" value="@day.Closes?.ToString("HH:mm")" />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small mb-0" for="pause-@i">@L["BreakFromLabel"]</label>
+                        <input type="time" class="form-control" id="pause-@i" name="Days[@i].BreakStarts" value="@day.BreakStarts?.ToString("HH:mm")" />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small mb-0" for="resume-@i">@L["BreakToLabel"]</label>
+                        <input type="time" class="form-control" id="resume-@i" name="Days[@i].BreakEnds" value="@day.BreakEnds?.ToString("HH:mm")" />
+                    </div>
+                </div>
+            </fieldset>
+        }
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">@L["SaveOpeningHours"]</button>
+    </form>
+</div>

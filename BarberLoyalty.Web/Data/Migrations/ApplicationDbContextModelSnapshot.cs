@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204174912_AddLoyaltyCard";
+    public override string LastMigrationId => "20261208225738_AddAppointments";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -95,6 +95,88 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                 b.ToTable("AspNetUsers");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.Appointment", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("CustomerId")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<DateOnly>("Day")
+                    .HasColumnType("date");
+
+                b.Property<TimeOnly>("EndsAt")
+                    .HasColumnType("time");
+
+                b.Property<string>("Language")
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<TimeOnly>("StartsAt")
+                    .HasColumnType("time");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CustomerId");
+
+                b.HasIndex("Day", "StartsAt")
+                    .IsUnique();
+
+                b.ToTable("Appointments");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.BookingSettings", b =>
+            {
+                b.Property<int>("Id")
+                    .HasColumnType("int");
+
+                b.Property<int>("AppointmentMinutes")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.ToTable("BookingSettings");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.ClosedDay", b =>
+            {
+                b.Property<DateOnly>("Day")
+                    .HasColumnType("date");
+
+                b.HasKey("Day");
+
+                b.ToTable("ClosedDays");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.OpeningHours", b =>
+            {
+                b.Property<int>("Day")
+                    .HasColumnType("int");
+
+                b.Property<TimeOnly?>("BreakEnds")
+                    .HasColumnType("time");
+
+                b.Property<TimeOnly?>("BreakStarts")
+                    .HasColumnType("time");
+
+                b.Property<TimeOnly>("Closes")
+                    .HasColumnType("time");
+
+                b.Property<TimeOnly>("Opens")
+                    .HasColumnType("time");
+
+                b.HasKey("Day");
+
+                b.ToTable("OpeningHours");
             });
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.PointAdjustment", b =>
@@ -330,6 +412,14 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("UserId", "LoginProvider", "Name");
 
                 b.ToTable("AspNetUserTokens");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.Appointment", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("CustomerId")
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.PointAdjustment", b =>

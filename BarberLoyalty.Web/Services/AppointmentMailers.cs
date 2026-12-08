@@ -1,0 +1,91 @@
+using System.Globalization;
+using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
+
+namespace BarberLoyalty.Web.Services;
+
+public enum AppointmentMail
+{
+    Booked,
+    CancelledByCustomer,
+    CancelledByShop,
+}
+
+// Tells a customer by email what happened to an appointment.
+public interface IAppointmentMailer
+{
+    // False when the email could not be sent. A mailer writes the reason to the log and does not
+    // throw: the booking or the cancellation stands.
+    Task<bool> SendAsync(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language);
+}
+
+// For development only: the email appears as a line in the console.
+public sealed class ConsoleAppointmentMailer(ILogger<ConsoleAppointmentMailer> logger) : IAppointmentMailer
+{
+    public Task<bool> SendAsync(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language)
+    {
+        logger.LogInformation(
+            "Appointment email for {Email}: {Mail}, {Day:yyyy-MM-dd} at {Start:HH:mm} ({Language})",
+            email, mail, day, start, language);
+        return Task.FromResult(true);
+    }
+}
+
+// Everywhere else, while no email service is set up.
+public sealed class MissingAppointmentMailer(ILogger<MissingAppointmentMailer> logger) : IAppointmentMailer
+{
+    public Task<bool> SendAsync(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language)
+    {
+        logger.LogError("An appointment email could not be sent: set Brevo:ApiKey and Brevo:SenderEmail.");
+        return Task.FromResult(false);
+    }
+}
+
+// Sends the email through Brevo. No links in it: a link would open in the browser, where the
+// customer may not be signed in, and not in the installed app.
+public sealed class BrevoAppointmentMailer(
+    HttpClient http,
+    IOptions<BrevoOptions> brevo,
+    IOptions<ShopOptions> shop,
+    IStringLocalizer<SharedResource> L,
+    ILogger<BrevoAppointmentMailer> logger) : IAppointmentMailer
+{
+    public Task<bool> SendAsync(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language) =>
+        BrevoEmail.SendAsync(
+            http, brevo.Value, logger, Write(email, mail, day, start, language), what: "an appointment email");
+
+    // The email in the language of the booking, whoever caused it.
+    private BrevoEmail Write(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language)
+    {
+        var previous = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
+        var culture = CultureInfo.GetCultureInfo(Languages.IsSupported(language) ? language : Languages.Default);
+        (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture) = (culture, culture);
+        try
+        {
+            var name = BrevoEmail.ShopName(shop.Value, L);
+            var date = day.ToString(L["AppointmentDayFormat"].Value);
+            var time = start.ToString("HH:mm");
+            var (subject, intro, advice) = mail switch
+            {
+                AppointmentMail.Booked => ("BookedEmailSubject", "BookedEmailIntro", "BookedEmailAdvice"),
+                AppointmentMail.CancelledByCustomer =>
+                    ("CancelledEmailSubject", "CancelledEmailIntro", "CancelledEmailAdvice"),
+                AppointmentMail.CancelledByShop =>
+                    ("CancelledEmailSubject", "ShopCancelledEmailIntro", "ShopCancelledEmailAdvice"),
+                _ => throw new ArgumentOutOfRangeException(nameof(mail), mail, "Unknown email."),
+            };
+
+            return new BrevoEmail(
+                name,
+                email,
+                L[subject, date, time],
+                BrevoEmail.Paragraph(L[intro, name]) +
+                BrevoEmail.Paragraph(L["AppointmentDateAndTime", date, time]) +
+                BrevoEmail.Paragraph(L[advice]));
+        }
+        finally
+        {
+            (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture) = previous;
+        }
+    }
+}

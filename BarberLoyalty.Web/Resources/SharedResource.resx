@@ -255,7 +255,7 @@
     <value>Delete {0}?</value>
   </data>
   <data name="DeleteWarning" xml:space="preserve">
-    <value>This removes the account with all its visits and point changes. It cannot be undone.</value>
+    <value>This removes the account with all its visits, point changes and appointments. It cannot be undone.</value>
   </data>
   <data name="DeleteConfirm" xml:space="preserve">
     <value>Delete for good</value>
@@ -465,16 +465,16 @@
   </data>
 
   <data name="RegisterPrivacyNote" xml:space="preserve">
-    <value>We only keep what your loyalty card needs: your name, email address and visits.</value>
+    <value>We only keep what your loyalty card and appointments need: your name, email address, visits and appointments.</value>
   </data>
   <data name="PrivacyTitle" xml:space="preserve">
     <value>Privacy policy</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
-    <value>BarberLoyalty is the digital loyalty card of one barbershop. It replaces the paper card. This page explains which data the app keeps, why, and what you can do about it.</value>
+    <value>BarberLoyalty is the digital loyalty card of one barbershop. It replaces the paper card and lets you book appointments. This page explains which data the app keeps, why, and what you can do about it.</value>
   </data>
   <data name="PrivacyUpdated" xml:space="preserve">
-    <value>Last updated: 7 December 2026</value>
+    <value>Last updated: 9 December 2026</value>
   </data>
   <data name="PrivacyWhoTitle" xml:space="preserve">
     <value>Who is responsible</value>
@@ -495,7 +495,7 @@
     <value>What the app keeps</value>
   </data>
   <data name="PrivacyKeepIntro" xml:space="preserve">
-    <value>Only what the loyalty card needs:</value>
+    <value>Only what the loyalty card and the appointments need:</value>
   </data>
   <data name="PrivacyKeepName" xml:space="preserve">
     <value>your name</value>
@@ -516,13 +516,13 @@
     <value>Why the app keeps it</value>
   </data>
   <data name="PrivacyWhyText" xml:space="preserve">
-    <value>Your name and email address let you sign in and tell the shop whose card it is. Your visits and point changes are the card itself: they decide your points and when your free haircut is due. The data is not used for anything else: no advertising, no tracking, and it is not sold.</value>
+    <value>Your name and email address let you sign in and tell the shop whose card it is. Your visits and point changes are the card itself: they decide your points and when your free haircut is due. Your appointments let the shop plan its day, and the language is kept so that emails about an appointment are written in it. The data is not used for anything else: no advertising, no tracking, and it is not sold.</value>
   </data>
   <data name="PrivacySeeTitle" xml:space="preserve">
     <value>Who can see it</value>
   </data>
   <data name="PrivacySeeText" xml:space="preserve">
-    <value>The shop owner can see your name, email address, visits and point changes, and can fix your points or delete your account. Other customers cannot see anything about you. The app runs on Microsoft Azure in the European Union, so Microsoft stores the data for the shop. The sign-in emails are sent by Brevo, a French company, which receives your email address and your code. Both only do this to run the app.</value>
+    <value>The shop owner can see your name, email address, visits, point changes and appointments, and can fix your points, cancel an appointment or delete your account. Other customers cannot see anything about you: for them, a time you booked is simply not free. The app runs on Microsoft Azure in the European Union, so Microsoft stores the data for the shop. The emails with your sign-in code and about your appointments are sent by Brevo, a French company, which receives your email address and what is in the email. Both only do this to run the app.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies and storage on your phone</value>
@@ -534,13 +534,13 @@
     <value>How long it is kept</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Until you or the shop delete your account. Backups of the database, kept in case something breaks, can still hold your data for up to 7 days after that. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address and from which internet address. That is only kept in its memory, not in the database. Brevo keeps its own record of the emails it sent, for as long as its rules say.</value>
+    <value>Until you or the shop delete your account. A cancelled appointment is removed at once, and a past one after about a month. Backups of the database, kept in case something breaks, can still hold your data for up to 7 days after that. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address and from which internet address. That is only kept in its memory, not in the database. Brevo keeps its own record of the emails it sent, for as long as its rules say.</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
     <value>Your choices</value>
   </data>
   <data name="PrivacyDeleteText" xml:space="preserve">
-    <value>You can delete your account yourself at any time: open My card and choose “Delete my account”. Your name, email address, visits and point changes are then removed for good.</value>
+    <value>You can delete your account yourself at any time: open My card and choose “Delete my account”. Your name, email address, visits, point changes and appointments are then removed for good.</value>
   </data>
   <data name="PrivacyRightsText" xml:space="preserve">
     <value>You can ask the shop for a copy of your data, or to have it corrected. If you think your data is not handled well, you can complain to the data protection authority in your country.</value>
@@ -559,7 +559,7 @@
     <value>Delete your account?</value>
   </data>
   <data name="DeleteAccountWarning" xml:space="preserve">
-    <value>This removes your name, your email address, all your visits and your points for good. It cannot be undone. If you come back later, you start with a new card at 0 points.</value>
+    <value>This removes your name, your email address, all your visits, points and appointments for good. It cannot be undone. If you come back later, you start with a new card at 0 points.</value>
   </data>
   <data name="DeleteAccountConfirm" xml:space="preserve">
     <value>Delete my account for good</value>
@@ -568,7 +568,7 @@
     <value>Your account was deleted</value>
   </data>
   <data name="AccountDeletedText" xml:space="preserve">
-    <value>Your name, email address, visits and points were removed. You can create a new account at any time.</value>
+    <value>Your name, email address, visits, points and appointments were removed. You can create a new account at any time.</value>
   </data>
 
   <data name="ErrorTitle" xml:space="preserve">
@@ -585,5 +585,213 @@
   </data>
   <data name="NotFoundText" xml:space="preserve">
     <value>This page does not exist. Check the address, or go back to the start.</value>
+  </data>
+
+  <data name="NavAgenda" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="NavAppointments" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="AppointmentsTitle" xml:space="preserve">
+    <value>Appointments</value>
+  </data>
+  <data name="YourAppointments" xml:space="preserve">
+    <value>Your appointments</value>
+  </data>
+  <data name="NextAppointment" xml:space="preserve">
+    <value>Your next appointment</value>
+  </data>
+  <data name="BookAppointment" xml:space="preserve">
+    <value>Book an appointment</value>
+  </data>
+  <data name="BookTitle" xml:space="preserve">
+    <value>Book a time</value>
+  </data>
+  <data name="BookIntro" xml:space="preserve">
+    <value>Choose a day, then a time.</value>
+  </data>
+  <data name="ChooseDay" xml:space="preserve">
+    <value>Choose a day</value>
+  </data>
+  <data name="NoFreeTimes" xml:space="preserve">
+    <value>There are no free times to book right now. Ask in the shop.</value>
+  </data>
+  <data name="TooManyAppointments" xml:space="preserve">
+    <value>You can have {0} appointments waiting at the most. Cancel one to book another.</value>
+  </data>
+  <data name="AppointmentDayFormat" xml:space="preserve">
+    <value>dddd d MMMM</value>
+  </data>
+  <data name="AppointmentDayShortFormat" xml:space="preserve">
+    <value>ddd d MMM</value>
+  </data>
+  <data name="AppointmentTimeRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="AppointmentDateAndTime" xml:space="preserve">
+    <value>{0} at {1}</value>
+  </data>
+  <data name="ConfirmBookingTitle" xml:space="preserve">
+    <value>Book this time?</value>
+  </data>
+  <data name="BookingEmailNote" xml:space="preserve">
+    <value>We email you a confirmation. You can cancel in the app until the appointment starts.</value>
+  </data>
+  <data name="BookButton" xml:space="preserve">
+    <value>Book appointment</value>
+  </data>
+  <data name="ChooseAnotherTime" xml:space="preserve">
+    <value>Choose another time</value>
+  </data>
+  <data name="AppointmentBooked" xml:space="preserve">
+    <value>Your appointment is booked: {0} at {1}.</value>
+  </data>
+  <data name="ConfirmationNotSent" xml:space="preserve">
+    <value>We could not send the confirmation email. Your appointment is booked all the same.</value>
+  </data>
+  <data name="TimeNotFree" xml:space="preserve">
+    <value>That time is not free any more. Choose another one.</value>
+  </data>
+  <data name="CancelAppointmentTitle" xml:space="preserve">
+    <value>Cancel your appointment?</value>
+  </data>
+  <data name="CancelAppointment" xml:space="preserve">
+    <value>Cancel appointment</value>
+  </data>
+  <data name="KeepAppointment" xml:space="preserve">
+    <value>Keep it</value>
+  </data>
+  <data name="AppointmentCancelled" xml:space="preserve">
+    <value>Your appointment is cancelled.</value>
+  </data>
+  <data name="CancellationNotSent" xml:space="preserve">
+    <value>We could not send the email about it. The appointment is cancelled all the same.</value>
+  </data>
+  <data name="CannotCancel" xml:space="preserve">
+    <value>That appointment can no longer be cancelled here. Tell the shop.</value>
+  </data>
+  <data name="AgendaTitle" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="PreviousDay" xml:space="preserve">
+    <value>Previous day</value>
+  </data>
+  <data name="NextDay" xml:space="preserve">
+    <value>Next day</value>
+  </data>
+  <data name="ShowDay" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="SetOpeningHoursFirst" xml:space="preserve">
+    <value>Set your opening hours first. Until then customers cannot book.</value>
+  </data>
+  <data name="DateClosed" xml:space="preserve">
+    <value>Closed on this date. Customers cannot book it.</value>
+  </data>
+  <data name="ClosedThisWeekday" xml:space="preserve">
+    <value>Closed on this day of the week.</value>
+  </data>
+  <data name="NothingOnThisDay" xml:space="preserve">
+    <value>Nothing on this day.</value>
+  </data>
+  <data name="FreeTime" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="KeptByShop" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="KeepTime" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="FreeAgain" xml:space="preserve">
+    <value>Unblock</value>
+  </data>
+  <data name="TimeFreeAgain" xml:space="preserve">
+    <value>The time is free again.</value>
+  </data>
+  <data name="CloseDate" xml:space="preserve">
+    <value>Close this date</value>
+  </data>
+  <data name="CloseDateNote" xml:space="preserve">
+    <value>For a holiday. Appointments already booked stay: cancel them one by one.</value>
+  </data>
+  <data name="OpenDateAgain" xml:space="preserve">
+    <value>Open this date again</value>
+  </data>
+  <data name="OpeningHoursTitle" xml:space="preserve">
+    <value>Opening hours</value>
+  </data>
+  <data name="OpeningHoursIntro" xml:space="preserve">
+    <value>Customers can book within these hours, from 1 hour to 4 weeks ahead.</value>
+  </data>
+  <data name="AppointmentLength" xml:space="preserve">
+    <value>Length of one appointment</value>
+  </data>
+  <data name="MinutesOption" xml:space="preserve">
+    <value>{0} minutes</value>
+  </data>
+  <data name="OpensLabel" xml:space="preserve">
+    <value>Opens</value>
+  </data>
+  <data name="ClosesLabel" xml:space="preserve">
+    <value>Closes</value>
+  </data>
+  <data name="BreakFromLabel" xml:space="preserve">
+    <value>Break from</value>
+  </data>
+  <data name="BreakToLabel" xml:space="preserve">
+    <value>Break until</value>
+  </data>
+  <data name="SaveOpeningHours" xml:space="preserve">
+    <value>Save opening hours</value>
+  </data>
+  <data name="OpeningHoursSaved" xml:space="preserve">
+    <value>Opening hours saved.</value>
+  </data>
+  <data name="OpeningHoursWrong" xml:space="preserve">
+    <value>Check the marked days: closing comes after opening, and a break needs a start and an end within those hours.</value>
+  </data>
+  <data name="ShopCancelTitle" xml:space="preserve">
+    <value>Cancel this appointment?</value>
+  </data>
+  <data name="ShopCancelNote" xml:space="preserve">
+    <value>The customer gets an email about it.</value>
+  </data>
+  <data name="CancelledForCustomer" xml:space="preserve">
+    <value>Appointment cancelled. The customer got an email.</value>
+  </data>
+  <data name="CustomerNotEmailed" xml:space="preserve">
+    <value>Appointment cancelled, but the email could not be sent. Let the customer know.</value>
+  </data>
+  <data name="NothingToCancel" xml:space="preserve">
+    <value>There is nothing to cancel any more.</value>
+  </data>
+  <data name="BookedEmailSubject" xml:space="preserve">
+    <value>Your appointment on {0} at {1}</value>
+  </data>
+  <data name="BookedEmailIntro" xml:space="preserve">
+    <value>Your appointment at {0} is booked:</value>
+  </data>
+  <data name="BookedEmailAdvice" xml:space="preserve">
+    <value>Can’t make it? Cancel it in the app, so that someone else can have the time.</value>
+  </data>
+  <data name="CancelledEmailSubject" xml:space="preserve">
+    <value>Cancelled: your appointment on {0} at {1}</value>
+  </data>
+  <data name="CancelledEmailIntro" xml:space="preserve">
+    <value>You cancelled your appointment at {0}:</value>
+  </data>
+  <data name="CancelledEmailAdvice" xml:space="preserve">
+    <value>You can book a new time in the app.</value>
+  </data>
+  <data name="ShopCancelledEmailIntro" xml:space="preserve">
+    <value>{0} had to cancel your appointment:</value>
+  </data>
+  <data name="ShopCancelledEmailAdvice" xml:space="preserve">
+    <value>Sorry! Choose another time in the app, or ask in the shop.</value>
+  </data>
+  <data name="PrivacyKeepAppointments" xml:space="preserve">
+    <value>your appointments: the date, the time and the language you booked in</value>
   </data>
 </root>

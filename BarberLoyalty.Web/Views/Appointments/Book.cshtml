@@ -1,0 +1,26 @@
+@model ChosenTimeViewModel
+@{
+    ViewData["Title"] = L["ConfirmBookingTitle"].Value;
+    var day = Model.Day.ToString("yyyy-MM-dd");
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3">@L["ConfirmBookingTitle"]</h1>
+    </div>
+}
+
+<div class="narrow-page">
+    <div class="text-center mb-3">
+        <p class="h5 mb-0 first-capital">@Model.Day.ToString(L["AppointmentDayFormat"].Value)</p>
+        <p class="result-name mb-0">@L["AppointmentTimeRange", Model.Time.ToString("HH:mm"), Model.Time.AddMinutes(Model.Minutes).ToString("HH:mm")]</p>
+    </div>
+    <p class="text-secondary text-center">@L["BookingEmailNote"]</p>
+
+    <form method="post" asp-action="Book">
+        <input type="hidden" name="day" value="@day" />
+        <input type="hidden" name="time" value="@Model.Time.ToString("HH:mm")" />
+        <button type="submit" class="btn btn-primary btn-lg w-100">@L["BookButton"]</button>
+    </form>
+    <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-action="Index" asp-route-day="@day">@L["ChooseAnotherTime"]</a>
+</div>

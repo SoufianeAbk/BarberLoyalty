@@ -648,6 +648,22 @@ html {
   letter-spacing: 0.15em;
 }
 
+/* Days and times to choose from: as many next to each other as fit. */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 0.5rem;
+}
+
+.choices-times {
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+}
+
+/* Dutch and French write days and months without a capital, also at the start of a line. */
+.first-capital::first-letter {
+  text-transform: uppercase;
+}
+
 /* Its result, readable at a glance. */
 .result-name {
   font-size: 2rem;

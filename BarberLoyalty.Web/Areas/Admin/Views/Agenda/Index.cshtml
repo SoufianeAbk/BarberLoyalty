@@ -1,0 +1,117 @@
+@model AgendaViewModel
+@{
+    ViewData["Title"] = L["AgendaTitle"].Value;
+    var day = Model.Day.Day;
+    var iso = day.ToString("yyyy-MM-dd");
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3">@L["AgendaTitle"]</h1>
+        <p class="h5 first-capital">@day.ToString(L["AppointmentDayFormat"].Value)</p>
+    </div>
+}
+
+<div class="narrow-page">
+    <partial name="_Messages" />
+
+    <div class="d-flex gap-2 mb-3">
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-day="@day.AddDays(-1).ToString("yyyy-MM-dd")"
+           aria-label="@L["PreviousDay"]">&larr;</a>
+        <form method="get" asp-action="Index" class="input-group">
+            <input type="date" name="day" value="@iso" class="form-control" aria-label="@L["ChooseDay"]" />
+            <button type="submit" class="btn btn-outline-secondary">@L["ShowDay"]</button>
+        </form>
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-day="@day.AddDays(1).ToString("yyyy-MM-dd")"
+           aria-label="@L["NextDay"]">&rarr;</a>
+    </div>
+
+    @if (!Model.IsSetUp)
+    {
+        <div class="alert alert-warning" role="status">@L["SetOpeningHoursFirst"]</div>
+    }
+    else if (Model.Day.IsClosedByShop)
+    {
+        <div class="alert alert-warning" role="status">@L["DateClosed"]</div>
+    }
+    else if (!Model.Day.HasOpeningHours)
+    {
+        <p class="text-secondary">@L["ClosedThisWeekday"]</p>
+    }
+
+    @if (Model.Day.Entries.Count == 0)
+    {
+        <p class="text-secondary">@L["NothingOnThisDay"]</p>
+    }
+    else
+    {
+        <ul class="list-group mb-3">
+            @foreach (var entry in Model.Day.Entries)
+            {
+                <li class="list-group-item d-flex align-items-center gap-3 @(entry.IsOver ? "opacity-50" : null)">
+                    <span class="fw-semibold">@entry.StartsAt.ToString("HH:mm")</span>
+                    <span class="flex-grow-1 text-break">
+                        @if (entry.Appointment is null)
+                        {
+                            <span class="text-secondary">@L["FreeTime"]</span>
+                        }
+                        else if (entry.Appointment.CustomerId is null)
+                        {
+                            <span class="fst-italic">@L["KeptByShop"]</span>
+                        }
+                        else
+                        {
+                            <a class="d-block fw-semibold" asp-controller="Customers" asp-action="Details"
+                               asp-route-id="@entry.Appointment.CustomerId">@(string.IsNullOrEmpty(entry.CustomerName) ? entry.CustomerEmail : entry.CustomerName)</a>
+                            <span class="d-block small text-secondary">@entry.CustomerEmail</span>
+                        }
+                    </span>
+                    @if (!entry.IsOver)
+                    {
+                        if (entry.Appointment is null)
+                        {
+                            <form method="post" asp-action="Keep">
+                                <input type="hidden" name="day" value="@iso" />
+                                <input type="hidden" name="time" value="@entry.StartsAt.ToString("HH:mm")" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">@L["KeepTime"]</button>
+                            </form>
+                        }
+                        else if (entry.Appointment.CustomerId is null)
+                        {
+                            <form method="post" asp-action="Cancel" asp-route-id="@entry.Appointment.Id">
+                                <input type="hidden" name="day" value="@iso" />
+                                <button type="submit" class="btn btn-sm btn-outline-secondary">@L["FreeAgain"]</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Cancel"
+                               asp-route-id="@entry.Appointment.Id" asp-route-day="@iso">@L["Cancel"]</a>
+                        }
+                    }
+                </li>
+            }
+        </ul>
+    }
+
+    @if (day >= Model.Today)
+    {
+        if (Model.Day.IsClosedByShop)
+        {
+            <form method="post" asp-action="Open" class="mb-3">
+                <input type="hidden" name="day" value="@iso" />
+                <button type="submit" class="btn btn-outline-secondary w-100">@L["OpenDateAgain"]</button>
+            </form>
+        }
+        else if (Model.Day.HasOpeningHours)
+        {
+            <form method="post" asp-action="Close" class="mb-3">
+                <input type="hidden" name="day" value="@iso" />
+                <button type="submit" class="btn btn-outline-secondary w-100">@L["CloseDate"]</button>
+                <div class="form-text">@L["CloseDateNote"]</div>
+            </form>
+        }
+    }
+
+    <a class="btn @(Model.IsSetUp ? "btn-outline-secondary" : "btn-primary") w-100" asp-action="Hours">@L["OpeningHoursTitle"]</a>
+</div>
