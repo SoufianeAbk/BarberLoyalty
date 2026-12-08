@@ -8,7 +8,7 @@
 "use strict";
 
 // The number goes up when the offline page changes, so that phones that have it fetch it anew.
-const CACHE = "offline-v3";
+const CACHE = "offline-v4";
 const OFFLINE_URL = "/Home/Offline";
 
 self.addEventListener("install", (event) => {

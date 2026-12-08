@@ -37,6 +37,14 @@ html {
   --bs-link-hover-color-rgb: 181, 0, 16;
 }
 
+/*
+  The look is frosted glass: see-through panes with a light rim and a soft shade, over the reds
+  above. Only the panes that lie straight on the page blur what is behind them: the bar at the
+  top, the sheet, the footer and the round pane under the emblem. A pane on another pane has
+  nothing new to blur, so it is only see-through. The end of this file covers browsers that
+  cannot blur.
+*/
+
 /* The header: bright red, ending in the colour with which the page below it starts. */
 .app-header {
   color: #fff;
@@ -46,9 +54,24 @@ html {
     linear-gradient(180deg, var(--red-700) 0%, var(--red-500) 100%);
 }
 
-/* Room above the name and the links, so they stay clear of the status bar of a phone. */
+/* The name and the links on a floating bar of glass. The room above it keeps them clear of the
+   status bar of a phone. */
 .app-header .navbar {
-  padding-top: 1.5rem;
+  padding-top: 0.95rem;
+}
+
+.app-header .navbar > .container {
+  width: calc(100% - 1.5rem);
+  padding-block: 0.55rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0.9rem 1.75rem -1.1rem rgba(153, 0, 13, 0.85);
+  /* Blur only: stronger colours behind the glass would change the red of the header. */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 /*
@@ -84,18 +107,21 @@ html {
 }
 
 /*
-  Wallpaper of barber's tools over that fade. The header draws it up from its lower edge and this
-  part down from its upper edge, so the pattern runs on without a break. It fades out just above
-  the footer.
+  Over that fade: the wallpaper of barber's tools, two soft glows of the same reds that give the
+  glass something to blur, and at the foot of the page a fade into pink. The header draws the
+  wallpaper up from its lower edge and this part down from its upper edge, so the pattern runs on
+  without a break.
 */
 .page-body::after {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url("../images/wallpaper.svg") center top / 15rem;
-  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 5rem), transparent);
-  mask-image: linear-gradient(180deg, #000 calc(100% - 5rem), transparent);
+  background:
+    url("../images/wallpaper.svg") center top / 15rem,
+    radial-gradient(14rem 14rem at 0% 22rem, rgba(255, 143, 149, 0.45), transparent 70%),
+    radial-gradient(18rem 18rem at 100% 34rem, rgba(234, 21, 36, 0.2), transparent 70%),
+    linear-gradient(0deg, var(--red-100) 0, rgba(255, 244, 244, 0.85) 5rem, rgba(255, 244, 244, 0) 12rem);
   pointer-events: none;
 }
 
@@ -104,15 +130,39 @@ html {
   padding-inline: 1rem;
 }
 
-/* The emblem under a short page: as large as the room that is left allows, and gone when there is
-   none, so that it never makes a page scroll. */
+/* The emblem under a short page, on a round pane of glass: as large as the room that is left
+   allows, and gone when there is none, so that it never makes a page scroll. */
 .page-art {
+  position: relative;
   flex: 1 1 0;
   min-height: 0;
-  max-height: 17rem;
+  max-height: 21rem;
   margin: auto 2rem;
-  background: url("../images/emblem.svg") center / contain no-repeat;
-  filter: drop-shadow(0 0.8rem 1.1rem rgba(153, 0, 13, 0.25));
+}
+
+.page-art::before,
+.page-art::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  height: calc(100% - 1.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.page-art::before {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+    0 1.25rem 2.5rem -1rem rgba(153, 0, 13, 0.4);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.page-art::after {
+  background: url("../images/emblem.svg") center / 87% no-repeat;
 }
 
 .app-header .navbar-brand {
@@ -170,15 +220,20 @@ html {
   color: #fff;
 }
 
-/* The page itself is a white sheet over that fade. Its top lets the red shine through, so the
-   fade runs on across the screen instead of disappearing behind the sheet. */
+/* The page itself is a pane of frosted glass over that fade. It is whitest at its top, where the
+   red behind it is strongest, so that text stays easy to read. */
 .surface {
   max-width: 44rem;
   margin: 0.5rem auto 0;
   padding: 1.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 1.5rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0, rgba(255, 255, 255, 0.93) 8rem, #fff 20rem);
-  box-shadow: 0 1.5rem 3rem -1.5rem rgba(153, 0, 13, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.65);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0, rgba(255, 255, 255, 0.76) 8rem, rgba(255, 255, 255, 0.7) 100%) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1.5rem 3rem -1.5rem rgba(153, 0, 13, 0.4);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 .surface:has(> .narrow-page),
@@ -196,16 +251,37 @@ html {
   color: var(--red-900);
 }
 
-/* The footer fades the other way, from white into pink. The extra room below keeps its links
-   clear of the bottom of a phone. */
+/* The footer is a smaller pane at the foot of the page. The room below it keeps its links clear
+   of the bottom of a phone. */
 .app-footer {
-  padding: 1.5rem 0 3rem;
-  background: linear-gradient(180deg, #fff 0%, var(--red-50) 55%, var(--red-100) 100%);
+  margin-top: auto;
+  padding: 2rem 1rem 2.1rem;
+}
+
+/* Under the emblem the free room goes around the emblem. A little stays here for the screens on
+   which there is no room for it at all. */
+.page-art + .app-footer {
+  margin-top: 0;
+  padding-top: 1rem;
+}
+
+.footer-glass {
+  max-width: 23rem;
+  margin: 0 auto;
+  padding: 0.75rem 0;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 1rem 2.25rem -1.25rem rgba(153, 0, 13, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .lang-button {
   --bs-btn-color: var(--ink-soft);
   --bs-btn-hover-color: var(--red-800);
+  --bs-btn-hover-bg: rgba(255, 255, 255, 0.75);
   --bs-btn-border-radius: 2rem;
   --bs-btn-padding-x: 0.85rem;
   text-decoration: none;
@@ -218,9 +294,13 @@ html {
   --bs-btn-bg: var(--red-700);
   --bs-btn-hover-bg: var(--red-800);
   --bs-btn-active-bg: var(--red-800);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0.5rem 1rem -0.6rem rgba(207, 0, 20, 0.8);
 }
 
-/* Buttons. */
+/* Buttons. The solid ones keep their colour, with a glint along the top like polished glass; the
+   quieter ones are clear glass. */
 .btn {
   --bs-btn-border-radius: 0.85rem;
   --bs-btn-font-weight: 600;
@@ -233,47 +313,56 @@ html {
 .btn-primary {
   --bs-btn-color: #fff;
   --bs-btn-bg: var(--red-600);
-  --bs-btn-border-color: transparent;
+  --bs-btn-border-color: rgba(255, 255, 255, 0.32);
   --bs-btn-hover-color: #fff;
   --bs-btn-hover-bg: var(--red-700);
-  --bs-btn-hover-border-color: transparent;
+  --bs-btn-hover-border-color: rgba(255, 255, 255, 0.32);
   --bs-btn-active-color: #fff;
   --bs-btn-active-bg: var(--red-800);
-  --bs-btn-active-border-color: transparent;
+  --bs-btn-active-border-color: rgba(255, 255, 255, 0.32);
   --bs-btn-disabled-color: #fff;
   --bs-btn-disabled-bg: var(--red-300);
-  --bs-btn-disabled-border-color: transparent;
-  /* Shade over the colour, so that hover and press still change it. */
-  background-image: linear-gradient(135deg, rgba(153, 0, 13, 0.45) 0%, rgba(153, 0, 13, 0) 55%, rgba(255, 255, 255, 0.1) 100%);
+  --bs-btn-disabled-border-color: rgba(255, 255, 255, 0.32);
+  /* Shades over the colour, so that hover and press still change it. */
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, rgba(153, 0, 13, 0.45) 0%, rgba(153, 0, 13, 0) 55%, rgba(255, 255, 255, 0.1) 100%);
   background-origin: border-box;
-  box-shadow: 0 0.75rem 1.5rem -0.75rem rgba(207, 0, 20, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0.75rem 1.5rem -0.75rem rgba(207, 0, 20, 0.65);
 }
 
 .btn-outline-primary {
   --bs-btn-color: var(--red-700);
+  --bs-btn-bg: rgba(255, 255, 255, 0.55);
   --bs-btn-border-color: var(--red-300);
   --bs-btn-hover-color: var(--red-800);
-  --bs-btn-hover-bg: var(--red-50);
+  --bs-btn-hover-bg: rgba(255, 244, 244, 0.85);
   --bs-btn-hover-border-color: var(--red-500);
   --bs-btn-active-color: var(--red-900);
   --bs-btn-active-bg: var(--red-100);
   --bs-btn-active-border-color: var(--red-500);
+  box-shadow: 0 0.6rem 1.25rem -0.8rem rgba(153, 0, 13, 0.45);
 }
 
 /* The quieter choice next to a red button. */
 .btn-outline-secondary {
   --bs-btn-color: var(--red-900);
-  --bs-btn-bg: #fff;
-  --bs-btn-border-color: #e6cdd1;
+  --bs-btn-bg: rgba(255, 255, 255, 0.55);
+  --bs-btn-border-color: rgba(255, 255, 255, 0.9);
   --bs-btn-hover-color: var(--red-900);
-  --bs-btn-hover-bg: var(--red-50);
+  --bs-btn-hover-bg: rgba(255, 244, 244, 0.85);
   --bs-btn-hover-border-color: var(--red-300);
   --bs-btn-active-color: var(--red-900);
   --bs-btn-active-bg: var(--red-100);
   --bs-btn-active-border-color: var(--red-300);
   --bs-btn-disabled-color: #a99497;
-  --bs-btn-disabled-bg: #fff;
-  --bs-btn-disabled-border-color: var(--line);
+  --bs-btn-disabled-bg: rgba(255, 255, 255, 0.4);
+  --bs-btn-disabled-border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(207, 0, 20, 0.14),
+    0 0.6rem 1.25rem -0.8rem rgba(153, 0, 13, 0.45);
 }
 
 /* Red is the colour of every main button here, so deleting looks different: near black. */
@@ -284,10 +373,14 @@ html {
   --bs-btn-hover-border-color: #000;
   --bs-btn-active-bg: #000;
   --bs-btn-active-border-color: #000;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0.75rem 1.5rem -0.75rem rgba(43, 17, 20, 0.65);
 }
 
 .btn-outline-danger {
   --bs-btn-color: #2b1114;
+  --bs-btn-bg: rgba(255, 255, 255, 0.55);
   --bs-btn-border-color: #b9a6a9;
   --bs-btn-hover-color: #fff;
   --bs-btn-hover-bg: #2b1114;
@@ -312,10 +405,13 @@ html {
   border-radius: 2px;
 }
 
-/* Fields, lists and boxes. */
+/* Fields, lists and boxes: see-through white with a soft shade. The edge of a field is a see-through
+   dark red, so that it also shows where the glass behind it is pink. */
 .form-control, .form-select {
-  border-color: #e6cdd1;
+  border-color: rgba(153, 0, 13, 0.2);
   border-radius: 0.85rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 3px rgba(153, 0, 13, 0.08);
 }
 
 .form-control-lg, .form-select-lg {
@@ -324,25 +420,52 @@ html {
 
 .form-control:focus, .form-select:focus {
   border-color: var(--red-500);
+  background-color: rgba(255, 255, 255, 0.92);
 }
 
 .list-group {
+  --bs-list-group-bg: rgba(255, 255, 255, 0.68);
   --bs-list-group-border-color: var(--line);
   --bs-list-group-border-radius: 1rem;
   --bs-list-group-action-hover-color: var(--ink);
-  --bs-list-group-action-hover-bg: var(--red-50);
+  --bs-list-group-action-hover-bg: rgba(255, 244, 244, 0.85);
   --bs-list-group-action-active-color: var(--ink);
   --bs-list-group-action-active-bg: var(--red-100);
+  box-shadow: 0 0.9rem 1.75rem -1.25rem rgba(153, 0, 13, 0.5);
 }
 
 .card {
-  --bs-card-border-color: var(--line);
+  --bs-card-bg: rgba(255, 255, 255, 0.55);
+  --bs-card-border-color: rgba(255, 255, 255, 0.85);
   --bs-card-border-radius: 1.15rem;
   --bs-card-inner-border-radius: 1.1rem;
+  box-shadow:
+    0 0 0 1px rgba(207, 0, 20, 0.1),
+    0 0.9rem 1.75rem -1.25rem rgba(153, 0, 13, 0.5);
 }
 
 .surface .card:not(.scan-result) {
-  background: linear-gradient(165deg, var(--red-50) 0%, #fff 75%);
+  background: linear-gradient(165deg, rgba(255, 244, 244, 0.85) 0%, rgba(255, 255, 255, 0.55) 75%);
+}
+
+.surface .table {
+  --bs-table-bg: transparent;
+}
+
+/* Messages keep their green and amber. */
+.alert {
+  --bs-alert-border-radius: 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 0.9rem 1.75rem -1.25rem rgba(38, 22, 25, 0.45);
+}
+
+.alert-success {
+  --bs-alert-bg: rgba(209, 231, 221, 0.9);
+}
+
+.alert-warning {
+  --bs-alert-bg: rgba(255, 243, 205, 0.9);
 }
 
 /* The scanner: one narrow column, made for phones. */
@@ -390,8 +513,10 @@ html {
 .camera {
   overflow: hidden;
   margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 1rem;
   background: #000;
+  box-shadow: 0 1rem 2rem -1rem rgba(38, 22, 25, 0.55);
 }
 
 .camera video {
@@ -408,26 +533,31 @@ html {
   margin: 0 auto;
 }
 
-/* The answer to a scan. Green and amber keep their usual meaning. */
+/* The answer to a scan. Green and amber keep their usual meaning, so little shines through:
+   much pink behind them would turn both grey. */
 .scan-result.is-ok {
   border-color: var(--bs-success);
-  background: #f0faf4;
+  background: rgba(240, 250, 244, 0.92);
 }
 
 .scan-result.is-refused {
   border-color: var(--bs-warning);
-  background: #fffaeb;
+  background: rgba(255, 250, 235, 0.92);
 }
 
 /* The card of a customer: seven stamps and the free visit, white on red. */
 .loyalty-card {
   padding: 1.25rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 1.35rem;
   color: #fff;
   background:
     radial-gradient(90% 70% at 100% 0%, rgba(255, 255, 255, 0.18), transparent),
     linear-gradient(135deg, var(--red-800) 0%, var(--red-600) 55%, var(--red-500) 100%);
-  box-shadow: 0 1.25rem 2.25rem -1.25rem rgba(181, 0, 16, 0.75);
+  background-origin: border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1.25rem 2.25rem -1.25rem rgba(181, 0, 16, 0.75);
 }
 
 .stamps {
@@ -439,6 +569,7 @@ html {
   list-style: none;
 }
 
+/* An empty place is a drop of clear glass, a stamped one is solid white. */
 .stamp {
   display: flex;
   align-items: center;
@@ -446,6 +577,8 @@ html {
   aspect-ratio: 1;
   border: 2px dashed rgba(255, 255, 255, 0.55);
   border-radius: 50%;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+  box-shadow: 0 0.4rem 0.9rem -0.45rem rgba(0, 0, 0, 0.4);
   color: rgba(255, 255, 255, 0.85);
   font-size: 1.25rem;
   font-weight: 700;
@@ -483,12 +616,14 @@ html {
 .loyalty-card .text-success {
   margin-top: 0.25rem;
   padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 2rem;
   background: rgba(255, 255, 255, 0.18);
   color: #fff !important;
 }
 
-/* The code of a visit, big enough to scan from the counter. It stays black on white. */
+/* The code of a visit, big enough to scan from the counter. It stays black on solid white,
+   because anything shining through would make it harder to scan. Only its frame is glass. */
 .visit-qr {
   max-width: 25rem;
   margin-inline: auto;
@@ -496,6 +631,9 @@ html {
   border: 1px solid var(--line);
   border-radius: 1.25rem;
   background: #fff;
+  box-shadow:
+    0 0 0 0.4rem rgba(255, 255, 255, 0.5),
+    0 1.25rem 2.5rem -1.25rem rgba(153, 0, 13, 0.6);
 }
 
 .visit-qr svg {
@@ -524,9 +662,12 @@ html {
 
 .result-progress.is-free {
   padding: 1.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 1.25rem;
-  background: linear-gradient(135deg, var(--red-800) 0%, var(--red-600) 60%, var(--red-500) 100%);
-  box-shadow: 0 1rem 2rem -1rem rgba(181, 0, 16, 0.75);
+  background: linear-gradient(135deg, var(--red-800) 0%, var(--red-600) 60%, var(--red-500) 100%) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1rem 2rem -1rem rgba(181, 0, 16, 0.75);
   color: #fff;
   font-size: 2.25rem;
   line-height: 1.25;
@@ -535,7 +676,8 @@ html {
 .dev-tools {
   padding: 1rem;
   border: 1px dashed var(--bs-border-color);
-  border-radius: 0.5rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -545,4 +687,33 @@ html {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+/* Where nothing can be blurred, a see-through pane would leave the wallpaper sharp behind the
+   text, so the panes become almost solid. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .surface,
+  .footer-glass {
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .app-header .navbar > .container {
+    background: rgba(153, 0, 13, 0.35);
+  }
+}
+
+/* For people who ask their phone or computer for less see-through. */
+@media (prefers-reduced-transparency: reduce) {
+  .surface,
+  .footer-glass {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .app-header .navbar > .container {
+    background: rgba(153, 0, 13, 0.55);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

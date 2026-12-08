@@ -13,7 +13,8 @@
     <meta name="theme-color" content="#cf0014" />
     <title>@L["OfflineTitle"] - @L["AppName"]</title>
     <style>
-        /* The reds of css/site.css, written out: this page loads no other file. */
+        /* The reds and the frosted glass of css/site.css, written out: this page loads no other
+           file. */
         body {
             margin: 0;
             min-height: 100vh;
@@ -24,15 +25,21 @@
             justify-content: center;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             color: #261619;
-            background: linear-gradient(180deg, #cf0014 0%, #ea1524 18%, #ef4450 34%, #f7949b 56%, #fde0e2 78%, #fff 94%);
+            background:
+                radial-gradient(14rem 14rem at 0% 68%, rgba(255, 143, 149, .5), transparent 70%),
+                radial-gradient(18rem 18rem at 100% 32%, rgba(153, 0, 13, .2), transparent 70%),
+                linear-gradient(180deg, #cf0014 0%, #ea1524 18%, #ef4450 34%, #f7949b 56%, #fde0e2 78%, #fff 94%);
             text-align: center;
         }
         main {
             max-width: 22rem;
             padding: 2rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, .65);
             border-radius: 1.5rem;
-            background: #fff;
-            box-shadow: 0 1.5rem 3rem -1.5rem rgba(153, 0, 13, .5);
+            background: rgba(255, 255, 255, .74);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1.5rem 3rem -1.5rem rgba(153, 0, 13, .55);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
         }
         h1 { margin: 0 0 .75rem; font-size: 1.5rem; color: #99000d; }
         p { margin: 0 0 1.5rem; color: #6f585c; line-height: 1.5; }
@@ -40,7 +47,10 @@
             display: block;
             padding: .85rem 1rem;
             border-radius: 1rem;
-            background: linear-gradient(135deg, #b50010 0%, #de0a1b 55%, #ea1524 100%);
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 55%),
+                linear-gradient(135deg, #b50010 0%, #de0a1b 55%, #ea1524 100%);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 .75rem 1.5rem -.75rem rgba(207, 0, 20, .65);
             color: #fff;
             font-weight: 600;
             text-decoration: none;

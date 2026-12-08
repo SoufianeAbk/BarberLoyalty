@@ -78,31 +78,34 @@
             </main>
         </div>
         @await RenderSectionAsync("Art", required: false)
-    </div>
 
-    <footer class="app-footer mt-4">
-        <nav class="container d-flex flex-wrap justify-content-center gap-3 small" aria-label="@L["FooterNavigation"]">
-            <a class="link-secondary" asp-area="" asp-controller="Home" asp-action="Install">@L["FooterInstall"]</a>
-            <a class="link-secondary" asp-area="" asp-controller="Home" asp-action="Privacy">@L["FooterPrivacy"]</a>
-        </nav>
-        @* Not on the answer to a form, because switching would lose it: for example the page
-           that asks for the code from the email. *@
-        @if (HttpMethods.IsGet(Context.Request.Method))
-        {
-            var current = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            <form method="post" asp-area="" asp-controller="Language" asp-action="Set" class="container mt-2">
-                <input type="hidden" name="returnUrl" value="@($"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}")" />
-                <div class="d-flex flex-wrap justify-content-center gap-2 small" role="group" aria-label="@L["LanguageSwitch"]">
-                    @foreach (var (code, name) in Languages.All)
-                    {
-                        <button type="submit" name="language" value="@code" lang="@code"
-                                class="btn btn-sm btn-link lang-button"
-                                aria-current="@(code == current ? "true" : null)">@name</button>
-                    }
-                </div>
-            </form>
-        }
-    </footer>
+        @* Inside the page body, so that the fade and the wallpaper run on behind its glass. *@
+        <footer class="app-footer">
+            <div class="footer-glass">
+                <nav class="container d-flex flex-wrap justify-content-center gap-3 small" aria-label="@L["FooterNavigation"]">
+                    <a class="link-secondary" asp-area="" asp-controller="Home" asp-action="Install">@L["FooterInstall"]</a>
+                    <a class="link-secondary" asp-area="" asp-controller="Home" asp-action="Privacy">@L["FooterPrivacy"]</a>
+                </nav>
+                @* Not on the answer to a form, because switching would lose it: for example the page
+                   that asks for the code from the email. *@
+                @if (HttpMethods.IsGet(Context.Request.Method))
+                {
+                    var current = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+                    <form method="post" asp-area="" asp-controller="Language" asp-action="Set" class="container mt-2">
+                        <input type="hidden" name="returnUrl" value="@($"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}")" />
+                        <div class="d-flex flex-wrap justify-content-center gap-2 small" role="group" aria-label="@L["LanguageSwitch"]">
+                            @foreach (var (code, name) in Languages.All)
+                            {
+                                <button type="submit" name="language" value="@code" lang="@code"
+                                        class="btn btn-sm btn-link lang-button"
+                                        aria-current="@(code == current ? "true" : null)">@name</button>
+                            }
+                        </div>
+                    </form>
+                }
+            </div>
+        </footer>
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
