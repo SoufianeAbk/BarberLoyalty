@@ -24,6 +24,15 @@ html {
   --ink: #261619;
   --ink-soft: #6f585c;
 
+  /* The one pane of glass of every window and table on the sheet. */
+  --glass-pane: linear-gradient(165deg, rgba(255, 244, 244, 0.85) 0%, rgba(255, 255, 255, 0.55) 75%);
+  --glass-rim: rgba(255, 255, 255, 0.85);
+  --glass-line: rgba(207, 0, 20, 0.1);
+  --glass-shade:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(207, 0, 20, 0.1),
+    0 0.9rem 1.75rem -1.25rem rgba(153, 0, 13, 0.5);
+
   --bs-primary: var(--red-700);
   --bs-primary-rgb: 207, 0, 20;
   --bs-body-color: var(--ink);
@@ -423,33 +432,66 @@ html {
   background-color: rgba(255, 255, 255, 0.92);
 }
 
+/* Lists, cards and tables are that same pane. The glass is the pane as a whole: its rows are
+   clear, with only a faint line between them. */
 .list-group {
-  --bs-list-group-bg: rgba(255, 255, 255, 0.68);
-  --bs-list-group-border-color: var(--line);
-  --bs-list-group-border-radius: 1rem;
+  --bs-list-group-bg: transparent;
+  --bs-list-group-border-color: var(--glass-line);
+  --bs-list-group-border-radius: 1.15rem;
+  --bs-list-group-action-color: var(--ink);
   --bs-list-group-action-hover-color: var(--ink);
   --bs-list-group-action-hover-bg: rgba(255, 244, 244, 0.85);
   --bs-list-group-action-active-color: var(--ink);
   --bs-list-group-action-active-bg: var(--red-100);
-  box-shadow: 0 0.9rem 1.75rem -1.25rem rgba(153, 0, 13, 0.5);
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-pane);
+  box-shadow: var(--glass-shade);
+}
+
+.list-group-item {
+  border-inline-width: 0;
+}
+
+.list-group-item:first-child {
+  border-top-width: 0;
+}
+
+.list-group-item:last-child {
+  border-bottom-width: 0;
 }
 
 .card {
   --bs-card-bg: rgba(255, 255, 255, 0.55);
-  --bs-card-border-color: rgba(255, 255, 255, 0.85);
+  --bs-card-border-color: var(--glass-rim);
   --bs-card-border-radius: 1.15rem;
   --bs-card-inner-border-radius: 1.1rem;
-  box-shadow:
-    0 0 0 1px rgba(207, 0, 20, 0.1),
-    0 0.9rem 1.75rem -1.25rem rgba(153, 0, 13, 0.5);
+  box-shadow: var(--glass-shade);
 }
 
 .surface .card:not(.scan-result) {
-  background: linear-gradient(165deg, rgba(255, 244, 244, 0.85) 0%, rgba(255, 255, 255, 0.55) 75%);
+  background: var(--glass-pane);
 }
 
 .surface .table {
   --bs-table-bg: transparent;
+  --bs-table-border-color: var(--glass-line);
+  border: 1px solid var(--glass-rim);
+  border-radius: 1.15rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--glass-pane);
+  box-shadow: var(--glass-shade);
+}
+
+/* The lines between the rows are faint, as in a list: they would otherwise take the white of the
+   rim. */
+.surface .table > :not(caption) > * > * {
+  padding: 0.55rem 0.75rem;
+  border-color: var(--glass-line);
+}
+
+.surface .table > tbody > tr:last-child > * {
+  border-bottom-width: 0;
 }
 
 /* Messages keep their green and amber. */
@@ -692,8 +734,9 @@ html {
 .dev-tools {
   padding: 1rem;
   border: 1px dashed var(--bs-border-color);
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.4);
+  border-radius: 1.15rem;
+  background: var(--glass-pane);
+  box-shadow: var(--glass-shade);
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
