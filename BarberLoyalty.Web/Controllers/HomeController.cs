@@ -11,6 +11,7 @@ namespace BarberLoyalty.Web.Controllers;
 
 public class HomeController(
     CustomerService customers,
+    BookingService bookings,
     SignInManager<ApplicationUser> signInManager,
     IOptions<ShopOptions> shop) : Controller
 {
@@ -40,6 +41,8 @@ public class HomeController(
             return RedirectToAction(nameof(Index));
         }
 
+        // The card also shows the first appointment that is still to come.
+        ViewData["NextAppointment"] = (await bookings.GetUpcomingAsync(card.Id, cancellationToken)).FirstOrDefault();
         return View("Card", card);
     }
 

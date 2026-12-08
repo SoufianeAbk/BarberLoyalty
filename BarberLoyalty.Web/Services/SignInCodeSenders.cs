@@ -1,5 +1,3 @@
-using System.Net;
-using System.Net.Http.Json;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 
@@ -33,7 +31,7 @@ public sealed class MissingSignInCodeSender(ILogger<MissingSignInCodeSender> log
     }
 }
 
-// The account at Brevo that sends the sign-in emails. The key is a secret: it only goes in the
+// The account at Brevo that sends the app's emails. The key is a secret: it only goes in the
 // settings of the server, never in a file of the project.
 public sealed class BrevoOptions
 {
@@ -43,7 +41,7 @@ public sealed class BrevoOptions
     public string SenderEmail { get; set; } = "";
 }
 
-// Sends the code by email through Brevo, https://developers.brevo.com/reference/sendtransacemail.
+// Sends the code by email through Brevo.
 public sealed class BrevoSignInCodeSender(
     HttpClient http,
     IOptions<BrevoOptions> brevo,
@@ -51,71 +49,24 @@ public sealed class BrevoSignInCodeSender(
     IStringLocalizer<SharedResource> L,
     ILogger<BrevoSignInCodeSender> logger) : ISignInCodeSender
 {
-    public static readonly Uri Address = new("https://api.brevo.com/");
+    public static readonly Uri Address = BrevoEmail.Address;
 
-    // Brevo refuses a longer name for the sender.
-    private const int MaxSenderName = 70;
-
-    public async Task<bool> SendAsync(string email, string code)
+    public Task<bool> SendAsync(string email, string code)
     {
-        try
-        {
-            using var request = new HttpRequestMessage(HttpMethod.Post, "v3/smtp/email")
-            {
-                Content = JsonContent.Create(Message(email, code)),
-            };
-            request.Headers.Add("api-key", brevo.Value.ApiKey.Trim());
-
-            using var response = await http.SendAsync(request);
-            if (response.IsSuccessStatusCode)
-            {
-                return true;
-            }
-
-            logger.LogError(
-                "Brevo did not accept a sign-in email: HTTP {Status} {Reason}",
-                (int)response.StatusCode,
-                Hide(await response.Content.ReadAsStringAsync(), email, code));
-        }
-        catch (Exception exception)
-        {
-            logger.LogError(exception, "Brevo could not be reached to send a sign-in email.");
-        }
-
-        return false;
-    }
-
-    private object Message(string email, string code)
-    {
-        var name = shop.Value.Name?.Trim() is { Length: > 0 } shopName ? shopName : L["AppName"].Value;
-        if (name.Length > MaxSenderName)
-        {
-            name = name[..MaxSenderName];
-        }
-
+        var name = BrevoEmail.ShopName(shop.Value, L);
         var minutes = (int)SignInCodeStore.CodeLifetime.TotalMinutes;
 
-        return new
-        {
-            sender = new { name, email = brevo.Value.SenderEmail.Trim() },
-            to = new[] { new { email } },
-            subject = L["CodeEmailSubject", code].Value,
-            htmlContent =
-                $"<p>{Encode(L["CodeEmailIntro", name])}</p>" +
-                $"<p style=\"font-size:28px;font-weight:bold;letter-spacing:4px\">{Encode(code)}</p>" +
-                $"<p>{Encode(L["CodeEmailValid", minutes])}</p>" +
-                $"<p>{Encode(L["CodeEmailIgnore"])}</p>",
-        };
-    }
-
-    private static string Encode(string text) => WebUtility.HtmlEncode(text);
-
-    // Brevo's answer for the log, without the address or the code in case it repeats them.
-    private static string Hide(string reason, string email, string code)
-    {
-        reason = reason
-            .Replace(email, "(address)", StringComparison.OrdinalIgnoreCase)
-            .Replace(code, "(code)", StringComparison.Ordinal);
-        return reason.Length > 300 ? reason[..300] : reason;
+        return BrevoEmail.SendAsync(
+            http, brevo.Value, logger,
+            new BrevoEmail(
+                name,
+                email,
+                L["CodeEmailSubject", code],
+                BrevoEmail.Paragraph(L["CodeEmailIntro", name]) +
+                BrevoEmail.Large(code) +
+                BrevoEmail.Paragraph(L["CodeEmailValid", minutes]) +
+                BrevoEmail.Paragraph(L["CodeEmailIgnore"])),
+            what: "a sign-in email",
+            secret: code);
     }
 }

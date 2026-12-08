@@ -255,7 +255,7 @@
     <value>{0} verwijderen?</value>
   </data>
   <data name="DeleteWarning" xml:space="preserve">
-    <value>Het account verdwijnt met alle bezoeken en puntwijzigingen. Dit kan niet ongedaan worden gemaakt.</value>
+    <value>Het account verdwijnt met alle bezoeken, puntwijzigingen en afspraken. Dit kan niet ongedaan worden gemaakt.</value>
   </data>
   <data name="DeleteConfirm" xml:space="preserve">
     <value>Definitief verwijderen</value>
@@ -465,16 +465,16 @@
   </data>
 
   <data name="RegisterPrivacyNote" xml:space="preserve">
-    <value>We bewaren alleen wat je klantenkaart nodig heeft: je naam, e-mailadres en bezoeken.</value>
+    <value>We bewaren alleen wat je klantenkaart en afspraken nodig hebben: je naam, e-mailadres, bezoeken en afspraken.</value>
   </data>
   <data name="PrivacyTitle" xml:space="preserve">
     <value>Privacybeleid</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
-    <value>BarberLoyalty is de digitale klantenkaart van één kapperszaak. Ze vervangt de papieren kaart. Op deze pagina lees je welke gegevens de app bewaart, waarom, en wat jij daaraan kunt doen.</value>
+    <value>BarberLoyalty is de digitale klantenkaart van één kapperszaak. Ze vervangt de papieren kaart en je kunt er afspraken mee boeken. Op deze pagina lees je welke gegevens de app bewaart, waarom, en wat jij daaraan kunt doen.</value>
   </data>
   <data name="PrivacyUpdated" xml:space="preserve">
-    <value>Laatst bijgewerkt: 7 december 2026</value>
+    <value>Laatst bijgewerkt: 9 december 2026</value>
   </data>
   <data name="PrivacyWhoTitle" xml:space="preserve">
     <value>Wie is verantwoordelijk</value>
@@ -495,7 +495,7 @@
     <value>Wat de app bewaart</value>
   </data>
   <data name="PrivacyKeepIntro" xml:space="preserve">
-    <value>Alleen wat de klantenkaart nodig heeft:</value>
+    <value>Alleen wat de klantenkaart en de afspraken nodig hebben:</value>
   </data>
   <data name="PrivacyKeepName" xml:space="preserve">
     <value>je naam</value>
@@ -516,13 +516,13 @@
     <value>Waarom de app dat bewaart</value>
   </data>
   <data name="PrivacyWhyText" xml:space="preserve">
-    <value>Met je naam en e-mailadres meld je je aan en weet de zaak van wie de kaart is. Je bezoeken en puntwijzigingen zijn de kaart zelf: ze bepalen je punten en wanneer je gratis knipbeurt eraan komt. De gegevens worden voor niets anders gebruikt: geen reclame, geen tracking, en ze worden niet verkocht.</value>
+    <value>Met je naam en e-mailadres meld je je aan en weet de zaak van wie de kaart is. Je bezoeken en puntwijzigingen zijn de kaart zelf: ze bepalen je punten en wanneer je gratis knipbeurt eraan komt. Met je afspraken plant de zaak haar dag, en de taal wordt bewaard zodat e-mails over een afspraak in die taal zijn. De gegevens worden voor niets anders gebruikt: geen reclame, geen tracking, en ze worden niet verkocht.</value>
   </data>
   <data name="PrivacySeeTitle" xml:space="preserve">
     <value>Wie kan het zien</value>
   </data>
   <data name="PrivacySeeText" xml:space="preserve">
-    <value>De eigenaar van de zaak ziet je naam, e-mailadres, bezoeken en puntwijzigingen, en kan je punten rechtzetten of je account verwijderen. Andere klanten zien niets over jou. De app draait op Microsoft Azure in de Europese Unie, dus Microsoft bewaart de gegevens voor de zaak. De aanmeldmails worden verstuurd door Brevo, een Frans bedrijf, dat je e-mailadres en je code ontvangt. Beide doen dit alleen om de app te laten werken.</value>
+    <value>De eigenaar van de zaak ziet je naam, e-mailadres, bezoeken, puntwijzigingen en afspraken, en kan je punten rechtzetten, een afspraak annuleren of je account verwijderen. Andere klanten zien niets over jou: voor hen is een moment dat jij boekte gewoon niet vrij. De app draait op Microsoft Azure in de Europese Unie, dus Microsoft bewaart de gegevens voor de zaak. De e-mails met je aanmeldcode en over je afspraken worden verstuurd door Brevo, een Frans bedrijf, dat je e-mailadres en de inhoud van de e-mail ontvangt. Beide doen dit alleen om de app te laten werken.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies en opslag op je telefoon</value>
@@ -534,13 +534,13 @@
     <value>Hoe lang het bewaard wordt</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Tot jij of de zaak je account verwijdert. Reservekopieën van de database, voor als er iets stukgaat, kunnen je gegevens daarna nog tot 7 dagen bevatten. Een aanmeldcode is 10 minuten geldig. Om misbruik tegen te gaan, onthoudt de server ook een dag lang hoeveel aanmeldcodes er voor een e-mailadres en vanaf welk internetadres gevraagd zijn. Dat staat alleen in het geheugen van de server, niet in de database. Brevo houdt zelf een overzicht bij van de verstuurde e-mails, zo lang als zijn eigen regels bepalen.</value>
+    <value>Tot jij of de zaak je account verwijdert. Een geannuleerde afspraak wordt meteen gewist, en een voorbije na ongeveer een maand. Reservekopieën van de database, voor als er iets stukgaat, kunnen je gegevens daarna nog tot 7 dagen bevatten. Een aanmeldcode is 10 minuten geldig. Om misbruik tegen te gaan, onthoudt de server ook een dag lang hoeveel aanmeldcodes er voor een e-mailadres en vanaf welk internetadres gevraagd zijn. Dat staat alleen in het geheugen van de server, niet in de database. Brevo houdt zelf een overzicht bij van de verstuurde e-mails, zo lang als zijn eigen regels bepalen.</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
     <value>Jouw keuzes</value>
   </data>
   <data name="PrivacyDeleteText" xml:space="preserve">
-    <value>Je kunt je account altijd zelf verwijderen: open Mijn kaart en kies “Mijn account verwijderen”. Je naam, e-mailadres, bezoeken en puntwijzigingen worden dan definitief gewist.</value>
+    <value>Je kunt je account altijd zelf verwijderen: open Mijn kaart en kies “Mijn account verwijderen”. Je naam, e-mailadres, bezoeken, puntwijzigingen en afspraken worden dan definitief gewist.</value>
   </data>
   <data name="PrivacyRightsText" xml:space="preserve">
     <value>Je kunt de zaak om een kopie van je gegevens vragen, of vragen om ze te verbeteren. Vind je dat er niet goed met je gegevens wordt omgegaan, dan kun je klacht indienen bij de gegevensbeschermingsautoriteit van je land.</value>
@@ -559,7 +559,7 @@
     <value>Je account verwijderen?</value>
   </data>
   <data name="DeleteAccountWarning" xml:space="preserve">
-    <value>Je naam, je e-mailadres, al je bezoeken en je punten worden definitief gewist. Dit kan niet ongedaan worden gemaakt. Kom je later terug, dan begin je met een nieuwe kaart met 0 punten.</value>
+    <value>Je naam, je e-mailadres, al je bezoeken, punten en afspraken worden definitief gewist. Dit kan niet ongedaan worden gemaakt. Kom je later terug, dan begin je met een nieuwe kaart met 0 punten.</value>
   </data>
   <data name="DeleteAccountConfirm" xml:space="preserve">
     <value>Mijn account definitief verwijderen</value>
@@ -568,7 +568,7 @@
     <value>Je account is verwijderd</value>
   </data>
   <data name="AccountDeletedText" xml:space="preserve">
-    <value>Je naam, e-mailadres, bezoeken en punten zijn gewist. Je kunt altijd een nieuw account aanmaken.</value>
+    <value>Je naam, e-mailadres, bezoeken, punten en afspraken zijn gewist. Je kunt altijd een nieuw account aanmaken.</value>
   </data>
 
   <data name="ErrorTitle" xml:space="preserve">
@@ -585,5 +585,213 @@
   </data>
   <data name="NotFoundText" xml:space="preserve">
     <value>Deze pagina bestaat niet. Controleer het adres, of ga terug naar het begin.</value>
+  </data>
+
+  <data name="NavAgenda" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="NavAppointments" xml:space="preserve">
+    <value>Afspraak</value>
+  </data>
+  <data name="AppointmentsTitle" xml:space="preserve">
+    <value>Afspraken</value>
+  </data>
+  <data name="YourAppointments" xml:space="preserve">
+    <value>Jouw afspraken</value>
+  </data>
+  <data name="NextAppointment" xml:space="preserve">
+    <value>Je volgende afspraak</value>
+  </data>
+  <data name="BookAppointment" xml:space="preserve">
+    <value>Afspraak boeken</value>
+  </data>
+  <data name="BookTitle" xml:space="preserve">
+    <value>Een moment boeken</value>
+  </data>
+  <data name="BookIntro" xml:space="preserve">
+    <value>Kies een dag en daarna een uur.</value>
+  </data>
+  <data name="ChooseDay" xml:space="preserve">
+    <value>Kies een dag</value>
+  </data>
+  <data name="NoFreeTimes" xml:space="preserve">
+    <value>Er zijn nu geen vrije momenten om te boeken. Vraag het in de zaak.</value>
+  </data>
+  <data name="TooManyAppointments" xml:space="preserve">
+    <value>Je kunt hoogstens {0} afspraken tegelijk hebben staan. Annuleer er een om een andere te boeken.</value>
+  </data>
+  <data name="AppointmentDayFormat" xml:space="preserve">
+    <value>dddd d MMMM</value>
+  </data>
+  <data name="AppointmentDayShortFormat" xml:space="preserve">
+    <value>ddd d MMM</value>
+  </data>
+  <data name="AppointmentTimeRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="AppointmentDateAndTime" xml:space="preserve">
+    <value>{0} om {1}</value>
+  </data>
+  <data name="ConfirmBookingTitle" xml:space="preserve">
+    <value>Dit moment boeken?</value>
+  </data>
+  <data name="BookingEmailNote" xml:space="preserve">
+    <value>We mailen je een bevestiging. Annuleren kan in de app tot de afspraak begint.</value>
+  </data>
+  <data name="BookButton" xml:space="preserve">
+    <value>Afspraak boeken</value>
+  </data>
+  <data name="ChooseAnotherTime" xml:space="preserve">
+    <value>Een ander moment kiezen</value>
+  </data>
+  <data name="AppointmentBooked" xml:space="preserve">
+    <value>Je afspraak is geboekt: {0} om {1}.</value>
+  </data>
+  <data name="ConfirmationNotSent" xml:space="preserve">
+    <value>De bevestigingsmail kon niet worden verstuurd. Je afspraak is wel geboekt.</value>
+  </data>
+  <data name="TimeNotFree" xml:space="preserve">
+    <value>Dat moment is niet meer vrij. Kies een ander.</value>
+  </data>
+  <data name="CancelAppointmentTitle" xml:space="preserve">
+    <value>Je afspraak annuleren?</value>
+  </data>
+  <data name="CancelAppointment" xml:space="preserve">
+    <value>Afspraak annuleren</value>
+  </data>
+  <data name="KeepAppointment" xml:space="preserve">
+    <value>Toch behouden</value>
+  </data>
+  <data name="AppointmentCancelled" xml:space="preserve">
+    <value>Je afspraak is geannuleerd.</value>
+  </data>
+  <data name="CancellationNotSent" xml:space="preserve">
+    <value>De mail daarover kon niet worden verstuurd. De afspraak is wel geannuleerd.</value>
+  </data>
+  <data name="CannotCancel" xml:space="preserve">
+    <value>Die afspraak kan hier niet meer geannuleerd worden. Verwittig de zaak.</value>
+  </data>
+  <data name="AgendaTitle" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="PreviousDay" xml:space="preserve">
+    <value>Vorige dag</value>
+  </data>
+  <data name="NextDay" xml:space="preserve">
+    <value>Volgende dag</value>
+  </data>
+  <data name="ShowDay" xml:space="preserve">
+    <value>Tonen</value>
+  </data>
+  <data name="SetOpeningHoursFirst" xml:space="preserve">
+    <value>Stel eerst je openingsuren in. Tot dan kunnen klanten niet boeken.</value>
+  </data>
+  <data name="DateClosed" xml:space="preserve">
+    <value>Gesloten op deze datum. Klanten kunnen niet boeken.</value>
+  </data>
+  <data name="ClosedThisWeekday" xml:space="preserve">
+    <value>Gesloten op deze dag van de week.</value>
+  </data>
+  <data name="NothingOnThisDay" xml:space="preserve">
+    <value>Niets op deze dag.</value>
+  </data>
+  <data name="FreeTime" xml:space="preserve">
+    <value>Vrij</value>
+  </data>
+  <data name="KeptByShop" xml:space="preserve">
+    <value>Geblokkeerd</value>
+  </data>
+  <data name="KeepTime" xml:space="preserve">
+    <value>Blokkeren</value>
+  </data>
+  <data name="FreeAgain" xml:space="preserve">
+    <value>Vrijgeven</value>
+  </data>
+  <data name="TimeFreeAgain" xml:space="preserve">
+    <value>Het moment is weer vrij.</value>
+  </data>
+  <data name="CloseDate" xml:space="preserve">
+    <value>Deze datum sluiten</value>
+  </data>
+  <data name="CloseDateNote" xml:space="preserve">
+    <value>Voor een vakantie- of feestdag. Geboekte afspraken blijven staan: annuleer ze een voor een.</value>
+  </data>
+  <data name="OpenDateAgain" xml:space="preserve">
+    <value>Deze datum weer openen</value>
+  </data>
+  <data name="OpeningHoursTitle" xml:space="preserve">
+    <value>Openingsuren</value>
+  </data>
+  <data name="OpeningHoursIntro" xml:space="preserve">
+    <value>Klanten kunnen binnen deze uren boeken, van 1 uur tot 4 weken op voorhand.</value>
+  </data>
+  <data name="AppointmentLength" xml:space="preserve">
+    <value>Duur van één afspraak</value>
+  </data>
+  <data name="MinutesOption" xml:space="preserve">
+    <value>{0} minuten</value>
+  </data>
+  <data name="OpensLabel" xml:space="preserve">
+    <value>Open vanaf</value>
+  </data>
+  <data name="ClosesLabel" xml:space="preserve">
+    <value>Sluit om</value>
+  </data>
+  <data name="BreakFromLabel" xml:space="preserve">
+    <value>Pauze van</value>
+  </data>
+  <data name="BreakToLabel" xml:space="preserve">
+    <value>Pauze tot</value>
+  </data>
+  <data name="SaveOpeningHours" xml:space="preserve">
+    <value>Openingsuren opslaan</value>
+  </data>
+  <data name="OpeningHoursSaved" xml:space="preserve">
+    <value>Openingsuren opgeslagen.</value>
+  </data>
+  <data name="OpeningHoursWrong" xml:space="preserve">
+    <value>Controleer de gemarkeerde dagen: sluiten komt na openen, en een pauze heeft een begin en een einde binnen die uren.</value>
+  </data>
+  <data name="ShopCancelTitle" xml:space="preserve">
+    <value>Deze afspraak annuleren?</value>
+  </data>
+  <data name="ShopCancelNote" xml:space="preserve">
+    <value>De klant krijgt hierover een e-mail.</value>
+  </data>
+  <data name="CancelledForCustomer" xml:space="preserve">
+    <value>Afspraak geannuleerd. De klant kreeg een e-mail.</value>
+  </data>
+  <data name="CustomerNotEmailed" xml:space="preserve">
+    <value>Afspraak geannuleerd, maar de e-mail kon niet worden verstuurd. Verwittig de klant zelf.</value>
+  </data>
+  <data name="NothingToCancel" xml:space="preserve">
+    <value>Er is niets meer om te annuleren.</value>
+  </data>
+  <data name="BookedEmailSubject" xml:space="preserve">
+    <value>Je afspraak op {0} om {1}</value>
+  </data>
+  <data name="BookedEmailIntro" xml:space="preserve">
+    <value>Je afspraak bij {0} is geboekt:</value>
+  </data>
+  <data name="BookedEmailAdvice" xml:space="preserve">
+    <value>Kun je niet komen? Annuleer dan in de app, zodat iemand anders het moment kan nemen.</value>
+  </data>
+  <data name="CancelledEmailSubject" xml:space="preserve">
+    <value>Geannuleerd: je afspraak op {0} om {1}</value>
+  </data>
+  <data name="CancelledEmailIntro" xml:space="preserve">
+    <value>Je hebt je afspraak bij {0} geannuleerd:</value>
+  </data>
+  <data name="CancelledEmailAdvice" xml:space="preserve">
+    <value>Je kunt in de app een nieuw moment boeken.</value>
+  </data>
+  <data name="ShopCancelledEmailIntro" xml:space="preserve">
+    <value>{0} heeft je afspraak moeten annuleren:</value>
+  </data>
+  <data name="ShopCancelledEmailAdvice" xml:space="preserve">
+    <value>Onze excuses! Kies een ander moment in de app, of vraag het in de zaak.</value>
+  </data>
+  <data name="PrivacyKeepAppointments" xml:space="preserve">
+    <value>je afspraken: de datum, het uur en de taal waarin je boekte</value>
   </data>
 </root>

@@ -32,7 +32,21 @@
         </p>
     </section>
 
-    <a class="btn btn-primary btn-lg w-100 mb-4" asp-controller="Scan" asp-action="Index">@L["ScanButton"]</a>
+    <a class="btn btn-primary btn-lg w-100 mb-3" asp-controller="Scan" asp-action="Index">@L["ScanButton"]</a>
+
+    @if (ViewData["NextAppointment"] is Appointment next)
+    {
+        <div class="list-group mb-4">
+            <a class="list-group-item list-group-item-action" asp-controller="Appointments" asp-action="Index">
+                <span class="d-block small text-secondary">@L["NextAppointment"]</span>
+                <span class="d-block fw-semibold text-body first-capital">@L["AppointmentDateAndTime", next.Day.ToString(L["AppointmentDayFormat"].Value), next.StartsAt.ToString("HH:mm")]</span>
+            </a>
+        </div>
+    }
+    else
+    {
+        <a class="btn btn-outline-secondary btn-lg w-100 mb-4" asp-controller="Appointments" asp-action="Index">@L["BookAppointment"]</a>
+    }
 
     <section class="mb-4">
         <h2 class="h5">@L["HistoryTitle"]</h2>

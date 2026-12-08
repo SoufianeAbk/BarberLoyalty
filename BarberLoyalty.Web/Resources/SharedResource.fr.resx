@@ -257,7 +257,7 @@
     <value>Supprimer {0}&#160;?</value>
   </data>
   <data name="DeleteWarning" xml:space="preserve">
-    <value>Le compte est supprimé avec toutes ses visites et modifications de points. Cette action est irréversible.</value>
+    <value>Le compte est supprimé avec toutes ses visites, modifications de points et rendez-vous. Cette action est irréversible.</value>
   </data>
   <data name="DeleteConfirm" xml:space="preserve">
     <value>Supprimer définitivement</value>
@@ -467,16 +467,16 @@
   </data>
 
   <data name="RegisterPrivacyNote" xml:space="preserve">
-    <value>Nous ne conservons que ce dont votre carte de fidélité a besoin&#160;: votre nom, votre adresse e-mail et vos visites.</value>
+    <value>Nous ne conservons que ce dont votre carte de fidélité et vos rendez-vous ont besoin&#160;: votre nom, votre adresse e-mail, vos visites et vos rendez-vous.</value>
   </data>
   <data name="PrivacyTitle" xml:space="preserve">
     <value>Politique de confidentialité</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
-    <value>BarberLoyalty est la carte de fidélité numérique d’un salon de barbier. Elle remplace la carte en papier. Cette page explique quelles données l’application conserve, pourquoi, et ce que vous pouvez faire à ce sujet.</value>
+    <value>BarberLoyalty est la carte de fidélité numérique d’un salon de barbier. Elle remplace la carte en papier et permet de prendre rendez-vous. Cette page explique quelles données l’application conserve, pourquoi, et ce que vous pouvez faire à ce sujet.</value>
   </data>
   <data name="PrivacyUpdated" xml:space="preserve">
-    <value>Dernière mise à jour&#160;: 7 décembre 2026</value>
+    <value>Dernière mise à jour&#160;: 9 décembre 2026</value>
   </data>
   <data name="PrivacyWhoTitle" xml:space="preserve">
     <value>Qui est responsable</value>
@@ -497,7 +497,7 @@
     <value>Ce que l’application conserve</value>
   </data>
   <data name="PrivacyKeepIntro" xml:space="preserve">
-    <value>Uniquement ce dont la carte de fidélité a besoin&#160;:</value>
+    <value>Uniquement ce dont la carte de fidélité et les rendez-vous ont besoin&#160;:</value>
   </data>
   <data name="PrivacyKeepName" xml:space="preserve">
     <value>votre nom</value>
@@ -518,13 +518,13 @@
     <value>Pourquoi l’application les conserve</value>
   </data>
   <data name="PrivacyWhyText" xml:space="preserve">
-    <value>Votre nom et votre adresse e-mail vous permettent de vous connecter et indiquent au salon à qui appartient la carte. Vos visites et les modifications de points sont la carte elle-même&#160;: elles déterminent vos points et le moment de votre coupe gratuite. Les données ne servent à rien d’autre&#160;: pas de publicité, pas de suivi, et elles ne sont pas vendues.</value>
+    <value>Votre nom et votre adresse e-mail vous permettent de vous connecter et indiquent au salon à qui appartient la carte. Vos visites et les modifications de points sont la carte elle-même&#160;: elles déterminent vos points et le moment de votre coupe gratuite. Vos rendez-vous permettent au salon d’organiser sa journée, et la langue est conservée pour que les e-mails sur un rendez-vous soient écrits dans cette langue. Les données ne servent à rien d’autre&#160;: pas de publicité, pas de suivi, et elles ne sont pas vendues.</value>
   </data>
   <data name="PrivacySeeTitle" xml:space="preserve">
     <value>Qui peut les voir</value>
   </data>
   <data name="PrivacySeeText" xml:space="preserve">
-    <value>Le propriétaire du salon peut voir votre nom, votre adresse e-mail, vos visites et les modifications de points, et peut corriger vos points ou supprimer votre compte. Les autres clients ne voient rien de vous. L’application fonctionne sur Microsoft Azure dans l’Union européenne&#160;: Microsoft stocke donc les données pour le salon. Les e-mails de connexion sont envoyés par Brevo, une entreprise française, qui reçoit votre adresse e-mail et votre code. Toutes deux le font uniquement pour faire fonctionner l’application.</value>
+    <value>Le propriétaire du salon peut voir votre nom, votre adresse e-mail, vos visites, les modifications de points et vos rendez-vous, et peut corriger vos points, annuler un rendez-vous ou supprimer votre compte. Les autres clients ne voient rien de vous&#160;: pour eux, un moment que vous avez réservé n’est simplement pas libre. L’application fonctionne sur Microsoft Azure dans l’Union européenne&#160;: Microsoft stocke donc les données pour le salon. Les e-mails avec votre code de connexion et sur vos rendez-vous sont envoyés par Brevo, une entreprise française, qui reçoit votre adresse e-mail et le contenu de l’e-mail. Toutes deux le font uniquement pour faire fonctionner l’application.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies et stockage sur votre téléphone</value>
@@ -536,13 +536,13 @@
     <value>Combien de temps elles sont conservées</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Jusqu’à ce que vous ou le salon supprimiez votre compte. Des sauvegardes de la base de données, au cas où quelque chose tomberait en panne, peuvent encore contenir vos données jusqu’à 7 jours après. Un code de connexion est valable 10 minutes. Pour éviter les abus, le serveur retient aussi pendant un jour combien de codes de connexion ont été demandés pour une adresse e-mail et depuis quelle adresse Internet. Cela reste uniquement dans sa mémoire, pas dans la base de données. Brevo tient son propre registre des e-mails envoyés, aussi longtemps que ses règles le prévoient.</value>
+    <value>Jusqu’à ce que vous ou le salon supprimiez votre compte. Un rendez-vous annulé est effacé tout de suite, et un rendez-vous passé après environ un mois. Des sauvegardes de la base de données, au cas où quelque chose tomberait en panne, peuvent encore contenir vos données jusqu’à 7 jours après. Un code de connexion est valable 10 minutes. Pour éviter les abus, le serveur retient aussi pendant un jour combien de codes de connexion ont été demandés pour une adresse e-mail et depuis quelle adresse Internet. Cela reste uniquement dans sa mémoire, pas dans la base de données. Brevo tient son propre registre des e-mails envoyés, aussi longtemps que ses règles le prévoient.</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
     <value>Vos choix</value>
   </data>
   <data name="PrivacyDeleteText" xml:space="preserve">
-    <value>Vous pouvez supprimer vous-même votre compte à tout moment&#160;: ouvrez Ma carte et choisissez «&#160;Supprimer mon compte&#160;». Votre nom, votre adresse e-mail, vos visites et les modifications de points sont alors effacés définitivement.</value>
+    <value>Vous pouvez supprimer vous-même votre compte à tout moment&#160;: ouvrez Ma carte et choisissez «&#160;Supprimer mon compte&#160;». Votre nom, votre adresse e-mail, vos visites, les modifications de points et vos rendez-vous sont alors effacés définitivement.</value>
   </data>
   <data name="PrivacyRightsText" xml:space="preserve">
     <value>Vous pouvez demander au salon une copie de vos données ou leur correction. Si vous estimez que vos données ne sont pas bien traitées, vous pouvez introduire une plainte auprès de l’autorité de protection des données de votre pays.</value>
@@ -561,7 +561,7 @@
     <value>Supprimer votre compte&#160;?</value>
   </data>
   <data name="DeleteAccountWarning" xml:space="preserve">
-    <value>Votre nom, votre adresse e-mail, toutes vos visites et vos points sont effacés définitivement. Cette action est irréversible. Si vous revenez plus tard, vous commencez une nouvelle carte à 0 point.</value>
+    <value>Votre nom, votre adresse e-mail, toutes vos visites, vos points et vos rendez-vous sont effacés définitivement. Cette action est irréversible. Si vous revenez plus tard, vous commencez une nouvelle carte à 0 point.</value>
   </data>
   <data name="DeleteAccountConfirm" xml:space="preserve">
     <value>Supprimer définitivement mon compte</value>
@@ -570,7 +570,7 @@
     <value>Votre compte a été supprimé</value>
   </data>
   <data name="AccountDeletedText" xml:space="preserve">
-    <value>Votre nom, votre adresse e-mail, vos visites et vos points ont été effacés. Vous pouvez créer un nouveau compte à tout moment.</value>
+    <value>Votre nom, votre adresse e-mail, vos visites, vos points et vos rendez-vous ont été effacés. Vous pouvez créer un nouveau compte à tout moment.</value>
   </data>
 
   <data name="ErrorTitle" xml:space="preserve">
@@ -587,5 +587,213 @@
   </data>
   <data name="NotFoundText" xml:space="preserve">
     <value>Cette page n’existe pas. Vérifiez l’adresse ou retournez à l’accueil.</value>
+  </data>
+
+  <data name="NavAgenda" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="NavAppointments" xml:space="preserve">
+    <value>Rendez-vous</value>
+  </data>
+  <data name="AppointmentsTitle" xml:space="preserve">
+    <value>Rendez-vous</value>
+  </data>
+  <data name="YourAppointments" xml:space="preserve">
+    <value>Vos rendez-vous</value>
+  </data>
+  <data name="NextAppointment" xml:space="preserve">
+    <value>Votre prochain rendez-vous</value>
+  </data>
+  <data name="BookAppointment" xml:space="preserve">
+    <value>Prendre rendez-vous</value>
+  </data>
+  <data name="BookTitle" xml:space="preserve">
+    <value>Réserver un moment</value>
+  </data>
+  <data name="BookIntro" xml:space="preserve">
+    <value>Choisissez un jour, puis une heure.</value>
+  </data>
+  <data name="ChooseDay" xml:space="preserve">
+    <value>Choisissez un jour</value>
+  </data>
+  <data name="NoFreeTimes" xml:space="preserve">
+    <value>Il n’y a pas de moment libre à réserver pour l’instant. Demandez au salon.</value>
+  </data>
+  <data name="TooManyAppointments" xml:space="preserve">
+    <value>Vous pouvez avoir au maximum {0} rendez-vous à venir. Annulez-en un pour en réserver un autre.</value>
+  </data>
+  <data name="AppointmentDayFormat" xml:space="preserve">
+    <value>dddd d MMMM</value>
+  </data>
+  <data name="AppointmentDayShortFormat" xml:space="preserve">
+    <value>ddd d MMM</value>
+  </data>
+  <data name="AppointmentTimeRange" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="AppointmentDateAndTime" xml:space="preserve">
+    <value>{0} à {1}</value>
+  </data>
+  <data name="ConfirmBookingTitle" xml:space="preserve">
+    <value>Réserver ce moment&#160;?</value>
+  </data>
+  <data name="BookingEmailNote" xml:space="preserve">
+    <value>Nous vous envoyons une confirmation par e-mail. Vous pouvez annuler dans l’application jusqu’au début du rendez-vous.</value>
+  </data>
+  <data name="BookButton" xml:space="preserve">
+    <value>Réserver le rendez-vous</value>
+  </data>
+  <data name="ChooseAnotherTime" xml:space="preserve">
+    <value>Choisir un autre moment</value>
+  </data>
+  <data name="AppointmentBooked" xml:space="preserve">
+    <value>Votre rendez-vous est réservé&#160;: {0} à {1}.</value>
+  </data>
+  <data name="ConfirmationNotSent" xml:space="preserve">
+    <value>L’e-mail de confirmation n’a pas pu être envoyé. Votre rendez-vous est tout de même réservé.</value>
+  </data>
+  <data name="TimeNotFree" xml:space="preserve">
+    <value>Ce moment n’est plus libre. Choisissez-en un autre.</value>
+  </data>
+  <data name="CancelAppointmentTitle" xml:space="preserve">
+    <value>Annuler votre rendez-vous&#160;?</value>
+  </data>
+  <data name="CancelAppointment" xml:space="preserve">
+    <value>Annuler le rendez-vous</value>
+  </data>
+  <data name="KeepAppointment" xml:space="preserve">
+    <value>Le garder</value>
+  </data>
+  <data name="AppointmentCancelled" xml:space="preserve">
+    <value>Votre rendez-vous est annulé.</value>
+  </data>
+  <data name="CancellationNotSent" xml:space="preserve">
+    <value>L’e-mail à ce sujet n’a pas pu être envoyé. Le rendez-vous est tout de même annulé.</value>
+  </data>
+  <data name="CannotCancel" xml:space="preserve">
+    <value>Ce rendez-vous ne peut plus être annulé ici. Prévenez le salon.</value>
+  </data>
+  <data name="AgendaTitle" xml:space="preserve">
+    <value>Agenda</value>
+  </data>
+  <data name="PreviousDay" xml:space="preserve">
+    <value>Jour précédent</value>
+  </data>
+  <data name="NextDay" xml:space="preserve">
+    <value>Jour suivant</value>
+  </data>
+  <data name="ShowDay" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
+  <data name="SetOpeningHoursFirst" xml:space="preserve">
+    <value>Réglez d’abord vos heures d’ouverture. Jusque-là, les clients ne peuvent pas réserver.</value>
+  </data>
+  <data name="DateClosed" xml:space="preserve">
+    <value>Fermé à cette date. Les clients ne peuvent pas réserver.</value>
+  </data>
+  <data name="ClosedThisWeekday" xml:space="preserve">
+    <value>Fermé ce jour de la semaine.</value>
+  </data>
+  <data name="NothingOnThisDay" xml:space="preserve">
+    <value>Rien ce jour-là.</value>
+  </data>
+  <data name="FreeTime" xml:space="preserve">
+    <value>Libre</value>
+  </data>
+  <data name="KeptByShop" xml:space="preserve">
+    <value>Bloqué</value>
+  </data>
+  <data name="KeepTime" xml:space="preserve">
+    <value>Bloquer</value>
+  </data>
+  <data name="FreeAgain" xml:space="preserve">
+    <value>Libérer</value>
+  </data>
+  <data name="TimeFreeAgain" xml:space="preserve">
+    <value>Le moment est de nouveau libre.</value>
+  </data>
+  <data name="CloseDate" xml:space="preserve">
+    <value>Fermer cette date</value>
+  </data>
+  <data name="CloseDateNote" xml:space="preserve">
+    <value>Pour un congé ou un jour férié. Les rendez-vous réservés restent&#160;: annulez-les un par un.</value>
+  </data>
+  <data name="OpenDateAgain" xml:space="preserve">
+    <value>Rouvrir cette date</value>
+  </data>
+  <data name="OpeningHoursTitle" xml:space="preserve">
+    <value>Heures d’ouverture</value>
+  </data>
+  <data name="OpeningHoursIntro" xml:space="preserve">
+    <value>Les clients peuvent réserver pendant ces heures, d’une heure à 4 semaines à l’avance.</value>
+  </data>
+  <data name="AppointmentLength" xml:space="preserve">
+    <value>Durée d’un rendez-vous</value>
+  </data>
+  <data name="MinutesOption" xml:space="preserve">
+    <value>{0} minutes</value>
+  </data>
+  <data name="OpensLabel" xml:space="preserve">
+    <value>Ouvre à</value>
+  </data>
+  <data name="ClosesLabel" xml:space="preserve">
+    <value>Ferme à</value>
+  </data>
+  <data name="BreakFromLabel" xml:space="preserve">
+    <value>Pause de</value>
+  </data>
+  <data name="BreakToLabel" xml:space="preserve">
+    <value>Pause jusqu’à</value>
+  </data>
+  <data name="SaveOpeningHours" xml:space="preserve">
+    <value>Enregistrer les heures</value>
+  </data>
+  <data name="OpeningHoursSaved" xml:space="preserve">
+    <value>Heures d’ouverture enregistrées.</value>
+  </data>
+  <data name="OpeningHoursWrong" xml:space="preserve">
+    <value>Vérifiez les jours marqués&#160;: la fermeture vient après l’ouverture, et une pause a un début et une fin dans ces heures.</value>
+  </data>
+  <data name="ShopCancelTitle" xml:space="preserve">
+    <value>Annuler ce rendez-vous&#160;?</value>
+  </data>
+  <data name="ShopCancelNote" xml:space="preserve">
+    <value>Le client reçoit un e-mail à ce sujet.</value>
+  </data>
+  <data name="CancelledForCustomer" xml:space="preserve">
+    <value>Rendez-vous annulé. Le client a reçu un e-mail.</value>
+  </data>
+  <data name="CustomerNotEmailed" xml:space="preserve">
+    <value>Rendez-vous annulé, mais l’e-mail n’a pas pu être envoyé. Prévenez le client.</value>
+  </data>
+  <data name="NothingToCancel" xml:space="preserve">
+    <value>Il n’y a plus rien à annuler.</value>
+  </data>
+  <data name="BookedEmailSubject" xml:space="preserve">
+    <value>Votre rendez-vous du {0} à {1}</value>
+  </data>
+  <data name="BookedEmailIntro" xml:space="preserve">
+    <value>Votre rendez-vous chez {0} est réservé&#160;:</value>
+  </data>
+  <data name="BookedEmailAdvice" xml:space="preserve">
+    <value>Un empêchement&#160;? Annulez dans l’application, pour que quelqu’un d’autre puisse prendre le moment.</value>
+  </data>
+  <data name="CancelledEmailSubject" xml:space="preserve">
+    <value>Annulé&#160;: votre rendez-vous du {0} à {1}</value>
+  </data>
+  <data name="CancelledEmailIntro" xml:space="preserve">
+    <value>Vous avez annulé votre rendez-vous chez {0}&#160;:</value>
+  </data>
+  <data name="CancelledEmailAdvice" xml:space="preserve">
+    <value>Vous pouvez réserver un nouveau moment dans l’application.</value>
+  </data>
+  <data name="ShopCancelledEmailIntro" xml:space="preserve">
+    <value>{0} a dû annuler votre rendez-vous&#160;:</value>
+  </data>
+  <data name="ShopCancelledEmailAdvice" xml:space="preserve">
+    <value>Toutes nos excuses&#160;! Choisissez un autre moment dans l’application, ou demandez au salon.</value>
+  </data>
+  <data name="PrivacyKeepAppointments" xml:space="preserve">
+    <value>vos rendez-vous&#160;: la date, l’heure et la langue dans laquelle vous avez réservé</value>
   </data>
 </root>

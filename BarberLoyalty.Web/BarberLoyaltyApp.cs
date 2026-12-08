@@ -19,6 +19,7 @@ public static class BarberLoyaltyApp
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
         builder.Services.AddBarberLoyalty(connectionString);
         builder.Services.AddSignInCodeSender(builder.Environment, builder.Configuration);
+        builder.Services.AddAppointmentMailer(builder.Environment, builder.Configuration);
         builder.Services.Configure<AdminOptions>(builder.Configuration.GetSection("Admin"));
         builder.Services.Configure<ShopOptions>(builder.Configuration.GetSection("Shop"));
         builder.Services.Configure<CodeRequestLimits>(builder.Configuration.GetSection("SignIn:CodeRequests"));

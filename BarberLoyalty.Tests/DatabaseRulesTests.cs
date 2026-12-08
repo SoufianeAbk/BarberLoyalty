@@ -70,6 +70,30 @@ public class DatabaseRulesTests(DatabaseFixture database)
     }
 
     [Fact]
+    public async Task Two_appointments_cannot_start_at_the_same_time()
+    {
+        // A date that no other test uses.
+        var day = new DateOnly(2027, 3, 4);
+        await SaveAsync(AppointmentOn(day, await shop.AddCustomerAsync()));
+
+        var other = await shop.AddCustomerAsync();
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => SaveAsync(AppointmentOn(day, other)));
+        // Nor can the shop keep that time for itself.
+        await Assert.ThrowsAsync<DbUpdateException>(() => SaveAsync(AppointmentOn(day, null)));
+    }
+
+    private static Appointment AppointmentOn(DateOnly day, string? customer) =>
+        new() { CustomerId = customer, Day = day, StartsAt = new TimeOnly(9, 0), EndsAt = new TimeOnly(9, 30) };
+
+    private async Task SaveAsync(Appointment appointment)
+    {
+        await using var db = database.CreateContext();
+        db.Appointments.Add(appointment);
+        await db.SaveChangesAsync();
+    }
+
+    [Fact]
     public async Task Deleting_a_customer_deletes_their_visits_and_changes()
     {
         var customer = await shop.AddCustomerAsync();

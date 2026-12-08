@@ -42,7 +42,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.True(response.Headers.CacheControl!.NoStore);
         Assert.Contains("Delete your account?", page);
         Assert.Contains(email, page);
-        Assert.Contains("This removes your name, your email address, all your visits and your points for good. It cannot be undone.", page);
+        Assert.Contains("This removes your name, your email address, all your visits, points and appointments for good. It cannot be undone.", page);
         // The button posts to this page, and the way out goes back to the card.
         Assert.Contains("action=\"/Account/Delete\"", page);
         Assert.Contains("Delete my account for good", page);
@@ -63,6 +63,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         await VisitAsync(id);
         await CorrectAsync(id, 2);
         await SetPointsAsync(id, 5);
+        await AddAppointmentAsync(id);
         var confirm = await customer.PageAsync("/Account/Delete");
 
         var answer = await customer.PostAsync("/Account/Delete", confirm);
@@ -75,6 +76,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.False(await db.Users.AnyAsync(user => user.Email == email));
         Assert.False(await db.Visits.AnyAsync(visit => visit.CustomerId == id));
         Assert.False(await db.PointAdjustments.AnyAsync(adjustment => adjustment.CustomerId == id));
+        Assert.False(await db.Appointments.AnyAsync(appointment => appointment.CustomerId == id));
     }
 
     [Fact]
@@ -91,7 +93,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Equal(HttpStatusCode.OK, deleted.StatusCode);
         Assert.True(deleted.Headers.CacheControl!.NoStore);
         Assert.Contains("Your account was deleted", page);
-        Assert.Contains("Your name, email address, visits and points were removed.", page);
+        Assert.Contains("Your name, email address, visits, points and appointments were removed.", page);
         // The sign-in cookie is gone: the start page is the welcome page again.
         var start = await customer.PageAsync("/");
         Assert.Contains("Your loyalty card", start);
@@ -278,6 +280,20 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
     {
         using var scope = app.CreateScope();
         await scope.ServiceProvider.GetRequiredService<CardService>().SetFromPaperCardAsync(customer, points);
+    }
+
+    private async Task AddAppointmentAsync(string customer)
+    {
+        using var scope = app.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        db.Appointments.Add(new Appointment
+        {
+            CustomerId = customer,
+            Day = ShopCalendar.DayOf(DateTimeOffset.UtcNow).AddDays(3),
+            StartsAt = new TimeOnly(9, 0),
+            EndsAt = new TimeOnly(9, 30),
+        });
+        await db.SaveChangesAsync();
     }
 
     private async Task DeleteByShopAsync(string customer)

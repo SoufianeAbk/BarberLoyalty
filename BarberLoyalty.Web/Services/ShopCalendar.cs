@@ -11,4 +11,11 @@ public static class ShopCalendar
 
     // The same moment as the clock in the shop shows it.
     public static DateTimeOffset InShopTime(DateTimeOffset instant) => TimeZoneInfo.ConvertTime(instant, Brussels);
+
+    // The moment at which the clock in the shop shows this day and time.
+    public static DateTimeOffset At(DateOnly day, TimeOnly time)
+    {
+        var clock = day.ToDateTime(time);
+        return new DateTimeOffset(clock, Brussels.GetUtcOffset(clock));
+    }
 }

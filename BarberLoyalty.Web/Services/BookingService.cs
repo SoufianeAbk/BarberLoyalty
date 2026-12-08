@@ -1,0 +1,386 @@
+using BarberLoyalty.Web.Data;
+using Microsoft.EntityFrameworkCore;
+
+namespace BarberLoyalty.Web.Services;
+
+public enum BookingStatus
+{
+    Booked,
+
+    // This customer already has this time, for example after pressing the button twice.
+    AlreadyYours,
+    NotFree,
+    TooMany,
+}
+
+// Mailed is false when the confirmation could not be sent. The booking stands either way.
+public sealed record BookingResult(BookingStatus Status, bool Mailed = true);
+
+// Cancelled is false when there was nothing (left) to cancel. Mailed is false when a customer
+// should have had an email about it and it could not be sent.
+public sealed record CancelResult(bool Cancelled, bool Mailed = true);
+
+// How long an appointment takes and the hours per day of the week. A day without hours is closed.
+public sealed record Schedule(int Minutes, IReadOnlyDictionary<DayOfWeek, OpeningHours> Week);
+
+public sealed record BookableDay(DateOnly Day, IReadOnlyList<TimeOnly> Times);
+
+// One line of the barber's day: a free time (no appointment), a time the shop keeps for itself
+// (an appointment without a customer), or the appointment of a customer.
+public sealed record AgendaEntry(
+    TimeOnly StartsAt,
+    TimeOnly EndsAt,
+    Appointment? Appointment,
+    string? CustomerName,
+    string? CustomerEmail,
+    bool IsOver);
+
+public sealed record AgendaDay(
+    DateOnly Day, bool IsClosedByShop, bool HasOpeningHours, IReadOnlyList<AgendaEntry> Entries);
+
+// Booking and cancelling, for customers and for the barber. The server decides which times are
+// free; what a request asks for is only a choice among them.
+public sealed class BookingService(
+    ApplicationDbContext db, TimeProvider clock, IAppointmentMailer mailer, ILogger<BookingService> logger)
+{
+    // Appointments from longer ago than this are removed (see the privacy policy).
+    public const int KeepDays = 30;
+
+    public async Task<Schedule> GetScheduleAsync(CancellationToken cancellationToken = default)
+    {
+        var settings = await db.BookingSettings.AsNoTracking().SingleOrDefaultAsync(cancellationToken);
+        var week = await db.OpeningHours.AsNoTracking().ToDictionaryAsync(hours => hours.Day, cancellationToken);
+        return new Schedule(settings?.AppointmentMinutes ?? Agenda.DefaultLength, week);
+    }
+
+    // Replaces the opening hours: a day that is not given is closed. Appointments that are
+    // already booked stay as they are.
+    public async Task SaveScheduleAsync(
+        int minutes, IReadOnlyCollection<OpeningHours> week, CancellationToken cancellationToken = default)
+    {
+        if (!Agenda.Lengths.Contains(minutes))
+        {
+            throw new ArgumentOutOfRangeException(nameof(minutes), minutes, "Not a length that can be chosen.");
+        }
+
+        if (!week.All(Agenda.IsValid) || week.DistinctBy(hours => hours.Day).Count() != week.Count)
+        {
+            throw new ArgumentException("These opening hours do not make sense.", nameof(week));
+        }
+
+        var settings = await db.BookingSettings.SingleOrDefaultAsync(cancellationToken);
+        if (settings is null)
+        {
+            settings = new BookingSettings();
+            db.BookingSettings.Add(settings);
+        }
+
+        settings.AppointmentMinutes = minutes;
+
+        var stored = await db.OpeningHours.ToDictionaryAsync(hours => hours.Day, cancellationToken);
+        foreach (var hours in week)
+        {
+            if (stored.Remove(hours.Day, out var existing))
+            {
+                db.Entry(existing).CurrentValues.SetValues(hours);
+            }
+            else
+            {
+                db.OpeningHours.Add(hours);
+            }
+        }
+
+        db.OpeningHours.RemoveRange(stored.Values);
+        await db.SaveChangesAsync(cancellationToken);
+    }
+
+    // ---- Customers
+
+    // The days a customer can still choose, with their free times.
+    public async Task<IReadOnlyList<BookableDay>> GetBookableDaysAsync(CancellationToken cancellationToken = default)
+    {
+        var now = clock.GetUtcNow();
+        var today = ShopCalendar.DayOf(now);
+        return await BookableAsync(
+            await GetScheduleAsync(cancellationToken), today, today.AddDays(Agenda.DaysAhead), now, cancellationToken);
+    }
+
+    // A customer's appointments that are not over yet, the first one first.
+    public async Task<IReadOnlyList<Appointment>> GetUpcomingAsync(
+        string customerId, CancellationToken cancellationToken = default)
+    {
+        var now = clock.GetUtcNow();
+        var today = ShopCalendar.DayOf(now);
+        var appointments = await db.Appointments.AsNoTracking()
+            .Where(appointment => appointment.CustomerId == customerId && appointment.Day >= today)
+            .OrderBy(appointment => appointment.Day)
+            .ThenBy(appointment => appointment.StartsAt)
+            .ToListAsync(cancellationToken);
+
+        return appointments
+            .Where(appointment => ShopCalendar.At(appointment.Day, appointment.EndsAt) > now)
+            .ToList();
+    }
+
+    public async Task<BookingResult> BookAsync(
+        string customerId, DateOnly day, TimeOnly start, string language, CancellationToken cancellationToken = default)
+    {
+        var now = clock.GetUtcNow();
+        var upcoming = await GetUpcomingAsync(customerId, cancellationToken);
+        if (upcoming.Any(appointment => appointment.Day == day && appointment.StartsAt == start))
+        {
+            return new BookingResult(BookingStatus.AlreadyYours);
+        }
+
+        if (upcoming.Count(appointment => ShopCalendar.At(appointment.Day, appointment.StartsAt) > now)
+            >= Agenda.MaxUpcoming)
+        {
+            return new BookingResult(BookingStatus.TooMany);
+        }
+
+        var today = ShopCalendar.DayOf(now);
+        var schedule = await GetScheduleAsync(cancellationToken);
+        var free = day >= today && day <= today.AddDays(Agenda.DaysAhead)
+            && (await BookableAsync(schedule, day, day, now, cancellationToken))
+                .Any(bookable => bookable.Times.Contains(start));
+        if (!free)
+        {
+            return new BookingResult(BookingStatus.NotFree);
+        }
+
+        var appointment = new Appointment
+        {
+            CustomerId = customerId,
+            Day = day,
+            StartsAt = start,
+            EndsAt = start.AddMinutes(schedule.Minutes),
+            CreatedAt = now,
+            Language = language,
+        };
+        if (!await TryAddAsync(appointment, cancellationToken))
+        {
+            // Taken in the meantime, by someone else or by a second tap of this customer.
+            var theirs = await db.Appointments.AnyAsync(
+                a => a.Day == day && a.StartsAt == start && a.CustomerId == customerId, cancellationToken);
+            return new BookingResult(theirs ? BookingStatus.AlreadyYours : BookingStatus.NotFree);
+        }
+
+        await RemoveOldAsync(today, cancellationToken);
+        return new BookingResult(BookingStatus.Booked, await TellAsync(appointment, AppointmentMail.Booked));
+    }
+
+    // A customer cancels their own appointment, up to the moment it starts.
+    public async Task<CancelResult> CancelAsync(
+        string customerId, int id, CancellationToken cancellationToken = default)
+    {
+        var appointment = await db.Appointments.SingleOrDefaultAsync(
+            a => a.Id == id && a.CustomerId == customerId, cancellationToken);
+        if (appointment is null
+            || ShopCalendar.At(appointment.Day, appointment.StartsAt) <= clock.GetUtcNow()
+            || !await TryRemoveAsync(appointment, cancellationToken))
+        {
+            return new CancelResult(false);
+        }
+
+        return new CancelResult(true, await TellAsync(appointment, AppointmentMail.CancelledByCustomer));
+    }
+
+    // ---- The barber
+
+    // One day as the barber sees it, in order of time.
+    public async Task<AgendaDay> GetDayAsync(DateOnly day, CancellationToken cancellationToken = default)
+    {
+        var now = clock.GetUtcNow();
+        await RemoveOldAsync(ShopCalendar.DayOf(now), cancellationToken);
+
+        var schedule = await GetScheduleAsync(cancellationToken);
+        var closed = await db.ClosedDays.AnyAsync(c => c.Day == day, cancellationToken);
+        var booked = await (
+            from appointment in db.Appointments.AsNoTracking()
+            where appointment.Day == day
+            join user in db.Users on appointment.CustomerId equals user.Id into users
+            from user in users.DefaultIfEmpty()
+            select new
+            {
+                Appointment = appointment,
+                Name = user == null ? null : user.Name,
+                Email = user == null ? null : user.Email,
+            }).ToListAsync(cancellationToken);
+
+        var entries = booked
+            .Select(row => new AgendaEntry(
+                row.Appointment.StartsAt,
+                row.Appointment.EndsAt,
+                row.Appointment,
+                row.Name,
+                row.Email,
+                ShopCalendar.At(day, row.Appointment.EndsAt) <= now))
+            .ToList();
+
+        var hasHours = schedule.Week.TryGetValue(day.DayOfWeek, out var hours);
+        if (hours is not null && !closed)
+        {
+            // Free times that are over are of no use to anyone, so they are left out.
+            entries.AddRange(Agenda
+                .FreeTimes(day, hours, schedule.Minutes, booked.Select(row => row.Appointment))
+                .Where(start => ShopCalendar.At(day, start.AddMinutes(schedule.Minutes)) > now)
+                .Select(start => new AgendaEntry(
+                    start, start.AddMinutes(schedule.Minutes), null, null, null, IsOver: false)));
+        }
+
+        return new AgendaDay(day, closed, hasHours, entries.OrderBy(entry => entry.StartsAt).ToList());
+    }
+
+    // Keeps a free time for the shop, for example for someone who walks in or phones.
+    public async Task<bool> KeepAsync(DateOnly day, TimeOnly start, CancellationToken cancellationToken = default)
+    {
+        var free = (await GetDayAsync(day, cancellationToken)).Entries
+            .FirstOrDefault(entry => entry.Appointment is null && entry.StartsAt == start);
+
+        return free is not null && await TryAddAsync(
+            new Appointment { Day = day, StartsAt = free.StartsAt, EndsAt = free.EndsAt, CreatedAt = clock.GetUtcNow() },
+            cancellationToken);
+    }
+
+    // Cancels a customer's appointment, who hears about it by email, or gives back a time the
+    // shop kept for itself.
+    public async Task<CancelResult> CancelByShopAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var appointment = await db.Appointments.SingleOrDefaultAsync(a => a.Id == id, cancellationToken);
+        if (appointment is null
+            || ShopCalendar.At(appointment.Day, appointment.EndsAt) <= clock.GetUtcNow()
+            || !await TryRemoveAsync(appointment, cancellationToken))
+        {
+            return new CancelResult(false);
+        }
+
+        return new CancelResult(
+            true,
+            appointment.CustomerId is null || await TellAsync(appointment, AppointmentMail.CancelledByShop));
+    }
+
+    // No new appointments on this date. Those that are booked stay until the barber cancels them.
+    public async Task CloseDayAsync(DateOnly day, CancellationToken cancellationToken = default)
+    {
+        if (await db.ClosedDays.AnyAsync(c => c.Day == day, cancellationToken))
+        {
+            return;
+        }
+
+        db.ClosedDays.Add(new ClosedDay { Day = day });
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (Exception exception) when (exception is DbUpdateException || exception.InnerException is DbUpdateException)
+        {
+            // A second tap closed it already.
+            db.ChangeTracker.Clear();
+            if (!await db.ClosedDays.AnyAsync(c => c.Day == day, cancellationToken))
+            {
+                throw;
+            }
+        }
+    }
+
+    public Task OpenDayAsync(DateOnly day, CancellationToken cancellationToken = default) =>
+        db.ClosedDays.Where(c => c.Day == day).ExecuteDeleteAsync(cancellationToken);
+
+    // ---- Shared
+
+    // The days between these two on which a customer can still choose a time.
+    private async Task<IReadOnlyList<BookableDay>> BookableAsync(
+        Schedule schedule, DateOnly first, DateOnly last, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var closed = await db.ClosedDays.AsNoTracking()
+            .Where(c => c.Day >= first && c.Day <= last)
+            .Select(c => c.Day)
+            .ToListAsync(cancellationToken);
+        var taken = await db.Appointments.AsNoTracking()
+            .Where(a => a.Day >= first && a.Day <= last)
+            .ToListAsync(cancellationToken);
+
+        var days = new List<BookableDay>();
+        for (var day = first; day <= last; day = day.AddDays(1))
+        {
+            if (closed.Contains(day) || !schedule.Week.TryGetValue(day.DayOfWeek, out var hours))
+            {
+                continue;
+            }
+
+            var times = Agenda.FreeTimes(day, hours, schedule.Minutes, taken)
+                .Where(start => ShopCalendar.At(day, start) >= now + Agenda.ShortestNotice)
+                .ToList();
+            if (times.Count > 0)
+            {
+                days.Add(new BookableDay(day, times));
+            }
+        }
+
+        return days;
+    }
+
+    // False when the time was taken between looking and saving: the database refuses a second one.
+    private async Task<bool> TryAddAsync(Appointment appointment, CancellationToken cancellationToken)
+    {
+        db.Appointments.Add(appointment);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        // SQL Server wraps errors that may pass, such as a deadlock, in a second exception.
+        catch (Exception exception) when (exception is DbUpdateException || exception.InnerException is DbUpdateException)
+        {
+            db.ChangeTracker.Clear();
+            if (await db.Appointments.AnyAsync(
+                    a => a.Day == appointment.Day && a.StartsAt == appointment.StartsAt, cancellationToken))
+            {
+                return false;
+            }
+
+            throw;
+        }
+    }
+
+    // False when it was gone already, for example because both pressed cancel.
+    private async Task<bool> TryRemoveAsync(Appointment appointment, CancellationToken cancellationToken)
+    {
+        db.Appointments.Remove(appointment);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            db.ChangeTracker.Clear();
+            return false;
+        }
+    }
+
+    // The booking or cancellation is stored. A failure here must not turn it into an error.
+    private async Task<bool> TellAsync(Appointment appointment, AppointmentMail mail)
+    {
+        try
+        {
+            var email = await db.Users.AsNoTracking()
+                .Where(user => user.Id == appointment.CustomerId)
+                .Select(user => user.Email)
+                .SingleOrDefaultAsync();
+            return email is not null && await mailer.SendAsync(
+                email, mail, appointment.Day, appointment.StartsAt, appointment.Language ?? Languages.Default);
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "No email was sent about appointment {AppointmentId}.", appointment.Id);
+            return false;
+        }
+    }
+
+    private Task RemoveOldAsync(DateOnly today, CancellationToken cancellationToken)
+    {
+        var oldest = today.AddDays(-KeepDays);
+        return db.Appointments.Where(a => a.Day < oldest).ExecuteDeleteAsync(cancellationToken);
+    }
+}

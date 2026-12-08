@@ -91,7 +91,9 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("How to install the app", welcome);
         Assert.Contains("href=\"/Home/Install\"", welcome);
         Assert.Contains("How to install the app", register);
-        Assert.Contains("We only keep what your loyalty card needs: your name, email address and visits.", register);
+        Assert.Contains(
+            "We only keep what your loyalty card and appointments need: your name, email address, visits and appointments.",
+            register);
         // Two links to the policy: this one and the one in the footer.
         Assert.Equal(2, CountOf("href=\"/Home/Privacy\"", register));
     }
@@ -139,11 +141,15 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains("Privacy policy", page);
-        // What is stored: name, email address and visit records (and the shop's manual changes).
+        // What is stored: name, email address, visit records (and the shop's manual changes)
+        // and appointments.
         Assert.Contains("your name", page);
         Assert.Contains("your email address", page);
         Assert.Contains("your visits: the date and time of each visit", page);
         Assert.Contains("changes the shop made to your points", page);
+        Assert.Contains("your appointments: the date, the time and the language you booked in", page);
+        Assert.Contains("A cancelled appointment is removed at once, and a past one after about a month.", page);
+        Assert.Contains("The emails with your sign-in code and about your appointments are sent by Brevo", page);
         // What is not.
         Assert.Contains("does not ask for a password, phone number, home address, date of birth, location or payment details", page);
         Assert.Contains("no picture or video leaves your phone", page);
@@ -154,7 +160,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("Until you or the shop delete your account.", page);
         // The customer can delete their own data in the app, and the shop owner can too.
         Assert.Contains("open My card and choose “Delete my account”", page);
-        Assert.Contains("The shop owner can see your name, email address, visits and point changes, and can fix your points or delete your account.", page);
+        Assert.Contains("The shop owner can see your name, email address, visits, point changes and appointments, and can fix your points, cancel an appointment or delete your account.", page);
         // It is not the empty text of the project template any more.
         Assert.DoesNotContain("Use this page to detail", page);
     }
