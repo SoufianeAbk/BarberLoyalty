@@ -1,10 +1,12 @@
 @using BarberLoyalty.Web.Data
-@model CustomerDetails
+@model CardViewModel
 @{
     ViewData["Title"] = L["CardTitle"].Value;
-    var name = Model.Name.Length > 0 ? Model.Name : Model.Email;
-    var full = LoyaltyCard.IsFreeVisit(Model.Points, Model.PointsNeeded);
-    var toGo = Model.PointsNeeded - Model.Points;
+    var shopId = (int)ViewData["ShopId"]!;
+    var card = Model.Card;
+    var name = card.Name.Length > 0 ? card.Name : card.Email;
+    var full = LoyaltyCard.IsFreeVisit(card.Points, card.PointsNeeded);
+    var toGo = card.PointsNeeded - card.Points;
 }
 
 @section Hero {
@@ -14,19 +16,21 @@
 }
 
 <div class="narrow-page">
+    <partial name="_Messages" />
+
     <section class="loyalty-card mb-3" aria-labelledby="card-heading">
-        <h2 id="card-heading" class="visually-hidden">@L["CardHeading"]</h2>
+        <h2 id="card-heading" class="h5 text-center text-break">@ViewData["ShopName"]</h2>
 
         @* The stamps are a picture of the number below, so a screen reader skips them. *@
         <ol class="stamps" aria-hidden="true">
-            @for (var stamp = 1; stamp <= Model.PointsNeeded; stamp++)
+            @for (var stamp = 1; stamp <= card.PointsNeeded; stamp++)
             {
-                <li class="stamp @(stamp <= Model.Points ? "is-filled" : null)">@stamp</li>
+                <li class="stamp @(stamp <= card.Points ? "is-filled" : null)">@stamp</li>
             }
             <li class="stamp stamp-free @(full ? "is-filled" : null)">@L["StampFree"]</li>
         </ol>
 
-        <p id="points" class="result-progress text-center mb-0">@L["PointsOfMax", Model.Points, Model.PointsNeeded]</p>
+        <p id="points" class="result-progress text-center mb-0">@L["PointsOfMax", card.Points, card.PointsNeeded]</p>
         <p class="text-center mb-0 @(full ? "text-success fw-semibold" : "text-secondary")">
             @(full ? L["NextVisitFree"] : toGo == 1 ? L["CardToGoOne"] : L["CardToGoMany", toGo])
         </p>
@@ -34,10 +38,10 @@
 
     <a class="btn btn-primary btn-lg w-100 mb-3" asp-controller="Scan" asp-action="Index">@L["ScanButton"]</a>
 
-    @if (ViewData["NextAppointment"] is Appointment next)
+    @if (Model.NextAppointment is { } next)
     {
         <div class="list-group mb-4">
-            <a class="list-group-item list-group-item-action" asp-controller="Appointments" asp-action="Index">
+            <a class="list-group-item list-group-item-action" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">
                 <span class="d-block small text-secondary">@L["NextAppointment"]</span>
                 <span class="d-block fw-semibold text-body first-capital">@L["AppointmentDateAndTime", next.Day.ToString(L["AppointmentDayFormat"].Value), next.StartsAt.ToString("HH:mm")]</span>
                 @if (next.IsPrivateVisit)
@@ -49,19 +53,19 @@
     }
     else
     {
-        <a class="btn btn-outline-secondary btn-lg w-100 mb-4" asp-controller="Appointments" asp-action="Index">@L["BookAppointment"]</a>
+        <a class="btn btn-outline-secondary btn-lg w-100 mb-4" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">@L["BookAppointment"]</a>
     }
 
     <section class="mb-4">
         <h2 class="h5">@L["HistoryTitle"]</h2>
-        @if (Model.History.Count == 0)
+        @if (card.History.Count == 0)
         {
             <p class="text-secondary">@L["NoHistory"]</p>
         }
         else
         {
             <ul class="list-group">
-                @foreach (var entry in Model.History.Take(10))
+                @foreach (var entry in card.History.Take(10))
                 {
                     <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
                         <span>
@@ -81,12 +85,16 @@
                             </span>
                             <span class="d-block small text-secondary">@ShopCalendar.InShopTime(entry.At).ToString(L["HistoryDateFormat"].Value)</span>
                         </span>
-                        <span class="fs-5">@L["PointsOfMax", entry.PointsAfter, Model.PointsNeeded]</span>
+                        <span class="fs-5">@L["PointsOfMax", entry.PointsAfter, card.PointsNeeded]</span>
                     </li>
                 }
             </ul>
         }
     </section>
 
-    <partial name="_Account" model="Model.Email" />
+    <p class="mb-3">
+        <a class="btn btn-sm btn-outline-secondary" asp-action="Leave" asp-route-shopId="@shopId">@L["LeaveLink"]</a>
+    </p>
+
+    <partial name="_Account" model="card.Email" />
 </div>

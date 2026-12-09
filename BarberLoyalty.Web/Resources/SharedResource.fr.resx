@@ -610,9 +610,6 @@
   <data name="AppointmentsTitle" xml:space="preserve">
     <value>Rendez-vous</value>
   </data>
-  <data name="BookAfterFirstVisit" xml:space="preserve">
-    <value>Vous pourrez réserver après votre première visite. Scannez le code QR au comptoir de votre coiffeur pour commencer votre carte.</value>
-  </data>
   <data name="YourAppointments" xml:space="preserve">
     <value>Vos rendez-vous</value>
   </data>
@@ -858,5 +855,41 @@
   </data>
   <data name="PrivateVisitEmailLine" xml:space="preserve">
     <value>Visite privée&#160;: le coiffeur se rend à {0}.</value>
+  </data>
+  <data name="ScanJoinTitle" xml:space="preserve">
+    <value>Rejoindre {0}&#160;?</value>
+  </data>
+  <data name="ScanJoinText" xml:space="preserve">
+    <value>{0} verra votre nom et votre adresse e-mail.</value>
+  </data>
+  <data name="ScanJoinButton" xml:space="preserve">
+    <value>Rejoindre</value>
+  </data>
+  <data name="ScanJoinCancel" xml:space="preserve">
+    <value>Pas maintenant</value>
+  </data>
+  <data name="ScanOwnShop" xml:space="preserve">
+    <value>Ce code vient de votre propre salon. Il est destiné à vos clients.</value>
+  </data>
+  <data name="NavCards" xml:space="preserve">
+    <value>Mes cartes</value>
+  </data>
+  <data name="NavMyShop" xml:space="preserve">
+    <value>Mon salon</value>
+  </data>
+  <data name="LeaveLink" xml:space="preserve">
+    <value>Quitter ce salon</value>
+  </data>
+  <data name="LeaveTitle" xml:space="preserve">
+    <value>Quitter {0}&#160;?</value>
+  </data>
+  <data name="LeaveWarning" xml:space="preserve">
+    <value>Votre carte chez {0} est effacée, avec vos visites, vos points et vos rendez-vous dans ce salon. Votre compte et vos cartes dans d’autres salons restent. Cette action est irréversible.</value>
+  </data>
+  <data name="LeaveConfirm" xml:space="preserve">
+    <value>Quitter définitivement</value>
+  </data>
+  <data name="LeftShop" xml:space="preserve">
+    <value>Vous avez quitté {0}. Votre carte dans ce salon a été effacée.</value>
   </data>
 </root>

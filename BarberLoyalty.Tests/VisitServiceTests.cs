@@ -208,6 +208,78 @@ public class VisitServiceTests(DatabaseFixture database)
         Assert.Equal(5, await shop.PointsAsync(customer));
     }
 
+    // ---- The first visit to a shop
+
+    [Fact]
+    public async Task A_first_scan_asks_before_joining_and_stores_nothing()
+    {
+        var customer = await shop.AddCustomerAsync(joined: false);
+        var token = await shop.NewCodeAsync();
+
+        var result = await shop.ScanAsync(customer, token.Code);
+
+        Assert.Equal(VisitStatus.JoinNeeded, result.Status);
+        Assert.NotEmpty(result.ShopName!);
+        Assert.False(await shop.HasJoinedAsync(customer));
+        Assert.Empty(shop.Screen.Visits);
+        await using (var db = database.CreateContext())
+        {
+            Assert.Null((await db.VisitTokens.SingleAsync(row => row.Id == token.Id)).UsedAt);
+            Assert.False(await db.Visits.AnyAsync(visit => visit.CustomerId == customer));
+        }
+
+        // Saying yes records the visit and joins. After that nothing is asked any more.
+        Assert.Equal(new VisitResult(VisitStatus.Accepted, 1), await shop.ScanAndJoinAsync(customer, token.Code));
+        Assert.True(await shop.HasJoinedAsync(customer));
+        shop.Clock.Advance(TimeSpan.FromDays(1));
+        Assert.Equal(
+            new VisitResult(VisitStatus.Accepted, 2),
+            await shop.ScanAsync(customer, (await shop.NewCodeAsync()).Code));
+    }
+
+    [Fact]
+    public async Task A_typed_code_asks_before_joining_too()
+    {
+        var customer = await shop.AddCustomerAsync(joined: false);
+        var backupCode = (await shop.NewCodeAsync()).BackupCode;
+
+        Assert.Equal(VisitStatus.JoinNeeded, (await shop.TypeAsync(customer, backupCode)).Status);
+        Assert.False(await shop.HasJoinedAsync(customer));
+        Assert.Equal(VisitStatus.Accepted, (await shop.TypeAsync(customer, backupCode, join: true)).Status);
+        Assert.True(await shop.HasJoinedAsync(customer));
+    }
+
+    [Fact]
+    public async Task Saying_yes_after_the_code_ran_out_joins_nothing()
+    {
+        var customer = await shop.AddCustomerAsync(joined: false);
+        var code = (await shop.NewCodeAsync()).Code;
+        Assert.Equal(VisitStatus.JoinNeeded, (await shop.ScanAsync(customer, code)).Status);
+
+        shop.Clock.Advance(VisitService.CodeLifetime);
+
+        Assert.Equal(VisitStatus.Expired, (await shop.ScanAndJoinAsync(customer, code)).Status);
+        Assert.False(await shop.HasJoinedAsync(customer));
+    }
+
+    [Fact]
+    public async Task Two_new_customers_saying_yes_to_the_same_code_leave_one_of_them_a_customer()
+    {
+        var slow = await shop.AddCustomerAsync(joined: false);
+        var fast = await shop.AddCustomerAsync(joined: false);
+        var code = (await shop.NewCodeAsync()).Code;
+        // Both are asked, because asking does not take the code.
+        Assert.Equal(VisitStatus.JoinNeeded, (await shop.ScanAsync(slow, code)).Status);
+        Assert.Equal(VisitStatus.JoinNeeded, (await shop.ScanAsync(fast, code)).Status);
+
+        var result = await shop.ScanAndJoinAsync(
+            slow, code, new BeforeSaving(() => shop.ScanAndJoinAsync(fast, code)));
+
+        Assert.Equal(VisitStatus.AlreadyUsed, result.Status);
+        Assert.False(await shop.HasJoinedAsync(slow));
+        Assert.True(await shop.HasJoinedAsync(fast));
+    }
+
     // Does something else just before the intercepted context saves.
     private sealed class BeforeSaving(Func<Task> action) : SaveChangesInterceptor
     {

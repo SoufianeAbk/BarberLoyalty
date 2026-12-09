@@ -41,11 +41,11 @@ public sealed class BrevoOptions
     public string SenderEmail { get; set; } = "";
 }
 
-// Sends the code by email through Brevo.
+// Sends the code by email through Brevo. It comes from the platform and not from a shop,
+// because the account belongs to the platform.
 public sealed class BrevoSignInCodeSender(
     HttpClient http,
     IOptions<BrevoOptions> brevo,
-    IOptions<ShopOptions> shop,
     IStringLocalizer<SharedResource> L,
     ILogger<BrevoSignInCodeSender> logger) : ISignInCodeSender
 {
@@ -53,7 +53,7 @@ public sealed class BrevoSignInCodeSender(
 
     public Task<bool> SendAsync(string email, string code)
     {
-        var name = BrevoEmail.ShopName(shop.Value, L);
+        var name = L["AppName"].Value;
         var minutes = (int)SignInCodeStore.CodeLifetime.TotalMinutes;
 
         return BrevoEmail.SendAsync(

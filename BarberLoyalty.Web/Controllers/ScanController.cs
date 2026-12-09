@@ -7,18 +7,27 @@ using Microsoft.Extensions.Localization;
 
 namespace BarberLoyalty.Web.Controllers;
 
-// What the scanner shows after sending in a code. Points, MaxPoints and IsFreeVisit only mean
-// something when the status is Accepted. Message is the text to show, in the language of the page.
-public sealed record ScanResponse(string Status, string Message, int Points, int MaxPoints, bool IsFreeVisit);
+// What the scanner shows after sending in a code. Message is the text to show, in the language
+// of the page. Points, MaxPoints, IsFreeVisit and CardUrl (the card of that shop) only mean
+// something when the status is Accepted, and Detail when it is JoinNeeded.
+public sealed record ScanResponse(
+    string Status,
+    string Message,
+    int Points,
+    int MaxPoints,
+    bool IsFreeVisit,
+    string? Detail = null,
+    string? CardUrl = null);
 
 // The scanner of a customer: they scan the QR code on the counter screen of a shop, or type its
 // backup code. The server decides what the code is worth and which shop it is for; the customer
-// is the signed-in account and nothing the app sends. Everything here is personal and never
-// cached.
+// is the signed-in account and nothing the app sends. A barber can use it too, at someone else's
+// shop. Everything here is personal and never cached.
+[CustomerSide]
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class ScanController(
     VisitService visits,
-    ShopAccess shops,
+    ICurrentShop currentShop,
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
     IStringLocalizer<SharedResource> L) : Controller
@@ -28,20 +37,17 @@ public sealed class ScanController(
 
     [Authorize]
     [HttpGet]
-    public async Task<IActionResult> Index() =>
-        await shops.UseShopOfAdminAsync(User) is not null
-            ? RedirectToAction("Index", "Visits", new { area = "Admin" })
-            : View();
+    public IActionResult Index() => View();
 
-    // The text of a scanned QR code.
+    // The text of a scanned QR code. join is sent once the customer agreed to join its shop.
     [HttpPost]
-    public Task<IActionResult> Redeem(string? code) =>
-        RedeemAsync(code, (customerId, text) => visits.RedeemQrCodeAsync(customerId, text));
+    public Task<IActionResult> Redeem(string? code, bool join) =>
+        RedeemAsync(code, (customerId, text) => visits.RedeemQrCodeAsync(customerId, text, join));
 
     // The code a customer typed because the camera did not work. Attempts are limited.
     [HttpPost]
-    public Task<IActionResult> RedeemBackup(string? code) =>
-        RedeemAsync(code, (customerId, text) => visits.RedeemBackupCodeAsync(customerId, text));
+    public Task<IActionResult> RedeemBackup(string? code, bool join) =>
+        RedeemAsync(code, (customerId, text) => visits.RedeemBackupCodeAsync(customerId, text, join));
 
     // The scanner asks for a plain answer, so this does not use [Authorize], which would send
     // it to the sign-in page. No cancellation either: when the phone disconnects right after
@@ -51,12 +57,6 @@ public sealed class ScanController(
         if (User.Identity?.IsAuthenticated != true)
         {
             return Unauthorized();
-        }
-
-        // Whoever runs a shop is not a customer.
-        if (await shops.UseShopOfAdminAsync(User) is not null)
-        {
-            return StatusCode(StatusCodes.Status403Forbidden);
         }
 
         if (await users.GetUserAsync(User) is not { } customer)
@@ -79,9 +79,12 @@ public sealed class ScanController(
 
     private ScanResponse Describe(VisitResult result)
     {
+        var shop = result.ShopName is { } name ? ShopNames.Shown(name, L) : "";
         var text = result.Status switch
         {
             VisitStatus.Accepted => L["VisitRecordedTitle"],
+            VisitStatus.JoinNeeded => L["ScanJoinTitle", shop],
+            VisitStatus.OwnShop => L["ScanOwnShop"],
             VisitStatus.UnknownCode => L["ScanUnknownCode"],
             VisitStatus.Expired => L["ScanExpired"],
             VisitStatus.AlreadyUsed => L["ScanAlreadyUsed"],
@@ -91,6 +94,15 @@ public sealed class ScanController(
         };
 
         return new ScanResponse(
-            result.Status.ToString(), text.Value, result.Points, result.PointsNeeded, result.IsFreeVisit);
+            result.Status.ToString(),
+            text.Value,
+            result.Points,
+            result.PointsNeeded,
+            result.IsFreeVisit,
+            result.Status == VisitStatus.JoinNeeded ? L["ScanJoinText", shop].Value : null,
+            // The visit made the shop of the code the current one.
+            result.Status == VisitStatus.Accepted
+                ? Url.Action("Index", "Card", new { shopId = currentShop.ShopId })
+                : null);
     }
 }

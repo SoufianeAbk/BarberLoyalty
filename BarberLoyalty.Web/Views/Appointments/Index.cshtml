@@ -2,6 +2,7 @@
 @{
     ViewData["Title"] = L["AppointmentsTitle"].Value;
     var dayFormat = L["AppointmentDayFormat"].Value;
+    var shopId = (int)ViewData["ShopId"]!;
     // Left out of the address of a link unless the customer is choosing a private visit.
     var privateRoute = Model.PrivateVisit ? "true" : null;
 }
@@ -9,6 +10,7 @@
 @section Hero {
     <div class="narrow-page">
         <h1 class="h3">@L["AppointmentsTitle"]</h1>
+        <p class="mb-0 text-break">@ViewData["ShopName"]</p>
     </div>
 }
 
@@ -33,7 +35,7 @@
                         </span>
                         @if (canCancel)
                         {
-                            <a class="btn btn-sm btn-outline-danger" asp-action="Cancel" asp-route-id="@appointment.Id">@L["CancelAppointment"]</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Cancel" asp-route-shopId="@shopId" asp-route-id="@appointment.Id">@L["CancelAppointment"]</a>
                         }
                     </li>
                 }
@@ -55,10 +57,10 @@
         {
             <nav class="place-choice mb-3" aria-label="@L["ChoosePlace"]">
                 <a class="btn @(Model.PrivateVisit ? "btn-outline-secondary" : "btn-primary")"
-                   asp-action="Index" asp-route-day="@Model.Selected.Day.ToString("yyyy-MM-dd")"
+                   asp-action="Index" asp-route-shopId="@shopId" asp-route-day="@Model.Selected.Day.ToString("yyyy-MM-dd")"
                    aria-current="@(Model.PrivateVisit ? null : "true")">@L["BookAtShop"]</a>
                 <a class="btn @(Model.PrivateVisit ? "btn-primary" : "btn-outline-secondary")"
-                   asp-action="Index" asp-route-day="@Model.Selected.Day.ToString("yyyy-MM-dd")" asp-route-privateVisit="true"
+                   asp-action="Index" asp-route-shopId="@shopId" asp-route-day="@Model.Selected.Day.ToString("yyyy-MM-dd")" asp-route-privateVisit="true"
                    aria-current="@(Model.PrivateVisit ? "true" : null)">@L["PrivateVisit"]</a>
             </nav>
             <p class="text-secondary">@(Model.PrivateVisit ? L["BookPrivateIntro"] : L["BookIntro"])</p>
@@ -67,7 +69,7 @@
                 {
                     var chosen = day.Day == Model.Selected.Day;
                     <a class="btn btn-sm first-capital @(chosen ? "btn-primary" : "btn-outline-secondary")"
-                       asp-action="Index" asp-route-day="@day.Day.ToString("yyyy-MM-dd")" asp-route-privateVisit="@privateRoute"
+                       asp-action="Index" asp-route-shopId="@shopId" asp-route-day="@day.Day.ToString("yyyy-MM-dd")" asp-route-privateVisit="@privateRoute"
                        asp-fragment="times" aria-current="@(chosen ? "date" : null)">@day.Day.ToString(L["AppointmentDayShortFormat"].Value)</a>
                 }
             </nav>
@@ -76,7 +78,7 @@
             <div class="choices choices-times">
                 @foreach (var time in Model.Selected.Times)
                 {
-                    <a class="btn btn-outline-primary" asp-action="Book"
+                    <a class="btn btn-outline-primary" asp-action="Book" asp-route-shopId="@shopId"
                        asp-route-day="@Model.Selected.Day.ToString("yyyy-MM-dd")"
                        asp-route-time="@time.ToString("HH:mm")" asp-route-privateVisit="@privateRoute">@time.ToString("HH:mm")</a>
                 }

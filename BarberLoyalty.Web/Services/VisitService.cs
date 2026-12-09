@@ -6,6 +6,12 @@ namespace BarberLoyalty.Web.Services;
 public enum VisitStatus
 {
     Accepted,
+
+    // The code is good, but its shop is new to this customer: they are asked first.
+    JoinNeeded,
+
+    // A code of a shop that the person runs. They are not its customer.
+    OwnShop,
     UnknownCode,
     Expired,
     AlreadyUsed,
@@ -14,9 +20,13 @@ public enum VisitStatus
 }
 
 // Points (after the visit), IsFreeVisit and PointsNeeded (what fills a card at that shop) only
-// mean something when the status is Accepted.
+// mean something when the status is Accepted, and ShopName when it is JoinNeeded.
 public sealed record VisitResult(
-    VisitStatus Status, int Points = 0, bool IsFreeVisit = false, int PointsNeeded = Shop.DefaultPointsNeeded);
+    VisitStatus Status,
+    int Points = 0,
+    bool IsFreeVisit = false,
+    int PointsNeeded = Shop.DefaultPointsNeeded,
+    string? ShopName = null);
 
 // A code on the admin screen: how long it still works, and the visit that was made with it.
 public sealed record CodeState(VisitToken Token, TimeSpan TimeLeft, RecordedVisit? Visit);
@@ -94,19 +104,20 @@ public sealed class VisitService(
             visit is null ? null : await DescribeAsync(visit, cancellationToken));
     }
 
-    // A scanned QR code.
+    // A scanned QR code. join says that the customer agreed to join the shop, if it is new to
+    // them: without it the answer is JoinNeeded and nothing is stored.
     public async Task<VisitResult> RedeemQrCodeAsync(
-        string customerId, string code, CancellationToken cancellationToken = default)
+        string customerId, string code, bool join = false, CancellationToken cancellationToken = default)
     {
         // Across shops on purpose: the code is what says which shop this is.
         var token = await db.VisitTokens.IgnoreQueryFilters()
             .SingleOrDefaultAsync(t => t.Code == code, cancellationToken);
-        return await RedeemAsync(customerId, token, cancellationToken);
+        return await RedeemAsync(customerId, token, join, cancellationToken);
     }
 
     // A typed backup code.
     public async Task<VisitResult> RedeemBackupCodeAsync(
-        string customerId, string backupCode, CancellationToken cancellationToken = default)
+        string customerId, string backupCode, bool join = false, CancellationToken cancellationToken = default)
     {
         if (!limiter.TryUseAttempt(customerId))
         {
@@ -122,11 +133,11 @@ public sealed class VisitService(
             .Where(t => t.BackupCode == typed)
             .OrderByDescending(t => t.CreatedAt)
             .FirstOrDefaultAsync(cancellationToken);
-        return await RedeemAsync(customerId, token, cancellationToken);
+        return await RedeemAsync(customerId, token, join, cancellationToken);
     }
 
     private async Task<VisitResult> RedeemAsync(
-        string customerId, VisitToken? token, CancellationToken cancellationToken)
+        string customerId, VisitToken? token, bool join, CancellationToken cancellationToken)
     {
         var now = clock.GetUtcNow();
 
@@ -148,6 +159,23 @@ public sealed class VisitService(
         // From here on everything is about the shop that showed the code.
         currentShop.Use(token.ShopId);
 
+        if (await db.ShopsRunBy(customerId).ContainsAsync(token.ShopId, cancellationToken))
+        {
+            return new VisitResult(VisitStatus.OwnShop);
+        }
+
+        // The first visit to a shop joins it, once the customer has agreed: the shop then sees
+        // their name and email address. Until then the code stays unused.
+        var isMember = await db.ShopCustomers.AnyAsync(member => member.CustomerId == customerId, cancellationToken);
+        if (!isMember && !join)
+        {
+            var shopName = await db.Shops
+                .Where(shop => shop.Id == token.ShopId)
+                .Select(shop => shop.Name)
+                .SingleAsync(cancellationToken);
+            return new VisitResult(VisitStatus.JoinNeeded, ShopName: shopName);
+        }
+
         var day = ShopCalendar.DayOf(now);
         if (await HasVisitedOnAsync(customerId, day, cancellationToken))
         {
@@ -157,8 +185,7 @@ public sealed class VisitService(
         var pointsNeeded = await cards.GetPointsNeededAsync(cancellationToken);
         var pointsBefore = await cards.GetPointsAsync(customerId, cancellationToken);
 
-        // The first scan at a shop joins it. (Asking first comes with the list of cards.)
-        if (!await db.ShopCustomers.AnyAsync(member => member.CustomerId == customerId, cancellationToken))
+        if (!isMember)
         {
             db.ShopCustomers.Add(
                 new ShopCustomer { ShopId = token.ShopId, CustomerId = customerId, JoinedAt = now });

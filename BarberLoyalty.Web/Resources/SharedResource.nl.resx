@@ -608,9 +608,6 @@
   <data name="AppointmentsTitle" xml:space="preserve">
     <value>Afspraken</value>
   </data>
-  <data name="BookAfterFirstVisit" xml:space="preserve">
-    <value>Boeken kan na je eerste bezoek. Scan de QR-code aan de toonbank van je kapper om je kaart te starten.</value>
-  </data>
   <data name="YourAppointments" xml:space="preserve">
     <value>Jouw afspraken</value>
   </data>
@@ -856,5 +853,41 @@
   </data>
   <data name="PrivateVisitEmailLine" xml:space="preserve">
     <value>Privébezoek: de kapper komt naar {0}.</value>
+  </data>
+  <data name="ScanJoinTitle" xml:space="preserve">
+    <value>Klant worden bij {0}?</value>
+  </data>
+  <data name="ScanJoinText" xml:space="preserve">
+    <value>{0} ziet dan je naam en e-mailadres.</value>
+  </data>
+  <data name="ScanJoinButton" xml:space="preserve">
+    <value>Klant worden</value>
+  </data>
+  <data name="ScanJoinCancel" xml:space="preserve">
+    <value>Niet nu</value>
+  </data>
+  <data name="ScanOwnShop" xml:space="preserve">
+    <value>Deze code is van je eigen zaak. Je klanten moeten hem scannen.</value>
+  </data>
+  <data name="NavCards" xml:space="preserve">
+    <value>Mijn kaarten</value>
+  </data>
+  <data name="NavMyShop" xml:space="preserve">
+    <value>Mijn zaak</value>
+  </data>
+  <data name="LeaveLink" xml:space="preserve">
+    <value>Deze zaak verlaten</value>
+  </data>
+  <data name="LeaveTitle" xml:space="preserve">
+    <value>{0} verlaten?</value>
+  </data>
+  <data name="LeaveWarning" xml:space="preserve">
+    <value>Je kaart bij {0} verdwijnt, met je bezoeken, punten en afspraken daar. Je account en je kaarten bij andere zaken blijven bestaan. Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="LeaveConfirm" xml:space="preserve">
+    <value>Definitief verlaten</value>
+  </data>
+  <data name="LeftShop" xml:space="preserve">
+    <value>Je hebt {0} verlaten. Je kaart daar is verwijderd.</value>
   </data>
 </root>

@@ -113,7 +113,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
             await visitor.PageAsync("/"),
             await visitor.PageAsync("/Account/Login"),
             await visitor.PageAsync("/Home/Privacy"),
-            await customer.PageAsync("/"),
+            await customer.PageAsync("/Cards"),
             await customer.PageAsync("/Scan"),
             await admin.PageAsync("/Admin"),
             await admin.PageAsync("/Admin/Customers"),

@@ -20,14 +20,14 @@ public class BrevoSignInCodeSenderTests
     private readonly RecordingLog log = new();
 
     [Theory]
-    [InlineData("nl", "493817 is je aanmeldcode", "Je aanmeldcode voor Knip &amp; Co:", "vervalt na 10 minuten")]
-    [InlineData("fr", "493817 est votre code de connexion", "Votre code de connexion pour Knip &amp; Co", "expire après 10 minutes")]
+    [InlineData("nl", "493817 is je aanmeldcode", "Je aanmeldcode voor BarberLoyalty:", "vervalt na 10 minuten")]
+    [InlineData("fr", "493817 est votre code de connexion", "Votre code de connexion pour BarberLoyalty", "expire après 10 minutes")]
     public async Task The_email_is_written_in_the_language_of_the_request(
         string language, string subject, string intro, string lifetime)
     {
         using var spoken = new SpokenLanguage(language);
 
-        await Sender(shopName: "Knip & Co").SendAsync(Recipient, Code);
+        await Sender().SendAsync(Recipient, Code);
 
         using var body = JsonDocument.Parse(brevo.Body);
         Assert.Equal(subject, body.RootElement.GetProperty("subject").GetString());
@@ -39,11 +39,11 @@ public class BrevoSignInCodeSenderTests
     }
 
     [Fact]
-    public async Task The_code_goes_to_Brevo_with_the_key_and_the_sender_of_the_shop()
+    public async Task The_code_goes_to_Brevo_with_the_key_and_comes_from_the_platform()
     {
         using var english = new SpokenLanguage("en");
 
-        var sent = await Sender(shopName: "Knip & Co").SendAsync(Recipient, Code);
+        var sent = await Sender().SendAsync(Recipient, Code);
 
         Assert.True(sent);
         Assert.Equal(HttpMethod.Post, brevo.Method);
@@ -53,26 +53,16 @@ public class BrevoSignInCodeSenderTests
         using var body = JsonDocument.Parse(brevo.Body);
         var message = body.RootElement;
         Assert.Equal("shop@example.test", message.GetProperty("sender").GetProperty("email").GetString());
-        Assert.Equal("Knip & Co", message.GetProperty("sender").GetProperty("name").GetString());
+        // The account is one for all shops, so no shop signs this email.
+        Assert.Equal("BarberLoyalty", message.GetProperty("sender").GetProperty("name").GetString());
         Assert.Equal(Recipient, message.GetProperty("to")[0].GetProperty("email").GetString());
         Assert.Equal("493817 is your sign-in code", message.GetProperty("subject").GetString());
         var html = message.GetProperty("htmlContent").GetString()!;
-        Assert.Contains("Your sign-in code for Knip &amp; Co:", html);
+        Assert.Contains("Your sign-in code for BarberLoyalty:", html);
         Assert.Contains(">493817</p>", html);
         Assert.Contains("for 10 minutes", html);
         // Nothing about a code that was sent belongs in the log.
         Assert.Empty(log.Messages);
-    }
-
-    [Theory]
-    [InlineData(null)]
-    [InlineData("   ")]
-    public async Task Without_a_shop_name_the_app_is_the_sender(string? shopName)
-    {
-        await Sender(shopName).SendAsync(Recipient, Code);
-
-        using var body = JsonDocument.Parse(brevo.Body);
-        Assert.Equal("BarberLoyalty", body.RootElement.GetProperty("sender").GetProperty("name").GetString());
     }
 
     [Theory]
@@ -105,7 +95,7 @@ public class BrevoSignInCodeSenderTests
         Assert.DoesNotContain(Recipient, written);
     }
 
-    private BrevoSignInCodeSender Sender(string? shopName = null)
+    private BrevoSignInCodeSender Sender()
     {
         var texts = new StringLocalizer<SharedResource>(new ResourceManagerStringLocalizerFactory(
             Options.Create(new LocalizationOptions { ResourcesPath = "Resources" }), NullLoggerFactory.Instance));
@@ -114,7 +104,6 @@ public class BrevoSignInCodeSenderTests
             new HttpClient(brevo) { BaseAddress = BrevoSignInCodeSender.Address },
             // Copying a key often brings a space or a new line along.
             Options.Create(new BrevoOptions { ApiKey = $" {Key}\n", SenderEmail = "shop@example.test" }),
-            Options.Create(new ShopOptions { Name = shopName }),
             texts,
             new Logger<BrevoSignInCodeSender>(new LoggerFactory([log])));
     }

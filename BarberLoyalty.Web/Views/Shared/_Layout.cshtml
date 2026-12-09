@@ -1,11 +1,32 @@
-﻿@inject ShopAccess Shops
+﻿@using BarberLoyalty.Web.Controllers
+@using Microsoft.AspNetCore.Identity
+@inject ShopAccess Shops
+@inject UserManager<BarberLoyalty.Web.Data.ApplicationUser> Users
 @{
     var signedIn = User.Identity?.IsAuthenticated == true;
     // The error page may be showing because the database does not answer. It asks it nothing,
     // and leaves out the links that depend on the answer.
     var failed = Context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>() is not null;
-    // Whoever runs a shop gets the links of the admin screens.
-    var runsShop = signedIn && !failed && await Shops.UseShopOfAdminAsync(User) is not null;
+    var runsShop = signedIn && !failed && await Shops.FindShopOfAdminAsync(User) is not null;
+    // Whoever runs a shop gets the links of the admin screens, except on the pages of the
+    // customer side, where they are a customer like any other.
+    var adminMenu = runsShop && Context.GetEndpoint()?.Metadata.GetMetadata<CustomerSideAttribute>() is null;
+
+    // The customer's menu: their cards, and booking at the shop on screen or at their only one.
+    IReadOnlyList<int> cards = [];
+    int? bookAt = null;
+    if (signedIn && !failed && !adminMenu && Users.GetUserId(User) is { } userId)
+    {
+        cards = await Shops.FindCardShopsAsync(userId);
+        if (int.TryParse(ViewContext.RouteData.Values["shopId"] as string, out var onScreen) && cards.Contains(onScreen))
+        {
+            bookAt = onScreen;
+        }
+        else if (cards.Count == 1)
+        {
+            bookAt = cards[0];
+        }
+    }
 }
 <!DOCTYPE html>
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
@@ -34,7 +55,7 @@
                     @L["AppName"]
                 </a>
                 <ul class="navbar-nav flex-row flex-wrap justify-content-center align-items-center column-gap-3 row-gap-0">
-                    @if (runsShop)
+                    @if (adminMenu)
                     {
                         <li class="nav-item">
                             <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavNewVisit"]</a>
@@ -48,21 +69,41 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-area="Admin" asp-controller="Customers" asp-action="Index">@L["NavCustomers"]</a>
                         </li>
+                        @* The switch to the customer side, for a barber who is a customer elsewhere. *@
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List">@L["NavCards"]</a>
+                        </li>
                     }
                     else if (signedIn && !failed)
                     {
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">@L["NavCard"]</a>
+                            @if (cards.Count == 1)
+                            {
+                                <a class="nav-link" asp-area="" asp-controller="Card" asp-action="Index" asp-route-shopId="@cards[0]">@L["NavCard"]</a>
+                            }
+                            else
+                            {
+                                <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List">@L[cards.Count == 0 ? "NavCard" : "NavCards"]</a>
+                            }
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Scan" asp-action="Index">@L["NavScan"]</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index">@L["NavAppointments"]</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-privateVisit="true">@L["PrivateVisit"]</a>
-                        </li>
+                        @if (bookAt is { } shopId)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">@L["NavAppointments"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId" asp-route-privateVisit="true">@L["PrivateVisit"]</a>
+                            </li>
+                        }
+                        @if (runsShop)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavMyShop"]</a>
+                            </li>
+                        }
                     }
                     else if (!signedIn)
                     {

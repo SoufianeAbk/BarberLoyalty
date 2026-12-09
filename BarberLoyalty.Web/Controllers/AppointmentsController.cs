@@ -9,29 +9,28 @@ using Microsoft.Extensions.Localization;
 
 namespace BarberLoyalty.Web.Controllers;
 
-// A customer's appointments at their shop: what they have, booking a free time and cancelling.
-// The customer is the signed-in account, never one the request names. Personal, so never cached.
+// A customer's appointments at the shop in the address: what they have there, booking a free
+// time and cancelling. The customer is the signed-in account, never one the request names, and
+// [CustomerCard] makes sure they have a card at that shop. Personal, so never cached.
 [Authorize]
+[CustomerSide]
+[CustomerCard]
+[Route("Shops/{shopId:int}/Appointments")]
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class AppointmentsController(
     BookingService bookings,
-    ShopAccess shops,
     UserManager<ApplicationUser> users,
-    SignInManager<ApplicationUser> signInManager,
     TimeProvider clock,
     IStringLocalizer<SharedResource> L) : Controller
 {
+    private string CustomerId => users.GetUserId(User)!;
+
     // privateVisit is for a visit at home: the same times, and the address is asked for on the way.
-    [HttpGet]
+    [HttpGet("")]
     public async Task<IActionResult> Index(DateOnly? day, bool privateVisit, CancellationToken cancellationToken)
     {
-        if (await CustomerAsync() is not { } customer)
-        {
-            return await NotACustomerAsync(withoutShop: View("NoShop"));
-        }
-
         var now = clock.GetUtcNow();
-        var upcoming = (await bookings.GetUpcomingAsync(customer.Id, cancellationToken))
+        var upcoming = (await bookings.GetUpcomingAsync(CustomerId, cancellationToken))
             .Select(appointment => new UpcomingAppointment(
                 appointment, ShopCalendar.At(appointment.Day, appointment.StartsAt) > now))
             .ToList();
@@ -47,22 +46,18 @@ public sealed class AppointmentsController(
     }
 
     // Booking, step 1: the chosen time, to confirm.
-    [HttpGet]
+    [HttpGet("Book")]
     public async Task<IActionResult> Book(
-        DateOnly? day, TimeOnly? time, bool privateVisit, CancellationToken cancellationToken)
+        int shopId, DateOnly? day, TimeOnly? time, bool privateVisit, CancellationToken cancellationToken)
     {
-        if (await CustomerAsync() is null)
-        {
-            return await NotACustomerAsync();
-        }
-
         var free = await bookings.GetBookableDaysAsync(cancellationToken);
         if (day is not { } chosenDay || time is not { } chosenTime
             || !free.Any(bookable => bookable.Day == chosenDay && bookable.Times.Contains(chosenTime)))
         {
             TempData["Warning"] = L["TimeNotFree"].Value;
             return RedirectToAction(
-                nameof(Index), new { day = day?.ToString("yyyy-MM-dd"), privateVisit = AsRoute(privateVisit) });
+                nameof(Index),
+                new { shopId, day = day?.ToString("yyyy-MM-dd"), privateVisit = AsRoute(privateVisit) });
         }
 
         var schedule = await bookings.GetScheduleAsync(cancellationToken);
@@ -71,22 +66,18 @@ public sealed class AppointmentsController(
 
     // Step 2: book it. The server checks again that the time is still free, and for a private
     // visit that there is an address.
-    [HttpPost]
+    [HttpPost("Book")]
     [ActionName("Book")]
-    public async Task<IActionResult> BookConfirmed(DateOnly? day, TimeOnly? time, bool privateVisit, string? address)
+    public async Task<IActionResult> BookConfirmed(
+        int shopId, DateOnly? day, TimeOnly? time, bool privateVisit, string? address)
     {
-        if (await CustomerAsync() is not { } customer)
-        {
-            return await NotACustomerAsync();
-        }
-
         if (day is not { } chosenDay || time is not { } chosenTime)
         {
             return BadRequest();
         }
 
         var result = await bookings.BookAsync(
-            customer.Id,
+            CustomerId,
             chosenDay,
             chosenTime,
             CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
@@ -119,40 +110,30 @@ public sealed class AppointmentsController(
                 : L["TimeNotFree"].Value;
         }
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(Index), new { shopId });
     }
 
     // Cancelling, step 1: asks first.
-    [HttpGet]
-    public async Task<IActionResult> Cancel(int id, CancellationToken cancellationToken)
+    [HttpGet("Cancel/{id:int}")]
+    public async Task<IActionResult> Cancel(int shopId, int id, CancellationToken cancellationToken)
     {
-        if (await CustomerAsync() is not { } customer)
-        {
-            return await NotACustomerAsync();
-        }
-
-        var appointment = (await bookings.GetUpcomingAsync(customer.Id, cancellationToken))
+        var appointment = (await bookings.GetUpcomingAsync(CustomerId, cancellationToken))
             .FirstOrDefault(upcoming => upcoming.Id == id);
         if (appointment is null || ShopCalendar.At(appointment.Day, appointment.StartsAt) <= clock.GetUtcNow())
         {
             TempData["Warning"] = L["CannotCancel"].Value;
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), new { shopId });
         }
 
         return View(appointment);
     }
 
-    // Step 2. Only an appointment of the signed-in customer can go this way.
-    [HttpPost]
+    // Step 2. Only an appointment of the signed-in customer at this shop can go this way.
+    [HttpPost("Cancel/{id:int}")]
     [ActionName("Cancel")]
-    public async Task<IActionResult> CancelConfirmed(int id)
+    public async Task<IActionResult> CancelConfirmed(int shopId, int id)
     {
-        if (await CustomerAsync() is not { } customer)
-        {
-            return await NotACustomerAsync();
-        }
-
-        var result = await bookings.CancelAsync(customer.Id, id);
+        var result = await bookings.CancelAsync(CustomerId, id);
         if (!result.Cancelled)
         {
             TempData["Warning"] = L["CannotCancel"].Value;
@@ -166,43 +147,10 @@ public sealed class AppointmentsController(
             }
         }
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(Index), new { shopId });
     }
 
     // A route value that is left out of the address when it is not needed, so that an ordinary visit
     // keeps its short address.
     private static string? AsRoute(bool privateVisit) => privateVisit ? "true" : null;
-
-    // The signed-in customer, with the shop they book at as the current one. Null for the barber,
-    // who has the agenda instead, for an account that is gone, and for one that has not joined a
-    // shop yet.
-    private async Task<ApplicationUser?> CustomerAsync()
-    {
-        if (await shops.UseShopOfAdminAsync(User) is not null || await users.GetUserAsync(User) is not { } user)
-        {
-            return null;
-        }
-
-        return await shops.UseShopOfCustomerAsync(user.Id) is null ? null : user;
-    }
-
-    // What to answer when CustomerAsync found nobody to book for. withoutShop is the answer for an
-    // account that has not joined a shop yet; without it, such an account goes to the page that
-    // says so.
-    private async Task<IActionResult> NotACustomerAsync(IActionResult? withoutShop = null)
-    {
-        if (await shops.UseShopOfAdminAsync(User) is not null)
-        {
-            return RedirectToAction("Index", "Agenda", new { area = "Admin" });
-        }
-
-        if (await users.GetUserAsync(User) is null)
-        {
-            // Signed in with an account that is gone, for example deleted on another phone.
-            await signInManager.SignOutAsync();
-            return RedirectToAction("Index", "Home");
-        }
-
-        return withoutShop ?? RedirectToAction(nameof(Index));
-    }
 }

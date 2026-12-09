@@ -1,0 +1,20 @@
+@{
+    var shopId = (int)ViewData["ShopId"]!;
+    var shopName = (string)ViewData["ShopName"]!;
+    ViewData["Title"] = L["LeaveTitle", shopName].Value;
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3 text-break">@L["LeaveTitle", shopName]</h1>
+    </div>
+}
+
+<div class="narrow-page">
+    <p class="text-break">@L["LeaveWarning", shopName]</p>
+
+    <form method="post" asp-action="Leave" asp-route-shopId="@shopId">
+        <button type="submit" class="btn btn-danger btn-lg w-100">@L["LeaveConfirm"]</button>
+    </form>
+    <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-action="Index" asp-route-shopId="@shopId">@L["Cancel"]</a>
+</div>

@@ -138,7 +138,7 @@ public class LanguageTests(RunningApp app) : IClassFixture<RunningApp>
         await customer.RegisterAsync("Nele Peeters", email);
         await app.JoinAsync(email);
 
-        var card = Decode(await customer.PageAsync("/"));
+        var card = Decode(await customer.PageAsync("/Shops/1"));
         var scanner = await customer.PageAsync("/Scan");
         var answer = await customer.PostAsync("/Scan/Redeem", scanner, ("code", "bestaat-niet"));
 
