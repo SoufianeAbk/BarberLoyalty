@@ -654,6 +654,8 @@ html {
   box-shadow: 0 0 0 0.3rem rgba(255, 255, 255, 0.35);
 }
 
+/* The heading of an empty card is seen, and a heading on a page is otherwise dark red. */
+.loyalty-card h2,
 .loyalty-card .result-progress {
   color: #fff;
 }

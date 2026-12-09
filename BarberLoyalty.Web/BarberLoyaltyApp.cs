@@ -22,6 +22,8 @@ public static class BarberLoyaltyApp
         builder.Services.AddAppointmentMailer(builder.Environment, builder.Configuration);
         builder.Services.Configure<AdminOptions>(builder.Configuration.GetSection("Admin"));
         builder.Services.Configure<ShopOptions>(builder.Configuration.GetSection("Shop"));
+        // Gives shop 1 its name and its barber from those two, before the app takes requests.
+        builder.Services.AddHostedService<FirstShopSetup>();
         builder.Services.Configure<CodeRequestLimits>(builder.Configuration.GetSection("SignIn:CodeRequests"));
         builder.Services.AddDatabaseDeveloperPageExceptionFilter();
         // Every form post needs an antiforgery token.
@@ -90,9 +92,9 @@ public static class BarberLoyaltyApp
             pattern: "{controller=Home}/{action=Index}/{id?}")
             .WithStaticAssets();
 
-        if (app.Services.GetRequiredService<AdminAccount>().Email is null)
+        if (app.Services.GetRequiredService<PlatformAdminAccount>().Email is null)
         {
-            app.Logger.LogWarning("Admin:Email is not set, so nobody can open the admin pages.");
+            app.Logger.LogWarning("Admin:Email is not set, so there is no platform admin.");
         }
 
         return app;

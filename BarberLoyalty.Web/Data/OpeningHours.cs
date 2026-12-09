@@ -1,8 +1,10 @@
 namespace BarberLoyalty.Web.Data;
 
-// When appointments can be made on one day of the week. A day without a row is closed.
-public class OpeningHours
+// When appointments can be made at a shop on one day of the week. A day without a row is closed.
+public class OpeningHours : IShopData
 {
+    public int ShopId { get; set; }
+
     public DayOfWeek Day { get; set; }
 
     public TimeOnly Opens { get; set; }

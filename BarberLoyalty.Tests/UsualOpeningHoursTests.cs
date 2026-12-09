@@ -1,8 +1,6 @@
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Services;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace BarberLoyalty.Tests;
@@ -39,7 +37,11 @@ public class UsualOpeningHoursTests
         // Monday 15 June 2026, 10:00 in Brussels.
         var clock = new FakeClock(new DateTimeOffset(2026, 6, 15, 8, 0, 0, TimeSpan.Zero));
         var bookings = new BookingService(
-            database.Context, clock, new RecordingMailer(), NullLogger<BookingService>.Instance);
+            database.Context,
+            DatabaseFixture.InShop(Shop.FirstId),
+            clock,
+            new RecordingMailer(),
+            NullLogger<BookingService>.Instance);
 
         var days = await bookings.GetBookableDaysAsync();
 
@@ -59,38 +61,16 @@ public class UsualOpeningHoursTests
     public async Task Opening_hours_that_the_barber_already_saved_are_kept()
     {
         await using var database = new TemporaryDatabase();
-        var migrations = database.Context.Database.GetMigrations().ToList();
-        var usual = migrations.FindIndex(id => id.EndsWith("_SetUsualOpeningHours", StringComparison.Ordinal));
-        Assert.True(usual > 0);
 
-        // The database as it was before: the barber had saved their own hours.
-        await database.Migrator.MigrateAsync(migrations[usual - 1]);
-        database.Context.OpeningHours.Add(
-            new OpeningHours { Day = DayOfWeek.Monday, Opens = new TimeOnly(8, 0), Closes = new TimeOnly(12, 0) });
-        await database.Context.SaveChangesAsync();
+        // The database as it was before: the barber had saved their own hours, for Monday (day
+        // 1). Written as SQL, because the table did not have all of its columns yet.
+        await database.MigrateToJustBeforeAsync("SetUsualOpeningHours");
+        await database.Context.Database.ExecuteSqlRawAsync(
+            "INSERT INTO [OpeningHours] ([Day], [Opens], [Closes]) VALUES (1, '08:00', '12:00')");
 
         await database.Migrator.MigrateAsync();
 
         var kept = Assert.Single(await database.Context.OpeningHours.AsNoTracking().ToListAsync());
         Assert.Equal((DayOfWeek.Monday, new TimeOnly(8, 0), new TimeOnly(12, 0)), (kept.Day, kept.Opens, kept.Closes));
-    }
-
-    // A new, empty database that is deleted again afterwards. It is set up the way the app does it
-    // (the model depends on those settings) but not yet brought up to date: the test does that.
-    private sealed class TemporaryDatabase : IAsyncDisposable
-    {
-        private readonly DatabaseFixture fixture = new();
-
-        public TemporaryDatabase() => Context = fixture.CreateContext();
-
-        public ApplicationDbContext Context { get; }
-
-        public IMigrator Migrator => Context.Database.GetService<IMigrator>();
-
-        public async ValueTask DisposeAsync()
-        {
-            await Context.DisposeAsync();
-            await fixture.DisposeAsync();
-        }
     }
 }

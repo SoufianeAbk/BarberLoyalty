@@ -7,16 +7,18 @@ using Microsoft.Extensions.Localization;
 
 namespace BarberLoyalty.Web.Controllers;
 
-// What the scanner shows after sending in a code. Points and IsFreeVisit only mean something
-// when the status is Accepted. Message is the text to show, in the language of the page.
+// What the scanner shows after sending in a code. Points, MaxPoints and IsFreeVisit only mean
+// something when the status is Accepted. Message is the text to show, in the language of the page.
 public sealed record ScanResponse(string Status, string Message, int Points, int MaxPoints, bool IsFreeVisit);
 
-// The scanner of a customer: they scan the QR code on the counter screen, or type its backup
-// code. The server decides what the code is worth; the customer is the signed-in account and
-// nothing the app sends. Everything here is personal and never cached.
+// The scanner of a customer: they scan the QR code on the counter screen of a shop, or type its
+// backup code. The server decides what the code is worth and which shop it is for; the customer
+// is the signed-in account and nothing the app sends. Everything here is personal and never
+// cached.
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class ScanController(
     VisitService visits,
+    ShopAccess shops,
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
     IStringLocalizer<SharedResource> L) : Controller
@@ -26,8 +28,10 @@ public sealed class ScanController(
 
     [Authorize]
     [HttpGet]
-    public IActionResult Index() =>
-        User.IsInRole(AdminAccount.Role) ? RedirectToAction("Index", "Visits", new { area = "Admin" }) : View();
+    public async Task<IActionResult> Index() =>
+        await shops.UseShopOfAdminAsync(User) is not null
+            ? RedirectToAction("Index", "Visits", new { area = "Admin" })
+            : View();
 
     // The text of a scanned QR code.
     [HttpPost]
@@ -49,14 +53,15 @@ public sealed class ScanController(
             return Unauthorized();
         }
 
-        if (User.IsInRole(AdminAccount.Role))
+        // Whoever runs a shop is not a customer.
+        if (await shops.UseShopOfAdminAsync(User) is not null)
         {
             return StatusCode(StatusCodes.Status403Forbidden);
         }
 
         if (await users.GetUserAsync(User) is not { } customer)
         {
-            // Signed in with an account that is gone, for example because the shop deleted it.
+            // Signed in with an account that is gone, for example deleted on another phone.
             await signInManager.SignOutAsync();
             return Unauthorized();
         }
@@ -86,6 +91,6 @@ public sealed class ScanController(
         };
 
         return new ScanResponse(
-            result.Status.ToString(), text.Value, result.Points, LoyaltyCard.MaxPoints, result.IsFreeVisit);
+            result.Status.ToString(), text.Value, result.Points, result.PointsNeeded, result.IsFreeVisit);
     }
 }

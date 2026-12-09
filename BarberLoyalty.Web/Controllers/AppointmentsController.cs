@@ -9,12 +9,13 @@ using Microsoft.Extensions.Localization;
 
 namespace BarberLoyalty.Web.Controllers;
 
-// A customer's appointments: what they have, booking a free time and cancelling. The customer is
-// the signed-in account, never one the request names. Personal, so never cached.
+// A customer's appointments at their shop: what they have, booking a free time and cancelling.
+// The customer is the signed-in account, never one the request names. Personal, so never cached.
 [Authorize]
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class AppointmentsController(
     BookingService bookings,
+    ShopAccess shops,
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
     TimeProvider clock,
@@ -26,7 +27,7 @@ public sealed class AppointmentsController(
     {
         if (await CustomerAsync() is not { } customer)
         {
-            return await NotACustomerAsync();
+            return await NotACustomerAsync(withoutShop: View("NoShop"));
         }
 
         var now = clock.GetUtcNow();
@@ -172,19 +173,36 @@ public sealed class AppointmentsController(
     // keeps its short address.
     private static string? AsRoute(bool privateVisit) => privateVisit ? "true" : null;
 
-    // Null for the barber, who has the agenda instead, and for an account that is gone.
-    private async Task<ApplicationUser?> CustomerAsync() =>
-        User.IsInRole(AdminAccount.Role) ? null : await users.GetUserAsync(User);
-
-    private async Task<IActionResult> NotACustomerAsync()
+    // The signed-in customer, with the shop they book at as the current one. Null for the barber,
+    // who has the agenda instead, for an account that is gone, and for one that has not joined a
+    // shop yet.
+    private async Task<ApplicationUser?> CustomerAsync()
     {
-        if (User.IsInRole(AdminAccount.Role))
+        if (await shops.UseShopOfAdminAsync(User) is not null || await users.GetUserAsync(User) is not { } user)
+        {
+            return null;
+        }
+
+        return await shops.UseShopOfCustomerAsync(user.Id) is null ? null : user;
+    }
+
+    // What to answer when CustomerAsync found nobody to book for. withoutShop is the answer for an
+    // account that has not joined a shop yet; without it, such an account goes to the page that
+    // says so.
+    private async Task<IActionResult> NotACustomerAsync(IActionResult? withoutShop = null)
+    {
+        if (await shops.UseShopOfAdminAsync(User) is not null)
         {
             return RedirectToAction("Index", "Agenda", new { area = "Admin" });
         }
 
-        // Signed in with an account that is gone, for example because the shop deleted it.
-        await signInManager.SignOutAsync();
-        return RedirectToAction("Index", "Home");
+        if (await users.GetUserAsync(User) is null)
+        {
+            // Signed in with an account that is gone, for example deleted on another phone.
+            await signInManager.SignOutAsync();
+            return RedirectToAction("Index", "Home");
+        }
+
+        return withoutShop ?? RedirectToAction(nameof(Index));
     }
 }

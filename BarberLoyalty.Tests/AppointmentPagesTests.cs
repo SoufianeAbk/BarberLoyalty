@@ -225,6 +225,7 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         using var customer = app.NewBrowser();
         customer.Speaks("nl-BE");
         await customer.RegisterAsync("Spreekt Nederlands", email);
+        await app.JoinAsync(email);
         var day = Tomorrow.AddDays(7);
 
         var offered = WebUtility.HtmlDecode(await customer.PageAsync($"/Appointments?day={day:yyyy-MM-dd}"));
@@ -393,9 +394,11 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
     public async Task The_private_visit_pages_are_in_the_language_of_the_phone()
     {
         await OpenEveryDayAsync();
+        var email = NewEmail();
         using var customer = app.NewBrowser();
         customer.Speaks("nl-BE");
-        await customer.RegisterAsync("Spreekt Privé", NewEmail());
+        await customer.RegisterAsync("Spreekt Privé", email);
+        await app.JoinAsync(email);
         var iso = $"{Tomorrow.AddDays(11):yyyy-MM-dd}";
 
         var offered = WebUtility.HtmlDecode(await customer.PageAsync($"/Appointments?day={iso}&privateVisit=true"));
@@ -410,10 +413,13 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
     private static string NewEmail() => $"{Guid.NewGuid():N}@example.test";
 
+    // A new customer with a card at the shop, so that they can book.
     private async Task<Browser> RegisterAsync(string name, string? email = null)
     {
+        email ??= NewEmail();
         var customer = app.NewBrowser();
-        await customer.RegisterAsync(name, email ?? NewEmail());
+        await customer.RegisterAsync(name, email);
+        await app.JoinAsync(email);
         return customer;
     }
 

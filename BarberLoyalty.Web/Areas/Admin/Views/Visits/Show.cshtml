@@ -9,7 +9,7 @@
      data-token-id="@Model.TokenId"
      data-seconds-left="@Model.SecondsLeft"
      data-state="@(visit is not null ? "result" : codeWorks ? "code" : "expired")"
-     data-max-points="@LoyaltyCard.MaxPoints"
+     data-max-points="@Model.PointsNeeded"
      data-hub-url="@Url.Content("~/hubs/admin")"
      data-status-url="@Url.Action("Status", new { id = Model.TokenId })"
      data-msg-time-left="@L["TimeLeft"]"
@@ -34,7 +34,7 @@
         <p id="result-progress" class="result-progress @(visit?.IsFreeVisit == true ? "is-free" : null)">
             @if (visit is not null)
             {
-                @(visit.IsFreeVisit ? L["FreeVisit"] : L["PointsOfMax", visit.Points, LoyaltyCard.MaxPoints])
+                @(visit.IsFreeVisit ? L["FreeVisit"] : L["PointsOfMax", visit.Points, Model.PointsNeeded])
             }
         </p>
     </section>

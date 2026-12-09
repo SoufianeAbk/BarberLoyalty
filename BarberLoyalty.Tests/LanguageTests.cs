@@ -134,7 +134,9 @@ public class LanguageTests(RunningApp app) : IClassFixture<RunningApp>
     {
         using var customer = app.NewBrowser();
         customer.Speaks("nl-BE");
-        await customer.RegisterAsync("Nele Peeters", $"{Guid.NewGuid():N}@example.test");
+        var email = $"{Guid.NewGuid():N}@example.test";
+        await customer.RegisterAsync("Nele Peeters", email);
+        await app.JoinAsync(email);
 
         var card = Decode(await customer.PageAsync("/"));
         var scanner = await customer.PageAsync("/Scan");

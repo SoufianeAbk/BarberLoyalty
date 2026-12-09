@@ -1,0 +1,8 @@
+@* The account of the customer who is signed in. The model is their email address. *@
+@model string
+
+<section class="border-top pt-3 mb-3" aria-labelledby="account-heading">
+    <h2 id="account-heading" class="h6">@L["AccountSectionTitle"]</h2>
+    <p class="text-secondary small text-break mb-2">@L["AccountSignedInAs", Model]</p>
+    <a class="btn btn-sm btn-outline-danger" asp-controller="Account" asp-action="Delete">@L["DeleteAccountLink"]</a>
+</section>

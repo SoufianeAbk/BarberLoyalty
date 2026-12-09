@@ -1,5 +1,6 @@
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,6 +16,9 @@ public static class ServiceRegistration
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 
+        // Which shop a request is about. The database only shows the data of that shop.
+        services.AddScoped<ICurrentShop, CurrentShop>();
+
         // Accounts without passwords: people sign in with a code sent by email.
         services.AddAuthentication(IdentityConstants.ApplicationScheme)
             .AddIdentityCookies();
@@ -27,8 +31,18 @@ public static class ServiceRegistration
                 options.User.AllowedUserNameCharacters = "";
             })
             .AddSignInManager()
-            .AddEntityFrameworkStores<ApplicationDbContext>()
-            .AddClaimsPrincipalFactory<AdminClaimsPrincipalFactory>();
+            .AddEntityFrameworkStores<ApplicationDbContext>();
+
+        // Who may do what: the platform admin, the admin of a shop, and everyone else.
+        services.AddAuthorizationBuilder()
+            .AddPolicy(Policies.PlatformAdmin, policy => policy
+                .RequireAuthenticatedUser()
+                .AddRequirements(new PlatformAdminRequirement()))
+            .AddPolicy(Policies.ShopAdmin, policy => policy
+                .RequireAuthenticatedUser()
+                .AddRequirements(new ShopAdminRequirement()));
+        services.AddScoped<IAuthorizationHandler, PlatformAdminHandler>();
+        services.AddScoped<IAuthorizationHandler, ShopAdminHandler>();
 
         services.ConfigureApplicationCookie(options =>
         {
@@ -41,11 +55,13 @@ public static class ServiceRegistration
         });
 
         services.AddSingleton(TimeProvider.System);
-        services.AddSingleton<AdminAccount>();
+        services.AddSingleton<PlatformAdminAccount>();
+        services.AddScoped<ShopAccess>();
         services.AddSingleton<SignInCodeStore>();
         services.AddScoped<SignInService>();
         services.AddSingleton<CodeRequestLimiter>();
         services.AddSingleton<BackupCodeAttemptLimiter>();
+        services.AddSingleton<IBackupCodeGenerator, RandomBackupCodeGenerator>();
         services.AddScoped<CardService>();
         services.AddScoped<VisitService>();
         services.AddScoped<CustomerService>();

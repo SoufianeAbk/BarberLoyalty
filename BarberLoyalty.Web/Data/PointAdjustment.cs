@@ -1,9 +1,11 @@
 namespace BarberLoyalty.Web.Data;
 
 // A change the admin made by hand. Every change is kept, so it is the log of manual changes.
-public class PointAdjustment
+public class PointAdjustment : IShopData
 {
     public int Id { get; set; }
+
+    public int ShopId { get; set; }
 
     public required string CustomerId { get; set; }
 

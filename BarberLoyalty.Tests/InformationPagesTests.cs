@@ -161,10 +161,11 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("Why the app keeps it", page);
         Assert.Contains("Who can see it", page);
         Assert.Contains("no advertising cookies, no tracking and no analytics", page);
-        Assert.Contains("Until you or the shop delete your account.", page);
-        // The customer can delete their own data in the app, and the shop owner can too.
+        Assert.Contains("Until you delete your account. When the shop removes you, your card there goes, with its visits, point changes and appointments.", page);
+        // The customer can delete their own data in the app. The shop owner can remove them from
+        // the shop, but not delete the account.
         Assert.Contains("open My card and choose “Delete my account”", page);
-        Assert.Contains("The shop owner can see your name, email address, visits, point changes and appointments (including the address of a private visit), and can fix your points, cancel an appointment or delete your account.", page);
+        Assert.Contains("The shop owner can see your name, email address, visits, point changes and appointments (including the address of a private visit), and can fix your points, cancel an appointment or remove you from the shop.", page);
         // It is not the empty text of the project template any more.
         Assert.DoesNotContain("Use this page to detail", page);
     }

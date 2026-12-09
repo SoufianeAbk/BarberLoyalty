@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Security.Claims;
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Models;
 using BarberLoyalty.Web.Services;
@@ -12,10 +11,12 @@ namespace BarberLoyalty.Web.Controllers;
 public class HomeController(
     CustomerService customers,
     BookingService bookings,
+    ShopAccess shops,
+    UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
     IOptions<ShopOptions> shop) : Controller
 {
-    // The start page of the app. A customer sees their card, the owner goes to the counter
+    // The start page of the app. A customer sees their card, a barber goes to the counter
     // screen, and anyone else is asked to register or sign in. It is personal, so never cached.
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
@@ -25,20 +26,24 @@ public class HomeController(
             return View("Welcome");
         }
 
-        if (User.IsInRole(AdminAccount.Role))
+        if (await shops.UseShopOfAdminAsync(User) is not null)
         {
             return RedirectToAction("Index", "Visits", new { area = "Admin" });
         }
 
-        var card = User.FindFirstValue(ClaimTypes.NameIdentifier) is { } id
-            ? await customers.FindAsync(id, cancellationToken)
-            : null;
-
-        if (card is null)
+        if (await users.GetUserAsync(User) is not { } account)
         {
-            // Signed in with an account that is gone, for example because the shop deleted it.
+            // Signed in with an account that is gone, for example deleted on another phone.
             await signInManager.SignOutAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        // An account that has not joined a shop yet has no card: the first scan makes one.
+        if (await shops.UseShopOfCustomerAsync(account.Id, cancellationToken) is null
+            || await customers.FindAsync(account.Id, cancellationToken) is not { } card)
+        {
+            var email = account.Email ?? "";
+            return View("NoCard", new NoCardViewModel(account.Name.Length > 0 ? account.Name : email, email));
         }
 
         // The card also shows the first appointment that is still to come.

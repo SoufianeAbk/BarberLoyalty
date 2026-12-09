@@ -41,10 +41,14 @@ public sealed record AgendaEntry(
 public sealed record AgendaDay(
     DateOnly Day, bool IsClosedByShop, bool HasOpeningHours, IReadOnlyList<AgendaEntry> Entries);
 
-// Booking and cancelling, for customers and for the barber. The server decides which times are
-// free; what a request asks for is only a choice among them.
+// Booking and cancelling in the agenda of the current shop, for its customers and for its barber.
+// The server decides which times are free; what a request asks for is only a choice among them.
 public sealed class BookingService(
-    ApplicationDbContext db, TimeProvider clock, IAppointmentMailer mailer, ILogger<BookingService> logger)
+    ApplicationDbContext db,
+    ICurrentShop currentShop,
+    TimeProvider clock,
+    IAppointmentMailer mailer,
+    ILogger<BookingService> logger)
 {
     // Appointments from longer ago than this are removed (see the privacy policy).
     public const int KeepDays = 30;
@@ -71,10 +75,11 @@ public sealed class BookingService(
             throw new ArgumentException("These opening hours do not make sense.", nameof(week));
         }
 
+        var shopId = currentShop.Require();
         var settings = await db.BookingSettings.SingleOrDefaultAsync(cancellationToken);
         if (settings is null)
         {
-            settings = new BookingSettings();
+            settings = new BookingSettings { ShopId = shopId };
             db.BookingSettings.Add(settings);
         }
 
@@ -83,6 +88,7 @@ public sealed class BookingService(
         var stored = await db.OpeningHours.ToDictionaryAsync(hours => hours.Day, cancellationToken);
         foreach (var hours in week)
         {
+            hours.ShopId = shopId;
             if (stored.Remove(hours.Day, out var existing))
             {
                 db.Entry(existing).CurrentValues.SetValues(hours);
@@ -166,6 +172,7 @@ public sealed class BookingService(
 
         var appointment = new Appointment
         {
+            ShopId = currentShop.Require(),
             CustomerId = customerId,
             Day = day,
             StartsAt = start,
@@ -285,9 +292,20 @@ public sealed class BookingService(
         var free = (await GetDayAsync(day, cancellationToken)).Entries
             .FirstOrDefault(entry => entry.Appointment is null && entry.StartsAt == start);
 
-        return free is not null && await TryAddAsync(
-            new Appointment { Day = day, StartsAt = free.StartsAt, EndsAt = free.EndsAt, CreatedAt = clock.GetUtcNow() },
-            cancellationToken);
+        if (free is null)
+        {
+            return false;
+        }
+
+        var kept = new Appointment
+        {
+            ShopId = currentShop.Require(),
+            Day = day,
+            StartsAt = free.StartsAt,
+            EndsAt = free.EndsAt,
+            CreatedAt = clock.GetUtcNow(),
+        };
+        return await TryAddAsync(kept, cancellationToken);
     }
 
     // Cancels a customer's appointment, who hears about it by email, or gives back a time the
@@ -315,7 +333,7 @@ public sealed class BookingService(
             return;
         }
 
-        db.ClosedDays.Add(new ClosedDay { Day = day });
+        db.ClosedDays.Add(new ClosedDay { ShopId = currentShop.Require(), Day = day });
         try
         {
             await db.SaveChangesAsync(cancellationToken);

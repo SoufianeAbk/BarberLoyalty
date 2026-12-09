@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.Security.Claims;
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Models;
 using BarberLoyalty.Web.Services;
@@ -17,8 +16,10 @@ public class AccountController(
     SignInService signIn,
     CodeRequestLimiter codeRequests,
     SignInManager<ApplicationUser> signInManager,
+    UserManager<ApplicationUser> users,
     CustomerService customers,
-    AdminAccount admin,
+    ShopAccess shops,
+    PlatformAdminAccount platformAdmin,
     IStringLocalizer<SharedResource> L) : Controller
 {
     [HttpGet]
@@ -114,7 +115,7 @@ public class AccountController(
             return LocalRedirect(model.ReturnUrl);
         }
 
-        return admin.Matches(user.Email)
+        return await shops.RunsAShopAsync(user.Email)
             ? RedirectToAction("Index", "Visits", new { area = "Admin" })
             : RedirectToAction("Index", "Home");
     }
@@ -128,42 +129,32 @@ public class AccountController(
 
     public IActionResult AccessDenied() => View();
 
-    // Deleting your own account, step 1: a page that says what goes. The owner has no card, and
-    // their account is not one a customer page can delete, so they are sent to the start page.
+    // Deleting your own account, step 1: a page that says what goes. Whoever runs a shop or the
+    // platform cannot delete their account here, so they are sent to the start page. So is a
+    // phone whose account is already gone: the start page signs it out.
     [Authorize]
     [HttpGet]
-    public async Task<IActionResult> Delete(CancellationToken cancellationToken)
-    {
-        if (User.IsInRole(AdminAccount.Role))
-        {
-            return RedirectToAction("Index", "Home");
-        }
-
-        var customer = User.FindFirstValue(ClaimTypes.NameIdentifier) is { } id
-            ? await customers.FindAsync(id, cancellationToken)
-            : null;
-
-        // The account is already gone, for example because the shop deleted it: the start page
-        // signs this phone out.
-        return customer is null ? RedirectToAction("Index", "Home") : View(customer);
-    }
+    public async Task<IActionResult> Delete() =>
+        await users.GetUserAsync(User) is { } account && !await IsAdminAsync(account)
+            ? View("Delete", account.Email ?? "")
+            : RedirectToAction("Index", "Home");
 
     // Step 2: delete it. The account is the one that is signed in, never one the request names,
-    // so nobody can delete the account of someone else. The visits and manual changes go with it.
+    // so nobody can delete the account of someone else. Their cards at every shop go with it.
     [Authorize]
     [HttpPost]
     [ActionName("Delete")]
     public async Task<IActionResult> DeleteConfirmed()
     {
-        if (User.IsInRole(AdminAccount.Role))
+        // No account any more means it was already gone: the result for the customer is the same.
+        if (await users.GetUserAsync(User) is { } account)
         {
-            return RedirectToAction("Index", "Home");
-        }
+            if (await IsAdminAsync(account))
+            {
+                return RedirectToAction("Index", "Home");
+            }
 
-        if (User.FindFirstValue(ClaimTypes.NameIdentifier) is { } id)
-        {
-            // False when the account was already gone: the result for the customer is the same.
-            await customers.DeleteAsync(id);
+            await customers.DeleteAsync(account.Id);
         }
 
         await signInManager.SignOutAsync();
@@ -174,6 +165,10 @@ public class AccountController(
     [HttpGet]
     public IActionResult Deleted() =>
         User.Identity?.IsAuthenticated == true ? RedirectToAction("Index", "Home") : View();
+
+    // Whether this account runs a shop or the platform.
+    private async Task<bool> IsAdminAsync(ApplicationUser account) =>
+        platformAdmin.Matches(account.Email) || await shops.RunsAShopAsync(account.Email);
 
     // Counts this request for a code against the internet connection it comes from.
     private bool MayAskForACode() => codeRequests.TryUse(HttpContext.Connection.RemoteIpAddress);

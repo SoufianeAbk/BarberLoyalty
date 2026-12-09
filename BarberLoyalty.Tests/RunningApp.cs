@@ -3,6 +3,7 @@ using BarberLoyalty.Web;
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Services;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -37,7 +38,47 @@ public sealed class RunningApp : IAsyncLifetime
     // for a test that needs something to go wrong.
     internal Action<IServiceCollection>? ReplaceServices { get; init; }
 
-    public IServiceScope CreateScope() => app!.Services.CreateScope();
+    // Services as a request about this shop gets them. With null, as for a request that is not
+    // about a shop.
+    public IServiceScope CreateScope(int? shopId = Shop.FirstId)
+    {
+        var scope = app!.Services.CreateScope();
+        if (shopId is { } id)
+        {
+            scope.ServiceProvider.GetRequiredService<ICurrentShop>().Use(id);
+        }
+
+        return scope;
+    }
+
+    // Gives the account with this address a card at a shop, as its first scan there would.
+    internal async Task JoinAsync(string email, int shopId = Shop.FirstId)
+    {
+        using var scope = CreateScope(shopId);
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var account = await users.FindByEmailAsync(email)
+            ?? throw new InvalidOperationException($"There is no account for {email}.");
+
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        db.ShopCustomers.Add(
+            new ShopCustomer { ShopId = shopId, CustomerId = account.Id, JoinedAt = DateTimeOffset.UtcNow });
+        await db.SaveChangesAsync();
+    }
+
+    // One more shop, run by whoever signs in with this address.
+    internal async Task<int> AddShopAsync(string barberEmail, int pointsNeeded = Shop.DefaultPointsNeeded)
+    {
+        using var scope = CreateScope(shopId: null);
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+        var shop = new Shop { Name = "Another shop", PointsNeeded = pointsNeeded, CreatedAt = DateTimeOffset.UtcNow };
+        db.Shops.Add(shop);
+        await db.SaveChangesAsync();
+        db.ShopAdmins.Add(new ShopAdmin { ShopId = shop.Id, NormalizedEmail = users.NormalizeEmail(barberEmail) });
+        await db.SaveChangesAsync();
+        return shop.Id;
+    }
 
     // A new visitor with no cookies.
     internal Browser NewBrowser() => new(app!.Urls.First(), codes);
