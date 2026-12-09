@@ -16,6 +16,11 @@ public static class Agenda
     public static readonly IReadOnlyList<int> Lengths = [15, 20, 30, 45, 60];
     public const int DefaultLength = 30;
 
+    // The usual opening hours of the shop, every day of the week: they are what a new database starts
+    // with (see the migration SetUsualOpeningHours) and what the form fills in for a closed day.
+    public static readonly TimeOnly UsualOpens = new(10, 0);
+    public static readonly TimeOnly UsualCloses = new(21, 0);
+
     // The start times of one day. An appointment has to fit before the break or before closing
     // time, and after the break the times start again.
     public static IReadOnlyList<TimeOnly> StartTimes(OpeningHours hours, int minutes)

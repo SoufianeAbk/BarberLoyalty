@@ -512,19 +512,19 @@
     <value>les modifications de vos points faites par le salon, par exemple pour corriger une erreur ou reprendre votre carte en papier&#160;: la date et la modification</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
-    <value>L’application ne demande ni mot de passe, ni numéro de téléphone, ni adresse postale, ni date de naissance, ni localisation, ni données de paiement. Elle n’utilise la caméra de votre téléphone que pour lire le code QR, et aucune photo ni vidéo ne quitte votre téléphone.</value>
+    <value>L’application ne demande ni mot de passe, ni numéro de téléphone, ni date de naissance, ni localisation, ni données de paiement, et elle ne demande votre adresse que pour une visite privée. Elle n’utilise la caméra de votre téléphone que pour lire le code QR, et aucune photo ni vidéo ne quitte votre téléphone.</value>
   </data>
   <data name="PrivacyWhyTitle" xml:space="preserve">
     <value>Pourquoi l’application les conserve</value>
   </data>
   <data name="PrivacyWhyText" xml:space="preserve">
-    <value>Votre nom et votre adresse e-mail vous permettent de vous connecter et indiquent au salon à qui appartient la carte. Vos visites et les modifications de points sont la carte elle-même&#160;: elles déterminent vos points et le moment de votre coupe gratuite. Vos rendez-vous permettent au salon d’organiser sa journée, et la langue est conservée pour que les e-mails sur un rendez-vous soient écrits dans cette langue. Les données ne servent à rien d’autre&#160;: pas de publicité, pas de suivi, et elles ne sont pas vendues.</value>
+    <value>Votre nom et votre adresse e-mail vous permettent de vous connecter et indiquent au salon à qui appartient la carte. Vos visites et les modifications de points sont la carte elle-même&#160;: elles déterminent vos points et le moment de votre coupe gratuite. Vos rendez-vous permettent au salon d’organiser sa journée, et la langue est conservée pour que les e-mails sur un rendez-vous soient écrits dans cette langue. L’adresse d’une visite privée indique au coiffeur où se rendre. Les données ne servent à rien d’autre&#160;: pas de publicité, pas de suivi, et elles ne sont pas vendues.</value>
   </data>
   <data name="PrivacySeeTitle" xml:space="preserve">
     <value>Qui peut les voir</value>
   </data>
   <data name="PrivacySeeText" xml:space="preserve">
-    <value>Le propriétaire du salon peut voir votre nom, votre adresse e-mail, vos visites, les modifications de points et vos rendez-vous, et peut corriger vos points, annuler un rendez-vous ou supprimer votre compte. Les autres clients ne voient rien de vous&#160;: pour eux, un moment que vous avez réservé n’est simplement pas libre. L’application fonctionne sur Microsoft Azure dans l’Union européenne&#160;: Microsoft stocke donc les données pour le salon. Les e-mails avec votre code de connexion et sur vos rendez-vous sont envoyés par Brevo, une entreprise française, qui reçoit votre adresse e-mail et le contenu de l’e-mail. Toutes deux le font uniquement pour faire fonctionner l’application.</value>
+    <value>Le propriétaire du salon peut voir votre nom, votre adresse e-mail, vos visites, les modifications de points et vos rendez-vous (avec l’adresse pour une visite privée), et peut corriger vos points, annuler un rendez-vous ou supprimer votre compte. Les autres clients ne voient rien de vous&#160;: pour eux, un moment que vous avez réservé n’est simplement pas libre. L’application fonctionne sur Microsoft Azure dans l’Union européenne&#160;: Microsoft stocke donc les données pour le salon. Les e-mails avec votre code de connexion et sur vos rendez-vous sont envoyés par Brevo, une entreprise française, qui reçoit votre adresse e-mail et le contenu de l’e-mail. Toutes deux le font uniquement pour faire fonctionner l’application.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies et stockage sur votre téléphone</value>
@@ -795,5 +795,53 @@
   </data>
   <data name="PrivacyKeepAppointments" xml:space="preserve">
     <value>vos rendez-vous&#160;: la date, l’heure et la langue dans laquelle vous avez réservé</value>
+  </data>
+  <data name="PrivacyKeepAddress" xml:space="preserve">
+    <value>pour une visite privée&#160;: l’adresse que vous indiquez, afin que le coiffeur sache où se rendre</value>
+  </data>
+  <data name="PrivateVisit" xml:space="preserve">
+    <value>Visite privée</value>
+  </data>
+  <data name="PrivateVisitsTitle" xml:space="preserve">
+    <value>Visites privées</value>
+  </data>
+  <data name="PrivateVisitsIntro" xml:space="preserve">
+    <value>Les rendez-vous où vous vous rendez chez le client, le plus proche en premier.</value>
+  </data>
+  <data name="NoPrivateVisits" xml:space="preserve">
+    <value>Aucune visite privée n’est réservée.</value>
+  </data>
+  <data name="BookAtShop" xml:space="preserve">
+    <value>Au salon</value>
+  </data>
+  <data name="ChoosePlace" xml:space="preserve">
+    <value>Où a lieu la coupe</value>
+  </data>
+  <data name="BookPrivateTitle" xml:space="preserve">
+    <value>Réserver une visite privée</value>
+  </data>
+  <data name="BookPrivateIntro" xml:space="preserve">
+    <value>Le coiffeur vient chez vous. Choisissez un jour, puis une heure. Vous indiquez votre adresse à l’étape suivante.</value>
+  </data>
+  <data name="ConfirmPrivateTitle" xml:space="preserve">
+    <value>Réserver cette visite privée&#160;?</value>
+  </data>
+  <data name="BookPrivateButton" xml:space="preserve">
+    <value>Réserver la visite privée</value>
+  </data>
+  <data name="PrivateVisitAddressLabel" xml:space="preserve">
+    <value>Votre adresse</value>
+  </data>
+  <data name="PrivateVisitAddressHint" xml:space="preserve">
+    <value>Rue, numéro, code postal et commune. Seul le coiffeur la voit.</value>
+  </data>
+  <data name="PrivateVisitAddressRequired" xml:space="preserve">
+    <value>Indiquez l’adresse où le coiffeur doit se rendre.</value>
+  </data>
+  <data name="PrivateVisitBooked" xml:space="preserve">
+    <value>Votre visite privée est réservée&#160;: {0} à {1}.</value>
+  </data>
+  <data name="PrivateVisitEmailLine" xml:space="preserve">
+    <value>Visite privée&#160;: le coiffeur se rend à {0}.</value>
   </data>
 </root>

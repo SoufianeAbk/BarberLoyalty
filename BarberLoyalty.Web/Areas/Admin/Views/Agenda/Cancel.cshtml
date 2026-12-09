@@ -16,6 +16,10 @@
         <p class="h5 mb-0 first-capital">@appointment.Day.ToString(L["AppointmentDayFormat"].Value)</p>
         <p class="result-name mb-0">@L["AppointmentTimeRange", Model.StartsAt.ToString("HH:mm"), Model.EndsAt.ToString("HH:mm")]</p>
         <p class="mb-0 text-break">@(string.IsNullOrEmpty(Model.CustomerName) ? Model.CustomerEmail : Model.CustomerName)</p>
+        @if (appointment.HomeAddress is { } address)
+        {
+            <p class="mb-0 text-break"><span class="visit-badge">@L["PrivateVisit"]</span> @address</p>
+        }
     </div>
     <p class="text-secondary text-center">@L["ShopCancelNote"]</p>
 

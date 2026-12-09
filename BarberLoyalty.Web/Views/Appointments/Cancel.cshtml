@@ -14,6 +14,10 @@
     <div class="text-center mb-3">
         <p class="h5 mb-0 first-capital">@Model.Day.ToString(L["AppointmentDayFormat"].Value)</p>
         <p class="result-name mb-0">@L["AppointmentTimeRange", Model.StartsAt.ToString("HH:mm"), Model.EndsAt.ToString("HH:mm")]</p>
+        @if (Model.HomeAddress is { } address)
+        {
+            <p class="mb-0 text-break"><span class="visit-badge">@L["PrivateVisit"]</span> @address</p>
+        }
     </div>
 
     <form method="post" asp-action="Cancel" asp-route-id="@Model.Id">

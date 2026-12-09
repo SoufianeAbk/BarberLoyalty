@@ -236,6 +236,176 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Equal("nl", Assert.Single(app.Mail.Sent, mail => mail.Email == email).Language);
     }
 
+    // ---- Private visits: the barber goes to the customer
+
+    [Fact]
+    public async Task The_private_visit_is_in_the_menu_next_to_booking_and_next_to_a_new_visit()
+    {
+        using var customer = await RegisterAsync("Ziet Privé");
+        var admin = await app.AdminAsync();
+
+        var card = await customer.PageAsync("/");
+        var screen = await admin.PageAsync("/Admin");
+
+        var book = card.IndexOf("href=\"/Appointments\">Book</a>", StringComparison.Ordinal);
+        var privateVisit = card.IndexOf("href=\"/Appointments?privateVisit=true\">Private visit</a>", StringComparison.Ordinal);
+        Assert.True(book > 0 && privateVisit > book, "A customer finds Private visit right after Book.");
+        // New visit is the home page of the area, so its address is just /Admin.
+        var newVisit = screen.IndexOf("href=\"/Admin\">New visit</a>", StringComparison.Ordinal);
+        var visits = screen.IndexOf("href=\"/Admin/Agenda/PrivateVisits\">Private visits</a>", StringComparison.Ordinal);
+        Assert.True(newVisit > 0 && visits > newVisit, "The barber finds Private visits right after New visit.");
+    }
+
+    [Fact]
+    public async Task A_customer_books_a_private_visit_and_the_barber_sees_where_to_go()
+    {
+        await OpenEveryDayAsync();
+        var email = NewEmail();
+        using var customer = await RegisterAsync("Thuis Geknipt", email);
+        var admin = await app.AdminAsync();
+        var iso = $"{Tomorrow.AddDays(8):yyyy-MM-dd}";
+
+        var offered = await customer.PageAsync($"/Appointments?day={iso}&privateVisit=true");
+        var confirm = await customer.PageAsync($"/Appointments/Book?day={iso}&time=10%3A00&privateVisit=true");
+        var answer = await customer.PostAsync(
+            "/Appointments/Book", confirm,
+            ("day", iso), ("time", "10:00"), ("privateVisit", "true"), ("address", "  Kerkstraat 1,  9000 Gent "));
+
+        // The same times, and every link keeps the choice for a private visit.
+        Assert.Contains("Book a private visit", offered);
+        Assert.Contains($"href=\"/Appointments/Book?day={iso}&amp;time=10%3A00&amp;privateVisit=true\"", offered);
+        Assert.Contains("Book this private visit?", confirm);
+        Assert.Contains("name=\"address\"", confirm);
+        Assert.Equal(HttpStatusCode.Redirect, answer.StatusCode);
+
+        var after = await customer.PageAsync("/Appointments");
+        Assert.Contains("Your private visit is booked:", after);
+        Assert.Contains("class=\"visit-badge\">Private visit</span> Kerkstraat 1, 9000 Gent", after);
+        var sent = Assert.Single(app.Mail.Sent, mail => mail.Email == email);
+        Assert.Equal((AppointmentMail.Booked, "Kerkstraat 1, 9000 Gent"), (sent.Mail, sent.HomeAddress));
+        Assert.Contains("class=\"visit-badge\">Private visit</span>", await customer.PageAsync("/"));
+
+        var agenda = await admin.PageAsync($"/Admin/Agenda?day={iso}");
+        var visits = await admin.PageAsync("/Admin/Agenda/PrivateVisits");
+        Assert.Contains("class=\"visit-badge\">Private visit</span> Kerkstraat 1, 9000 Gent", agenda);
+        Assert.Contains("Thuis Geknipt", visits);
+        Assert.Contains("Kerkstraat 1, 9000 Gent", visits);
+        Assert.Contains($"href=\"/Admin/Agenda?day={iso}\"", visits);
+    }
+
+    // Someone with a visit in the shop and a private visit must see which one they are cancelling.
+    [Fact]
+    public async Task The_cancel_pages_of_a_private_visit_show_the_address_and_those_of_a_shop_visit_do_not()
+    {
+        await OpenEveryDayAsync();
+        using var customer = await RegisterAsync("Twee Soorten");
+        var admin = await app.AdminAsync();
+        var home = $"{Tomorrow.AddDays(12):yyyy-MM-dd}";
+        var shop = $"{Tomorrow.AddDays(13):yyyy-MM-dd}";
+        await customer.PostAsync(
+            "/Appointments/Book", await customer.PageAsync($"/Appointments/Book?day={home}&time=10%3A00&privateVisit=true"),
+            ("day", home), ("time", "10:00"), ("privateVisit", "true"), ("address", "Kerkstraat 1, 9000 Gent"));
+        await BookAsync(customer, DateOnly.Parse(shop), "10:00");
+
+        var page = await customer.PageAsync("/Appointments");
+        var paths = System.Text.RegularExpressions.Regex.Matches(page, "href=\"(/Appointments/Cancel/(\\d+))\"")
+            .Select(match => (Path: match.Groups[1].Value, Id: match.Groups[2].Value)).ToList();
+        Assert.Equal(2, paths.Count);
+
+        // The list is in date order: the private visit first, then the visit in the shop. The barber's
+        // page finds an appointment by its day, so each one gets its own.
+        var (homePath, homeId) = paths[0];
+        var (shopPath, shopId) = paths[1];
+        var customerHome = await customer.PageAsync(homePath);
+        var barberHome = await admin.PageAsync($"/Admin/Agenda/Cancel/{homeId}?day={home}");
+        var customerShop = await customer.PageAsync(shopPath);
+        var barberShop = await admin.PageAsync($"/Admin/Agenda/Cancel/{shopId}?day={shop}");
+
+        const string Private = "class=\"visit-badge\">Private visit</span> Kerkstraat 1, 9000 Gent";
+        Assert.Contains(Private, customerHome);
+        Assert.Contains(Private, barberHome);
+        Assert.DoesNotContain("Kerkstraat", customerShop);
+        Assert.DoesNotContain("visit-badge", customerShop);
+        Assert.DoesNotContain("Kerkstraat", barberShop);
+        Assert.DoesNotContain("visit-badge", barberShop);
+        // And these are the pages of the right appointments.
+        Assert.Contains("Twee Soorten", barberShop);
+        Assert.Contains("Twee Soorten", barberHome);
+    }
+
+    [Fact]
+    public async Task A_private_visit_without_an_address_asks_again_and_books_nothing()
+    {
+        await OpenEveryDayAsync();
+        var email = NewEmail();
+        using var customer = await RegisterAsync("Vergeet Adres", email);
+        var iso = $"{Tomorrow.AddDays(9):yyyy-MM-dd}";
+        var confirm = await customer.PageAsync($"/Appointments/Book?day={iso}&time=10%3A00&privateVisit=true");
+
+        var answer = await customer.PostAsync(
+            "/Appointments/Book", confirm,
+            ("day", iso), ("time", "10:00"), ("privateVisit", "true"), ("address", "   "));
+        var page = await answer.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+        Assert.Contains("Fill in the address where the barber should come.", page);
+        Assert.Contains("name=\"address\"", page);
+        Assert.DoesNotContain(app.Mail.Sent, mail => mail.Email == email);
+        Assert.DoesNotContain("Cancel appointment", await customer.PageAsync("/Appointments"));
+    }
+
+    [Fact]
+    public async Task An_address_that_comes_with_an_ordinary_booking_is_not_kept()
+    {
+        await OpenEveryDayAsync();
+        var email = NewEmail();
+        using var customer = await RegisterAsync("Gewoon Boeken", email);
+        var iso = $"{Tomorrow.AddDays(10):yyyy-MM-dd}";
+        var confirm = await customer.PageAsync($"/Appointments/Book?day={iso}&time=10%3A00");
+
+        await customer.PostAsync("/Appointments/Book", confirm, ("day", iso), ("time", "10:00"), ("address", "Kerkstraat 1"));
+
+        var page = await customer.PageAsync("/Appointments");
+        Assert.Contains("Your appointment is booked:", page);
+        Assert.DoesNotContain("Kerkstraat", page);
+        Assert.DoesNotContain("class=\"visit-badge\"", page);
+        Assert.Null(Assert.Single(app.Mail.Sent, mail => mail.Email == email).HomeAddress);
+    }
+
+    [Fact]
+    public async Task The_list_of_private_visits_is_for_the_barber_only()
+    {
+        using var visitor = app.NewBrowser();
+        using var customer = await RegisterAsync("Mag Niet Kijken");
+        var admin = await app.AdminAsync();
+
+        var forVisitor = await visitor.GetAsync("/Admin/Agenda/PrivateVisits");
+        var forCustomer = await customer.GetAsync("/Admin/Agenda/PrivateVisits");
+        var forBarber = await admin.GetAsync("/Admin/Agenda/PrivateVisits");
+
+        Assert.Equal("/Account/Login", forVisitor.Headers.Location!.AbsolutePath);
+        Assert.Equal("/Account/AccessDenied", forCustomer.Headers.Location!.AbsolutePath);
+        Assert.Equal(HttpStatusCode.OK, forBarber.StatusCode);
+        Assert.True(forBarber.Headers.CacheControl!.NoStore);
+    }
+
+    [Fact]
+    public async Task The_private_visit_pages_are_in_the_language_of_the_phone()
+    {
+        await OpenEveryDayAsync();
+        using var customer = app.NewBrowser();
+        customer.Speaks("nl-BE");
+        await customer.RegisterAsync("Spreekt Privé", NewEmail());
+        var iso = $"{Tomorrow.AddDays(11):yyyy-MM-dd}";
+
+        var offered = WebUtility.HtmlDecode(await customer.PageAsync($"/Appointments?day={iso}&privateVisit=true"));
+        var confirm = WebUtility.HtmlDecode(await customer.PageAsync($"/Appointments/Book?day={iso}&time=10%3A00&privateVisit=true"));
+
+        Assert.Contains("Een privébezoek boeken", offered);
+        Assert.Contains("In de zaak", offered);
+        Assert.Contains("Je adres", confirm);
+    }
+
     // ---- Helpers
 
     private static string NewEmail() => $"{Guid.NewGuid():N}@example.test";

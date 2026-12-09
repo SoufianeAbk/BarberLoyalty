@@ -181,6 +181,101 @@ public class BookingServiceTests(DatabaseFixture database) : IClassFixture<Datab
         Assert.Single(await UpcomingAsync(customer));
     }
 
+    // ---- Private visits: the barber goes to the customer
+
+    [Fact]
+    public async Task A_private_visit_keeps_a_tidy_address_and_the_confirmation_says_where_to_come()
+    {
+        await OpenOnAsync(DayOfWeek.Tuesday);
+        var customer = await shop.AddCustomerAsync();
+
+        var result = await PrivateVisitAsync(customer, Tuesday, "09:30", "  Kerkstraat 1,\n 9000   Gent ");
+
+        Assert.Equal(new BookingResult(BookingStatus.Booked), result);
+        var appointment = Assert.Single(await UpcomingAsync(customer));
+        Assert.Equal("Kerkstraat 1, 9000 Gent", appointment.HomeAddress);
+        Assert.True(appointment.IsPrivateVisit);
+        Assert.Equal("Kerkstraat 1, 9000 Gent", Assert.Single(mail.Sent).HomeAddress);
+    }
+
+    [Fact]
+    public async Task A_visit_in_the_shop_has_no_address()
+    {
+        await OpenOnAsync(DayOfWeek.Tuesday);
+        var customer = await shop.AddCustomerAsync();
+
+        await BookAsync(customer, Tuesday, "09:30");
+
+        var appointment = Assert.Single(await UpcomingAsync(customer));
+        Assert.Null(appointment.HomeAddress);
+        Assert.False(appointment.IsPrivateVisit);
+        Assert.Null(Assert.Single(mail.Sent).HomeAddress);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("\n\t")]
+    public async Task A_private_visit_needs_an_address(string address)
+    {
+        await OpenOnAsync(DayOfWeek.Tuesday);
+        var customer = await shop.AddCustomerAsync();
+
+        var result = await PrivateVisitAsync(customer, Tuesday, "09:30", address);
+
+        Assert.Equal(BookingStatus.BadAddress, result.Status);
+        Assert.Empty(await UpcomingAsync(customer));
+        Assert.Empty(mail.Sent);
+        Assert.Contains(At("09:30"), (await BookableAsync())[0].Times);
+    }
+
+    [Fact]
+    public async Task An_address_that_is_too_long_is_refused_and_not_cut_off()
+    {
+        await OpenOnAsync(DayOfWeek.Tuesday);
+        var customer = await shop.AddCustomerAsync();
+
+        var tooLong = await PrivateVisitAsync(customer, Tuesday, "09:30", new string('a', Appointment.MaxAddressLength + 1));
+        var longest = await PrivateVisitAsync(customer, Tuesday, "10:00", new string('b', Appointment.MaxAddressLength));
+
+        Assert.Equal(BookingStatus.BadAddress, tooLong.Status);
+        Assert.Equal(BookingStatus.Booked, longest.Status);
+        Assert.Equal(new string('b', Appointment.MaxAddressLength), Assert.Single(await UpcomingAsync(customer)).HomeAddress);
+    }
+
+    [Fact]
+    public async Task The_barber_sees_the_private_visits_to_come_with_the_first_one_first()
+    {
+        await OpenOnAsync(DayOfWeek.Tuesday);
+        var anna = await shop.AddCustomerAsync("Anna");
+        var bram = await shop.AddCustomerAsync("Bram");
+        var chloe = await shop.AddCustomerAsync("Chloe");
+        await PrivateVisitAsync(bram, Tuesday.AddDays(7), "10:00", "Zuidlaan 2, 9000 Gent");
+        await PrivateVisitAsync(anna, Tuesday, "09:30", "Kerkstraat 1, 9000 Gent");
+        // A visit in the shop is not one of them.
+        await BookAsync(chloe, Tuesday, "10:00");
+
+        var visits = await OnAgendaAsync(agenda => agenda.GetPrivateVisitsAsync());
+
+        Assert.Equal(["Anna", "Bram"], visits.Select(visit => visit.CustomerName));
+        Assert.Equal(
+            ["Kerkstraat 1, 9000 Gent", "Zuidlaan 2, 9000 Gent"], visits.Select(visit => visit.Appointment!.HomeAddress));
+    }
+
+    [Fact]
+    public async Task A_private_visit_that_is_over_is_no_longer_listed()
+    {
+        await OpenOnAsync(DayOfWeek.Tuesday);
+        var customer = await shop.AddCustomerAsync();
+        await PrivateVisitAsync(customer, Tuesday, "09:30", "Kerkstraat 1, 9000 Gent");
+
+        shop.Clock.MoveTo(ShopCalendar.At(Tuesday, At("09:45")));
+        Assert.Single(await OnAgendaAsync(agenda => agenda.GetPrivateVisitsAsync()));
+
+        shop.Clock.MoveTo(ShopCalendar.At(Tuesday, At("10:00")));
+        Assert.Empty(await OnAgendaAsync(agenda => agenda.GetPrivateVisitsAsync()));
+    }
+
     // ---- Cancelling
 
     [Fact]
@@ -461,6 +556,9 @@ public class BookingServiceTests(DatabaseFixture database) : IClassFixture<Datab
     private Task<BookingResult> BookAsync(
         string customer, DateOnly day, string time, string language = "en", params IInterceptor[] interceptors) =>
         OnAgendaAsync(agenda => agenda.BookAsync(customer, day, At(time), language), interceptors);
+
+    private Task<BookingResult> PrivateVisitAsync(string customer, DateOnly day, string time, string address) =>
+        OnAgendaAsync(agenda => agenda.BookAsync(customer, day, At(time), "en", address));
 
     private Task<CancelResult> CancelAsync(string customer, int id) =>
         OnAgendaAsync(agenda => agenda.CancelAsync(customer, id));

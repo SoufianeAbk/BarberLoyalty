@@ -292,6 +292,8 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
             Day = ShopCalendar.DayOf(DateTimeOffset.UtcNow).AddDays(3),
             StartsAt = new TimeOnly(9, 0),
             EndsAt = new TimeOnly(9, 30),
+            // A private visit: the address must go with the account too.
+            HomeAddress = "Kerkstraat 1, 9000 Gent",
         });
         await db.SaveChangesAsync();
     }

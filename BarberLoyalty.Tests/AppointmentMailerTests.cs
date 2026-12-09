@@ -51,6 +51,45 @@ public class AppointmentMailerTests
         Assert.Empty(log.Messages);
     }
 
+    [Theory]
+    [InlineData("en", "Private visit: the barber comes to Kerkstraat 1, 9000 Gent.")]
+    [InlineData("nl", "Privébezoek: de kapper komt naar Kerkstraat 1, 9000 Gent.")]
+    [InlineData("fr", "Visite privée : le coiffeur se rend à Kerkstraat 1, 9000 Gent.")]
+    public async Task The_confirmation_of_a_private_visit_says_where_the_barber_comes_in_the_language_of_the_booking(
+        string language, string line)
+    {
+        var sent = await Mailer().SendAsync(Recipient, AppointmentMail.Booked, Day, Start, language, "Kerkstraat 1, 9000 Gent");
+
+        Assert.True(sent);
+        Assert.Contains(line, HtmlOfTheEmail());
+    }
+
+    [Fact]
+    public async Task The_address_is_written_as_text_and_only_the_confirmation_has_it()
+    {
+        const string Address = "Kerkstraat 1 <b>x</b>, 9000 Gent";
+
+        await Mailer().SendAsync(Recipient, AppointmentMail.Booked, Day, Start, "en", Address);
+        var booked = brevo.Body;
+        await Mailer().SendAsync(Recipient, AppointmentMail.CancelledByShop, Day, Start, "en", Address);
+        var cancelled = brevo.Body;
+
+        using var body = JsonDocument.Parse(booked);
+        var html = body.RootElement.GetProperty("htmlContent").GetString()!;
+        Assert.DoesNotContain("<b>", html);
+        Assert.Contains("Kerkstraat 1 &lt;b&gt;x&lt;/b&gt;, 9000 Gent", html);
+        Assert.DoesNotContain("Kerkstraat", cancelled);
+    }
+
+    [Fact]
+    public async Task A_visit_in_the_shop_has_no_line_about_an_address()
+    {
+        await Mailer().SendAsync(Recipient, AppointmentMail.Booked, Day, Start, "en");
+
+        Assert.DoesNotContain("Private visit", HtmlOfTheEmail());
+        Assert.DoesNotContain("the barber comes to", HtmlOfTheEmail());
+    }
+
     [Fact]
     public async Task A_refusal_is_logged_without_the_address()
     {
@@ -92,6 +131,13 @@ public class AppointmentMailerTests
             Assert.False(await mailer.SendAsync(Recipient, AppointmentMail.Booked, Day, Start, "en"));
             Assert.DoesNotContain(Recipient, Assert.Single(log.Messages));
         }
+    }
+
+    // The text of the last email, as a person reads it.
+    private string HtmlOfTheEmail()
+    {
+        using var body = JsonDocument.Parse(brevo.Body);
+        return WebUtility.HtmlDecode(body.RootElement.GetProperty("htmlContent").GetString()!);
     }
 
     private BrevoAppointmentMailer Mailer()

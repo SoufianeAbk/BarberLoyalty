@@ -148,10 +148,14 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("your visits: the date and time of each visit", page);
         Assert.Contains("changes the shop made to your points", page);
         Assert.Contains("your appointments: the date, the time and the language you booked in", page);
+        // The address of a private visit is kept, and the policy says so and why.
+        Assert.Contains("for a private visit, the address you give, so that the barber knows where to come", page);
+        Assert.Contains("The address of a private visit tells the barber where to go.", page);
         Assert.Contains("A cancelled appointment is removed at once, and a past one after about a month.", page);
         Assert.Contains("The emails with your sign-in code and about your appointments are sent by Brevo", page);
-        // What is not.
-        Assert.Contains("does not ask for a password, phone number, home address, date of birth, location or payment details", page);
+        // What is not: the address only for a private visit, and no other personal details.
+        Assert.Contains("does not ask for a password, phone number, date of birth, location or payment details, and it asks for your address only when you book a private visit", page);
+        Assert.DoesNotContain("phone number, home address", page);
         Assert.Contains("no picture or video leaves your phone", page);
         // Why, who sees it, cookies, how long.
         Assert.Contains("Why the app keeps it", page);
@@ -160,7 +164,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("Until you or the shop delete your account.", page);
         // The customer can delete their own data in the app, and the shop owner can too.
         Assert.Contains("open My card and choose “Delete my account”", page);
-        Assert.Contains("The shop owner can see your name, email address, visits, point changes and appointments, and can fix your points, cancel an appointment or delete your account.", page);
+        Assert.Contains("The shop owner can see your name, email address, visits, point changes and appointments (including the address of a private visit), and can fix your points, cancel an appointment or delete your account.", page);
         // It is not the empty text of the project template any more.
         Assert.DoesNotContain("Use this page to detail", page);
     }

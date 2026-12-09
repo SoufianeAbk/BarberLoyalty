@@ -40,6 +40,10 @@
             <a class="list-group-item list-group-item-action" asp-controller="Appointments" asp-action="Index">
                 <span class="d-block small text-secondary">@L["NextAppointment"]</span>
                 <span class="d-block fw-semibold text-body first-capital">@L["AppointmentDateAndTime", next.Day.ToString(L["AppointmentDayFormat"].Value), next.StartsAt.ToString("HH:mm")]</span>
+                @if (next.IsPrivateVisit)
+                {
+                    <span class="d-block mt-1"><span class="visit-badge">@L["PrivateVisit"]</span></span>
+                }
             </a>
         </div>
     }

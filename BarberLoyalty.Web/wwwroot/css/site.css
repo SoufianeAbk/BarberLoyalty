@@ -70,6 +70,11 @@ html {
 }
 
 .app-header .navbar > .container {
+  /* The logo and the name in the middle, the links in the middle under them, at every width. */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 0.1rem;
   width: calc(100% - 1.5rem);
   padding-block: 0.55rem;
   border-radius: 1.25rem;
@@ -177,7 +182,10 @@ html {
 .app-header .navbar-brand {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  /* Bootstrap leaves room to the right of the name for links beside it, which would push it off centre. */
+  margin-inline: 0;
   color: #fff;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -701,6 +709,31 @@ html {
   grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
 }
 
+/* Where the haircut is: at the shop or at home. Two buttons of the same width. */
+.place-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+/* "Private visit": a small pill on an appointment where the barber goes to the customer. It is
+   glass like the panes it lies on: see-through, with a light edge at the top and a red rim. It lies
+   on a pane, so there is nothing new to blur. */
+.visit-badge {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 225, 227, 0.55));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(207, 0, 20, 0.25);
+  color: var(--red-800);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
 /* Dutch and French write days and months without a capital, also at the start of a line. */
 .first-capital::first-letter {
   text-transform: uppercase;
@@ -774,5 +807,9 @@ html {
     background: rgba(153, 0, 13, 0.55);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+
+  .visit-badge {
+    background: var(--red-100);
   }
 }

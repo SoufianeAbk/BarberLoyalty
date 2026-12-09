@@ -46,8 +46,8 @@ public sealed class DayHoursForm
     {
         Day = day,
         Open = hours is not null,
-        Opens = hours?.Opens ?? new TimeOnly(9, 0),
-        Closes = hours?.Closes ?? new TimeOnly(18, 0),
+        Opens = hours?.Opens ?? Agenda.UsualOpens,
+        Closes = hours?.Closes ?? Agenda.UsualCloses,
         BreakStarts = hours?.BreakStarts,
         BreakEnds = hours?.BreakEnds,
     };
