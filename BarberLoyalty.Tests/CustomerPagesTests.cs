@@ -336,11 +336,13 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Browser customer, string page, string code, string path = "/Scan/Redeem") =>
         await JsonAsync(await customer.PostAsync(path, page, ("code", code)));
 
-    // Registers with an address of their own, and returns the id of the new account.
+    // Registers with an address of their own, gives the new account a card at the shop and
+    // returns its id.
     private async Task<string> RegisterAsync(Browser browser, string name)
     {
         var email = $"{Guid.NewGuid():N}@example.test";
         await browser.RegisterAsync(name, email);
+        await app.JoinAsync(email);
 
         using var scope = app.CreateScope();
         var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();

@@ -255,7 +255,7 @@
     <value>{0} verwijderen?</value>
   </data>
   <data name="DeleteWarning" xml:space="preserve">
-    <value>Het account verdwijnt met alle bezoeken, puntwijzigingen en afspraken. Dit kan niet ongedaan worden gemaakt.</value>
+    <value>De kaart van deze klant bij jouw zaak verdwijnt, met de bezoeken, puntwijzigingen en afspraken. Het account blijft bestaan. Dit kan niet ongedaan worden gemaakt.</value>
   </data>
   <data name="DeleteConfirm" xml:space="preserve">
     <value>Definitief verwijderen</value>
@@ -272,6 +272,12 @@
   </data>
   <data name="DevAddCustomers" xml:space="preserve">
     <value>Testklanten toevoegen</value>
+  </data>
+  <data name="DevAddShop" xml:space="preserve">
+    <value>Tweede testzaak toevoegen</value>
+  </data>
+  <data name="DevShopAdded" xml:space="preserve">
+    <value>De tweede zaak staat klaar. Meld je af en meld je aan als {0} om ze te zien. De code verschijnt in de console.</value>
   </data>
 
   <data name="ScanTitle" xml:space="preserve">
@@ -388,6 +394,12 @@
   </data>
   <data name="CardToGoMany" xml:space="preserve">
     <value>Nog {0} bezoeken, dan is je volgende knipbeurt gratis.</value>
+  </data>
+  <data name="NoCardTitle" xml:space="preserve">
+    <value>Nog geen kaart</value>
+  </data>
+  <data name="NoCardText" xml:space="preserve">
+    <value>Scan de QR-code aan de toonbank van je kapper om je kaart te starten.</value>
   </data>
 
   <data name="FooterNavigation" xml:space="preserve">
@@ -522,7 +534,7 @@
     <value>Wie kan het zien</value>
   </data>
   <data name="PrivacySeeText" xml:space="preserve">
-    <value>De eigenaar van de zaak ziet je naam, e-mailadres, bezoeken, puntwijzigingen en afspraken (bij een privébezoek ook je adres), en kan je punten rechtzetten, een afspraak annuleren of je account verwijderen. Andere klanten zien niets over jou: voor hen is een moment dat jij boekte gewoon niet vrij. De app draait op Microsoft Azure in de Europese Unie, dus Microsoft bewaart de gegevens voor de zaak. De e-mails met je aanmeldcode en over je afspraken worden verstuurd door Brevo, een Frans bedrijf, dat je e-mailadres en de inhoud van de e-mail ontvangt. Beide doen dit alleen om de app te laten werken.</value>
+    <value>De eigenaar van de zaak ziet je naam, e-mailadres, bezoeken, puntwijzigingen en afspraken (bij een privébezoek ook je adres), en kan je punten rechtzetten, een afspraak annuleren of je als klant verwijderen. Andere klanten zien niets over jou: voor hen is een moment dat jij boekte gewoon niet vrij. De app draait op Microsoft Azure in de Europese Unie, dus Microsoft bewaart de gegevens voor de zaak. De e-mails met je aanmeldcode en over je afspraken worden verstuurd door Brevo, een Frans bedrijf, dat je e-mailadres en de inhoud van de e-mail ontvangt. Beide doen dit alleen om de app te laten werken.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies en opslag op je telefoon</value>
@@ -534,7 +546,7 @@
     <value>Hoe lang het bewaard wordt</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Tot jij of de zaak je account verwijdert. Een geannuleerde afspraak wordt meteen gewist, en een voorbije na ongeveer een maand. Reservekopieën van de database, voor als er iets stukgaat, kunnen je gegevens daarna nog tot 7 dagen bevatten. Een aanmeldcode is 10 minuten geldig. Om misbruik tegen te gaan, onthoudt de server ook een dag lang hoeveel aanmeldcodes er voor een e-mailadres en vanaf welk internetadres gevraagd zijn. Dat staat alleen in het geheugen van de server, niet in de database. Brevo houdt zelf een overzicht bij van de verstuurde e-mails, zo lang als zijn eigen regels bepalen.</value>
+    <value>Tot jij je account verwijdert. Verwijdert de zaak je als klant, dan verdwijnt je kaart daar, met de bezoeken, puntwijzigingen en afspraken. Een geannuleerde afspraak wordt meteen gewist, en een voorbije na ongeveer een maand. Reservekopieën van de database, voor als er iets stukgaat, kunnen je gegevens daarna nog tot 7 dagen bevatten. Een aanmeldcode is 10 minuten geldig. Om misbruik tegen te gaan, onthoudt de server ook een dag lang hoeveel aanmeldcodes er voor een e-mailadres en vanaf welk internetadres gevraagd zijn. Dat staat alleen in het geheugen van de server, niet in de database. Brevo houdt zelf een overzicht bij van de verstuurde e-mails, zo lang als zijn eigen regels bepalen.</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
     <value>Jouw keuzes</value>
@@ -595,6 +607,9 @@
   </data>
   <data name="AppointmentsTitle" xml:space="preserve">
     <value>Afspraken</value>
+  </data>
+  <data name="BookAfterFirstVisit" xml:space="preserve">
+    <value>Boeken kan na je eerste bezoek. Scan de QR-code aan de toonbank van je kapper om je kaart te starten.</value>
   </data>
   <data name="YourAppointments" xml:space="preserve">
     <value>Jouw afspraken</value>

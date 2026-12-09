@@ -8,4 +8,5 @@ public sealed record VisitCodeViewModel(
     string QrSvg,
     string BackupCode,
     int SecondsLeft,
-    RecordedVisit? Visit);
+    RecordedVisit? Visit,
+    int PointsNeeded);

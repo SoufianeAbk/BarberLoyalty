@@ -544,8 +544,9 @@ public class BookingServiceTests(DatabaseFixture database) : IClassFixture<Datab
     // One "request": a fresh database context, like in the app.
     private async Task<T> OnAgendaAsync<T>(Func<BookingService, Task<T>> action, params IInterceptor[] interceptors)
     {
-        await using var db = database.CreateContext(interceptors);
-        return await action(new BookingService(db, shop.Clock, mail, NullLogger<BookingService>.Instance));
+        var current = DatabaseFixture.InShop(shop.Id);
+        await using var db = database.CreateContext(current, interceptors);
+        return await action(new BookingService(db, current, shop.Clock, mail, NullLogger<BookingService>.Instance));
     }
 
     private Task<IReadOnlyList<BookableDay>> BookableAsync() => OnAgendaAsync(agenda => agenda.GetBookableDaysAsync());
@@ -571,6 +572,7 @@ public class BookingServiceTests(DatabaseFixture database) : IClassFixture<Datab
 
     private static Appointment Past(string customer, DateOnly day) => new()
     {
+        ShopId = Shop.FirstId,
         CustomerId = customer,
         Day = day,
         StartsAt = At("09:00"),

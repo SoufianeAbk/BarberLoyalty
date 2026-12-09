@@ -249,22 +249,22 @@
     <value>Paper card: set to {0}</value>
   </data>
   <data name="DeleteCustomer" xml:space="preserve">
-    <value>Delete customer</value>
+    <value>Remove customer</value>
   </data>
   <data name="DeleteTitle" xml:space="preserve">
-    <value>Delete {0}?</value>
+    <value>Remove {0}?</value>
   </data>
   <data name="DeleteWarning" xml:space="preserve">
-    <value>This removes the account with all its visits, point changes and appointments. It cannot be undone.</value>
+    <value>This removes their card at your shop, with its visits, point changes and appointments. Their account stays. It cannot be undone.</value>
   </data>
   <data name="DeleteConfirm" xml:space="preserve">
-    <value>Delete for good</value>
+    <value>Remove for good</value>
   </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
   <data name="CustomerDeleted" xml:space="preserve">
-    <value>Customer deleted.</value>
+    <value>Customer removed.</value>
   </data>
 
   <data name="DevToolsTitle" xml:space="preserve">
@@ -272,6 +272,12 @@
   </data>
   <data name="DevAddCustomers" xml:space="preserve">
     <value>Add test customers</value>
+  </data>
+  <data name="DevAddShop" xml:space="preserve">
+    <value>Add a second test shop</value>
+  </data>
+  <data name="DevShopAdded" xml:space="preserve">
+    <value>The second shop is ready. Sign out and sign in as {0} to see it. The code appears in the console.</value>
   </data>
 
   <data name="ScanTitle" xml:space="preserve">
@@ -388,6 +394,12 @@
   </data>
   <data name="CardToGoMany" xml:space="preserve">
     <value>{0} more visits, then your next haircut is free.</value>
+  </data>
+  <data name="NoCardTitle" xml:space="preserve">
+    <value>No card yet</value>
+  </data>
+  <data name="NoCardText" xml:space="preserve">
+    <value>Scan the QR code at your barber's counter to start your card.</value>
   </data>
 
   <data name="FooterNavigation" xml:space="preserve">
@@ -522,7 +534,7 @@
     <value>Who can see it</value>
   </data>
   <data name="PrivacySeeText" xml:space="preserve">
-    <value>The shop owner can see your name, email address, visits, point changes and appointments (including the address of a private visit), and can fix your points, cancel an appointment or delete your account. Other customers cannot see anything about you: for them, a time you booked is simply not free. The app runs on Microsoft Azure in the European Union, so Microsoft stores the data for the shop. The emails with your sign-in code and about your appointments are sent by Brevo, a French company, which receives your email address and what is in the email. Both only do this to run the app.</value>
+    <value>The shop owner can see your name, email address, visits, point changes and appointments (including the address of a private visit), and can fix your points, cancel an appointment or remove you from the shop. Other customers cannot see anything about you: for them, a time you booked is simply not free. The app runs on Microsoft Azure in the European Union, so Microsoft stores the data for the shop. The emails with your sign-in code and about your appointments are sent by Brevo, a French company, which receives your email address and what is in the email. Both only do this to run the app.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies and storage on your phone</value>
@@ -534,7 +546,7 @@
     <value>How long it is kept</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Until you or the shop delete your account. A cancelled appointment is removed at once, and a past one after about a month. Backups of the database, kept in case something breaks, can still hold your data for up to 7 days after that. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address and from which internet address. That is only kept in its memory, not in the database. Brevo keeps its own record of the emails it sent, for as long as its rules say.</value>
+    <value>Until you delete your account. When the shop removes you, your card there goes, with its visits, point changes and appointments. A cancelled appointment is removed at once, and a past one after about a month. Backups of the database, kept in case something breaks, can still hold your data for up to 7 days after that. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address and from which internet address. That is only kept in its memory, not in the database. Brevo keeps its own record of the emails it sent, for as long as its rules say.</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
     <value>Your choices</value>
@@ -595,6 +607,9 @@
   </data>
   <data name="AppointmentsTitle" xml:space="preserve">
     <value>Appointments</value>
+  </data>
+  <data name="BookAfterFirstVisit" xml:space="preserve">
+    <value>You can book after your first visit. Scan the QR code at your barber's counter to start your card.</value>
   </data>
   <data name="YourAppointments" xml:space="preserve">
     <value>Your appointments</value>

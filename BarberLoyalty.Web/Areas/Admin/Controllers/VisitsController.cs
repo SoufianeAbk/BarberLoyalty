@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace BarberLoyalty.Web.Areas.Admin.Controllers;
 
 // The counter screen: a new code for each visit, and its result as soon as it is scanned.
-public sealed class VisitsController(VisitService visits) : AdminController
+public sealed class VisitsController(VisitService visits, CardService cards) : AdminController
 {
     [HttpGet]
     public IActionResult Index() => View();
@@ -32,7 +32,8 @@ public sealed class VisitsController(VisitService visits) : AdminController
             // In two halves, which are easier to read aloud and to type.
             state.Token.BackupCode.Insert(3, " "),
             SecondsLeft(state),
-            state.Visit));
+            state.Visit,
+            await cards.GetPointsNeededAsync(cancellationToken)));
     }
 
     // The screen asks this when it may have missed the live message.

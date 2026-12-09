@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using BarberLoyalty.Web.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,35 +13,37 @@ public enum VisitStatus
     TooManyAttempts,
 }
 
-// Points (after the visit) and IsFreeVisit only mean something when the status is Accepted.
-public sealed record VisitResult(VisitStatus Status, int Points = 0, bool IsFreeVisit = false);
+// Points (after the visit), IsFreeVisit and PointsNeeded (what fills a card at that shop) only
+// mean something when the status is Accepted.
+public sealed record VisitResult(
+    VisitStatus Status, int Points = 0, bool IsFreeVisit = false, int PointsNeeded = Shop.DefaultPointsNeeded);
 
 // A code on the admin screen: how long it still works, and the visit that was made with it.
 public sealed record CodeState(VisitToken Token, TimeSpan TimeLeft, RecordedVisit? Visit);
 
-// The visit flow: the admin creates a code, and a customer redeems it.
+// The visit flow: the barber of a shop creates a code, and a customer redeems it.
 public sealed class VisitService(
     ApplicationDbContext db,
+    ICurrentShop currentShop,
     CardService cards,
     BackupCodeAttemptLimiter limiter,
+    IBackupCodeGenerator backupCodes,
     TimeProvider clock,
     IVisitNotifier notifier,
     ILogger<VisitService> logger)
 {
     public static readonly TimeSpan CodeLifetime = TimeSpan.FromSeconds(60);
 
-    // No characters that look alike (0/O, 1/I). Capitals only, because the database ignores case.
-    private const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    private const int QrCodeLength = 26; // 130 random bits
-    private const int BackupCodeLength = 6;
-
+    // A new code for the counter screen of the current shop.
     public async Task<VisitToken> CreateTokenAsync(CancellationToken cancellationToken = default)
     {
+        var shopId = currentShop.Require();
         var now = clock.GetUtcNow();
         var token = new VisitToken
         {
-            Code = RandomNumberGenerator.GetString(Alphabet, QrCodeLength),
-            BackupCode = RandomNumberGenerator.GetString(Alphabet, BackupCodeLength),
+            ShopId = shopId,
+            Code = VisitCodes.New(VisitCodes.QrLength),
+            BackupCode = await FreeBackupCodeAsync(now, cancellationToken),
             CreatedAt = now,
             ExpiresAt = now + CodeLifetime,
         };
@@ -52,7 +53,28 @@ public sealed class VisitService(
         return token;
     }
 
-    // For the admin screen. Null when there is no code with this id.
+    // A backup code that no code that can still be used has, at any shop: what a customer types
+    // must never fit two of them.
+    private async Task<string> FreeBackupCodeAsync(DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        // The first one is nearly always free. The limit only guards against a broken generator.
+        for (var attempt = 0; attempt < 10; attempt++)
+        {
+            var code = backupCodes.Next();
+
+            // Across shops on purpose: a customer who types a code does not say which shop it is.
+            var taken = await db.VisitTokens.IgnoreQueryFilters().AnyAsync(
+                t => t.BackupCode == code && t.UsedAt == null && t.ExpiresAt > now, cancellationToken);
+            if (!taken)
+            {
+                return code;
+            }
+        }
+
+        throw new InvalidOperationException("No free backup code was found.");
+    }
+
+    // For the admin screen. Null when the current shop has no code with this id.
     public async Task<CodeState?> GetCodeStateAsync(int tokenId, CancellationToken cancellationToken = default)
     {
         var token = await db.VisitTokens.AsNoTracking()
@@ -76,7 +98,9 @@ public sealed class VisitService(
     public async Task<VisitResult> RedeemQrCodeAsync(
         string customerId, string code, CancellationToken cancellationToken = default)
     {
-        var token = await db.VisitTokens.SingleOrDefaultAsync(t => t.Code == code, cancellationToken);
+        // Across shops on purpose: the code is what says which shop this is.
+        var token = await db.VisitTokens.IgnoreQueryFilters()
+            .SingleOrDefaultAsync(t => t.Code == code, cancellationToken);
         return await RedeemAsync(customerId, token, cancellationToken);
     }
 
@@ -91,8 +115,10 @@ public sealed class VisitService(
 
         var typed = backupCode.Replace(" ", "").Replace("-", "").ToUpperInvariant();
 
-        // An old code can come back by chance; the newest one is on the admin screen.
-        var token = await db.VisitTokens
+        // Across shops on purpose: the code is what says which shop this is. An old code can come
+        // back by chance, but only the newest one with it can still be used (see
+        // FreeBackupCodeAsync).
+        var token = await db.VisitTokens.IgnoreQueryFilters()
             .Where(t => t.BackupCode == typed)
             .OrderByDescending(t => t.CreatedAt)
             .FirstOrDefaultAsync(cancellationToken);
@@ -119,21 +145,40 @@ public sealed class VisitService(
             return new VisitResult(VisitStatus.Expired);
         }
 
+        // From here on everything is about the shop that showed the code.
+        currentShop.Use(token.ShopId);
+
         var day = ShopCalendar.DayOf(now);
         if (await HasVisitedOnAsync(customerId, day, cancellationToken))
         {
             return new VisitResult(VisitStatus.AlreadyVisitedToday);
         }
 
+        var pointsNeeded = await cards.GetPointsNeededAsync(cancellationToken);
         var pointsBefore = await cards.GetPointsAsync(customerId, cancellationToken);
 
+        // The first scan at a shop joins it. (Asking first comes with the list of cards.)
+        if (!await db.ShopCustomers.AnyAsync(member => member.CustomerId == customerId, cancellationToken))
+        {
+            db.ShopCustomers.Add(
+                new ShopCustomer { ShopId = token.ShopId, CustomerId = customerId, JoinedAt = now });
+        }
+
         token.UsedAt = now;
-        var visit = new Visit { CustomerId = customerId, VisitedAt = now, Day = day, VisitTokenId = token.Id };
+        var visit = new Visit
+        {
+            ShopId = token.ShopId,
+            CustomerId = customerId,
+            VisitedAt = now,
+            Day = day,
+            VisitTokenId = token.Id,
+        };
         db.Visits.Add(visit);
 
         try
         {
-            // One transaction: the code is marked as used and the visit is stored, or neither.
+            // One transaction: the code is marked as used and the visit is stored, with the
+            // membership when this is the first one, or none of it.
             await db.SaveChangesAsync(cancellationToken);
         }
         // SQL Server wraps errors that may pass, such as a deadlock, in a second exception.
@@ -157,8 +202,9 @@ public sealed class VisitService(
 
         var result = new VisitResult(
             VisitStatus.Accepted,
-            LoyaltyCard.AfterVisit(pointsBefore),
-            LoyaltyCard.IsFreeVisit(pointsBefore));
+            LoyaltyCard.AfterVisit(pointsBefore, pointsNeeded),
+            LoyaltyCard.IsFreeVisit(pointsBefore, pointsNeeded),
+            pointsNeeded);
         await TellAdminAsync(visit, result);
         return result;
     }
@@ -171,7 +217,7 @@ public sealed class VisitService(
         {
             var name = await NameOfAsync(visit.CustomerId, CancellationToken.None);
             await notifier.VisitRecordedAsync(
-                new RecordedVisit(visit.VisitTokenId, name, result.Points, result.IsFreeVisit));
+                new RecordedVisit(visit.ShopId, visit.VisitTokenId, name, result.Points, result.IsFreeVisit));
         }
         catch (Exception exception)
         {
@@ -183,13 +229,15 @@ public sealed class VisitService(
     // A visit with the result it had when it was made, whatever changed on the card since.
     private async Task<RecordedVisit> DescribeAsync(Visit visit, CancellationToken cancellationToken)
     {
+        var pointsNeeded = await cards.GetPointsNeededAsync(cancellationToken);
         var pointsBefore = await cards.GetPointsBeforeAsync(visit.CustomerId, visit.VisitedAt, cancellationToken);
 
         return new RecordedVisit(
+            visit.ShopId,
             visit.VisitTokenId,
             await NameOfAsync(visit.CustomerId, cancellationToken),
-            LoyaltyCard.AfterVisit(pointsBefore),
-            LoyaltyCard.IsFreeVisit(pointsBefore));
+            LoyaltyCard.AfterVisit(pointsBefore, pointsNeeded),
+            LoyaltyCard.IsFreeVisit(pointsBefore, pointsNeeded));
     }
 
     // The name the admin sees. An account without a name shows its email address.

@@ -13,15 +13,22 @@ public enum CodeRequestResult
 
 // Registering and signing in with a code sent by email. There are no passwords.
 public sealed class SignInService(
-    UserManager<ApplicationUser> users, SignInCodeStore codes, ISignInCodeSender sender, AdminAccount admin)
+    UserManager<ApplicationUser> users,
+    SignInCodeStore codes,
+    ISignInCodeSender sender,
+    PlatformAdminAccount platformAdmin,
+    ShopAccess shops)
 {
-    // Sends a code to an address that can sign in: an account, or the admin who has none yet.
+    // Sends a code to an address that can sign in: an account, or an admin who has none yet.
     // Callers answer the same for every address, so nobody can find out who has an account.
     public async Task RequestCodeAsync(string email)
     {
         email = email.Trim();
 
-        if (!admin.Matches(email) && await users.FindByEmailAsync(email) is null)
+        // Both are looked up for every address, so that the answer does not take longer for one.
+        var hasAccount = await users.FindByEmailAsync(email) is not null;
+        var isAdmin = await IsAdminAsync(email);
+        if (!hasAccount && !isAdmin)
         {
             return;
         }
@@ -71,9 +78,9 @@ public sealed class SignInService(
 
         if (user is null)
         {
-            // The account is made now: the admin's the first time, and a customer's
+            // The account is made now: an admin's the first time, and a customer's
             // after registering. Anyone else has to register first.
-            if (name is null && !admin.Matches(email))
+            if (name is null && !await IsAdminAsync(email))
             {
                 return null;
             }
@@ -91,6 +98,10 @@ public sealed class SignInService(
 
         return user;
     }
+
+    // The platform admin and whoever runs a shop can sign in without registering first.
+    private async Task<bool> IsAdminAsync(string email) =>
+        await shops.RunsAShopAsync(email) || platformAdmin.Matches(email);
 
     private static void ThrowIfFailed(IdentityResult result)
     {

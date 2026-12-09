@@ -2,7 +2,7 @@
 
 BarberLoyalty is a platform: many barbershops use the same app, and each shop has its own customers and its own loyalty program. This document explains how to get there from the one-shop app that exists today. `AGENTS.md` has the rules; this file has the reasons, the data model and the phases.
 
-**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Only contracts and billing (question 5) are still open. Phase 8 has not been started and needs the owner's go-ahead. Nothing in this file has been built.
+**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Only contracts and billing (question 5) are still open. Phase 8 was built on 2026-12-09; it is not on Azure until the owner has tested it and it is published. Phases 9 to 12 are not started and need the owner's go-ahead.
 
 ## The concept
 
@@ -16,7 +16,7 @@ A customer has one account for the whole platform. Scanning a shop's visit code 
 
 ## How the shops share the app
 
-One deployment and one database for all shops, with a `ShopId` on every row that belongs to a shop. The alternatives were a database per shop (strong isolation, but the cost and the number of migrations grow with every shop) and one deployment per shop (what exists now: simple, but every shop costs money and needs its own updates). A shared database is the cheapest and easiest to run for many small shops. Its risk is a missed filter, so isolation is on by default and tested (see Phase 8).
+One deployment and one database for all shops, with a `ShopId` on every row that belongs to a shop. The alternatives were a database per shop (strong isolation, but the cost and the number of migrations grow with every shop) and one deployment per shop (what existed before phase 8: simple, but every shop costs money and needs its own updates). A shared database is the cheapest and easiest to run for many small shops. Its risk is a missed filter, so isolation is on by default and tested (see Phase 8).
 
 ## Decisions
 
@@ -63,7 +63,7 @@ Foreign keys to `Shops` use Restrict: a shop cannot be deleted yet (phase 10 des
 - A new scoped service, `ICurrentShop`, holds a nullable `ShopId` for the request.
 - Shop admin pages and the hub: the shop comes from the signed-in person's email in `ShopAdmins`, read from the database on every request and not from the 180-day cookie, so removing an admin works at once. One shop: that shop. None: no access. Several: the lowest Id for now.
 - Scan: the request starts without a shop. Looking up the code (QR text or backup code) is the one query that must use `IgnoreQueryFilters()`, because the token says which shop it is for. After that the current shop is the token's shop, and the member check, daily limit, card and visit all run scoped to it.
-- Customer pages: the shop is the customer's one membership (phase 9 replaces this by the chosen card). An account that has joined no shop yet sees an empty card with a hint to scan a shop's code, and cannot book until it has joined one (decision 11).
+- Customer pages: the shop is the customer's one membership, or the one with the lowest Id when there are more (phase 9 replaces this by the chosen card). An account that has joined no shop yet sees an empty card with a hint to scan a shop's code, and cannot book until it has joined one (decision 11).
 - `ApplicationDbContext` gets a global query filter on every shop table (`ShopId == CurrentShopId`). Without a current shop the filter returns nothing. Code that has to look across shops says so with `IgnoreQueryFilters()` and a comment saying why; a reviewer checks each one.
 - `ApplicationUser` is not shop data, so a filter cannot protect it. Every action that takes a customer id first checks that the customer is a member of the current shop, and answers 404 if not.
 - The `Admin` role becomes two policies: `PlatformAdmin` (the `Admin:Email` address) and `ShopAdmin` (a current shop exists). Everything that uses `AdminAccount` today moves to them: `AdminController`, `AdminHub`, `AdminClaimsPrincipalFactory`, `AccountController`, `HomeController`, `ScanController`, `AppointmentsController`, `_Layout.cshtml`, `CustomerService` and `SignInService`.
@@ -115,6 +115,7 @@ A Development-only tool in `DevToolsController` adds a second shop with its own 
 - Roles in the 180-day cookie go stale. The shop therefore comes from the database on every request, and the cookie only says who the person is.
 - A hub connection stays open after an admin is removed, so their open screen keeps receiving until it reconnects. Removing admins gets a screen in phase 10, which also closes their connections.
 - A barber who is also a customer at another shop cannot use the customer side in phase 8 (decision 10).
+- A customer who scans at a second shop gets a card there and the visit counts, but until phase 9 the app only shows the card, history and agenda of the first.
 
 ## Later phases
 

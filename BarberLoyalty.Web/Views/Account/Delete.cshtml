@@ -1,4 +1,5 @@
-@model CustomerDetails
+@* The model is the email address of the account that is signed in. *@
+@model string
 @{
     ViewData["Title"] = L["DeleteAccountTitle"].Value;
 }
@@ -10,7 +11,7 @@
 }
 
 <div class="narrow-page">
-    <p class="text-break">@L["AccountSignedInAs", Model.Email]</p>
+    <p class="text-break">@L["AccountSignedInAs", Model]</p>
     <p>@L["DeleteAccountWarning"]</p>
 
     <form method="post" asp-controller="Account" asp-action="Delete">

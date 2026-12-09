@@ -3,8 +3,8 @@
 @{
     ViewData["Title"] = L["CardTitle"].Value;
     var name = Model.Name.Length > 0 ? Model.Name : Model.Email;
-    var full = LoyaltyCard.IsFreeVisit(Model.Points);
-    var toGo = LoyaltyCard.MaxPoints - Model.Points;
+    var full = LoyaltyCard.IsFreeVisit(Model.Points, Model.PointsNeeded);
+    var toGo = Model.PointsNeeded - Model.Points;
 }
 
 @section Hero {
@@ -19,14 +19,14 @@
 
         @* The stamps are a picture of the number below, so a screen reader skips them. *@
         <ol class="stamps" aria-hidden="true">
-            @for (var stamp = 1; stamp <= LoyaltyCard.MaxPoints; stamp++)
+            @for (var stamp = 1; stamp <= Model.PointsNeeded; stamp++)
             {
                 <li class="stamp @(stamp <= Model.Points ? "is-filled" : null)">@stamp</li>
             }
             <li class="stamp stamp-free @(full ? "is-filled" : null)">@L["StampFree"]</li>
         </ol>
 
-        <p id="points" class="result-progress text-center mb-0">@L["PointsOfMax", Model.Points, LoyaltyCard.MaxPoints]</p>
+        <p id="points" class="result-progress text-center mb-0">@L["PointsOfMax", Model.Points, Model.PointsNeeded]</p>
         <p class="text-center mb-0 @(full ? "text-success fw-semibold" : "text-secondary")">
             @(full ? L["NextVisitFree"] : toGo == 1 ? L["CardToGoOne"] : L["CardToGoMany", toGo])
         </p>
@@ -81,16 +81,12 @@
                             </span>
                             <span class="d-block small text-secondary">@ShopCalendar.InShopTime(entry.At).ToString(L["HistoryDateFormat"].Value)</span>
                         </span>
-                        <span class="fs-5">@L["PointsOfMax", entry.PointsAfter, LoyaltyCard.MaxPoints]</span>
+                        <span class="fs-5">@L["PointsOfMax", entry.PointsAfter, Model.PointsNeeded]</span>
                     </li>
                 }
             </ul>
         }
     </section>
 
-    <section class="border-top pt-3 mb-3" aria-labelledby="account-heading">
-        <h2 id="account-heading" class="h6">@L["AccountSectionTitle"]</h2>
-        <p class="text-secondary small text-break mb-2">@L["AccountSignedInAs", Model.Email]</p>
-        <a class="btn btn-sm btn-outline-danger" asp-controller="Account" asp-action="Delete">@L["DeleteAccountLink"]</a>
-    </section>
+    <partial name="_Account" model="Model.Email" />
 </div>

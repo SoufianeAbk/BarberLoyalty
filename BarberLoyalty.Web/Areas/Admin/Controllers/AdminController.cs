@@ -4,8 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace BarberLoyalty.Web.Areas.Admin.Controllers;
 
-// The base of every admin page: for the admin only, and never cached.
+// The base of every admin page: only for whoever runs a shop, about that shop only, and never
+// cached.
 [Area("Admin")]
-[Authorize(Roles = AdminAccount.Role)]
+[Authorize(Policy = Policies.ShopAdmin)]
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public abstract class AdminController : Controller;

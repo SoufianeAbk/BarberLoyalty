@@ -1,23 +1,30 @@
 using BarberLoyalty.Web.Areas.Admin.Models;
 using BarberLoyalty.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 
 namespace BarberLoyalty.Web.Areas.Admin.Controllers;
 
-// The customers: their cards, manual changes and removal.
+// The customers of the shop: their cards, manual changes and removal.
 public sealed class CustomersController(
     CustomerService customers,
     CardService cards,
+    IAuthorizationService authorization,
     IWebHostEnvironment environment,
     IStringLocalizer<SharedResource> L) : AdminController
 {
     [HttpGet]
-    public async Task<IActionResult> Index(string? search, CancellationToken cancellationToken) =>
-        View(new CustomerListViewModel(
+    public async Task<IActionResult> Index(string? search, CancellationToken cancellationToken)
+    {
+        var testTools = environment.IsDevelopment();
+        return View(new CustomerListViewModel(
             search,
             await customers.ListAsync(search, cancellationToken),
-            environment.IsDevelopment()));
+            await cards.GetPointsNeededAsync(cancellationToken),
+            testTools,
+            testTools && (await authorization.AuthorizeAsync(User, Policies.PlatformAdmin)).Succeeded));
+    }
 
     [HttpGet]
     public async Task<IActionResult> Details(string? id, CancellationToken cancellationToken) =>
@@ -43,7 +50,7 @@ public sealed class CustomersController(
         }
         else
         {
-            TempData["Warning"] = L["PointsOutOfRange", LoyaltyCard.MaxPoints].Value;
+            TempData["Warning"] = L["PointsOutOfRange", customer.PointsNeeded].Value;
         }
 
         return RedirectToAction(nameof(Details), new { id = customer.Id });
@@ -53,30 +60,31 @@ public sealed class CustomersController(
     [HttpPost]
     public async Task<IActionResult> PaperCard(string? id, int? points, CancellationToken cancellationToken)
     {
-        if (points is not (>= 0 and <= LoyaltyCard.MaxPoints))
-        {
-            return BadRequest();
-        }
-
         if (await FindAsync(id, cancellationToken) is not { } customer)
         {
             return NotFound();
         }
 
-        await cards.SetFromPaperCardAsync(customer.Id, points.Value, cancellationToken);
+        if (points is not { } entered || entered < 0 || entered > customer.PointsNeeded)
+        {
+            return BadRequest();
+        }
+
+        await cards.SetFromPaperCardAsync(customer.Id, entered, cancellationToken);
         TempData["Message"] = L["PaperCardSaved"].Value;
         return RedirectToAction(nameof(Details), new { id = customer.Id });
     }
 
-    // Asks first: deleting cannot be undone.
+    // Removing a customer from the shop. Asks first: it cannot be undone.
     [HttpGet]
     public async Task<IActionResult> Delete(string? id, CancellationToken cancellationToken) =>
         await FindAsync(id, cancellationToken) is { } customer ? View(customer) : NotFound();
 
+    // Their card at this shop goes. Their account stays: that is theirs, not the shop's.
     [HttpPost, ActionName(nameof(Delete))]
     public async Task<IActionResult> DeleteConfirmed(string? id)
     {
-        if (id is null || !await customers.DeleteAsync(id))
+        if (id is null || !await customers.RemoveFromShopAsync(id))
         {
             return NotFound();
         }

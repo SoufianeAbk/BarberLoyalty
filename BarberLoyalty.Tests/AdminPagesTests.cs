@@ -1,6 +1,4 @@
 using System.Net;
-using System.Text;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Services;
@@ -33,7 +31,7 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
     {
         using var visitor = app.NewBrowser();
 
-        Assert.Equal(HttpStatusCode.Unauthorized, (await NegotiateAsync(visitor)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await LiveConnection.NegotiateAsync(visitor)).StatusCode);
     }
 
     [Fact]
@@ -51,7 +49,7 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("httponly", cookie);
         var admin = await customer.GetAsync("/Admin/Customers");
         Assert.Equal("/Account/AccessDenied", admin.Headers.Location!.AbsolutePath);
-        Assert.Equal(HttpStatusCode.Forbidden, (await NegotiateAsync(customer)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await LiveConnection.NegotiateAsync(customer)).StatusCode);
     }
 
     [Fact]
@@ -128,7 +126,7 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
     }
 
     [Fact]
-    public async Task The_admin_changes_points_and_deletes_a_customer()
+    public async Task The_admin_changes_points_and_removes_a_customer()
     {
         var (id, _) = await AddCustomerAsync("Weg Te Halen");
         await VisitAsync(id);
@@ -159,10 +157,13 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var deleted = await admin.PostAsync($"/Admin/Customers/Delete/{id}", confirm);
         Assert.Equal("/Admin/Customers", deleted.Headers.Location!.ToString());
 
-        // The account is gone, with everything that was stored about it.
+        // Their card at the shop is gone, with everything the shop stored about them. The account
+        // is theirs and stays.
+        Assert.Equal(HttpStatusCode.NotFound, (await admin.GetAsync($"/Admin/Customers/Details/{id}")).StatusCode);
         using var scope = app.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-        Assert.False(await db.Users.AnyAsync(user => user.Id == id));
+        Assert.True(await db.Users.AnyAsync(user => user.Id == id));
+        Assert.False(await db.ShopCustomers.AnyAsync(member => member.CustomerId == id));
         Assert.False(await db.Visits.AnyAsync(visit => visit.CustomerId == id));
         Assert.False(await db.PointAdjustments.AnyAsync(adjustment => adjustment.CustomerId == id));
     }
@@ -215,10 +216,13 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
             var admin = await production.AdminAsync();
             var list = await admin.PageAsync("/Admin/Customers");
             Assert.DoesNotContain("Add test customers", list);
+            Assert.DoesNotContain("Add a second test shop", list);
 
             var added = await admin.PostAsync("/Admin/DevTools/AddTestCustomers", list);
+            var shop = await admin.PostAsync("/Admin/DevTools/AddSecondShop", list);
 
             Assert.Equal(HttpStatusCode.NotFound, added.StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, shop.StatusCode);
         }
         finally
         {
@@ -226,9 +230,7 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
         }
     }
 
-    private static Task<HttpResponseMessage> NegotiateAsync(Browser browser) =>
-        browser.SendAsync(new HttpRequestMessage(HttpMethod.Post, "/hubs/admin/negotiate?negotiateVersion=1"));
-
+    // An account with a card at the shop.
     private async Task<(string Id, string Email)> AddCustomerAsync(string name)
     {
         using var scope = app.CreateScope();
@@ -237,6 +239,7 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var customer = new ApplicationUser { Name = name, UserName = email, Email = email, EmailConfirmed = true };
 
         Assert.True((await users.CreateAsync(customer)).Succeeded);
+        await app.JoinAsync(email);
         return (customer.Id, email);
     }
 
@@ -261,44 +264,5 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
     {
         using var scope = app.CreateScope();
         return await scope.ServiceProvider.GetRequiredService<CardService>().GetPointsAsync(customer);
-    }
-
-    // The admin screen's live connection, spoken over plain requests (SignalR long polling).
-    private sealed class LiveConnection(Browser browser, string path)
-    {
-        // Each message of the protocol ends with this character.
-        private const string End = "\u001e";
-
-        public static async Task<LiveConnection> OpenAsync(Browser browser)
-        {
-            var negotiate = await NegotiateAsync(browser);
-            using var answer = JsonDocument.Parse(await negotiate.Content.ReadAsStringAsync());
-            var token = answer.RootElement.GetProperty("connectionToken").GetString()!;
-            var connection = new LiveConnection(browser, "/hubs/admin?id=" + Uri.EscapeDataString(token));
-
-            // The first request only starts the connection. Then the handshake.
-            await browser.PageAsync(connection.Path);
-            await browser.SendAsync(new HttpRequestMessage(HttpMethod.Post, connection.Path)
-            {
-                Content = new StringContent("{\"protocol\":\"json\",\"version\":1}" + End),
-            });
-            await connection.ReceiveAsync("{}" + End);
-            return connection;
-        }
-
-        private string Path => path;
-
-        // Reads until a message containing the text has arrived.
-        public async Task<string> ReceiveAsync(string text)
-        {
-            var received = new StringBuilder();
-            for (var request = 0; request < 5 && !received.ToString().Contains(text); request++)
-            {
-                received.Append(await browser.PageAsync(path));
-            }
-
-            Assert.Contains(text, received.ToString());
-            return received.ToString();
-        }
     }
 }

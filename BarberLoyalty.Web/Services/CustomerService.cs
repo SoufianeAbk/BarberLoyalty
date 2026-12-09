@@ -6,13 +6,19 @@ namespace BarberLoyalty.Web.Services;
 
 public sealed record CustomerSummary(string Id, string Name, string Email, int Points);
 
-// One customer with the history of their card, newest first.
+// One customer of the current shop with the history of their card there, newest first.
 public sealed record CustomerDetails(
-    string Id, string Name, string Email, int Points, IReadOnlyList<CardEvent> History);
+    string Id, string Name, string Email, int Points, int PointsNeeded, IReadOnlyList<CardEvent> History);
 
-// The customers as the admin sees them. The admin's own account is not a customer.
+// The customers of the current shop, as its barber sees them. Whoever runs the shop is not one.
 public sealed class CustomerService(
-    ApplicationDbContext db, UserManager<ApplicationUser> users, AdminAccount admin, SignInCodeStore codes)
+    ApplicationDbContext db,
+    ICurrentShop currentShop,
+    CardService cards,
+    ShopAccess shops,
+    UserManager<ApplicationUser> users,
+    PlatformAdminAccount platformAdmin,
+    SignInCodeStore codes)
 {
     // Sorted by name. A search text looks in the names and the email addresses.
     public async Task<IReadOnlyList<CustomerSummary>> ListAsync(
@@ -41,16 +47,17 @@ public sealed class CustomerService(
                 .ToListAsync(cancellationToken))
             .ToLookup(adjustment => adjustment.CustomerId);
 
+        var pointsNeeded = await cards.GetPointsNeededAsync(cancellationToken);
         return customers
             .Select(customer => new CustomerSummary(
                 customer.Id,
                 customer.Name,
                 customer.Email ?? "",
-                LoyaltyCard.Points(visits[customer.Id], adjustments[customer.Id])))
+                LoyaltyCard.Points(visits[customer.Id], adjustments[customer.Id], pointsNeeded)))
             .ToList();
     }
 
-    // Null when there is no customer with this id.
+    // Null when the current shop has no customer with this id.
     public async Task<CustomerDetails?> FindAsync(string id, CancellationToken cancellationToken = default)
     {
         var customer = await Customers()
@@ -68,24 +75,51 @@ public sealed class CustomerService(
         var adjustments = await db.PointAdjustments.AsNoTracking()
             .Where(adjustment => adjustment.CustomerId == id)
             .ToListAsync(cancellationToken);
-        var history = LoyaltyCard.History(visits, adjustments).Reverse().ToList();
+        var pointsNeeded = await cards.GetPointsNeededAsync(cancellationToken);
+        var history = LoyaltyCard.History(visits, adjustments, pointsNeeded).Reverse().ToList();
 
         return new CustomerDetails(
             customer.Id,
             customer.Name,
             customer.Email ?? "",
             history.FirstOrDefault()?.PointsAfter ?? 0,
+            pointsNeeded,
             history);
     }
 
-    // Removes the account for good. The database removes the visits and manual changes with it,
-    // and a sign-in code that was still waiting for the address is forgotten too.
-    // False when there is no customer with this id. Both the customer and the admin delete
-    // accounts through this, so the same data goes either way.
+    // Takes a customer out of the current shop: their card there goes, with its visits, point
+    // changes and appointments. Their account stays, and so does everything at other shops.
+    // False when the shop has no customer with this id.
+    public async Task<bool> RemoveFromShopAsync(string id, CancellationToken cancellationToken = default)
+    {
+        if (!await Customers().AnyAsync(user => user.Id == id, cancellationToken))
+        {
+            return false;
+        }
+
+        // These queries only find rows of the current shop. One save: all of it goes, or nothing.
+        db.Appointments.RemoveRange(
+            await db.Appointments.Where(a => a.CustomerId == id).ToListAsync(cancellationToken));
+        db.Visits.RemoveRange(
+            await db.Visits.Where(v => v.CustomerId == id).ToListAsync(cancellationToken));
+        db.PointAdjustments.RemoveRange(
+            await db.PointAdjustments.Where(a => a.CustomerId == id).ToListAsync(cancellationToken));
+        db.ShopCustomers.RemoveRange(
+            await db.ShopCustomers.Where(m => m.CustomerId == id).ToListAsync(cancellationToken));
+        await db.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    // Removes the account for good, as its owner asked. The database removes what every shop had
+    // about it: memberships, visits, manual changes and appointments. A sign-in code that was
+    // still waiting for the address is forgotten too. False when there is no account with this
+    // id, or when it runs a shop or the platform.
     public async Task<bool> DeleteAsync(string id)
     {
         var customer = await users.FindByIdAsync(id);
-        if (customer is null || admin.Matches(customer.Email))
+        if (customer is null
+            || platformAdmin.Matches(customer.Email)
+            || await shops.RunsAShopAsync(customer.Email))
         {
             return false;
         }
@@ -105,11 +139,13 @@ public sealed class CustomerService(
         return true;
     }
 
+    // The accounts that joined the current shop, except those that run it.
     private IQueryable<ApplicationUser> Customers()
     {
-        var adminEmail = admin.Email;
-        return adminEmail is null
-            ? db.Users.AsNoTracking()
-            : db.Users.AsNoTracking().Where(user => user.Email != adminEmail);
+        var shopId = currentShop.Require();
+        return db.Users.AsNoTracking().Where(user =>
+            db.ShopCustomers.Any(member => member.CustomerId == user.Id)
+            && !db.ShopAdmins.Any(
+                admin => admin.ShopId == shopId && admin.NormalizedEmail == user.NormalizedEmail));
     }
 }

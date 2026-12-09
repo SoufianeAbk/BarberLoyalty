@@ -17,7 +17,7 @@ public class AdminScreenTests(DatabaseFixture database)
 
         await shop.ScanAsync(customer, token.Code);
 
-        Assert.Equal([new RecordedVisit(token.Id, "Jan Peeters", 4, IsFreeVisit: false)], shop.Screen.Visits);
+        Assert.Equal([new RecordedVisit(shop.Id, token.Id, "Jan Peeters", 4, IsFreeVisit: false)], shop.Screen.Visits);
     }
 
     [Fact]
@@ -29,7 +29,7 @@ public class AdminScreenTests(DatabaseFixture database)
 
         await shop.ScanAsync(customer, token.Code);
 
-        Assert.Equal([new RecordedVisit(token.Id, "Jan Peeters", 0, IsFreeVisit: true)], shop.Screen.Visits);
+        Assert.Equal([new RecordedVisit(shop.Id, token.Id, "Jan Peeters", 0, IsFreeVisit: true)], shop.Screen.Visits);
     }
 
     [Fact]
@@ -67,7 +67,7 @@ public class AdminScreenTests(DatabaseFixture database)
 
         var state = await shop.CodeStateAsync(token.Id);
 
-        Assert.Equal(new RecordedVisit(token.Id, "An", 1, IsFreeVisit: false), state!.Visit);
+        Assert.Equal(new RecordedVisit(shop.Id, token.Id, "An", 1, IsFreeVisit: false), state!.Visit);
     }
 
     [Fact]

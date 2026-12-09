@@ -10,8 +10,14 @@ public class DatabaseRulesTests(DatabaseFixture database)
 {
     private readonly TestShop shop = new(database);
 
-    private Visit VisitOf(string customer, int tokenId, DateOnly day) =>
-        new() { CustomerId = customer, VisitTokenId = tokenId, Day = day, VisitedAt = shop.Clock.GetUtcNow() };
+    private Visit VisitOf(string customer, int tokenId, DateOnly day) => new()
+    {
+        ShopId = shop.Id,
+        CustomerId = customer,
+        VisitTokenId = tokenId,
+        Day = day,
+        VisitedAt = shop.Clock.GetUtcNow(),
+    };
 
     private async Task SaveAsync(Visit visit)
     {
@@ -83,8 +89,14 @@ public class DatabaseRulesTests(DatabaseFixture database)
         await Assert.ThrowsAsync<DbUpdateException>(() => SaveAsync(AppointmentOn(day, null)));
     }
 
-    private static Appointment AppointmentOn(DateOnly day, string? customer) =>
-        new() { CustomerId = customer, Day = day, StartsAt = new TimeOnly(9, 0), EndsAt = new TimeOnly(9, 30) };
+    private Appointment AppointmentOn(DateOnly day, string? customer) => new()
+    {
+        ShopId = shop.Id,
+        CustomerId = customer,
+        Day = day,
+        StartsAt = new TimeOnly(9, 0),
+        EndsAt = new TimeOnly(9, 30),
+    };
 
     private async Task SaveAsync(Appointment appointment)
     {

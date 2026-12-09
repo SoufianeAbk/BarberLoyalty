@@ -33,7 +33,7 @@
                         <span class="d-block fw-semibold">@(customer.Name.Length > 0 ? customer.Name : customer.Email)</span>
                         <span class="d-block small text-secondary">@customer.Email</span>
                     </span>
-                    <span class="fs-5">@L["PointsOfMax", customer.Points, LoyaltyCard.MaxPoints]</span>
+                    <span class="fs-5">@L["PointsOfMax", customer.Points, Model.PointsNeeded]</span>
                 </a>
             }
         </div>
@@ -47,6 +47,13 @@
                 <input type="hidden" name="returnUrl" value="@Url.Action("Index")" />
                 <button type="submit" class="btn btn-outline-secondary">@L["DevAddCustomers"]</button>
             </form>
+            @if (Model.CanAddShop)
+            {
+                <form method="post" asp-controller="DevTools" asp-action="AddSecondShop" class="mt-2">
+                    <input type="hidden" name="returnUrl" value="@Url.Action("Index")" />
+                    <button type="submit" class="btn btn-outline-secondary">@L["DevAddShop"]</button>
+                </form>
+            }
         </aside>
     }
 </div>

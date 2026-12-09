@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209161157_SetUsualOpeningHours";
+    public override string LastMigrationId => "20261209190849_AddShops";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -125,6 +125,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(8)
                     .HasColumnType("nvarchar(8)");
 
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
                 b.Property<TimeOnly>("StartsAt")
                     .HasColumnType("time");
 
@@ -132,7 +135,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("CustomerId");
 
-                b.HasIndex("Day", "StartsAt")
+                b.HasIndex("ShopId", "Day", "StartsAt")
                     .IsUnique();
 
                 b.ToTable("Appointments");
@@ -140,29 +143,35 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.BookingSettings", b =>
             {
-                b.Property<int>("Id")
+                b.Property<int>("ShopId")
                     .HasColumnType("int");
 
                 b.Property<int>("AppointmentMinutes")
                     .HasColumnType("int");
 
-                b.HasKey("Id");
+                b.HasKey("ShopId");
 
                 b.ToTable("BookingSettings");
             });
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.ClosedDay", b =>
             {
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
                 b.Property<DateOnly>("Day")
                     .HasColumnType("date");
 
-                b.HasKey("Day");
+                b.HasKey("ShopId", "Day");
 
                 b.ToTable("ClosedDays");
             });
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.OpeningHours", b =>
             {
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
                 b.Property<int>("Day")
                     .HasColumnType("int");
 
@@ -178,7 +187,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<TimeOnly>("Opens")
                     .HasColumnType("time");
 
-                b.HasKey("Day");
+                b.HasKey("ShopId", "Day");
 
                 b.ToTable("OpeningHours");
             });
@@ -201,6 +210,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Kind")
                     .HasColumnType("int");
 
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
                 b.Property<int>("Value")
                     .HasColumnType("int");
 
@@ -208,7 +220,73 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("CustomerId");
 
+                b.HasIndex("ShopId");
+
                 b.ToTable("PointAdjustments");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.Shop", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("ContactEmail")
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<int>("PointsNeeded")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.ToTable("Shops");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.ShopAdmin", b =>
+            {
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
+                b.Property<string>("NormalizedEmail")
+                    .HasMaxLength(256)
+                    .HasColumnType("nvarchar(256)");
+
+                b.HasKey("ShopId", "NormalizedEmail");
+
+                b.HasIndex("NormalizedEmail");
+
+                b.ToTable("ShopAdmins");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.ShopCustomer", b =>
+            {
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
+                b.Property<string>("CustomerId")
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<DateTimeOffset>("JoinedAt")
+                    .HasColumnType("datetimeoffset");
+
+                var key = b.HasKey("ShopId", "CustomerId");
+
+                SqlServerKeyBuilderExtensions.IsClustered(key, false);
+
+                b.HasIndex("CustomerId");
+
+                b.ToTable("ShopCustomers");
             });
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.Visit", b =>
@@ -226,6 +304,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateOnly>("Day")
                     .HasColumnType("date");
 
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
                 b.Property<int>("VisitTokenId")
                     .HasColumnType("int");
 
@@ -234,10 +315,12 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("CustomerId");
+
                 b.HasIndex("VisitTokenId")
                     .IsUnique();
 
-                b.HasIndex("CustomerId", "Day")
+                b.HasIndex("ShopId", "CustomerId", "Day")
                     .IsUnique();
 
                 b.ToTable("Visits");
@@ -267,6 +350,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset>("ExpiresAt")
                     .HasColumnType("datetimeoffset");
 
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
                 b.Property<DateTimeOffset?>("UsedAt")
                     .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
@@ -277,6 +363,8 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("Code")
                     .IsUnique();
+
+                b.HasIndex("ShopId");
 
                 b.ToTable("VisitTokens");
             });
@@ -424,6 +512,39 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("CustomerId")
                     .OnDelete(DeleteBehavior.Cascade);
+
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.BookingSettings", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.ClosedDay", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.OpeningHours", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.PointAdjustment", b =>
@@ -432,6 +553,36 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("CustomerId")
                     .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.ShopAdmin", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.ShopCustomer", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("CustomerId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });
 
@@ -443,9 +594,24 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
                 b.HasOne("BarberLoyalty.Web.Data.VisitToken", null)
                     .WithOne()
                     .HasForeignKey("BarberLoyalty.Web.Data.Visit", "VisitTokenId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.VisitToken", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
             });

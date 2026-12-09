@@ -1,4 +1,13 @@
-﻿<!DOCTYPE html>
+﻿@inject ShopAccess Shops
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    // The error page may be showing because the database does not answer. It asks it nothing,
+    // and leaves out the links that depend on the answer.
+    var failed = Context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>() is not null;
+    // Whoever runs a shop gets the links of the admin screens.
+    var runsShop = signedIn && !failed && await Shops.UseShopOfAdminAsync(User) is not null;
+}
+<!DOCTYPE html>
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 <head>
     <meta charset="utf-8" />
@@ -25,7 +34,7 @@
                     @L["AppName"]
                 </a>
                 <ul class="navbar-nav flex-row flex-wrap justify-content-center align-items-center column-gap-3 row-gap-0">
-                    @if (User.IsInRole(AdminAccount.Role))
+                    @if (runsShop)
                     {
                         <li class="nav-item">
                             <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavNewVisit"]</a>
@@ -40,7 +49,7 @@
                             <a class="nav-link" asp-area="Admin" asp-controller="Customers" asp-action="Index">@L["NavCustomers"]</a>
                         </li>
                     }
-                    else if (User.Identity?.IsAuthenticated == true)
+                    else if (signedIn && !failed)
                     {
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">@L["NavCard"]</a>
@@ -55,14 +64,14 @@
                             <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-privateVisit="true">@L["PrivateVisit"]</a>
                         </li>
                     }
-                    else
+                    else if (!signedIn)
                     {
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Register">@L["NavRegister"]</a>
                         </li>
                     }
                     <li class="nav-item">
-                        @if (User.Identity?.IsAuthenticated == true)
+                        @if (signedIn)
                         {
                             <form method="post" asp-area="" asp-controller="Account" asp-action="Logout">
                                 <button type="submit" class="nav-link btn btn-link">@L["SignOut"]</button>

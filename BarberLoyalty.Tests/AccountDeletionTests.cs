@@ -60,6 +60,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         var email = NewEmail();
         await customer.RegisterAsync("Alles Weg", email);
         var id = (await FindAsync(email))!.Id;
+        await app.JoinAsync(email);
         await VisitAsync(id);
         await CorrectAsync(id, 2);
         await SetPointsAsync(id, 5);
@@ -77,6 +78,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.False(await db.Visits.AnyAsync(visit => visit.CustomerId == id));
         Assert.False(await db.PointAdjustments.AnyAsync(adjustment => adjustment.CustomerId == id));
         Assert.False(await db.Appointments.AnyAsync(appointment => appointment.CustomerId == id));
+        Assert.False(await db.ShopCustomers.AnyAsync(member => member.CustomerId == id));
     }
 
     [Fact]
@@ -107,6 +109,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         using var customer = app.NewBrowser();
         var email = NewEmail();
         await customer.RegisterAsync("Eerste Keer", email);
+        await app.JoinAsync(email);
         var firstId = (await FindAsync(email))!.Id;
         await SetPointsAsync(firstId, 6);
         await customer.PostAsync("/Account/Delete", await customer.PageAsync("/Account/Delete"));
@@ -116,8 +119,9 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         var card = await customer.PageAsync("/");
         Assert.NotEqual(firstId, (await FindAsync(email))!.Id);
         Assert.Contains("Hi, Tweede Keer", card);
-        Assert.Contains("0/7", card);
-        Assert.Contains("No visits or changes yet.", card);
+        // A new account has no card anywhere yet, and nothing of the old one.
+        Assert.Contains("No card yet", card);
+        Assert.DoesNotContain("6/7", card);
     }
 
     [Fact]
@@ -128,6 +132,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         await leaving.RegisterAsync("Vertrekt", NewEmail());
         var stayingEmail = NewEmail();
         await staying.RegisterAsync("Blijft", stayingEmail);
+        await app.JoinAsync(stayingEmail);
         var stayingId = (await FindAsync(stayingEmail))!.Id;
         await SetPointsAsync(stayingId, 4);
 
@@ -231,13 +236,14 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
     }
 
     [Fact]
-    public async Task A_customer_the_shop_already_deleted_ends_up_signed_out_without_an_error()
+    public async Task An_account_that_is_already_gone_ends_up_signed_out_without_an_error()
     {
         using var customer = app.NewBrowser();
         var email = NewEmail();
         await customer.RegisterAsync("Al Weg", email);
         var confirm = await customer.PageAsync("/Account/Delete");
-        await DeleteByShopAsync((await FindAsync(email))!.Id);
+        // Deleted on another phone, while this one still shows the confirmation.
+        await DeleteAsync((await FindAsync(email))!.Id);
 
         // The page of someone whose account is gone sends them to the start page, which signs them out.
         var page = await customer.GetAsync("/Account/Delete");
@@ -288,6 +294,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         db.Appointments.Add(new Appointment
         {
+            ShopId = Shop.FirstId,
             CustomerId = customer,
             Day = ShopCalendar.DayOf(DateTimeOffset.UtcNow).AddDays(3),
             StartsAt = new TimeOnly(9, 0),
@@ -298,7 +305,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         await db.SaveChangesAsync();
     }
 
-    private async Task DeleteByShopAsync(string customer)
+    private async Task DeleteAsync(string customer)
     {
         using var scope = app.CreateScope();
         Assert.True(await scope.ServiceProvider.GetRequiredService<CustomerService>().DeleteAsync(customer));

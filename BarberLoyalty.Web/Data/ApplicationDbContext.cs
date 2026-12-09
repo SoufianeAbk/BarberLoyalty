@@ -1,11 +1,22 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using BarberLoyalty.Web.Services;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace BarberLoyalty.Web.Data
 {
-    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, ICurrentShop currentShop)
         : IdentityDbContext<ApplicationUser>(options)
     {
+        // The shops and who runs them. These two are not filtered by shop: they are how the shop of
+        // a request is found.
+        public DbSet<Shop> Shops => Set<Shop>();
+
+        public DbSet<ShopAdmin> ShopAdmins => Set<ShopAdmin>();
+
+        // Everything below belongs to a shop (IShopData): a query only finds the rows of the current
+        // shop.
+        public DbSet<ShopCustomer> ShopCustomers => Set<ShopCustomer>();
+
         public DbSet<Visit> Visits => Set<Visit>();
 
         public DbSet<VisitToken> VisitTokens => Set<VisitToken>();
@@ -20,14 +31,41 @@ namespace BarberLoyalty.Web.Data
 
         public DbSet<BookingSettings> BookingSettings => Set<BookingSettings>();
 
+        // The shop that queries are about. Without one they find no shop data at all. EF Core reads
+        // this again for every query, from the context that runs it.
+        private int? CurrentShopId => currentShop.ShopId;
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
 
+            builder.Entity<ShopAdmin>(admin =>
+            {
+                admin.HasKey(a => new { a.ShopId, a.NormalizedEmail });
+                // Every request of someone who is signed in looks them up by address.
+                admin.HasIndex(a => a.NormalizedEmail);
+                admin.HasOne<Shop>()
+                    .WithMany()
+                    .HasForeignKey(a => a.ShopId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            builder.Entity<ShopCustomer>(member =>
+            {
+                // Not clustered: with the long id of an account, the key is just over the limit for that.
+                member.HasKey(m => new { m.ShopId, m.CustomerId }).IsClustered(false);
+
+                // Deleting a customer takes them out of every shop.
+                member.HasOne<ApplicationUser>()
+                    .WithMany()
+                    .HasForeignKey(m => m.CustomerId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
             builder.Entity<Visit>(visit =>
             {
-                // At most one accepted scan per customer per calendar day.
-                visit.HasIndex(v => new { v.CustomerId, v.Day }).IsUnique();
+                // At most one accepted scan per customer per shop per calendar day.
+                visit.HasIndex(v => new { v.ShopId, v.CustomerId, v.Day }).IsUnique();
 
                 // Deleting a customer deletes their visits.
                 visit.HasOne<ApplicationUser>()
@@ -61,8 +99,8 @@ namespace BarberLoyalty.Web.Data
 
             builder.Entity<Appointment>(appointment =>
             {
-                // One barber: a time can be taken once.
-                appointment.HasIndex(a => new { a.Day, a.StartsAt }).IsUnique();
+                // A shop has one barber: a time can be taken once in each shop.
+                appointment.HasIndex(a => new { a.ShopId, a.Day, a.StartsAt }).IsUnique();
 
                 // Deleting a customer deletes their appointments. It must not leave them behind
                 // as times that the shop keeps for itself.
@@ -74,17 +112,43 @@ namespace BarberLoyalty.Web.Data
 
             builder.Entity<OpeningHours>(hours =>
             {
-                hours.HasKey(h => h.Day);
+                hours.HasKey(h => new { h.ShopId, h.Day });
                 hours.Property(h => h.Day).ValueGeneratedNever();
             });
 
             builder.Entity<ClosedDay>(closed =>
             {
-                closed.HasKey(c => c.Day);
+                closed.HasKey(c => new { c.ShopId, c.Day });
                 closed.Property(c => c.Day).ValueGeneratedNever();
             });
 
-            builder.Entity<BookingSettings>(settings => settings.Property(s => s.Id).ValueGeneratedNever());
+            builder.Entity<BookingSettings>(settings =>
+            {
+                settings.HasKey(s => s.ShopId);
+                settings.Property(s => s.ShopId).ValueGeneratedNever();
+            });
+
+            BelongsToAShop<ShopCustomer>(builder);
+            BelongsToAShop<Visit>(builder);
+            BelongsToAShop<VisitToken>(builder);
+            BelongsToAShop<PointAdjustment>(builder);
+            BelongsToAShop<Appointment>(builder);
+            BelongsToAShop<OpeningHours>(builder);
+            BelongsToAShop<ClosedDay>(builder);
+            BelongsToAShop<BookingSettings>(builder);
+        }
+
+        // A row of a shop: the shop cannot be deleted while it has any, and queries only find it
+        // when its shop is the current one. Code that has to look at every shop says so with
+        // IgnoreQueryFilters() and why.
+        private void BelongsToAShop<T>(ModelBuilder builder) where T : class, IShopData
+        {
+            builder.Entity<T>()
+                .HasOne<Shop>()
+                .WithMany()
+                .HasForeignKey(nameof(IShopData.ShopId))
+                .OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<T>().HasQueryFilter(row => row.ShopId == CurrentShopId);
         }
     }
 }
