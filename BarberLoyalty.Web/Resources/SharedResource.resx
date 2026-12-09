@@ -608,9 +608,6 @@
   <data name="AppointmentsTitle" xml:space="preserve">
     <value>Appointments</value>
   </data>
-  <data name="BookAfterFirstVisit" xml:space="preserve">
-    <value>You can book after your first visit. Scan the QR code at your barber's counter to start your card.</value>
-  </data>
   <data name="YourAppointments" xml:space="preserve">
     <value>Your appointments</value>
   </data>
@@ -856,5 +853,41 @@
   </data>
   <data name="PrivateVisitEmailLine" xml:space="preserve">
     <value>Private visit: the barber comes to {0}.</value>
+  </data>
+  <data name="ScanJoinTitle" xml:space="preserve">
+    <value>Join {0}?</value>
+  </data>
+  <data name="ScanJoinText" xml:space="preserve">
+    <value>{0} will see your name and email address.</value>
+  </data>
+  <data name="ScanJoinButton" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="ScanJoinCancel" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="ScanOwnShop" xml:space="preserve">
+    <value>This code is from your own shop. It is for your customers to scan.</value>
+  </data>
+  <data name="NavCards" xml:space="preserve">
+    <value>My cards</value>
+  </data>
+  <data name="NavMyShop" xml:space="preserve">
+    <value>My shop</value>
+  </data>
+  <data name="LeaveLink" xml:space="preserve">
+    <value>Leave this shop</value>
+  </data>
+  <data name="LeaveTitle" xml:space="preserve">
+    <value>Leave {0}?</value>
+  </data>
+  <data name="LeaveWarning" xml:space="preserve">
+    <value>This removes your card at {0}, with your visits, points and appointments there. Your account and your cards at other shops stay. It cannot be undone.</value>
+  </data>
+  <data name="LeaveConfirm" xml:space="preserve">
+    <value>Leave for good</value>
+  </data>
+  <data name="LeftShop" xml:space="preserve">
+    <value>You left {0}. Your card there was removed.</value>
   </data>
 </root>

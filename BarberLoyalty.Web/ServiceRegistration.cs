@@ -65,6 +65,7 @@ public static class ServiceRegistration
         services.AddScoped<CardService>();
         services.AddScoped<VisitService>();
         services.AddScoped<CustomerService>();
+        services.AddScoped<WalletService>();
         services.AddScoped<BookingService>();
 
         // The live result on the admin screen.

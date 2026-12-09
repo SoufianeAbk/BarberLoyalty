@@ -9,15 +9,14 @@ using Microsoft.Extensions.Options;
 namespace BarberLoyalty.Web.Controllers;
 
 public class HomeController(
-    CustomerService customers,
-    BookingService bookings,
     ShopAccess shops,
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
     IOptions<ShopOptions> shop) : Controller
 {
-    // The start page of the app. A customer sees their card, a barber goes to the counter
-    // screen, and anyone else is asked to register or sign in. It is personal, so never cached.
+    // The start page of the app. A customer goes to their card, or to the list when they do not
+    // have exactly one. A barber goes to the counter screen, and anyone else is asked to
+    // register or sign in. It is personal, so never cached.
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
@@ -26,7 +25,7 @@ public class HomeController(
             return View("Welcome");
         }
 
-        if (await shops.UseShopOfAdminAsync(User) is not null)
+        if (await shops.FindShopOfAdminAsync(User) is not null)
         {
             return RedirectToAction("Index", "Visits", new { area = "Admin" });
         }
@@ -38,17 +37,9 @@ public class HomeController(
             return RedirectToAction(nameof(Index));
         }
 
-        // An account that has not joined a shop yet has no card: the first scan makes one.
-        if (await shops.UseShopOfCustomerAsync(account.Id, cancellationToken) is null
-            || await customers.FindAsync(account.Id, cancellationToken) is not { } card)
-        {
-            var email = account.Email ?? "";
-            return View("NoCard", new NoCardViewModel(account.Name.Length > 0 ? account.Name : email, email));
-        }
-
-        // The card also shows the first appointment that is still to come.
-        ViewData["NextAppointment"] = (await bookings.GetUpcomingAsync(card.Id, cancellationToken)).FirstOrDefault();
-        return View("Card", card);
+        return await shops.FindCardShopsAsync(account.Id, cancellationToken) is [var only]
+            ? RedirectToAction("Index", "Card", new { shopId = only })
+            : RedirectToAction("List", "Card");
     }
 
     // How to put the app on the Home Screen. Open to everyone. The navigation bar differs for

@@ -86,27 +86,35 @@ internal sealed class TestShop
     }
 
     // A scan has no shop until the code says which one it is, like the request of a phone.
-    public async Task<VisitResult> ScanAsync(string customer, string code, params IInterceptor[] interceptors)
+    public Task<VisitResult> ScanAsync(string customer, string code, params IInterceptor[] interceptors) =>
+        RedeemAsync(customer, code, join: false, interceptors);
+
+    // The same by a customer who said yes to joining the shop.
+    public Task<VisitResult> ScanAndJoinAsync(string customer, string code, params IInterceptor[] interceptors) =>
+        RedeemAsync(customer, code, join: true, interceptors);
+
+    private async Task<VisitResult> RedeemAsync(string customer, string code, bool join, IInterceptor[] interceptors)
     {
         var current = new CurrentShop();
         await using var db = database.CreateContext(current, interceptors);
-        var result = await VisitsOn(db, current).RedeemQrCodeAsync(customer, code);
+        var result = await VisitsOn(db, current).RedeemQrCodeAsync(customer, code, join);
         Tick();
         return result;
     }
 
-    public async Task<VisitResult> TypeAsync(string customer, string backupCode)
+    public async Task<VisitResult> TypeAsync(string customer, string backupCode, bool join = false)
     {
         var current = new CurrentShop();
         await using var db = database.CreateContext(current);
-        var result = await VisitsOn(db, current).RedeemBackupCodeAsync(customer, backupCode);
+        var result = await VisitsOn(db, current).RedeemBackupCodeAsync(customer, backupCode, join);
         Tick();
         return result;
     }
 
-    // A visit the usual way: the barber makes a code and the customer scans it.
+    // A visit the usual way: the barber makes a code and the customer scans it, saying yes if
+    // the app asks whether they want to join.
     public async Task<VisitResult> VisitAsync(string customer) =>
-        await ScanAsync(customer, (await NewCodeAsync()).Code);
+        await ScanAndJoinAsync(customer, (await NewCodeAsync()).Code);
 
     // The same on a later day.
     public Task<VisitResult> VisitNextDayAsync(string customer)

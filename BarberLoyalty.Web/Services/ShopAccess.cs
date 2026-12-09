@@ -13,9 +13,9 @@ public sealed class ShopAccess(
     // The answer for the person of this request: the page and its menu both ask.
     private (string UserId, int? ShopId)? asAdmin;
 
-    // The shop this signed-in person runs, which becomes the current shop. With more than one,
-    // the one with the lowest number. Null when they run none.
-    public async Task<int?> UseShopOfAdminAsync(ClaimsPrincipal principal)
+    // The shop this signed-in person runs. With more than one, the one with the lowest number.
+    // Null when they run none.
+    public async Task<int?> FindShopOfAdminAsync(ClaimsPrincipal principal)
     {
         if (users.GetUserId(principal) is not { } userId)
         {
@@ -24,43 +24,49 @@ public sealed class ShopAccess(
 
         if (asAdmin?.UserId != userId)
         {
-            var found = await (
-                    from user in db.Users
-                    where user.Id == userId && user.EmailConfirmed
-                    join admin in db.ShopAdmins on user.NormalizedEmail equals admin.NormalizedEmail
-                    orderby admin.ShopId
-                    select (int?)admin.ShopId)
+            var found = await db.ShopsRunBy(userId)
+                .OrderBy(shopId => shopId)
+                .Select(shopId => (int?)shopId)
                 .FirstOrDefaultAsync();
             asAdmin = (userId, found);
-        }
-
-        if (asAdmin.Value.ShopId is { } shopId)
-        {
-            currentShop.Use(shopId);
         }
 
         return asAdmin.Value.ShopId;
     }
 
-    // The shop whose card this customer sees, which becomes the current shop. With more than
-    // one, the one with the lowest number: choosing comes with the list of cards. Null when they
-    // have joined none.
-    public async Task<int?> UseShopOfCustomerAsync(string customerId, CancellationToken cancellationToken = default)
+    // The same, and that shop becomes the current one: for the pages that run it.
+    public async Task<int?> UseShopOfAdminAsync(ClaimsPrincipal principal)
     {
-        // Across shops on purpose: these are the customer's own memberships, and one of them
-        // says which shop this request is about.
-        var shopId = await db.ShopCustomers.IgnoreQueryFilters()
-            .Where(member => member.CustomerId == customerId)
-            .OrderBy(member => member.ShopId)
-            .Select(member => (int?)member.ShopId)
-            .FirstOrDefaultAsync(cancellationToken);
-
+        var shopId = await FindShopOfAdminAsync(principal);
         if (shopId is { } found)
         {
             currentShop.Use(found);
         }
 
         return shopId;
+    }
+
+    // The numbers of the shops this account has a card at.
+    public async Task<IReadOnlyList<int>> FindCardShopsAsync(
+        string userId, CancellationToken cancellationToken = default) =>
+        await CardsOf(userId)
+            .Select(member => member.ShopId)
+            .OrderBy(shopId => shopId)
+            .ToListAsync(cancellationToken);
+
+    // Makes this the current shop when the account has a card there, and returns it. Null when
+    // it has not joined that shop, and when it runs it.
+    public async Task<Shop?> UseCardAsync(string userId, int shopId, CancellationToken cancellationToken = default)
+    {
+        var cards = CardsOf(userId);
+        var shop = await db.Shops.AsNoTracking().SingleOrDefaultAsync(
+            s => s.Id == shopId && cards.Any(member => member.ShopId == s.Id), cancellationToken);
+        if (shop is not null)
+        {
+            currentShop.Use(shop.Id);
+        }
+
+        return shop;
     }
 
     // Whether this email address runs a shop, with or without an account.
@@ -74,4 +80,26 @@ public sealed class ShopAccess(
         var normalized = users.NormalizeEmail(email.Trim());
         return await db.ShopAdmins.AnyAsync(admin => admin.NormalizedEmail == normalized, cancellationToken);
     }
+
+    // The memberships of an account, without any shop it runs: whoever runs a shop is not its
+    // customer.
+    private IQueryable<ShopCustomer> CardsOf(string userId)
+    {
+        var run = db.ShopsRunBy(userId);
+
+        // Across shops on purpose: these are the account's own memberships, and they decide which
+        // shops its pages may be about.
+        return db.ShopCustomers.IgnoreQueryFilters()
+            .Where(member => member.CustomerId == userId && !run.Contains(member.ShopId));
+    }
+}
+
+public static class ShopAdminQueries
+{
+    // The numbers of the shops an account runs. Matched by email address, once that is proven.
+    public static IQueryable<int> ShopsRunBy(this ApplicationDbContext db, string userId) =>
+        from user in db.Users
+        where user.Id == userId && user.EmailConfirmed
+        join admin in db.ShopAdmins on user.NormalizedEmail equals admin.NormalizedEmail
+        select admin.ShopId;
 }

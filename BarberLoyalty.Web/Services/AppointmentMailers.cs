@@ -15,9 +15,11 @@ public enum AppointmentMail
 public interface IAppointmentMailer
 {
     // False when the email could not be sent. A mailer writes the reason to the log and does not
-    // throw: the booking or the cancellation stands. homeAddress is that of a private visit.
+    // throw: the booking or the cancellation stands. shopName is that of the shop the appointment
+    // is at, and homeAddress that of a private visit.
     Task<bool> SendAsync(
         string email,
+        string shopName,
         AppointmentMail mail,
         DateOnly day,
         TimeOnly start,
@@ -30,6 +32,7 @@ public sealed class ConsoleAppointmentMailer(ILogger<ConsoleAppointmentMailer> l
 {
     public Task<bool> SendAsync(
         string email,
+        string shopName,
         AppointmentMail mail,
         DateOnly day,
         TimeOnly start,
@@ -37,8 +40,8 @@ public sealed class ConsoleAppointmentMailer(ILogger<ConsoleAppointmentMailer> l
         string? homeAddress = null)
     {
         logger.LogInformation(
-            "Appointment email for {Email}: {Mail}, {Day:yyyy-MM-dd} at {Start:HH:mm} ({Language}){PrivateVisit}",
-            email, mail, day, start, language, homeAddress is null ? "" : ", private visit");
+            "Appointment email for {Email} from {Shop}: {Mail}, {Day:yyyy-MM-dd} at {Start:HH:mm} ({Language}){PrivateVisit}",
+            email, shopName, mail, day, start, language, homeAddress is null ? "" : ", private visit");
         return Task.FromResult(true);
     }
 }
@@ -48,6 +51,7 @@ public sealed class MissingAppointmentMailer(ILogger<MissingAppointmentMailer> l
 {
     public Task<bool> SendAsync(
         string email,
+        string shopName,
         AppointmentMail mail,
         DateOnly day,
         TimeOnly start,
@@ -64,12 +68,12 @@ public sealed class MissingAppointmentMailer(ILogger<MissingAppointmentMailer> l
 public sealed class BrevoAppointmentMailer(
     HttpClient http,
     IOptions<BrevoOptions> brevo,
-    IOptions<ShopOptions> shop,
     IStringLocalizer<SharedResource> L,
     ILogger<BrevoAppointmentMailer> logger) : IAppointmentMailer
 {
     public Task<bool> SendAsync(
         string email,
+        string shopName,
         AppointmentMail mail,
         DateOnly day,
         TimeOnly start,
@@ -79,19 +83,25 @@ public sealed class BrevoAppointmentMailer(
             http,
             brevo.Value,
             logger,
-            Write(email, mail, day, start, language, homeAddress),
+            Write(email, shopName, mail, day, start, language, homeAddress),
             what: "an appointment email");
 
     // The email in the language of the booking, whoever caused it.
     private BrevoEmail Write(
-        string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language, string? homeAddress)
+        string email,
+        string shopName,
+        AppointmentMail mail,
+        DateOnly day,
+        TimeOnly start,
+        string language,
+        string? homeAddress)
     {
         var previous = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         var culture = CultureInfo.GetCultureInfo(Languages.IsSupported(language) ? language : Languages.Default);
         (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture) = (culture, culture);
         try
         {
-            var name = BrevoEmail.ShopName(shop.Value, L);
+            var name = ShopNames.Shown(shopName, L);
             var date = day.ToString(L["AppointmentDayFormat"].Value);
             var time = start.ToString("HH:mm");
             var (subject, intro, advice) = mail switch

@@ -2,7 +2,7 @@
 
 BarberLoyalty is a platform: many barbershops use the same app, and each shop has its own customers and its own loyalty program. This document explains how to get there from the one-shop app that exists today. `AGENTS.md` has the rules; this file has the reasons, the data model and the phases.
 
-**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Only contracts and billing (question 5) are still open. Phase 8 was built on 2026-12-09; it is not on Azure until the owner has tested it and it is published. Phases 9 to 12 are not started and need the owner's go-ahead.
+**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Only contracts and billing (question 5) are still open. Phases 8 and 9 were built on 2026-12-09; they are not on Azure until the owner has tested them and they are published. Phases 10 to 12 are not started and need the owner's go-ahead.
 
 ## The concept
 
@@ -33,8 +33,8 @@ Confirmed by the owner on 2026-12-09.
 | 7 | A shop removes a customer | Only that shop's records go; the account stays | The account goes when no shop is left |
 | 8 | Time zone | Europe/Brussels for every shop | A time zone per shop when a shop outside Central Europe joins |
 | 9 | Existing data | Becomes shop 1; nothing is lost | - |
-| 10 | A barber who is also a customer | Not in phase 8: a shop admin sees the admin side only, as today | A switch between the two sides (phase 9) |
-| 11 | Booking before a first visit | Not in phase 8: a new account joins a shop by its first scan and can book there only after that | Choose a shop in the app, or open a shop's link, and book without a visit (phase 9) |
+| 10 | A barber who is also a customer | Not in phase 8: a shop admin sees the admin side only. Phase 9 adds a switch between the two sides | - |
+| 11 | Booking before a first visit | Not in phase 8 or 9: a new account joins a shop by its first scan and can book there only after that | Choose a shop in the app, or open a shop's link, and book without a visit (not planned yet) |
 
 ## Phase 8: shops foundation
 
@@ -114,12 +114,23 @@ A Development-only tool in `DevToolsController` adds a second shop with its own 
 - The migration runs on live data. It is additive, it makes `ShopId` required only after filling it, and the counts are compared before and after. The 7-day point-in-time restore is the way back.
 - Roles in the 180-day cookie go stale. The shop therefore comes from the database on every request, and the cookie only says who the person is.
 - A hub connection stays open after an admin is removed, so their open screen keeps receiving until it reconnects. Removing admins gets a screen in phase 10, which also closes their connections.
-- A barber who is also a customer at another shop cannot use the customer side in phase 8 (decision 10).
-- A customer who scans at a second shop gets a card there and the visit counts, but until phase 9 the app only shows the card, history and agenda of the first.
+- A barber who is also a customer at another shop cannot use the customer side in phase 8 (decision 10). Phase 9 solved this.
+- A customer who scans at a second shop gets a card there and the visit counts, but in phase 8 the app only shows the card, history and agenda of the first. Phase 9 solved this.
+
+## Phase 9: customer wallet
+
+**Goal.** One account, one card per shop, and the customer picks the card they look at. No database change.
+
+- **Joining.** The first scan at a shop answers "Join X? X will see your name and email address." and stores nothing: the code stays unused. "Join" sends the same code again with `join=true`, and every check runs again, so a code that ran out or was taken by another phone joins nobody. A typed backup code counts as an attempt both times.
+- **Addresses.** `/Cards` lists the cards, or shows an empty one with a hint to scan. `/Shops/{id}` is the card at one shop, with `/Shops/{id}/Appointments` and `/Shops/{id}/Leave` below it. `/` goes to the only card, or to the list.
+- **Who may open what.** The pages of a shop answer 404 to anyone without a card there, the same as for a shop that does not exist. Whoever runs a shop has no card at it, and scanning their own code is refused.
+- **Leaving.** Removes that shop's records about the customer: membership, visits, point changes and appointments. The account and the other cards stay.
+- **Two sides.** A barber switches with "My cards" in the shop menu and "My shop" in the customer menu. The app starts on the shop side.
+- **Emails.** Appointment emails come from the appointment's shop. The sign-in code email comes from the platform, because the account belongs to the platform.
+- **Paper cards.** Nothing extra was built: the customer scans first, then the barber sets their points (open question 4).
 
 ## Later phases
 
-- **9. Customer wallet.** Join with a confirmation ("Join X? X will see your name and email"), a list of cards, a card page and booking per shop (the shop appears in the address of customer pages), leave a shop, a switch for a barber who is also a customer, and the paper-card transfer for someone who has not joined yet. Appointment emails name the appointment's shop, and the sign-in code email names the platform instead of a shop, because the account belongs to the platform.
 - **10. Onboarding and shop settings.** Platform screens to create a shop and invite its admin, remove an admin (closing their connections), and disable or delete a shop. Each shop sets its name, contact, points needed and reward. Changing the program must not change old cards, so each visit and change stores its outcome (free or not, points after) when it happens. Shop 1's name and contact are edited here; the `Shop` settings go away in phase 11, when the privacy page, their last reader, moves to shop data.
 - **11. Privacy and legal.** The policy says which shop holds which data and who is responsible for what. Text for the agreement between the platform and each shop, ideally checked by a lawyer. Dutch and French of everything new.
 - **12. Capacity.** Size App Service and the database by the number of shops, plus backups and monitoring. Ask before creating anything that costs money.
@@ -129,8 +140,8 @@ A Development-only tool in `DevToolsController` adds a second shop with its own 
 The owner confirmed the assumed answers below on 2026-12-09. Only question 5 is still open.
 
 1. Can a shop have several barbers or chairs, and can one barber run several shops? Several barbers or chairs change the logins and the agenda (one of each is assumed). A barber in several shops gets the lowest shop id in phase 8, until a switch exists.
-2. May a barber be a customer of another shop? Not in phase 8 (decision 10).
+2. May a barber be a customer of another shop? Yes, since phase 9 (decision 10).
 3. Do shops see their customers' email addresses or only names? They keep seeing both, as today, and the join confirmation says so.
-4. Paper cards: a customer who has not joined a shop yet cannot be given points by its barber, so they join by scanning first, which also records that visit. This is assumed to be fine: letting the barber add a registered customer by email instead would reveal whether an address has an account.
+4. Paper cards: a customer who has not joined a shop yet cannot be given points by its barber, so they join by scanning first, which also records that visit. This is assumed to be fine: letting the barber add a registered customer by email instead would reveal whether an address has an account. The owner confirmed this again when phase 9 was built.
 5. Contracts and billing: how shops join and pay, and whether the owner needs a company and terms first. This is outside the app for now; the data model leaves room for a shop status or plan.
 6. Logo and colours per shop, or one look for all? One look for all, for now (decision 6).

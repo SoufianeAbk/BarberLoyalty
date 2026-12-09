@@ -18,6 +18,7 @@ namespace BarberLoyalty.Tests;
 public class AppointmentMailerTests
 {
     private const string Recipient = "klant@example.test";
+    private const string Shop = "Knip & Co";
     private static readonly DateOnly Day = new(2026, 6, 16);
     private static readonly TimeOnly Start = new(10, 0);
 
@@ -36,11 +37,12 @@ public class AppointmentMailerTests
         // Whoever causes the email may use another language: the barber cancels in Dutch.
         using var spoken = new SpokenLanguage("nl");
 
-        var sent = await Mailer().SendAsync(Recipient, mail, Day, Start, language);
+        var sent = await Mailer().SendAsync(Recipient, Shop, mail, Day, Start, language);
 
         Assert.True(sent);
         Assert.Equal("nl", CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
         using var body = JsonDocument.Parse(brevo.Body);
+        Assert.Equal(Shop, body.RootElement.GetProperty("sender").GetProperty("name").GetString());
         Assert.Equal(Recipient, body.RootElement.GetProperty("to")[0].GetProperty("email").GetString());
         Assert.Equal(subject, body.RootElement.GetProperty("subject").GetString());
         var html = WebUtility.HtmlDecode(body.RootElement.GetProperty("htmlContent").GetString()!);
@@ -58,7 +60,7 @@ public class AppointmentMailerTests
     public async Task The_confirmation_of_a_private_visit_says_where_the_barber_comes_in_the_language_of_the_booking(
         string language, string line)
     {
-        var sent = await Mailer().SendAsync(Recipient, AppointmentMail.Booked, Day, Start, language, "Kerkstraat 1, 9000 Gent");
+        var sent = await Mailer().SendAsync(Recipient, Shop, AppointmentMail.Booked, Day, Start, language, "Kerkstraat 1, 9000 Gent");
 
         Assert.True(sent);
         Assert.Contains(line, HtmlOfTheEmail());
@@ -69,9 +71,9 @@ public class AppointmentMailerTests
     {
         const string Address = "Kerkstraat 1 <b>x</b>, 9000 Gent";
 
-        await Mailer().SendAsync(Recipient, AppointmentMail.Booked, Day, Start, "en", Address);
+        await Mailer().SendAsync(Recipient, Shop, AppointmentMail.Booked, Day, Start, "en", Address);
         var booked = brevo.Body;
-        await Mailer().SendAsync(Recipient, AppointmentMail.CancelledByShop, Day, Start, "en", Address);
+        await Mailer().SendAsync(Recipient, Shop, AppointmentMail.CancelledByShop, Day, Start, "en", Address);
         var cancelled = brevo.Body;
 
         using var body = JsonDocument.Parse(booked);
@@ -84,7 +86,7 @@ public class AppointmentMailerTests
     [Fact]
     public async Task A_visit_in_the_shop_has_no_line_about_an_address()
     {
-        await Mailer().SendAsync(Recipient, AppointmentMail.Booked, Day, Start, "en");
+        await Mailer().SendAsync(Recipient, Shop, AppointmentMail.Booked, Day, Start, "en");
 
         Assert.DoesNotContain("Private visit", HtmlOfTheEmail());
         Assert.DoesNotContain("the barber comes to", HtmlOfTheEmail());
@@ -96,7 +98,7 @@ public class AppointmentMailerTests
         brevo.Status = HttpStatusCode.BadRequest;
         brevo.Answer = $$"""{"message":"{{Recipient}} is not allowed"}""";
 
-        var sent = await Mailer().SendAsync(Recipient, AppointmentMail.Booked, Day, Start, "en");
+        var sent = await Mailer().SendAsync(Recipient, Shop, AppointmentMail.Booked, Day, Start, "en");
 
         Assert.False(sent);
         var written = Assert.Single(log.Messages);
@@ -128,9 +130,31 @@ public class AppointmentMailerTests
         Assert.IsType(expected, mailer);
         if (expected == typeof(MissingAppointmentMailer))
         {
-            Assert.False(await mailer.SendAsync(Recipient, AppointmentMail.Booked, Day, Start, "en"));
+            Assert.False(await mailer.SendAsync(Recipient, Shop, AppointmentMail.Booked, Day, Start, "en"));
             Assert.DoesNotContain(Recipient, Assert.Single(log.Messages));
         }
+    }
+
+    // Each shop signs its own emails. Shop 1 before it has a name goes by the app's, and a long
+    // name is cut to what Brevo takes for a sender.
+    [Fact]
+    public async Task The_email_comes_from_the_shop_of_the_appointment()
+    {
+        await Mailer().SendAsync(Recipient, "Barbier Bo", AppointmentMail.Booked, Day, Start, "en");
+        Assert.Equal("Barbier Bo", SenderName());
+        Assert.Contains("Your appointment at Barbier Bo is booked:", HtmlOfTheEmail());
+
+        await Mailer().SendAsync(Recipient, BarberLoyalty.Web.Data.Shop.PlaceholderName, AppointmentMail.Booked, Day, Start, "en");
+        Assert.Equal("BarberLoyalty", SenderName());
+
+        await Mailer().SendAsync(Recipient, new string('a', 100), AppointmentMail.Booked, Day, Start, "en");
+        Assert.Equal(new string('a', 70), SenderName());
+    }
+
+    private string SenderName()
+    {
+        using var body = JsonDocument.Parse(brevo.Body);
+        return body.RootElement.GetProperty("sender").GetProperty("name").GetString()!;
     }
 
     // The text of the last email, as a person reads it.
@@ -148,7 +172,6 @@ public class AppointmentMailerTests
         return new BrevoAppointmentMailer(
             new HttpClient(brevo) { BaseAddress = BrevoEmail.Address },
             Options.Create(new BrevoOptions { ApiKey = "xkeysib-test", SenderEmail = "shop@example.test" }),
-            Options.Create(new ShopOptions { Name = "Knip & Co" }),
             texts,
             new Logger<BrevoAppointmentMailer>(new LoggerFactory([log])));
     }

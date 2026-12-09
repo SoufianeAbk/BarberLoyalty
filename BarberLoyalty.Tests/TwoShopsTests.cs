@@ -15,14 +15,14 @@ public class TwoShopsTests(DatabaseFixture database) : IClassFixture<DatabaseFix
     // ---- Visits and cards
 
     [Fact]
-    public async Task A_code_of_one_shop_is_recorded_there_only_and_the_scan_joins_that_shop_only()
+    public async Task A_code_of_one_shop_is_recorded_there_only_and_joins_that_shop_only()
     {
         var (one, two) = await TwoShopsAsync();
         var customer = await one.AddCustomerAsync(joined: false);
         var code = await one.NewCodeAsync();
 
         // The phone says nothing about a shop: the code does.
-        Assert.Equal(VisitStatus.Accepted, (await one.ScanAsync(customer, code.Code)).Status);
+        Assert.Equal(VisitStatus.Accepted, (await one.ScanAndJoinAsync(customer, code.Code)).Status);
 
         Assert.True(await one.HasJoinedAsync(customer));
         Assert.False(await two.HasJoinedAsync(customer));
@@ -32,6 +32,40 @@ public class TwoShopsTests(DatabaseFixture database) : IClassFixture<DatabaseFix
         // The other shop's screen cannot even ask about the code.
         Assert.NotNull(await one.CodeStateAsync(code.Id));
         Assert.Null(await two.CodeStateAsync(code.Id));
+    }
+
+    [Fact]
+    public async Task A_card_in_one_shop_does_not_join_the_customer_to_another()
+    {
+        var (one, two) = await TwoShopsAsync();
+        var customer = await one.AddCustomerAsync();
+        var code = await two.NewCodeAsync();
+
+        var result = await two.ScanAsync(customer, code.Code);
+
+        // They are asked first, by the name of the shop that showed the code.
+        Assert.Equal(VisitStatus.JoinNeeded, result.Status);
+        Assert.Equal("Another shop", result.ShopName);
+        Assert.False(await two.HasJoinedAsync(customer));
+        Assert.Empty(two.Screen.Visits);
+    }
+
+    [Fact]
+    public async Task Whoever_runs_a_shop_is_not_its_customer_but_can_be_one_next_door()
+    {
+        var (one, two) = await TwoShopsAsync();
+        var barber = await one.AddCustomerAsync(joined: false);
+        await MakeBarberAsync(barber, one);
+        var own = await one.NewCodeAsync();
+
+        Assert.Equal(VisitStatus.OwnShop, (await one.ScanAndJoinAsync(barber, own.Code)).Status);
+        Assert.False(await one.HasJoinedAsync(barber));
+        // The code is still there for a customer.
+        var customer = await one.AddCustomerAsync();
+        Assert.Equal(VisitStatus.Accepted, (await one.ScanAsync(customer, own.Code)).Status);
+
+        Assert.Equal(VisitStatus.Accepted, (await two.VisitAsync(barber)).Status);
+        Assert.True(await two.HasJoinedAsync(barber));
     }
 
     [Fact]
@@ -48,7 +82,7 @@ public class TwoShopsTests(DatabaseFixture database) : IClassFixture<DatabaseFix
         Assert.Equal("XYZ789", second.BackupCode);
         // So what a customer types can only lead to the shop that showed it.
         var customer = await one.AddCustomerAsync(joined: false);
-        Assert.Equal(VisitStatus.Accepted, (await one.TypeAsync(customer, "SAME23")).Status);
+        Assert.Equal(VisitStatus.Accepted, (await one.TypeAsync(customer, "SAME23", join: true)).Status);
         Assert.True(await one.HasJoinedAsync(customer));
         Assert.False(await two.HasJoinedAsync(customer));
     }
@@ -253,6 +287,16 @@ public class TwoShopsTests(DatabaseFixture database) : IClassFixture<DatabaseFix
     {
         var one = await new TestShop(database).AnotherShopAsync();
         return (one, await one.AnotherShopAsync(pointsNeededByTheSecond));
+    }
+
+    // Makes an account the barber of a shop: by its email address, once that is proven.
+    private async Task MakeBarberAsync(string account, TestShop shop)
+    {
+        await using var db = database.CreateContext();
+        var user = await db.Users.SingleAsync(row => row.Id == account);
+        user.EmailConfirmed = true;
+        db.ShopAdmins.Add(new ShopAdmin { ShopId = shop.Id, NormalizedEmail = user.NormalizedEmail! });
+        await db.SaveChangesAsync();
     }
 
     // Nothing without a current shop, and only the rows of that shop with one.

@@ -1,3 +1,4 @@
+@inject ShopAccess Shops
 @{
     ViewData["Title"] = L["ScanTitle"].Value;
 }
@@ -46,7 +47,20 @@
             <div class="card-body">
                 <h2 id="result-title" class="h5"></h2>
                 <p id="result-progress" class="result-progress" hidden></p>
-                <a class="btn btn-outline-primary" asp-controller="Home" asp-action="Index">@L["BackToCard"]</a>
+                @* After a visit the script points this at the card of that shop. The start page
+                   takes a barber to their own shop, so for them it goes to the list. *@
+                <a id="card-link" class="btn btn-outline-primary"
+                   href="@(await Shops.FindShopOfAdminAsync(User) is null ? Url.Action("Index", "Home") : Url.Action("List", "Card"))">@L["BackToCard"]</a>
+            </div>
+        </section>
+
+        @* The first visit to a shop: nothing is recorded until the customer agrees. *@
+        <section id="join" class="card text-center mb-3" aria-labelledby="join-title" hidden>
+            <div class="card-body">
+                <h2 id="join-title" class="h5 text-break"></h2>
+                <p id="join-text" class="text-break"></p>
+                <button type="button" id="join-button" class="btn btn-primary btn-lg w-100">@L["ScanJoinButton"]</button>
+                <button type="button" id="join-cancel" class="btn btn-outline-secondary btn-lg w-100 mt-2">@L["ScanJoinCancel"]</button>
             </div>
         </section>
 

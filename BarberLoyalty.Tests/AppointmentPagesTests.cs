@@ -16,10 +16,10 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         using var customer = await RegisterAsync("Waar Boek Ik");
         var admin = await app.AdminAsync();
 
-        var card = await customer.PageAsync("/");
+        var card = await customer.PageAsync("/Shops/1");
         var screen = await admin.PageAsync("/Admin");
 
-        Assert.Contains("href=\"/Appointments\"", card);
+        Assert.Contains("href=\"/Shops/1/Appointments\"", card);
         Assert.Contains("Book an appointment", card);
         Assert.Contains("href=\"/Admin/Agenda\"", screen);
     }
@@ -32,15 +32,16 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         using var customer = await RegisterAsync("Eigen Pagina");
         var admin = await app.AdminAsync();
 
-        var forVisitor = await visitor.GetAsync("/Appointments");
+        var forVisitor = await visitor.GetAsync("/Shops/1/Appointments");
         var customerOnAgenda = await customer.GetAsync("/Admin/Agenda");
-        var adminOnBooking = await admin.GetAsync("/Appointments");
-        var mine = await customer.GetAsync("/Appointments");
+        var adminOnBooking = await admin.GetAsync("/Shops/1/Appointments");
+        var mine = await customer.GetAsync("/Shops/1/Appointments");
         var agenda = await admin.GetAsync("/Admin/Agenda");
 
         Assert.Equal("/Account/Login", forVisitor.Headers.Location!.AbsolutePath);
         Assert.Equal("/Account/AccessDenied", customerOnAgenda.Headers.Location!.AbsolutePath);
-        Assert.Equal("/Admin/Agenda", adminOnBooking.Headers.Location!.ToString());
+        // The barber has no card at their own shop: their agenda is on the admin side.
+        Assert.Equal(HttpStatusCode.NotFound, adminOnBooking.StatusCode);
         Assert.True(mine.Headers.CacheControl!.NoStore);
         Assert.True(agenda.Headers.CacheControl!.NoStore);
     }
@@ -53,18 +54,18 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         using var customer = await RegisterAsync("Boekt Graag", email);
         var day = Tomorrow.AddDays(1);
 
-        var offered = await customer.PageAsync($"/Appointments?day={day:yyyy-MM-dd}");
+        var offered = await customer.PageAsync($"/Shops/1/Appointments?day={day:yyyy-MM-dd}");
         var answer = await BookAsync(customer, day, "10:00");
 
-        Assert.Contains($"href=\"/Appointments/Book?day={day:yyyy-MM-dd}&amp;time=10%3A00\"", offered);
+        Assert.Contains($"href=\"/Shops/1/Appointments/Book?day={day:yyyy-MM-dd}&amp;time=10%3A00\"", offered);
         Assert.Equal(HttpStatusCode.Redirect, answer.StatusCode);
-        var after = await customer.PageAsync("/Appointments");
+        var after = await customer.PageAsync("/Shops/1/Appointments");
         Assert.Contains("Your appointment is booked:", after);
         Assert.Contains("10:00 &#x2013; 10:30", after);
         Assert.Contains("Cancel appointment", after);
         var sent = Assert.Single(app.Mail.Sent, mail => mail.Email == email);
         Assert.Equal((AppointmentMail.Booked, day, "en"), (sent.Mail, sent.Day, sent.Language));
-        var card = await customer.PageAsync("/");
+        var card = await customer.PageAsync("/Shops/1");
         Assert.Contains("Your next appointment", card);
         Assert.Contains("at 10:00", card);
     }
@@ -78,16 +79,16 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         using var second = await RegisterAsync("Net Te Laat", email);
         var day = Tomorrow.AddDays(2);
         // The second customer is looking at the confirmation page when the first one books.
-        var confirm = await second.PageAsync($"/Appointments/Book?day={day:yyyy-MM-dd}&time=10%3A00");
+        var confirm = await second.PageAsync($"/Shops/1/Appointments/Book?day={day:yyyy-MM-dd}&time=10%3A00");
         await BookAsync(first, day, "10:00");
 
-        var offered = await second.PageAsync($"/Appointments?day={day:yyyy-MM-dd}");
-        var reload = await second.GetAsync($"/Appointments/Book?day={day:yyyy-MM-dd}&time=10%3A00");
-        await second.PostAsync("/Appointments/Book", confirm, ("day", $"{day:yyyy-MM-dd}"), ("time", "10:00"));
+        var offered = await second.PageAsync($"/Shops/1/Appointments?day={day:yyyy-MM-dd}");
+        var reload = await second.GetAsync($"/Shops/1/Appointments/Book?day={day:yyyy-MM-dd}&time=10%3A00");
+        await second.PostAsync("/Shops/1/Appointments/Book", confirm, ("day", $"{day:yyyy-MM-dd}"), ("time", "10:00"));
 
         Assert.DoesNotContain($"day={day:yyyy-MM-dd}&amp;time=10%3A00", offered);
         Assert.Equal(HttpStatusCode.Redirect, reload.StatusCode);
-        Assert.Contains("That time is not free any more.", await second.PageAsync("/Appointments"));
+        Assert.Contains("That time is not free any more.", await second.PageAsync("/Shops/1/Appointments"));
         Assert.DoesNotContain(app.Mail.Sent, mail => mail.Email == email);
     }
 
@@ -104,18 +105,18 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
         // Someone else who knows the number of the appointment gets nowhere.
         var peek = await other.GetAsync(cancelPath);
-        await other.PostAsync(cancelPath, await other.PageAsync("/Appointments"));
+        await other.PostAsync(cancelPath, await other.PageAsync("/Shops/1/Appointments"));
 
         Assert.Equal(HttpStatusCode.Redirect, peek.StatusCode);
-        Assert.Contains("can no longer be cancelled here", await other.PageAsync("/Appointments"));
-        Assert.Contains("11:00 &#x2013; 11:30", await customer.PageAsync("/Appointments"));
+        Assert.Contains("can no longer be cancelled here", await other.PageAsync("/Shops/1/Appointments"));
+        Assert.Contains("11:00 &#x2013; 11:30", await customer.PageAsync("/Shops/1/Appointments"));
 
         var question = await customer.PageAsync(cancelPath);
         var answer = await customer.PostAsync(cancelPath, question);
 
         Assert.Contains("Cancel your appointment?", question);
         Assert.Equal(HttpStatusCode.Redirect, answer.StatusCode);
-        var after = await customer.PageAsync("/Appointments");
+        var after = await customer.PageAsync("/Shops/1/Appointments");
         Assert.Contains("Your appointment is cancelled.", after);
         Assert.DoesNotContain("11:00 &#x2013; 11:30", after);
         Assert.Equal(
@@ -147,7 +148,7 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("Appointment cancelled. The customer got an email.", after);
         Assert.DoesNotContain("Staat In Agenda", after);
         Assert.Equal(AppointmentMail.CancelledByShop, app.Mail.Sent.Last(mail => mail.Email == email).Mail);
-        Assert.DoesNotContain("09:30 &#x2013; 10:00", await customer.PageAsync("/Appointments"));
+        Assert.DoesNotContain("09:30 &#x2013; 10:00", await customer.PageAsync("/Shops/1/Appointments"));
     }
 
     [Fact]
@@ -158,7 +159,7 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var admin = await app.AdminAsync();
         var day = Tomorrow.AddDays(5);
         var agendaPath = $"/Admin/Agenda?day={day:yyyy-MM-dd}";
-        var offeredPath = $"/Appointments?day={day:yyyy-MM-dd}";
+        var offeredPath = $"/Shops/1/Appointments?day={day:yyyy-MM-dd}";
 
         await admin.PostAsync(
             "/Admin/Agenda/Keep", await admin.PageAsync(agendaPath), ("day", $"{day:yyyy-MM-dd}"), ("time", "09:00"));
@@ -171,7 +172,7 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("Closed on this date.", await admin.PageAsync(agendaPath));
         // Neither the day nor any of its times is offered.
         var offered = await customer.PageAsync(offeredPath);
-        Assert.DoesNotContain($"href=\"/Appointments?day={day:yyyy-MM-dd}#times\"", offered);
+        Assert.DoesNotContain($"href=\"/Shops/1/Appointments?day={day:yyyy-MM-dd}#times\"", offered);
         Assert.DoesNotContain($"day={day:yyyy-MM-dd}&amp;time=", offered);
 
         await admin.PostAsync("/Admin/Agenda/Open", await admin.PageAsync(agendaPath), ("day", $"{day:yyyy-MM-dd}"));
@@ -209,12 +210,12 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var admin = await app.AdminAsync();
         var day = $"{Tomorrow.AddDays(6):yyyy-MM-dd}";
 
-        var book = await customer.PostWithoutTokenAsync("/Appointments/Book", ("day", day), ("time", "10:00"));
+        var book = await customer.PostWithoutTokenAsync("/Shops/1/Appointments/Book", ("day", day), ("time", "10:00"));
         var close = await admin.PostWithoutTokenAsync("/Admin/Agenda/Close", ("day", day));
 
         Assert.Equal(HttpStatusCode.BadRequest, book.StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, close.StatusCode);
-        Assert.Contains($"day={day}&amp;time=10%3A00", await customer.PageAsync($"/Appointments?day={day}"));
+        Assert.Contains($"day={day}&amp;time=10%3A00", await customer.PageAsync($"/Shops/1/Appointments?day={day}"));
     }
 
     [Fact]
@@ -228,7 +229,7 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         await app.JoinAsync(email);
         var day = Tomorrow.AddDays(7);
 
-        var offered = WebUtility.HtmlDecode(await customer.PageAsync($"/Appointments?day={day:yyyy-MM-dd}"));
+        var offered = WebUtility.HtmlDecode(await customer.PageAsync($"/Shops/1/Appointments?day={day:yyyy-MM-dd}"));
         await BookAsync(customer, day, "10:00");
 
         Assert.Contains("Een moment boeken", offered);
@@ -245,11 +246,11 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         using var customer = await RegisterAsync("Ziet Privé");
         var admin = await app.AdminAsync();
 
-        var card = await customer.PageAsync("/");
+        var card = await customer.PageAsync("/Shops/1");
         var screen = await admin.PageAsync("/Admin");
 
-        var book = card.IndexOf("href=\"/Appointments\">Book</a>", StringComparison.Ordinal);
-        var privateVisit = card.IndexOf("href=\"/Appointments?privateVisit=true\">Private visit</a>", StringComparison.Ordinal);
+        var book = card.IndexOf("href=\"/Shops/1/Appointments\">Book</a>", StringComparison.Ordinal);
+        var privateVisit = card.IndexOf("href=\"/Shops/1/Appointments?privateVisit=true\">Private visit</a>", StringComparison.Ordinal);
         Assert.True(book > 0 && privateVisit > book, "A customer finds Private visit right after Book.");
         // New visit is the home page of the area, so its address is just /Admin.
         var newVisit = screen.IndexOf("href=\"/Admin\">New visit</a>", StringComparison.Ordinal);
@@ -266,25 +267,25 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var admin = await app.AdminAsync();
         var iso = $"{Tomorrow.AddDays(8):yyyy-MM-dd}";
 
-        var offered = await customer.PageAsync($"/Appointments?day={iso}&privateVisit=true");
-        var confirm = await customer.PageAsync($"/Appointments/Book?day={iso}&time=10%3A00&privateVisit=true");
+        var offered = await customer.PageAsync($"/Shops/1/Appointments?day={iso}&privateVisit=true");
+        var confirm = await customer.PageAsync($"/Shops/1/Appointments/Book?day={iso}&time=10%3A00&privateVisit=true");
         var answer = await customer.PostAsync(
-            "/Appointments/Book", confirm,
+            "/Shops/1/Appointments/Book", confirm,
             ("day", iso), ("time", "10:00"), ("privateVisit", "true"), ("address", "  Kerkstraat 1,  9000 Gent "));
 
         // The same times, and every link keeps the choice for a private visit.
         Assert.Contains("Book a private visit", offered);
-        Assert.Contains($"href=\"/Appointments/Book?day={iso}&amp;time=10%3A00&amp;privateVisit=true\"", offered);
+        Assert.Contains($"href=\"/Shops/1/Appointments/Book?day={iso}&amp;time=10%3A00&amp;privateVisit=true\"", offered);
         Assert.Contains("Book this private visit?", confirm);
         Assert.Contains("name=\"address\"", confirm);
         Assert.Equal(HttpStatusCode.Redirect, answer.StatusCode);
 
-        var after = await customer.PageAsync("/Appointments");
+        var after = await customer.PageAsync("/Shops/1/Appointments");
         Assert.Contains("Your private visit is booked:", after);
         Assert.Contains("class=\"visit-badge\">Private visit</span> Kerkstraat 1, 9000 Gent", after);
         var sent = Assert.Single(app.Mail.Sent, mail => mail.Email == email);
         Assert.Equal((AppointmentMail.Booked, "Kerkstraat 1, 9000 Gent"), (sent.Mail, sent.HomeAddress));
-        Assert.Contains("class=\"visit-badge\">Private visit</span>", await customer.PageAsync("/"));
+        Assert.Contains("class=\"visit-badge\">Private visit</span>", await customer.PageAsync("/Shops/1"));
 
         var agenda = await admin.PageAsync($"/Admin/Agenda?day={iso}");
         var visits = await admin.PageAsync("/Admin/Agenda/PrivateVisits");
@@ -304,12 +305,12 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var home = $"{Tomorrow.AddDays(12):yyyy-MM-dd}";
         var shop = $"{Tomorrow.AddDays(13):yyyy-MM-dd}";
         await customer.PostAsync(
-            "/Appointments/Book", await customer.PageAsync($"/Appointments/Book?day={home}&time=10%3A00&privateVisit=true"),
+            "/Shops/1/Appointments/Book", await customer.PageAsync($"/Shops/1/Appointments/Book?day={home}&time=10%3A00&privateVisit=true"),
             ("day", home), ("time", "10:00"), ("privateVisit", "true"), ("address", "Kerkstraat 1, 9000 Gent"));
         await BookAsync(customer, DateOnly.Parse(shop), "10:00");
 
-        var page = await customer.PageAsync("/Appointments");
-        var paths = System.Text.RegularExpressions.Regex.Matches(page, "href=\"(/Appointments/Cancel/(\\d+))\"")
+        var page = await customer.PageAsync("/Shops/1/Appointments");
+        var paths = System.Text.RegularExpressions.Regex.Matches(page, "href=\"(/Shops/1/Appointments/Cancel/(\\d+))\"")
             .Select(match => (Path: match.Groups[1].Value, Id: match.Groups[2].Value)).ToList();
         Assert.Equal(2, paths.Count);
 
@@ -341,10 +342,10 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var email = NewEmail();
         using var customer = await RegisterAsync("Vergeet Adres", email);
         var iso = $"{Tomorrow.AddDays(9):yyyy-MM-dd}";
-        var confirm = await customer.PageAsync($"/Appointments/Book?day={iso}&time=10%3A00&privateVisit=true");
+        var confirm = await customer.PageAsync($"/Shops/1/Appointments/Book?day={iso}&time=10%3A00&privateVisit=true");
 
         var answer = await customer.PostAsync(
-            "/Appointments/Book", confirm,
+            "/Shops/1/Appointments/Book", confirm,
             ("day", iso), ("time", "10:00"), ("privateVisit", "true"), ("address", "   "));
         var page = await answer.Content.ReadAsStringAsync();
 
@@ -352,7 +353,7 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("Fill in the address where the barber should come.", page);
         Assert.Contains("name=\"address\"", page);
         Assert.DoesNotContain(app.Mail.Sent, mail => mail.Email == email);
-        Assert.DoesNotContain("Cancel appointment", await customer.PageAsync("/Appointments"));
+        Assert.DoesNotContain("Cancel appointment", await customer.PageAsync("/Shops/1/Appointments"));
     }
 
     [Fact]
@@ -362,11 +363,11 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var email = NewEmail();
         using var customer = await RegisterAsync("Gewoon Boeken", email);
         var iso = $"{Tomorrow.AddDays(10):yyyy-MM-dd}";
-        var confirm = await customer.PageAsync($"/Appointments/Book?day={iso}&time=10%3A00");
+        var confirm = await customer.PageAsync($"/Shops/1/Appointments/Book?day={iso}&time=10%3A00");
 
-        await customer.PostAsync("/Appointments/Book", confirm, ("day", iso), ("time", "10:00"), ("address", "Kerkstraat 1"));
+        await customer.PostAsync("/Shops/1/Appointments/Book", confirm, ("day", iso), ("time", "10:00"), ("address", "Kerkstraat 1"));
 
-        var page = await customer.PageAsync("/Appointments");
+        var page = await customer.PageAsync("/Shops/1/Appointments");
         Assert.Contains("Your appointment is booked:", page);
         Assert.DoesNotContain("Kerkstraat", page);
         Assert.DoesNotContain("class=\"visit-badge\"", page);
@@ -401,8 +402,8 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         await app.JoinAsync(email);
         var iso = $"{Tomorrow.AddDays(11):yyyy-MM-dd}";
 
-        var offered = WebUtility.HtmlDecode(await customer.PageAsync($"/Appointments?day={iso}&privateVisit=true"));
-        var confirm = WebUtility.HtmlDecode(await customer.PageAsync($"/Appointments/Book?day={iso}&time=10%3A00&privateVisit=true"));
+        var offered = WebUtility.HtmlDecode(await customer.PageAsync($"/Shops/1/Appointments?day={iso}&privateVisit=true"));
+        var confirm = WebUtility.HtmlDecode(await customer.PageAsync($"/Shops/1/Appointments/Book?day={iso}&time=10%3A00&privateVisit=true"));
 
         Assert.Contains("Een privébezoek boeken", offered);
         Assert.Contains("In de zaak", offered);
@@ -444,15 +445,15 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
     private static async Task<HttpResponseMessage> BookAsync(Browser customer, DateOnly day, string time)
     {
         var confirm = await customer.PageAsync(
-            $"/Appointments/Book?day={day:yyyy-MM-dd}&time={Uri.EscapeDataString(time)}");
-        return await customer.PostAsync("/Appointments/Book", confirm, ("day", $"{day:yyyy-MM-dd}"), ("time", time));
+            $"/Shops/1/Appointments/Book?day={day:yyyy-MM-dd}&time={Uri.EscapeDataString(time)}");
+        return await customer.PostAsync("/Shops/1/Appointments/Book", confirm, ("day", $"{day:yyyy-MM-dd}"), ("time", time));
     }
 
     // The address of the "Cancel appointment" button of the one appointment on the page.
     private static async Task<string> CancelPathAsync(Browser customer)
     {
-        var page = await customer.PageAsync("/Appointments");
-        var start = page.IndexOf("href=\"/Appointments/Cancel/", StringComparison.Ordinal) + "href=\"".Length;
+        var page = await customer.PageAsync("/Shops/1/Appointments");
+        var start = page.IndexOf("href=\"/Shops/1/Appointments/Cancel/", StringComparison.Ordinal) + "href=\"".Length;
         return page[start..page.IndexOf('"', start)];
     }
 }

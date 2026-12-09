@@ -15,6 +15,12 @@
     const result = document.getElementById("result");
     const resultTitle = document.getElementById("result-title");
     const resultProgress = document.getElementById("result-progress");
+    const cardLink = document.getElementById("card-link");
+    const join = document.getElementById("join");
+    const joinTitle = document.getElementById("join-title");
+    const joinText = document.getElementById("join-text");
+    const joinButton = document.getElementById("join-button");
+    const joinCancel = document.getElementById("join-cancel");
     const backupForm = document.getElementById("backup-form");
     const backupInput = document.getElementById("backup-code");
     const backupSubmit = document.getElementById("backup-submit");
@@ -28,6 +34,8 @@
     let attempt = 0;
     // True while a code is with the server, so that one scan is never sent twice.
     let sending = false;
+    // The code that waits while the customer is asked whether they want to join its shop.
+    let waiting = null;
 
     function stop() {
         attempt++;
@@ -60,10 +68,21 @@
         result.hidden = true;
         signInLink.hidden = true;
         statusText.textContent = "";
+        closeQuestion();
     }
 
-    // Sends a code to the server and shows what it says.
-    async function send(url, code) {
+    // Puts the question about joining a shop away, and brings the ways to send a code back.
+    function closeQuestion() {
+        if (!waiting) return;
+        waiting = null;
+        join.hidden = true;
+        scanButton.hidden = false;
+        backupForm.hidden = false;
+    }
+
+    // Sends a code to the server and shows what it says. agreed is true once the customer
+    // said yes to joining the shop of the code.
+    async function send(url, code, agreed = false) {
         if (sending) return;
         sending = true;
         setBusy(true);
@@ -73,6 +92,7 @@
         try {
             const body = new FormData();
             body.append("code", code);
+            if (agreed) body.append("join", "true");
             body.append("__RequestVerificationToken", antiforgery);
 
             let response;
@@ -105,11 +125,27 @@
                 return;
             }
 
-            showAnswer(answer);
+            if (answer.status === "JoinNeeded") {
+                ask(answer, url, code);
+            } else {
+                showAnswer(answer);
+            }
         } finally {
             sending = false;
             setBusy(false);
         }
+    }
+
+    // A shop the customer has not joined yet. Nothing is recorded unless they say yes.
+    function ask(answer, url, code) {
+        waiting = { url, code };
+        statusText.textContent = "";
+        joinTitle.textContent = answer.message;
+        joinText.textContent = answer.detail;
+        scanButton.hidden = true;
+        backupForm.hidden = true;
+        join.hidden = false;
+        join.scrollIntoView({ block: "nearest" });
     }
 
     function showAnswer(answer) {
@@ -118,6 +154,7 @@
         statusText.textContent = "";
         // textContent, never innerHTML.
         resultTitle.textContent = answer.message;
+        if (answer.cardUrl) cardLink.href = answer.cardUrl;
         resultProgress.hidden = !accepted;
         resultProgress.textContent = answer.isFreeVisit
             ? texts.msgFree
@@ -132,6 +169,14 @@
         backupForm.hidden = accepted;
         if (accepted) backupInput.value = "";
     }
+
+    joinButton.addEventListener("click", () => {
+        if (waiting) send(waiting.url, waiting.code, true);
+    });
+    joinCancel.addEventListener("click", () => {
+        closeQuestion();
+        backupInput.value = "";
+    });
 
     backupForm.addEventListener("submit", (event) => {
         event.preventDefault();

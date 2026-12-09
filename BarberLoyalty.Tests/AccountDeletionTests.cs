@@ -20,12 +20,18 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         var email = NewEmail();
         await customer.RegisterAsync("Mijn Account", email);
 
-        var card = await customer.PageAsync("/");
+        var empty = await customer.PageAsync("/Cards");
+        await app.JoinAsync(email);
+        var card = await customer.PageAsync("/Shops/1");
 
-        Assert.Contains("Your account", card);
-        Assert.Contains($"Signed in as {email}", card);
-        Assert.Contains("href=\"/Account/Delete\"", card);
-        Assert.Contains("Delete my account", card);
+        // With a card or without one yet.
+        Assert.All([empty, card], page =>
+        {
+            Assert.Contains("Your account", page);
+            Assert.Contains($"Signed in as {email}", page);
+            Assert.Contains("href=\"/Account/Delete\"", page);
+            Assert.Contains("Delete my account", page);
+        });
     }
 
     [Fact]
@@ -116,7 +122,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
 
         await customer.RegisterAsync("Tweede Keer", email);
 
-        var card = await customer.PageAsync("/");
+        var card = await customer.PageAsync("/Cards");
         Assert.NotEqual(firstId, (await FindAsync(email))!.Id);
         Assert.Contains("Hi, Tweede Keer", card);
         // A new account has no card anywhere yet, and nothing of the old one.
@@ -141,7 +147,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
         await leaving.PostAsync("/Account/Delete", confirm, ("id", stayingId), ("customerId", stayingId));
 
         Assert.NotNull(await FindAsync(stayingEmail));
-        Assert.Contains("4/7", await staying.PageAsync("/"));
+        Assert.Contains("4/7", await staying.PageAsync("/Shops/1"));
     }
 
     [Fact]
@@ -184,7 +190,7 @@ public class AccountDeletionTests(RunningApp app) : IClassFixture<RunningApp>
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.NotNull(await FindAsync(email));
-        Assert.Contains("Hi, Met Token", await customer.PageAsync("/"));
+        Assert.Contains("Hi, Met Token", await customer.PageAsync("/Cards"));
     }
 
     [Fact]

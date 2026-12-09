@@ -36,7 +36,7 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
         using var customer = app.NewBrowser();
         var id = await RegisterAsync(customer, "Nina Peeters");
 
-        var empty = await customer.PageAsync("/");
+        var empty = await customer.PageAsync("/Shops/1");
         Assert.Contains("Hi, Nina Peeters", empty);
         Assert.Contains("0/7", empty);
         Assert.Contains("7 more visits, then your next haircut is free.", empty);
@@ -44,17 +44,17 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("href=\"/Scan\"", empty);
 
         await SetPointsAsync(id, 3);
-        var started = await customer.PageAsync("/");
+        var started = await customer.PageAsync("/Shops/1");
         Assert.Contains("3/7", started);
         Assert.Contains("4 more visits", started);
         Assert.Equal(3, Regex.Matches(started, "class=\"stamp is-filled\"").Count);
         Assert.Contains("Paper card: set to 3", started);
 
         await SetPointsAsync(id, 6);
-        Assert.Contains("1 more visit, then your next haircut is free.", await customer.PageAsync("/"));
+        Assert.Contains("1 more visit, then your next haircut is free.", await customer.PageAsync("/Shops/1"));
 
         await SetPointsAsync(id, 7);
-        var full = await customer.PageAsync("/");
+        var full = await customer.PageAsync("/Shops/1");
         // HTML writes the plus sign as &#x2B;, so compare the text as a person reads it.
         Assert.Contains("The next visit is free: haircut + gift.", WebUtility.HtmlDecode(full));
         Assert.Contains("class=\"stamp stamp-free is-filled\"", full);
@@ -68,7 +68,7 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
         await VisitAsync(id);
         await CorrectAsync(id, 1);
 
-        var page = WebUtility.HtmlDecode(await customer.PageAsync("/"));
+        var page = WebUtility.HtmlDecode(await customer.PageAsync("/Shops/1"));
 
         Assert.Matches(@"Manual change: \+1[\s\S]+?2/7[\s\S]+?Visit[\s\S]+?1/7", page);
     }
@@ -109,8 +109,9 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Equal("/Account/Login", toSignIn.Headers.Location!.AbsolutePath);
         Assert.Contains("ReturnUrl=%2FScan", toSignIn.Headers.Location.Query);
 
+        // A barber can open it too, to scan at someone else's shop.
         var admin = await app.AdminAsync();
-        Assert.Equal("/Admin", (await admin.GetAsync("/Scan")).Headers.Location!.ToString());
+        Assert.Contains("href=\"/Admin\">My shop</a>", await admin.PageAsync("/Scan"));
 
         using var customer = app.NewBrowser();
         await RegisterAsync(customer, "Scanner");
@@ -153,7 +154,7 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.False(answer.GetProperty("isFreeVisit").GetBoolean());
         Assert.Equal(1, await PointsAsync(id));
         Assert.Equal(0, await PointsAsync(otherId));
-        Assert.Contains("1/7", await customer.PageAsync("/"));
+        Assert.Contains("1/7", await customer.PageAsync("/Shops/1"));
     }
 
     [Fact]
@@ -268,7 +269,7 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Equal("Accepted", Status(answer));
         Assert.True(answer.GetProperty("isFreeVisit").GetBoolean());
         Assert.Equal(0, answer.GetProperty("points").GetInt32());
-        var card = await customer.PageAsync("/");
+        var card = await customer.PageAsync("/Shops/1");
         Assert.Contains("0/7", card);
         Assert.Contains("Free visit", card);
     }
@@ -286,10 +287,11 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Equal(HttpStatusCode.Unauthorized, qr.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, backup.StatusCode);
 
-        // The owner has no card.
+        // The owner has no card at their own shop.
         var admin = await app.AdminAsync();
         var screen = await admin.PageAsync("/Admin/Visits");
-        Assert.Equal(HttpStatusCode.Forbidden, (await admin.PostAsync("/Scan/Redeem", screen, ("code", token.Code))).StatusCode);
+        var own = await admin.PostAsync("/Scan/Redeem", screen, ("code", token.Code), ("join", "true"));
+        Assert.Equal("OwnShop", Status(await JsonAsync(own)));
 
         // Nothing is accepted without the antiforgery token either.
         using var customer = app.NewBrowser();

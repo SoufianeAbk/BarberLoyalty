@@ -106,9 +106,11 @@ public class AdminPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
         var live = await LiveConnection.OpenAsync(admin);
 
-        // The customer's phone sends in the text of the QR code.
+        // The customer's phone sends in the text of the QR code, with their yes to joining the
+        // shop, because this is their first visit.
         var scan = await customer.PostAsync(
-            "/Scan/Redeem", await customer.PageAsync("/Scan"), ("code", await CodeOfAsync(tokenId)));
+            "/Scan/Redeem", await customer.PageAsync("/Scan"),
+            ("code", await CodeOfAsync(tokenId)), ("join", "true"));
         Assert.Contains("\"status\":\"Accepted\"", await scan.Content.ReadAsStringAsync());
 
         var message = await live.ReceiveAsync("visitRecorded");

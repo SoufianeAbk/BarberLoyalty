@@ -1,23 +1,15 @@
 using System.Net;
 using System.Net.Http.Json;
-using Microsoft.Extensions.Localization;
 
 namespace BarberLoyalty.Web.Services;
 
-// One email that Brevo sends for the shop, https://developers.brevo.com/reference/sendtransacemail.
+// One email that Brevo sends for the app, https://developers.brevo.com/reference/sendtransacemail.
 public sealed record BrevoEmail(string SenderName, string To, string Subject, string Html)
 {
     public static readonly Uri Address = new("https://api.brevo.com/");
 
     // Brevo refuses a longer name for the sender.
     private const int MaxSenderName = 70;
-
-    // The shop's name, or the app's while the shop has not given one.
-    public static string ShopName(ShopOptions shop, IStringLocalizer<SharedResource> texts)
-    {
-        var name = shop.Name?.Trim() is { Length: > 0 } shopName ? shopName : texts["AppName"].Value;
-        return name.Length > MaxSenderName ? name[..MaxSenderName] : name;
-    }
 
     // The parts of the HTML. Text is always written as text, never as markup.
     public static string Paragraph(string text) => $"<p>{WebUtility.HtmlEncode(text)}</p>";
@@ -36,7 +28,13 @@ public sealed record BrevoEmail(string SenderName, string To, string Subject, st
             {
                 Content = JsonContent.Create(new
                 {
-                    sender = new { name = email.SenderName, email = brevo.SenderEmail.Trim() },
+                    sender = new
+                    {
+                        name = email.SenderName.Length > MaxSenderName
+                            ? email.SenderName[..MaxSenderName]
+                            : email.SenderName,
+                        email = brevo.SenderEmail.Trim(),
+                    },
                     to = new[] { new { email = email.To } },
                     subject = email.Subject,
                     htmlContent = email.Html,

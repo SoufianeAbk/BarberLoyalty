@@ -434,8 +434,13 @@ public sealed class BookingService(
                 .Where(user => user.Id == appointment.CustomerId)
                 .Select(user => user.Email)
                 .SingleOrDefaultAsync();
+            var shopName = await db.Shops.AsNoTracking()
+                .Where(shop => shop.Id == appointment.ShopId)
+                .Select(shop => shop.Name)
+                .SingleAsync();
             return email is not null && await mailer.SendAsync(
                 email,
+                shopName,
                 mail,
                 appointment.Day,
                 appointment.StartsAt,
