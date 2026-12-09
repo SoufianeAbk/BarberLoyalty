@@ -510,19 +510,19 @@
     <value>wijzigingen die de zaak aan je punten deed, bijvoorbeeld om een fout recht te zetten of je papieren kaart over te zetten: de datum en de wijziging</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
-    <value>De app vraagt geen wachtwoord, telefoonnummer, woonadres, geboortedatum, locatie of betaalgegevens. Ze gebruikt de camera van je telefoon alleen om de QR-code te lezen, en er verlaat geen foto of video je telefoon.</value>
+    <value>De app vraagt geen wachtwoord, telefoonnummer, geboortedatum, locatie of betaalgegevens, en alleen om je adres als je een privébezoek boekt. Ze gebruikt de camera van je telefoon alleen om de QR-code te lezen, en er verlaat geen foto of video je telefoon.</value>
   </data>
   <data name="PrivacyWhyTitle" xml:space="preserve">
     <value>Waarom de app dat bewaart</value>
   </data>
   <data name="PrivacyWhyText" xml:space="preserve">
-    <value>Met je naam en e-mailadres meld je je aan en weet de zaak van wie de kaart is. Je bezoeken en puntwijzigingen zijn de kaart zelf: ze bepalen je punten en wanneer je gratis knipbeurt eraan komt. Met je afspraken plant de zaak haar dag, en de taal wordt bewaard zodat e-mails over een afspraak in die taal zijn. De gegevens worden voor niets anders gebruikt: geen reclame, geen tracking, en ze worden niet verkocht.</value>
+    <value>Met je naam en e-mailadres meld je je aan en weet de zaak van wie de kaart is. Je bezoeken en puntwijzigingen zijn de kaart zelf: ze bepalen je punten en wanneer je gratis knipbeurt eraan komt. Met je afspraken plant de zaak haar dag, en de taal wordt bewaard zodat e-mails over een afspraak in die taal zijn. Het adres van een privébezoek laat de kapper weten waar de afspraak plaatsvindt. De gegevens worden voor niets anders gebruikt: geen reclame, geen tracking, en ze worden niet verkocht.</value>
   </data>
   <data name="PrivacySeeTitle" xml:space="preserve">
     <value>Wie kan het zien</value>
   </data>
   <data name="PrivacySeeText" xml:space="preserve">
-    <value>De eigenaar van de zaak ziet je naam, e-mailadres, bezoeken, puntwijzigingen en afspraken, en kan je punten rechtzetten, een afspraak annuleren of je account verwijderen. Andere klanten zien niets over jou: voor hen is een moment dat jij boekte gewoon niet vrij. De app draait op Microsoft Azure in de Europese Unie, dus Microsoft bewaart de gegevens voor de zaak. De e-mails met je aanmeldcode en over je afspraken worden verstuurd door Brevo, een Frans bedrijf, dat je e-mailadres en de inhoud van de e-mail ontvangt. Beide doen dit alleen om de app te laten werken.</value>
+    <value>De eigenaar van de zaak ziet je naam, e-mailadres, bezoeken, puntwijzigingen en afspraken (bij een privébezoek ook je adres), en kan je punten rechtzetten, een afspraak annuleren of je account verwijderen. Andere klanten zien niets over jou: voor hen is een moment dat jij boekte gewoon niet vrij. De app draait op Microsoft Azure in de Europese Unie, dus Microsoft bewaart de gegevens voor de zaak. De e-mails met je aanmeldcode en over je afspraken worden verstuurd door Brevo, een Frans bedrijf, dat je e-mailadres en de inhoud van de e-mail ontvangt. Beide doen dit alleen om de app te laten werken.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies en opslag op je telefoon</value>
@@ -793,5 +793,53 @@
   </data>
   <data name="PrivacyKeepAppointments" xml:space="preserve">
     <value>je afspraken: de datum, het uur en de taal waarin je boekte</value>
+  </data>
+  <data name="PrivacyKeepAddress" xml:space="preserve">
+    <value>bij een privébezoek: het adres dat je opgeeft, zodat de kapper weet waar de afspraak plaatsvindt</value>
+  </data>
+  <data name="PrivateVisit" xml:space="preserve">
+    <value>Privébezoek</value>
+  </data>
+  <data name="PrivateVisitsTitle" xml:space="preserve">
+    <value>Privébezoeken</value>
+  </data>
+  <data name="PrivateVisitsIntro" xml:space="preserve">
+    <value>Afspraken waarbij je naar het huis van de klant gaat, de eerstvolgende eerst.</value>
+  </data>
+  <data name="NoPrivateVisits" xml:space="preserve">
+    <value>Er zijn geen privébezoeken geboekt.</value>
+  </data>
+  <data name="BookAtShop" xml:space="preserve">
+    <value>In de zaak</value>
+  </data>
+  <data name="ChoosePlace" xml:space="preserve">
+    <value>Waar de knipbeurt plaatsvindt</value>
+  </data>
+  <data name="BookPrivateTitle" xml:space="preserve">
+    <value>Een privébezoek boeken</value>
+  </data>
+  <data name="BookPrivateIntro" xml:space="preserve">
+    <value>De kapper komt bij je thuis. Kies een dag en daarna een uur. Je geeft je adres op in de volgende stap.</value>
+  </data>
+  <data name="ConfirmPrivateTitle" xml:space="preserve">
+    <value>Dit privébezoek boeken?</value>
+  </data>
+  <data name="BookPrivateButton" xml:space="preserve">
+    <value>Privébezoek boeken</value>
+  </data>
+  <data name="PrivateVisitAddressLabel" xml:space="preserve">
+    <value>Je adres</value>
+  </data>
+  <data name="PrivateVisitAddressHint" xml:space="preserve">
+    <value>Straat, nummer, postcode en gemeente. Alleen de kapper ziet het.</value>
+  </data>
+  <data name="PrivateVisitAddressRequired" xml:space="preserve">
+    <value>Vul het adres in waar de kapper naartoe moet komen.</value>
+  </data>
+  <data name="PrivateVisitBooked" xml:space="preserve">
+    <value>Je privébezoek is geboekt: {0} om {1}.</value>
+  </data>
+  <data name="PrivateVisitEmailLine" xml:space="preserve">
+    <value>Privébezoek: de kapper komt naar {0}.</value>
   </data>
 </root>

@@ -1,12 +1,15 @@
+@using BarberLoyalty.Web.Data
 @model ChosenTimeViewModel
 @{
-    ViewData["Title"] = L["ConfirmBookingTitle"].Value;
+    var title = Model.PrivateVisit ? L["ConfirmPrivateTitle"].Value : L["ConfirmBookingTitle"].Value;
+    ViewData["Title"] = title;
     var day = Model.Day.ToString("yyyy-MM-dd");
+    var addressError = ViewData.ModelState["address"]?.Errors.FirstOrDefault()?.ErrorMessage;
 }
 
 @section Hero {
     <div class="narrow-page">
-        <h1 class="h3">@L["ConfirmBookingTitle"]</h1>
+        <h1 class="h3">@title</h1>
     </div>
 }
 
@@ -14,13 +17,32 @@
     <div class="text-center mb-3">
         <p class="h5 mb-0 first-capital">@Model.Day.ToString(L["AppointmentDayFormat"].Value)</p>
         <p class="result-name mb-0">@L["AppointmentTimeRange", Model.Time.ToString("HH:mm"), Model.Time.AddMinutes(Model.Minutes).ToString("HH:mm")]</p>
+        @if (Model.PrivateVisit)
+        {
+            <p class="mb-0"><span class="visit-badge">@L["PrivateVisit"]</span></p>
+        }
     </div>
-    <p class="text-secondary text-center">@L["BookingEmailNote"]</p>
 
     <form method="post" asp-action="Book">
         <input type="hidden" name="day" value="@day" />
         <input type="hidden" name="time" value="@Model.Time.ToString("HH:mm")" />
-        <button type="submit" class="btn btn-primary btn-lg w-100">@L["BookButton"]</button>
+        @if (Model.PrivateVisit)
+        {
+            <input type="hidden" name="privateVisit" value="true" />
+            <label for="address" class="form-label">@L["PrivateVisitAddressLabel"]</label>
+            <input id="address" name="address" type="text" value="@Model.Address"
+                   class="form-control form-control-lg @(addressError is null ? null : "is-invalid")"
+                   maxlength="@Appointment.MaxAddressLength" required autocomplete="street-address"
+                   aria-describedby="address-help" />
+            @if (addressError is not null)
+            {
+                <div class="invalid-feedback d-block" role="alert">@addressError</div>
+            }
+            <div id="address-help" class="form-text mb-3">@L["PrivateVisitAddressHint"]</div>
+        }
+        <p class="text-secondary text-center">@L["BookingEmailNote"]</p>
+        <button type="submit" class="btn btn-primary btn-lg w-100">@(Model.PrivateVisit ? L["BookPrivateButton"] : L["BookButton"])</button>
     </form>
-    <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-action="Index" asp-route-day="@day">@L["ChooseAnotherTime"]</a>
+    <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-action="Index" asp-route-day="@day"
+       asp-route-privateVisit="@(Model.PrivateVisit ? "true" : null)">@L["ChooseAnotherTime"]</a>
 </div>

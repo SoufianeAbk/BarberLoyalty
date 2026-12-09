@@ -11,6 +11,9 @@ public enum BookingStatus
     AlreadyYours,
     NotFree,
     TooMany,
+
+    // A private visit without an address, or with one that is too long.
+    BadAddress,
 }
 
 // Mailed is false when the confirmation could not be sent. The booking stands either way.
@@ -122,9 +125,22 @@ public sealed class BookingService(
             .ToList();
     }
 
+    // homeAddress is given for a private visit, where the barber goes to the customer. It is
+    // checked here whatever the page did, and a visit that is not private gets none.
     public async Task<BookingResult> BookAsync(
-        string customerId, DateOnly day, TimeOnly start, string language, CancellationToken cancellationToken = default)
+        string customerId,
+        DateOnly day,
+        TimeOnly start,
+        string language,
+        string? homeAddress = null,
+        CancellationToken cancellationToken = default)
     {
+        var address = HomeAddress.Clean(homeAddress);
+        if (homeAddress is not null && address is null)
+        {
+            return new BookingResult(BookingStatus.BadAddress);
+        }
+
         var now = clock.GetUtcNow();
         var upcoming = await GetUpcomingAsync(customerId, cancellationToken);
         if (upcoming.Any(appointment => appointment.Day == day && appointment.StartsAt == start))
@@ -156,6 +172,7 @@ public sealed class BookingService(
             EndsAt = start.AddMinutes(schedule.Minutes),
             CreatedAt = now,
             Language = language,
+            HomeAddress = address,
         };
         if (!await TryAddAsync(appointment, cancellationToken))
         {
@@ -229,6 +246,37 @@ public sealed class BookingService(
         }
 
         return new AgendaDay(day, closed, hasHours, entries.OrderBy(entry => entry.StartsAt).ToList());
+    }
+
+    // The private visits that are still to come, the first one first: where the barber has to go.
+    public async Task<IReadOnlyList<AgendaEntry>> GetPrivateVisitsAsync(CancellationToken cancellationToken = default)
+    {
+        var now = clock.GetUtcNow();
+        var today = ShopCalendar.DayOf(now);
+        var rows = await (
+            from appointment in db.Appointments.AsNoTracking()
+            where appointment.HomeAddress != null && appointment.Day >= today
+            join user in db.Users on appointment.CustomerId equals user.Id into users
+            from user in users.DefaultIfEmpty()
+            select new
+            {
+                Appointment = appointment,
+                Name = user == null ? null : user.Name,
+                Email = user == null ? null : user.Email,
+            }).ToListAsync(cancellationToken);
+
+        return rows
+            .Select(row => new AgendaEntry(
+                row.Appointment.StartsAt,
+                row.Appointment.EndsAt,
+                row.Appointment,
+                row.Name,
+                row.Email,
+                ShopCalendar.At(row.Appointment.Day, row.Appointment.EndsAt) <= now))
+            .Where(entry => !entry.IsOver)
+            .OrderBy(entry => entry.Appointment!.Day)
+            .ThenBy(entry => entry.StartsAt)
+            .ToList();
     }
 
     // Keeps a free time for the shop, for example for someone who walks in or phones.
@@ -369,7 +417,12 @@ public sealed class BookingService(
                 .Select(user => user.Email)
                 .SingleOrDefaultAsync();
             return email is not null && await mailer.SendAsync(
-                email, mail, appointment.Day, appointment.StartsAt, appointment.Language ?? Languages.Default);
+                email,
+                mail,
+                appointment.Day,
+                appointment.StartsAt,
+                appointment.Language ?? Languages.Default,
+                appointment.HomeAddress);
         }
         catch (Exception exception)
         {

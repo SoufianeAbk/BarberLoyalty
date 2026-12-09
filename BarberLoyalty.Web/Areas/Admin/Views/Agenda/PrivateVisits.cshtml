@@ -1,0 +1,38 @@
+@model IReadOnlyList<AgendaEntry>
+@{
+    ViewData["Title"] = L["PrivateVisitsTitle"].Value;
+    var dayFormat = L["AppointmentDayFormat"].Value;
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <p class="mb-2"><a asp-action="Index">&larr; @L["AgendaTitle"]</a></p>
+        <h1 class="h3">@L["PrivateVisitsTitle"]</h1>
+        <p class="text-secondary">@L["PrivateVisitsIntro"]</p>
+    </div>
+}
+
+<div class="narrow-page">
+    <partial name="_Messages" />
+
+    @if (Model.Count == 0)
+    {
+        <p class="text-secondary">@L["NoPrivateVisits"]</p>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var entry in Model)
+            {
+                var appointment = entry.Appointment!;
+                <a class="list-group-item list-group-item-action" asp-action="Index"
+                   asp-route-day="@appointment.Day.ToString("yyyy-MM-dd")">
+                    <span class="d-block fw-semibold first-capital">@appointment.Day.ToString(dayFormat)</span>
+                    <span class="d-block">@L["AppointmentTimeRange", entry.StartsAt.ToString("HH:mm"), entry.EndsAt.ToString("HH:mm")]</span>
+                    <span class="d-block fw-semibold text-break">@(string.IsNullOrEmpty(entry.CustomerName) ? entry.CustomerEmail : entry.CustomerName)</span>
+                    <span class="d-block text-break">@appointment.HomeAddress</span>
+                </a>
+            }
+        </div>
+    }
+</div>

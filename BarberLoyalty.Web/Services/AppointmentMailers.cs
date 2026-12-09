@@ -15,18 +15,30 @@ public enum AppointmentMail
 public interface IAppointmentMailer
 {
     // False when the email could not be sent. A mailer writes the reason to the log and does not
-    // throw: the booking or the cancellation stands.
-    Task<bool> SendAsync(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language);
+    // throw: the booking or the cancellation stands. homeAddress is that of a private visit.
+    Task<bool> SendAsync(
+        string email,
+        AppointmentMail mail,
+        DateOnly day,
+        TimeOnly start,
+        string language,
+        string? homeAddress = null);
 }
 
 // For development only: the email appears as a line in the console.
 public sealed class ConsoleAppointmentMailer(ILogger<ConsoleAppointmentMailer> logger) : IAppointmentMailer
 {
-    public Task<bool> SendAsync(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language)
+    public Task<bool> SendAsync(
+        string email,
+        AppointmentMail mail,
+        DateOnly day,
+        TimeOnly start,
+        string language,
+        string? homeAddress = null)
     {
         logger.LogInformation(
-            "Appointment email for {Email}: {Mail}, {Day:yyyy-MM-dd} at {Start:HH:mm} ({Language})",
-            email, mail, day, start, language);
+            "Appointment email for {Email}: {Mail}, {Day:yyyy-MM-dd} at {Start:HH:mm} ({Language}){PrivateVisit}",
+            email, mail, day, start, language, homeAddress is null ? "" : ", private visit");
         return Task.FromResult(true);
     }
 }
@@ -34,7 +46,13 @@ public sealed class ConsoleAppointmentMailer(ILogger<ConsoleAppointmentMailer> l
 // Everywhere else, while no email service is set up.
 public sealed class MissingAppointmentMailer(ILogger<MissingAppointmentMailer> logger) : IAppointmentMailer
 {
-    public Task<bool> SendAsync(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language)
+    public Task<bool> SendAsync(
+        string email,
+        AppointmentMail mail,
+        DateOnly day,
+        TimeOnly start,
+        string language,
+        string? homeAddress = null)
     {
         logger.LogError("An appointment email could not be sent: set Brevo:ApiKey and Brevo:SenderEmail.");
         return Task.FromResult(false);
@@ -50,12 +68,23 @@ public sealed class BrevoAppointmentMailer(
     IStringLocalizer<SharedResource> L,
     ILogger<BrevoAppointmentMailer> logger) : IAppointmentMailer
 {
-    public Task<bool> SendAsync(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language) =>
+    public Task<bool> SendAsync(
+        string email,
+        AppointmentMail mail,
+        DateOnly day,
+        TimeOnly start,
+        string language,
+        string? homeAddress = null) =>
         BrevoEmail.SendAsync(
-            http, brevo.Value, logger, Write(email, mail, day, start, language), what: "an appointment email");
+            http,
+            brevo.Value,
+            logger,
+            Write(email, mail, day, start, language, homeAddress),
+            what: "an appointment email");
 
     // The email in the language of the booking, whoever caused it.
-    private BrevoEmail Write(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language)
+    private BrevoEmail Write(
+        string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language, string? homeAddress)
     {
         var previous = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         var culture = CultureInfo.GetCultureInfo(Languages.IsSupported(language) ? language : Languages.Default);
@@ -75,12 +104,18 @@ public sealed class BrevoAppointmentMailer(
                 _ => throw new ArgumentOutOfRangeException(nameof(mail), mail, "Unknown email."),
             };
 
+            // Only the confirmation says where the barber comes to: after a cancellation it is of no use.
+            var privateVisit = mail == AppointmentMail.Booked && homeAddress is not null
+                ? BrevoEmail.Paragraph(L["PrivateVisitEmailLine", homeAddress])
+                : "";
+
             return new BrevoEmail(
                 name,
                 email,
                 L[subject, date, time],
                 BrevoEmail.Paragraph(L[intro, name]) +
                 BrevoEmail.Paragraph(L["AppointmentDateAndTime", date, time]) +
+                privateVisit +
                 BrevoEmail.Paragraph(L[advice]));
         }
         finally

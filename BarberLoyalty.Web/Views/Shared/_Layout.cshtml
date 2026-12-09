@@ -24,11 +24,14 @@
                     <img src="~/icons/icon-192.png" asp-append-version="true" alt="" width="28" height="28" />
                     @L["AppName"]
                 </a>
-                <ul class="navbar-nav flex-row flex-wrap align-items-center column-gap-3 row-gap-0">
+                <ul class="navbar-nav flex-row flex-wrap justify-content-center align-items-center column-gap-3 row-gap-0">
                     @if (User.IsInRole(AdminAccount.Role))
                     {
                         <li class="nav-item">
                             <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavNewVisit"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="PrivateVisits">@L["PrivateVisitsTitle"]</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="Index">@L["NavAgenda"]</a>
@@ -47,6 +50,9 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index">@L["NavAppointments"]</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-privateVisit="true">@L["PrivateVisit"]</a>
                         </li>
                     }
                     else

@@ -510,19 +510,19 @@
     <value>changes the shop made to your points, for example to fix a mistake or to move your paper card: the date and the change</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
-    <value>The app does not ask for a password, phone number, home address, date of birth, location or payment details. It uses the camera of your phone only to read the QR code, and no picture or video leaves your phone.</value>
+    <value>The app does not ask for a password, phone number, date of birth, location or payment details, and it asks for your address only when you book a private visit. It uses the camera of your phone only to read the QR code, and no picture or video leaves your phone.</value>
   </data>
   <data name="PrivacyWhyTitle" xml:space="preserve">
     <value>Why the app keeps it</value>
   </data>
   <data name="PrivacyWhyText" xml:space="preserve">
-    <value>Your name and email address let you sign in and tell the shop whose card it is. Your visits and point changes are the card itself: they decide your points and when your free haircut is due. Your appointments let the shop plan its day, and the language is kept so that emails about an appointment are written in it. The data is not used for anything else: no advertising, no tracking, and it is not sold.</value>
+    <value>Your name and email address let you sign in and tell the shop whose card it is. Your visits and point changes are the card itself: they decide your points and when your free haircut is due. Your appointments let the shop plan its day, and the language is kept so that emails about an appointment are written in it. The address of a private visit tells the barber where to go. The data is not used for anything else: no advertising, no tracking, and it is not sold.</value>
   </data>
   <data name="PrivacySeeTitle" xml:space="preserve">
     <value>Who can see it</value>
   </data>
   <data name="PrivacySeeText" xml:space="preserve">
-    <value>The shop owner can see your name, email address, visits, point changes and appointments, and can fix your points, cancel an appointment or delete your account. Other customers cannot see anything about you: for them, a time you booked is simply not free. The app runs on Microsoft Azure in the European Union, so Microsoft stores the data for the shop. The emails with your sign-in code and about your appointments are sent by Brevo, a French company, which receives your email address and what is in the email. Both only do this to run the app.</value>
+    <value>The shop owner can see your name, email address, visits, point changes and appointments (including the address of a private visit), and can fix your points, cancel an appointment or delete your account. Other customers cannot see anything about you: for them, a time you booked is simply not free. The app runs on Microsoft Azure in the European Union, so Microsoft stores the data for the shop. The emails with your sign-in code and about your appointments are sent by Brevo, a French company, which receives your email address and what is in the email. Both only do this to run the app.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies and storage on your phone</value>
@@ -793,5 +793,53 @@
   </data>
   <data name="PrivacyKeepAppointments" xml:space="preserve">
     <value>your appointments: the date, the time and the language you booked in</value>
+  </data>
+  <data name="PrivacyKeepAddress" xml:space="preserve">
+    <value>for a private visit, the address you give, so that the barber knows where to come</value>
+  </data>
+  <data name="PrivateVisit" xml:space="preserve">
+    <value>Private visit</value>
+  </data>
+  <data name="PrivateVisitsTitle" xml:space="preserve">
+    <value>Private visits</value>
+  </data>
+  <data name="PrivateVisitsIntro" xml:space="preserve">
+    <value>Appointments where you go to the customer’s home, the first one first.</value>
+  </data>
+  <data name="NoPrivateVisits" xml:space="preserve">
+    <value>No private visits are booked.</value>
+  </data>
+  <data name="BookAtShop" xml:space="preserve">
+    <value>At the barbershop</value>
+  </data>
+  <data name="ChoosePlace" xml:space="preserve">
+    <value>Where the haircut takes place</value>
+  </data>
+  <data name="BookPrivateTitle" xml:space="preserve">
+    <value>Book a private visit</value>
+  </data>
+  <data name="BookPrivateIntro" xml:space="preserve">
+    <value>The barber comes to your home. Choose a day, then a time. You give your address in the next step.</value>
+  </data>
+  <data name="ConfirmPrivateTitle" xml:space="preserve">
+    <value>Book this private visit?</value>
+  </data>
+  <data name="BookPrivateButton" xml:space="preserve">
+    <value>Book private visit</value>
+  </data>
+  <data name="PrivateVisitAddressLabel" xml:space="preserve">
+    <value>Your address</value>
+  </data>
+  <data name="PrivateVisitAddressHint" xml:space="preserve">
+    <value>Street, number, postcode and city. Only the barber sees it.</value>
+  </data>
+  <data name="PrivateVisitAddressRequired" xml:space="preserve">
+    <value>Fill in the address where the barber should come.</value>
+  </data>
+  <data name="PrivateVisitBooked" xml:space="preserve">
+    <value>Your private visit is booked: {0} at {1}.</value>
+  </data>
+  <data name="PrivateVisitEmailLine" xml:space="preserve">
+    <value>Private visit: the barber comes to {0}.</value>
   </data>
 </root>

@@ -4,7 +4,7 @@ using BarberLoyalty.Web.Services;
 namespace BarberLoyalty.Tests;
 
 internal sealed record SentAppointmentMail(
-    string Email, AppointmentMail Mail, DateOnly Day, TimeOnly Start, string Language);
+    string Email, AppointmentMail Mail, DateOnly Day, TimeOnly Start, string Language, string? HomeAddress = null);
 
 // Keeps the emails about appointments instead of sending them. Set Works to false for a mail
 // service that is down, or Throws for one that breaks its promise not to throw.
@@ -16,14 +16,20 @@ internal sealed class RecordingMailer : IAppointmentMailer
 
     public bool Throws { get; set; }
 
-    public Task<bool> SendAsync(string email, AppointmentMail mail, DateOnly day, TimeOnly start, string language)
+    public Task<bool> SendAsync(
+        string email,
+        AppointmentMail mail,
+        DateOnly day,
+        TimeOnly start,
+        string language,
+        string? homeAddress = null)
     {
         if (Throws)
         {
             throw new InvalidOperationException("The mail service exploded.");
         }
 
-        Sent.Enqueue(new SentAppointmentMail(email, mail, day, start, language));
+        Sent.Enqueue(new SentAppointmentMail(email, mail, day, start, language, homeAddress));
         return Task.FromResult(Works);
     }
 }

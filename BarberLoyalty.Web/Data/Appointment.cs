@@ -23,4 +23,13 @@ public class Appointment
     // also one that follows from something the barber does.
     [MaxLength(8)]
     public string? Language { get; set; }
+
+    public const int MaxAddressLength = 200;
+
+    // For a private visit: the address of the customer, where the barber goes. Null when the
+    // customer comes to the shop. Removed with the appointment and with the account.
+    [MaxLength(MaxAddressLength)]
+    public string? HomeAddress { get; set; }
+
+    public bool IsPrivateVisit => HomeAddress is not null;
 }

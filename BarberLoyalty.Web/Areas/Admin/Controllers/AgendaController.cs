@@ -25,6 +25,11 @@ public sealed class AgendaController(
         return View(new AgendaViewModel(agenda, today, schedule.Week.Count > 0));
     }
 
+    // The private visits to come, with the addresses: where the barber has to go.
+    [HttpGet]
+    public async Task<IActionResult> PrivateVisits(CancellationToken cancellationToken) =>
+        View(await bookings.GetPrivateVisitsAsync(cancellationToken));
+
     // Keeps a free time for the shop.
     [HttpPost]
     public async Task<IActionResult> Keep(DateOnly day, TimeOnly time)

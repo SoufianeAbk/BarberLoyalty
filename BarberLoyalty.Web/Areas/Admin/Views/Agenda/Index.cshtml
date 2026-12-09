@@ -64,6 +64,10 @@
                             <a class="d-block fw-semibold" asp-controller="Customers" asp-action="Details"
                                asp-route-id="@entry.Appointment.CustomerId">@(string.IsNullOrEmpty(entry.CustomerName) ? entry.CustomerEmail : entry.CustomerName)</a>
                             <span class="d-block small text-secondary">@entry.CustomerEmail</span>
+                            @if (entry.Appointment.HomeAddress is { } address)
+                            {
+                                <span class="d-block small"><span class="visit-badge">@L["PrivateVisit"]</span> @address</span>
+                            }
                         }
                     </span>
                     @if (!entry.IsOver)
