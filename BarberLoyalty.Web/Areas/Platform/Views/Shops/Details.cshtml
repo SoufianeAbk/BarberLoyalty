@@ -1,0 +1,84 @@
+@model PlatformShop
+@{
+    var shop = Model.Totals;
+    var name = ShopNames.Shown(shop.Name, L);
+    ViewData["Title"] = name;
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <p class="mb-2"><a asp-action="Index">&larr; @L["BackToShops"]</a></p>
+        <h1 class="h3 text-break mb-0">@name</h1>
+        <p class="text-secondary">@L["ShopSince", ShopCalendar.InShopTime(shop.CreatedAt).ToString(L["HistoryDateFormat"].Value)]</p>
+    </div>
+}
+
+<div class="narrow-page">
+    <partial name="_Messages" />
+
+    @if (shop.DisabledAt is { } disabledAt)
+    {
+        <section class="card p-3 mb-4" aria-labelledby="disabled-heading">
+            <h2 id="disabled-heading" class="h5 text-danger">@L["ShopIsDisabled"]</h2>
+            <p>@L["ShopDisabledSince", ShopCalendar.InShopTime(disabledAt).ToString(L["HistoryDateFormat"].Value)]</p>
+            <form method="post" asp-action="Enable" asp-route-id="@shop.Id">
+                <button type="submit" class="btn btn-primary btn-lg w-100">@L["EnableShop"]</button>
+            </form>
+            <a class="btn btn-outline-danger w-100 mt-2" asp-action="Delete" asp-route-id="@shop.Id">@L["DeleteShopConfirm"]</a>
+        </section>
+    }
+
+    <ul class="list-group mb-4">
+        <li class="list-group-item">@L["ShopCustomersTotal", shop.Customers]</li>
+        <li class="list-group-item">@L["ShopVisitsTotal", shop.Visits]</li>
+    </ul>
+
+    <section class="mb-4" aria-labelledby="barbers-heading">
+        <h2 id="barbers-heading" class="h5">@L["BarbersTitle"]</h2>
+        @if (Model.Barbers.Count == 0)
+        {
+            <p class="text-secondary">@L["NoBarbers"]</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (var email in Model.Barbers)
+                {
+                    <li class="list-group-item">
+                        <span class="d-block text-break">@email</span>
+                        @* Opens to ask once more: one tap too many must not lock a barber out. *@
+                        <details class="mt-2">
+                            <summary class="small">@L["RemoveBarber"]</summary>
+                            <p class="small mt-2 mb-2">@L["RemoveBarberWarning"]</p>
+                            <form method="post" asp-action="RemoveAdmin" asp-route-id="@shop.Id">
+                                <input type="hidden" name="email" value="@email" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">@L["RemoveBarberConfirm"]</button>
+                            </form>
+                        </details>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    @if (shop.DisabledAt is null)
+    {
+        <section class="card p-3 mb-4" aria-labelledby="invite-heading">
+            <h2 id="invite-heading" class="h5">@L["InviteBarberTitle"]</h2>
+            <form method="post" asp-action="Invite" asp-route-id="@shop.Id">
+                <label for="invite-email" class="form-label">@L["BarberEmailLabel"]</label>
+                <input id="invite-email" name="email" type="email" class="form-control form-control-lg" autocomplete="off" maxlength="256" required />
+                <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">@L["InviteButton"]</button>
+            </form>
+        </section>
+
+        @* Opens to ask once more: switching a shop off cancels appointments. *@
+        <details class="card p-3">
+            <summary>@L["DisableShopTitle"]</summary>
+            <p class="small mt-2">@L["DisableShopWarning"]</p>
+            <form method="post" asp-action="Disable" asp-route-id="@shop.Id">
+                <button type="submit" class="btn btn-outline-danger">@L["DisableShopConfirm"]</button>
+            </form>
+        </details>
+    }
+</div>

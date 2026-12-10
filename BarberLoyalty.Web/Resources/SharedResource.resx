@@ -369,7 +369,7 @@
     <value>Your loyalty card</value>
   </data>
   <data name="WelcomeText" xml:space="preserve">
-    <value>Get a point at every visit. After 7 points, your next haircut is free, with a gift.</value>
+    <value>Get a point at every visit. When your card is full, your next visit is free.</value>
   </data>
   <data name="CardTitle" xml:space="preserve">
     <value>My card</value>
@@ -889,5 +889,215 @@
   </data>
   <data name="LeftShop" xml:space="preserve">
     <value>You left {0}. Your card there was removed.</value>
+  </data>
+  <data name="FreeVisitReward" xml:space="preserve">
+    <value>FREE: {0}</value>
+  </data>
+  <data name="NextVisitFreeReward" xml:space="preserve">
+    <value>The next visit is free: {0}.</value>
+  </data>
+  <data name="CardToGoOneReward" xml:space="preserve">
+    <value>1 more visit, then this is free: {0}.</value>
+  </data>
+  <data name="CardToGoManyReward" xml:space="preserve">
+    <value>{0} more visits, then this is free: {1}.</value>
+  </data>
+  <data name="NavSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Shop settings</value>
+  </data>
+  <data name="ShopSectionTitle" xml:space="preserve">
+    <value>Your shop</value>
+  </data>
+  <data name="ShopNameLabel" xml:space="preserve">
+    <value>Name of the shop</value>
+  </data>
+  <data name="ShopNameRequired" xml:space="preserve">
+    <value>Enter the name of the shop.</value>
+  </data>
+  <data name="ShopNameTooLong" xml:space="preserve">
+    <value>The name has at most {0} characters.</value>
+  </data>
+  <data name="ContactEmailLabel" xml:space="preserve">
+    <value>Contact email</value>
+  </data>
+  <data name="ContactEmailHint" xml:space="preserve">
+    <value>Where customers can send questions about their data. You can leave it empty.</value>
+  </data>
+  <data name="ProgramTitle" xml:space="preserve">
+    <value>Loyalty card</value>
+  </data>
+  <data name="PointsNeededLabel" xml:space="preserve">
+    <value>Points for a free visit</value>
+  </data>
+  <data name="PointsNeededHint" xml:space="preserve">
+    <value>A new number counts from now on. Cards keep their points, and a card that is already full stays full.</value>
+  </data>
+  <data name="PointsNeededWrong" xml:space="preserve">
+    <value>Choose a number from {0} to {1}.</value>
+  </data>
+  <data name="RewardLabel" xml:space="preserve">
+    <value>What the customer gets for free</value>
+  </data>
+  <data name="RewardHint" xml:space="preserve">
+    <value>For example: haircut + beard trim. Leave it empty for: haircut + gift.</value>
+  </data>
+  <data name="RewardTooLong" xml:space="preserve">
+    <value>This text has at most {0} characters.</value>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>The settings are saved.</value>
+  </data>
+  <data name="NavShops" xml:space="preserve">
+    <value>Shops</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>Shops</value>
+  </data>
+  <data name="PlatformIntro" xml:space="preserve">
+    <value>All barbershops on the platform, with totals only. A shop's customers are for its barber.</value>
+  </data>
+  <data name="ShopCustomersTotal" xml:space="preserve">
+    <value>Customers: {0}</value>
+  </data>
+  <data name="ShopVisitsTotal" xml:space="preserve">
+    <value>Visits: {0}</value>
+  </data>
+  <data name="NoBarberYet" xml:space="preserve">
+    <value>No barber yet</value>
+  </data>
+  <data name="NewShopTitle" xml:space="preserve">
+    <value>New shop</value>
+  </data>
+  <data name="BarberEmailLabel" xml:space="preserve">
+    <value>Email address of the barber</value>
+  </data>
+  <data name="CreateShop" xml:space="preserve">
+    <value>Create shop and invite</value>
+  </data>
+  <data name="ShopCreated" xml:space="preserve">
+    <value>{0} is ready. We emailed an invitation to {1}.</value>
+  </data>
+  <data name="ShopCreatedNoMail" xml:space="preserve">
+    <value>{0} is ready, but the email could not be sent. Ask {1} to open the app and sign in with that address.</value>
+  </data>
+  <data name="BackToShops" xml:space="preserve">
+    <value>All shops</value>
+  </data>
+  <data name="ShopSince" xml:space="preserve">
+    <value>Added on {0}</value>
+  </data>
+  <data name="BarbersTitle" xml:space="preserve">
+    <value>Who runs this shop</value>
+  </data>
+  <data name="NoBarbers" xml:space="preserve">
+    <value>Nobody runs this shop yet.</value>
+  </data>
+  <data name="RemoveBarber" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="RemoveBarberWarning" xml:space="preserve">
+    <value>They lose access at once, and their open counter screen closes. Their account stays.</value>
+  </data>
+  <data name="RemoveBarberConfirm" xml:space="preserve">
+    <value>Yes, remove</value>
+  </data>
+  <data name="BarberRemoved" xml:space="preserve">
+    <value>{0} no longer runs this shop.</value>
+  </data>
+  <data name="InviteBarberTitle" xml:space="preserve">
+    <value>Invite a barber</value>
+  </data>
+  <data name="InviteButton" xml:space="preserve">
+    <value>Send invitation</value>
+  </data>
+  <data name="BarberInvited" xml:space="preserve">
+    <value>We emailed an invitation to {0}.</value>
+  </data>
+  <data name="BarberInvitedAgain" xml:space="preserve">
+    <value>{0} already runs this shop. We emailed the invitation again.</value>
+  </data>
+  <data name="BarberInvitedNoMail" xml:space="preserve">
+    <value>{0} can run this shop, but the email could not be sent. Ask them to open the app and sign in with that address.</value>
+  </data>
+  <data name="BarberElsewhere" xml:space="preserve">
+    <value>This email address already runs another shop.</value>
+  </data>
+  <data name="InviteEmailSubject" xml:space="preserve">
+    <value>Your invitation to run {0}</value>
+  </data>
+  <data name="InviteEmailIntro" xml:space="preserve">
+    <value>You have been invited to run {0} in {1}, the digital loyalty card for barbershops.</value>
+  </data>
+  <data name="InviteEmailSignIn" xml:space="preserve">
+    <value>Open {0} on the tablet or phone you use in the shop, and add it to your Home Screen. Then sign in with this email address. We email you a code: you do not need a password.</value>
+  </data>
+  <data name="InviteEmailIgnore" xml:space="preserve">
+    <value>Did you not expect this? Then you can ignore this email.</value>
+  </data>
+  <data name="ShopIsDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="ShopDisabledSince" xml:space="preserve">
+    <value>Disabled since {0}. Its barbers have no access, and customers cannot scan or book there.</value>
+  </data>
+  <data name="EnableShop" xml:space="preserve">
+    <value>Enable shop again</value>
+  </data>
+  <data name="ShopEnabledDone" xml:space="preserve">
+    <value>{0} is enabled again.</value>
+  </data>
+  <data name="EnableShopFirst" xml:space="preserve">
+    <value>Enable the shop first, then invite a barber.</value>
+  </data>
+  <data name="DisableShopTitle" xml:space="preserve">
+    <value>Disable this shop</value>
+  </data>
+  <data name="DisableShopWarning" xml:space="preserve">
+    <value>Its barbers lose access at once. Customers cannot scan or book there, and appointments that are still to come are cancelled by email. Everything else is kept, and you can enable the shop again.</value>
+  </data>
+  <data name="DisableShopConfirm" xml:space="preserve">
+    <value>Disable shop</value>
+  </data>
+  <data name="ShopDisabledDone" xml:space="preserve">
+    <value>{0} is disabled. Appointments cancelled: {1}.</value>
+  </data>
+  <data name="ShopDisabledNoMail" xml:space="preserve">
+    <value>No email could be sent for {0} of the cancelled appointments.</value>
+  </data>
+  <data name="DeleteShopTitle" xml:space="preserve">
+    <value>Delete {0}?</value>
+  </data>
+  <data name="DeleteShopWarning" xml:space="preserve">
+    <value>This erases the shop for good: the cards its customers have there, all visits and points, all appointments and its settings. Customer accounts and their cards at other shops stay. It cannot be undone.</value>
+  </data>
+  <data name="DeleteShopConfirm" xml:space="preserve">
+    <value>Delete shop for good</value>
+  </data>
+  <data name="ShopDeleted" xml:space="preserve">
+    <value>{0} is deleted.</value>
+  </data>
+  <data name="ShopDisabledTitle" xml:space="preserve">
+    <value>Shop disabled</value>
+  </data>
+  <data name="ShopDisabledBarber" xml:space="preserve">
+    <value>{0} is disabled on this platform, so you cannot use its screens. Nothing is lost. Ask the platform admin about it.</value>
+  </data>
+  <data name="ShopUnavailable" xml:space="preserve">
+    <value>This shop is not available right now, so you cannot scan or book here. Your points are kept.</value>
+  </data>
+  <data name="ShopUnavailableShort" xml:space="preserve">
+    <value>Not available right now</value>
+  </data>
+  <data name="ScanShopDisabled" xml:space="preserve">
+    <value>This shop is not available right now. Nothing was recorded.</value>
+  </data>
+  <data name="ShopDisabledEmailAdvice" xml:space="preserve">
+    <value>Sorry! You cannot book another time there in the app for now.</value>
   </data>
 </root>

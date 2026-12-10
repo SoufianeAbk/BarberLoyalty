@@ -42,7 +42,7 @@
         const progress = document.getElementById("result-progress");
         progress.textContent = visit.isFreeVisit
             ? texts.msgFree
-            : format(texts.msgPoints, visit.points, texts.maxPoints);
+            : format(texts.msgPoints, visit.points, visit.pointsNeeded);
         progress.classList.toggle("is-free", visit.isFreeVisit);
         show("result");
     }
@@ -80,14 +80,34 @@
         }
     }
 
+    // The server closes the connection of someone who no longer runs the shop. Then this page
+    // has to go too: loading it again shows that they have no access.
+    async function leaveWhenShutOut() {
+        try {
+            const response = await fetch(texts.statusUrl, { cache: "no-store" });
+            // Without access the server sends the browser elsewhere, or says no.
+            if (response.redirected || response.status === 401 || response.status === 403) {
+                location.reload();
+            }
+        } catch (error) {
+            // No network: that says nothing about access.
+            console.error(error);
+        }
+    }
+
+    function connectionLost() {
+        liveStatus.textContent = texts.msgOffline;
+        leaveWhenShutOut();
+    }
+
     const connection = new signalR.HubConnectionBuilder()
         .withUrl(texts.hubUrl)
         .withAutomaticReconnect()
         .build();
 
     connection.on("visitRecorded", showResult);
-    connection.onreconnecting(() => (liveStatus.textContent = texts.msgOffline));
-    connection.onclose(() => (liveStatus.textContent = texts.msgOffline));
+    connection.onreconnecting(connectionLost);
+    connection.onclose(connectionLost);
     connection.onreconnected(() => {
         liveStatus.textContent = "";
         refresh();

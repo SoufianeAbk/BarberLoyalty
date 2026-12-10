@@ -9,6 +9,9 @@ public enum AppointmentMail
     Booked,
     CancelledByCustomer,
     CancelledByShop,
+
+    // The platform switched the shop off, so the customer cannot book another time there.
+    CancelledShopDisabled,
 }
 
 // Tells a customer by email what happened to an appointment.
@@ -111,6 +114,8 @@ public sealed class BrevoAppointmentMailer(
                     ("CancelledEmailSubject", "CancelledEmailIntro", "CancelledEmailAdvice"),
                 AppointmentMail.CancelledByShop =>
                     ("CancelledEmailSubject", "ShopCancelledEmailIntro", "ShopCancelledEmailAdvice"),
+                AppointmentMail.CancelledShopDisabled =>
+                    ("CancelledEmailSubject", "ShopCancelledEmailIntro", "ShopDisabledEmailAdvice"),
                 _ => throw new ArgumentOutOfRangeException(nameof(mail), mail, "Unknown email."),
             };
 

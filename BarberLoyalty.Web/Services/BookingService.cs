@@ -14,6 +14,9 @@ public enum BookingStatus
 
     // A private visit without an address, or with one that is too long.
     BadAddress,
+
+    // The platform has switched the shop off.
+    ShopDisabled,
 }
 
 // Mailed is false when the confirmation could not be sent. The booking stands either way.
@@ -105,9 +108,15 @@ public sealed class BookingService(
 
     // ---- Customers
 
-    // The days a customer can still choose, with their free times.
+    // The days a customer can still choose, with their free times. None while the shop is
+    // switched off.
     public async Task<IReadOnlyList<BookableDay>> GetBookableDaysAsync(CancellationToken cancellationToken = default)
     {
+        if (await IsDisabledAsync(cancellationToken))
+        {
+            return [];
+        }
+
         var now = clock.GetUtcNow();
         var today = ShopCalendar.DayOf(now);
         return await BookableAsync(
@@ -141,6 +150,11 @@ public sealed class BookingService(
         string? homeAddress = null,
         CancellationToken cancellationToken = default)
     {
+        if (await IsDisabledAsync(cancellationToken))
+        {
+            return new BookingResult(BookingStatus.ShopDisabled);
+        }
+
         var address = HomeAddress.Clean(homeAddress);
         if (homeAddress is not null && address is null)
         {
@@ -352,7 +366,48 @@ public sealed class BookingService(
     public Task OpenDayAsync(DateOnly day, CancellationToken cancellationToken = default) =>
         db.ClosedDays.Where(c => c.Day == day).ExecuteDeleteAsync(cancellationToken);
 
+    // ---- The platform
+
+    // For a shop that is being switched off: every appointment that has not started goes, also
+    // the times the shop kept for itself, and each customer hears about theirs by email. Returns
+    // how many customers lost an appointment, and how many of those could not be emailed. No
+    // cancellation: a request that stops halfway must not leave some of them standing.
+    public async Task<(int Cancelled, int NotMailed)> CancelAllUpcomingAsync()
+    {
+        var now = clock.GetUtcNow();
+        var today = ShopCalendar.DayOf(now);
+        var upcoming = (await db.Appointments.Where(a => a.Day >= today).ToListAsync())
+            .Where(a => ShopCalendar.At(a.Day, a.StartsAt) > now)
+            .OrderBy(a => a.Day)
+            .ThenBy(a => a.StartsAt)
+            .ToList();
+
+        var cancelled = 0;
+        var notMailed = 0;
+        foreach (var appointment in upcoming)
+        {
+            if (!await TryRemoveAsync(appointment, CancellationToken.None) || appointment.CustomerId is null)
+            {
+                continue;
+            }
+
+            cancelled++;
+            if (!await TellAsync(appointment, AppointmentMail.CancelledShopDisabled))
+            {
+                notMailed++;
+            }
+        }
+
+        return (cancelled, notMailed);
+    }
+
     // ---- Shared
+
+    private Task<bool> IsDisabledAsync(CancellationToken cancellationToken)
+    {
+        var shopId = currentShop.Require();
+        return db.Shops.AnyAsync(shop => shop.Id == shopId && shop.DisabledAt != null, cancellationToken);
+    }
 
     // The days between these two on which a customer can still choose a time.
     private async Task<IReadOnlyList<BookableDay>> BookableAsync(

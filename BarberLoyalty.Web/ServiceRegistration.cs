@@ -1,4 +1,5 @@
 using BarberLoyalty.Web.Data;
+using BarberLoyalty.Web.Hubs;
 using BarberLoyalty.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -67,10 +68,13 @@ public static class ServiceRegistration
         services.AddScoped<CustomerService>();
         services.AddScoped<WalletService>();
         services.AddScoped<BookingService>();
+        services.AddScoped<ShopSettingsService>();
+        services.AddScoped<PlatformShopService>();
 
         // The live result on the admin screen.
         services.AddSignalR();
         services.AddSingleton<IVisitNotifier, SignalRVisitNotifier>();
+        services.AddSingleton<AdminScreens>();
 
         return services;
     }
@@ -111,6 +115,25 @@ public static class ServiceRegistration
 
         services.Configure<BrevoOptions>(configuration.GetSection("Brevo"));
         services.AddHttpClient<IAppointmentMailer, BrevoAppointmentMailer>(UseBrevo);
+        return services;
+    }
+
+    // And so do the invitations for the barbers.
+    public static IServiceCollection AddInvitationMailer(
+        this IServiceCollection services, IHostEnvironment environment, IConfiguration configuration)
+    {
+        if (environment.IsDevelopment())
+        {
+            return services.AddSingleton<IInvitationMailer, ConsoleInvitationMailer>();
+        }
+
+        if (!HasBrevo(configuration))
+        {
+            return services.AddSingleton<IInvitationMailer, MissingInvitationMailer>();
+        }
+
+        services.Configure<BrevoOptions>(configuration.GetSection("Brevo"));
+        services.AddHttpClient<IInvitationMailer, BrevoInvitationMailer>(UseBrevo);
         return services;
     }
 

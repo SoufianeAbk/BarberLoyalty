@@ -14,7 +14,7 @@ public sealed class ShopAccess(
     private (string UserId, int? ShopId)? asAdmin;
 
     // The shop this signed-in person runs. With more than one, the one with the lowest number.
-    // Null when they run none.
+    // Null when they run none, and while the platform has switched their shop off.
     public async Task<int?> FindShopOfAdminAsync(ClaimsPrincipal principal)
     {
         if (users.GetUserId(principal) is not { } userId)
@@ -25,6 +25,7 @@ public sealed class ShopAccess(
         if (asAdmin?.UserId != userId)
         {
             var found = await db.ShopsRunBy(userId)
+                .Where(shopId => db.Shops.Any(shop => shop.Id == shopId && shop.DisabledAt == null))
                 .OrderBy(shopId => shopId)
                 .Select(shopId => (int?)shopId)
                 .FirstOrDefaultAsync();
@@ -32,6 +33,23 @@ public sealed class ShopAccess(
         }
 
         return asAdmin.Value.ShopId;
+    }
+
+    // The name of the shop this person would run if the platform had not switched it off, so that
+    // the app can say why their screens are gone. Null when they run a shop, and when they run none.
+    public async Task<string?> FindDisabledShopOfAdminAsync(ClaimsPrincipal principal)
+    {
+        if (await FindShopOfAdminAsync(principal) is not null || users.GetUserId(principal) is not { } userId)
+        {
+            return null;
+        }
+
+        var run = db.ShopsRunBy(userId);
+        return await db.Shops
+            .Where(shop => run.Contains(shop.Id) && shop.DisabledAt != null)
+            .OrderBy(shop => shop.Id)
+            .Select(shop => shop.Name)
+            .FirstOrDefaultAsync();
     }
 
     // The same, and that shop becomes the current one: for the pages that run it.
@@ -45,6 +63,10 @@ public sealed class ShopAccess(
 
         return shopId;
     }
+
+    // Whether the platform has switched this shop off.
+    public Task<bool> IsDisabledAsync(int shopId, CancellationToken cancellationToken = default) =>
+        db.Shops.AnyAsync(shop => shop.Id == shopId && shop.DisabledAt != null, cancellationToken);
 
     // The numbers of the shops this account has a card at.
     public async Task<IReadOnlyList<int>> FindCardShopsAsync(

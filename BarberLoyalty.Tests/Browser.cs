@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.WebSockets;
 using System.Text.RegularExpressions;
 
 namespace BarberLoyalty.Tests;
@@ -31,11 +32,26 @@ internal sealed partial class Browser(string address, CapturedCodes codes) : IDi
         client.DefaultRequestHeaders.Add("X-Forwarded-Proto", "https");
     }
 
+    // Opens a WebSocket to the app with the cookies of this browser.
+    public async Task<ClientWebSocket> OpenSocketAsync(string path)
+    {
+        var socket = new ClientWebSocket();
+        if (cookies.Count > 0)
+        {
+            socket.Options.SetRequestHeader("Cookie", CookieHeader());
+        }
+
+        var target = new UriBuilder(new Uri(client.BaseAddress!, path)) { Scheme = "ws" };
+        using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        await socket.ConnectAsync(target.Uri, limit.Token);
+        return socket;
+    }
+
     public async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request)
     {
         if (cookies.Count > 0)
         {
-            request.Headers.Add("Cookie", string.Join("; ", cookies.Select(cookie => $"{cookie.Key}={cookie.Value}")));
+            request.Headers.Add("Cookie", CookieHeader());
         }
 
         var response = await client.SendAsync(request);
@@ -106,4 +122,6 @@ internal sealed partial class Browser(string address, CapturedCodes codes) : IDi
     }
 
     public void Dispose() => client.Dispose();
+
+    private string CookieHeader() => string.Join("; ", cookies.Select(cookie => $"{cookie.Key}={cookie.Value}"));
 }

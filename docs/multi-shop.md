@@ -2,7 +2,7 @@
 
 BarberLoyalty is a platform: many barbershops use the same app, and each shop has its own customers and its own loyalty program. This document explains how to get there from the one-shop app that exists today. `AGENTS.md` has the rules; this file has the reasons, the data model and the phases.
 
-**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Only contracts and billing (question 5) are still open. Phases 8 and 9 were built on 2026-12-09; they are not on Azure until the owner has tested them and they are published. Phases 10 to 12 are not started and need the owner's go-ahead.
+**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Only contracts and billing (question 5) are still open. Phases 8 and 9 were built on 2026-12-09 and phase 10 on 2026-12-10; they are not on Azure until the owner has tested them and they are published. Phases 11 and 12 are not started and need the owner's go-ahead.
 
 ## The concept
 
@@ -129,9 +129,19 @@ A Development-only tool in `DevToolsController` adds a second shop with its own 
 - **Emails.** Appointment emails come from the appointment's shop. The sign-in code email comes from the platform, because the account belongs to the platform.
 - **Paper cards.** Nothing extra was built: the customer scans first, then the barber sets their points (open question 4).
 
+## Phase 10: onboarding and shop settings
+
+**Goal.** Shops can be added, set up and taken away in the app.
+
+- **Platform pages.** `/Platform` lists the shops with totals only (customers and visits), never anything about a customer. The platform admin creates a shop with its first barber, who gets an invitation by email, and can invite more barbers or remove one. Removing a barber also closes their open counter screen.
+- **Settings.** At `/Admin/Settings` a barber sets their shop's name, contact email, points needed (1 to 20) and what the free visit gives. Shop 1's name and contact are edited here too. The `Shop` settings stay until phase 11, because the privacy page still reads them.
+- **A new program leaves old cards alone.** Each visit and point change stores its outcome (free or not, points after, points needed) when it happens. The migration `AddShopSettings` filled this in for older rows with each shop's number of points. A full card stays full when the number goes up; other cards keep their points, up to the new number.
+- **Disabling a shop** (migration `AddShopDisabled`). Its barbers lose access at once, also on the screen they have open. Customers cannot scan or book there, and appointments that have not started are cancelled by email. Everything else is kept, and customers still see their card. Enabling the shop brings it back; cancelled appointments stay cancelled.
+- **Deleting a shop.** Only a disabled one. Its cards, visits, point changes, codes, agenda, settings and list of barbers are erased in one transaction. Accounts stay. The owner chose "disable first, then delete" on 2026-12-10.
+- **Shop 1** can be removed like any other. While it exists and has no barber, the app makes the `Admin:Email` address its barber again when it starts.
+
 ## Later phases
 
-- **10. Onboarding and shop settings.** Platform screens to create a shop and invite its admin, remove an admin (closing their connections), and disable or delete a shop. Each shop sets its name, contact, points needed and reward. Changing the program must not change old cards, so each visit and change stores its outcome (free or not, points after) when it happens. Shop 1's name and contact are edited here; the `Shop` settings go away in phase 11, when the privacy page, their last reader, moves to shop data.
 - **11. Privacy and legal.** The policy says which shop holds which data and who is responsible for what. Text for the agreement between the platform and each shop, ideally checked by a lawyer. Dutch and French of everything new.
 - **12. Capacity.** Size App Service and the database by the number of shops, plus backups and monitoring. Ask before creating anything that costs money.
 

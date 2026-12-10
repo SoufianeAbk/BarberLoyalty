@@ -766,6 +766,11 @@ html {
   line-height: 1.25;
 }
 
+/* A reward in a barber's own words can be long: smaller, so that its words stay whole. */
+.result-progress.is-free.is-long {
+  font-size: 1.35rem;
+}
+
 .dev-tools {
   padding: 1rem;
   border: 1px dashed var(--bs-border-color);

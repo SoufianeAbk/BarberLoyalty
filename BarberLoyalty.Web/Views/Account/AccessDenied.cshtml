@@ -1,15 +1,18 @@
 @{
-    ViewData["Title"] = L["AccessDeniedTitle"].Value;
+    // The name of the barber's own shop, when the platform has switched it off.
+    var disabledShop = ViewData["DisabledShop"] is string name ? ShopNames.Shown(name, L) : null;
+    var title = L[disabledShop is null ? "AccessDeniedTitle" : "ShopDisabledTitle"].Value;
+    ViewData["Title"] = title;
 }
 
 @section Hero {
     <div class="narrow-page">
-        <h1 class="h3">@L["AccessDeniedTitle"]</h1>
+        <h1 class="h3">@title</h1>
     </div>
 }
 
 <div class="narrow-page">
-    <p>@L["AccessDeniedText"]</p>
+    <p class="text-break">@(disabledShop is null ? L["AccessDeniedText"] : L["ShopDisabledBarber", disabledShop])</p>
 
     <form method="post" asp-controller="Account" asp-action="Logout">
         <button type="submit" class="btn btn-outline-secondary btn-lg w-100">@L["SignOut"]</button>

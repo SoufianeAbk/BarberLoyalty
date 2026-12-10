@@ -1,0 +1,26 @@
+@model PlatformShop
+@{
+    var shop = Model.Totals;
+    var title = L["DeleteShopTitle", ShopNames.Shown(shop.Name, L)].Value;
+    ViewData["Title"] = title;
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3 text-break">@title</h1>
+    </div>
+}
+
+<div class="narrow-page">
+    <p>@L["DeleteShopWarning"]</p>
+
+    <ul class="list-group mb-4">
+        <li class="list-group-item">@L["ShopCustomersTotal", shop.Customers]</li>
+        <li class="list-group-item">@L["ShopVisitsTotal", shop.Visits]</li>
+    </ul>
+
+    <form method="post" asp-action="Delete" asp-route-id="@shop.Id">
+        <button type="submit" class="btn btn-danger btn-lg w-100">@L["DeleteShopConfirm"]</button>
+    </form>
+    <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-action="Details" asp-route-id="@shop.Id">@L["Cancel"]</a>
+</div>

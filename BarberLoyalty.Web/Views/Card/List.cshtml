@@ -31,9 +31,13 @@
                    asp-action="Index" asp-route-shopId="@card.ShopId">
                     <span class="text-break">
                         <span class="d-block fw-semibold text-body">@card.ShopName</span>
-                        @if (LoyaltyCard.IsFreeVisit(card.Points, card.PointsNeeded))
+                        @if (card.IsDisabled)
                         {
-                            <span class="d-block small fw-semibold text-success">@L["NextVisitFree"]</span>
+                            <span class="d-block small fw-semibold text-danger">@L["ShopUnavailableShort"]</span>
+                        }
+                        else if (LoyaltyCard.IsFreeVisit(card.Points, card.PointsNeeded))
+                        {
+                            <span class="d-block small fw-semibold text-success">@Rewards.NextVisitFree(card.Reward, L)</span>
                         }
                     </span>
                     <span class="fs-5 text-body text-nowrap">@L["PointsOfMax", card.Points, card.PointsNeeded]</span>

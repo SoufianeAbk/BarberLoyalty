@@ -16,7 +16,6 @@
          data-redeem-url="@Url.Action("Redeem")"
          data-backup-url="@Url.Action("RedeemBackup")"
          data-msg-points="@L["PointsOfMax"]"
-         data-msg-free="@L["FreeVisit"]"
          data-msg-starting="@L["ScanStarting"]"
          data-msg-searching="@L["ScanSearching"]"
          data-msg-sending="@L["ScanSending"]"
@@ -46,7 +45,7 @@
         <section id="result" class="card scan-result text-center mb-3" role="status" hidden>
             <div class="card-body">
                 <h2 id="result-title" class="h5"></h2>
-                <p id="result-progress" class="result-progress" hidden></p>
+                <p id="result-progress" class="result-progress text-break" hidden></p>
                 @* After a visit the script points this at the card of that shop. The start page
                    takes a barber to their own shop, so for them it goes to the list. *@
                 <a id="card-link" class="btn btn-outline-primary"

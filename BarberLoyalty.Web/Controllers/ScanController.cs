@@ -8,8 +8,9 @@ using Microsoft.Extensions.Localization;
 namespace BarberLoyalty.Web.Controllers;
 
 // What the scanner shows after sending in a code. Message is the text to show, in the language
-// of the page. Points, MaxPoints, IsFreeVisit and CardUrl (the card of that shop) only mean
-// something when the status is Accepted, and Detail when it is JoinNeeded.
+// of the page. Points, MaxPoints, IsFreeVisit, CardUrl (the card of that shop) and FreeText (what
+// that shop gives, when this was the free visit) only mean something when the status is Accepted,
+// and Detail when it is JoinNeeded.
 public sealed record ScanResponse(
     string Status,
     string Message,
@@ -17,7 +18,8 @@ public sealed record ScanResponse(
     int MaxPoints,
     bool IsFreeVisit,
     string? Detail = null,
-    string? CardUrl = null);
+    string? CardUrl = null,
+    string? FreeText = null);
 
 // The scanner of a customer: they scan the QR code on the counter screen of a shop, or type its
 // backup code. The server decides what the code is worth and which shop it is for; the customer
@@ -85,6 +87,7 @@ public sealed class ScanController(
             VisitStatus.Accepted => L["VisitRecordedTitle"],
             VisitStatus.JoinNeeded => L["ScanJoinTitle", shop],
             VisitStatus.OwnShop => L["ScanOwnShop"],
+            VisitStatus.ShopDisabled => L["ScanShopDisabled"],
             VisitStatus.UnknownCode => L["ScanUnknownCode"],
             VisitStatus.Expired => L["ScanExpired"],
             VisitStatus.AlreadyUsed => L["ScanAlreadyUsed"],
@@ -103,6 +106,7 @@ public sealed class ScanController(
             // The visit made the shop of the code the current one.
             result.Status == VisitStatus.Accepted
                 ? Url.Action("Index", "Card", new { shopId = currentShop.ShopId })
-                : null);
+                : null,
+            result.IsFreeVisit ? Rewards.FreeVisit(result.Reward, L) : null);
     }
 }

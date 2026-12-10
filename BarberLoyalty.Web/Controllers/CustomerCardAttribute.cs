@@ -9,8 +9,9 @@ namespace BarberLoyalty.Web.Controllers;
 
 // For pages about the signed-in customer's card at the shop in the address ({shopId}). It makes
 // that shop the current one, so that everything the page reads is about it, and gives the views
-// ViewData["ShopId"] and ViewData["ShopName"]. It answers 404 when the account has no card
-// there. Goes together with [Authorize].
+// ViewData["ShopId"], ViewData["ShopName"] and ViewData["ShopDisabled"] (the platform has
+// switched the shop off). It answers 404 when the account has no card there. Goes together with
+// [Authorize].
 public sealed class CustomerCardAttribute() : TypeFilterAttribute(typeof(CustomerCardFilter));
 
 internal sealed class CustomerCardFilter(
@@ -39,6 +40,7 @@ internal sealed class CustomerCardFilter(
         var controller = (Controller)context.Controller;
         controller.ViewData["ShopId"] = shop.Id;
         controller.ViewData["ShopName"] = ShopNames.Shown(shop.Name, texts);
+        controller.ViewData["ShopDisabled"] = shop.IsDisabled;
         await next();
     }
 }

@@ -11,13 +11,6 @@ public class LoyaltyCardTests
     // What every shop starts with.
     private const int Seven = Shop.DefaultPointsNeeded;
 
-    private static Visit VisitOn(int day) => new() { CustomerId = "c", VisitedAt = Start.AddDays(day) };
-
-    private static PointAdjustment ChangeOn(int day, PointAdjustmentKind kind, int value) =>
-        new() { CustomerId = "c", CreatedAt = Start.AddDays(day), Kind = kind, Value = value };
-
-    private static IEnumerable<Visit> VisitsOnDays(int count) => Enumerable.Range(0, count).Select(VisitOn);
-
     [Theory]
     [InlineData(0, 0)]
     [InlineData(1, 1)]
@@ -29,7 +22,7 @@ public class LoyaltyCardTests
     [InlineData(16, 0)]
     public void Visits_fill_the_card_and_the_free_visit_empties_it(int visits, int expectedPoints)
     {
-        Assert.Equal(expectedPoints, LoyaltyCard.Points(VisitsOnDays(visits), [], Seven));
+        Assert.Equal(expectedPoints, AfterVisits(visits, Seven));
     }
 
     [Fact]
@@ -51,7 +44,7 @@ public class LoyaltyCardTests
     [InlineData(1, 2, 0)]
     public void The_visit_after_as_many_as_the_shop_needs_is_the_free_one(int pointsNeeded, int visits, int expected)
     {
-        Assert.Equal(expected, LoyaltyCard.Points(VisitsOnDays(visits), [], pointsNeeded));
+        Assert.Equal(expected, AfterVisits(visits, pointsNeeded));
     }
 
     [Theory]
@@ -66,66 +59,78 @@ public class LoyaltyCardTests
     }
 
     [Theory]
-    [InlineData(5, 10, 5)] // never more than the shop needs
-    [InlineData(10, 8, 9)]
-    [InlineData(10, 20, 10)]
-    [InlineData(5, -3, 0)]
-    public void A_correction_stays_between_0_and_what_the_shop_needs(int pointsNeeded, int change, int expected)
+    [InlineData(PointAdjustmentKind.Correction, 3, 2, 5)]
+    [InlineData(PointAdjustmentKind.Correction, 3, -2, 1)]
+    [InlineData(PointAdjustmentKind.PaperCard, 3, 5, 5)]
+    [InlineData(PointAdjustmentKind.PaperCard, 6, 0, 0)]
+    public void A_correction_adds_or_removes_points_and_a_paper_card_sets_them(
+        PointAdjustmentKind kind, int before, int value, int after)
     {
-        PointAdjustment[] changes =
-        [
-            ChangeOn(0, PointAdjustmentKind.PaperCard, 1),
-            ChangeOn(1, PointAdjustmentKind.Correction, change),
-        ];
-
-        Assert.Equal(expected, LoyaltyCard.Points([], changes, pointsNeeded));
+        Assert.Equal(after, LoyaltyCard.AfterAdjustment(before, kind, value));
     }
 
     [Fact]
-    public void Visits_and_manual_changes_count_in_the_order_they_happened()
+    public void A_new_card_has_no_points()
     {
-        // Paper card with 6, a visit (7), one point removed (6), a visit (7), the free visit (0), a visit (1).
-        Visit[] visits = [VisitOn(5), VisitOn(1), VisitOn(4), VisitOn(3)];
-        PointAdjustment[] changes =
-        [
-            ChangeOn(2, PointAdjustmentKind.Correction, -1),
-            ChangeOn(0, PointAdjustmentKind.PaperCard, 6),
-        ];
+        Assert.Equal(0, LoyaltyCard.Points([], [], Seven));
+    }
 
-        Assert.Equal(1, LoyaltyCard.Points(visits, changes, Seven));
+    // What is on a card after the shop changed how many points it needs: the latest entry left
+    // "points" on it, when a card needed "then".
+    [Theory]
+    // A card that was not full keeps its points.
+    [InlineData(4, 7, 10, 4)]
+    [InlineData(4, 7, 5, 4)]
+    // It is full when the shop now asks for no more than that.
+    [InlineData(4, 7, 4, 4)]
+    [InlineData(4, 7, 2, 2)]
+    // A full card stays full, also when the shop asks for more since: the free visit was earned.
+    [InlineData(7, 7, 10, 10)]
+    [InlineData(7, 7, 5, 5)]
+    // The card that the free visit emptied stays empty.
+    [InlineData(0, 7, 1, 0)]
+    public void A_shop_that_changes_its_number_takes_nothing_off_a_card(int points, int then, int now, int expected)
+    {
+        var last = new CardEvent(Start, null, false, points, then);
+
+        Assert.Equal(expected, LoyaltyCard.PointsNow(last, now));
     }
 
     [Fact]
-    public void The_history_shows_every_entry_in_order_with_the_points_after_it()
+    public void The_history_shows_every_entry_in_the_order_it_happened_as_it_was_then()
     {
-        PointAdjustment[] changes = [ChangeOn(0, PointAdjustmentKind.PaperCard, 7)];
+        var paperCard = new PointAdjustment
+        {
+            CustomerId = "c",
+            CreatedAt = Start,
+            Kind = PointAdjustmentKind.PaperCard,
+            Value = 7,
+            PointsAfter = 7,
+            PointsNeeded = 7,
+        };
+        // The shop went from seven points to three after the free visit.
+        Visit[] visits = [VisitOn(2, free: false, points: 1, needed: 3), VisitOn(1, free: true, points: 0, needed: 7)];
 
-        var history = LoyaltyCard.History([VisitOn(2), VisitOn(1)], changes, Seven).ToList();
+        var history = LoyaltyCard.History(visits, [paperCard]).ToList();
 
         Assert.Equal([Start, Start.AddDays(1), Start.AddDays(2)], history.Select(entry => entry.At));
-        Assert.Equal([(false, 7), (true, 0), (false, 1)], history.Select(entry => (entry.IsFreeVisit, entry.PointsAfter)));
-        Assert.Equal([changes[0], null, null], history.Select(entry => entry.Adjustment));
+        Assert.Equal(
+            [(false, 7, 7), (true, 0, 7), (false, 1, 3)],
+            history.Select(entry => (entry.IsFreeVisit, entry.PointsAfter, entry.PointsNeeded)));
+        Assert.Equal([paperCard, null, null], history.Select(entry => entry.Adjustment));
+        // The latest one says what is on the card.
+        Assert.Equal(1, LoyaltyCard.Points(visits, [paperCard], 3));
     }
 
-    [Fact]
-    public void A_paper_card_replaces_the_points_there_were()
+    private static int AfterVisits(int visits, int pointsNeeded) =>
+        Enumerable.Range(0, visits).Aggregate(0, (points, _) => LoyaltyCard.AfterVisit(points, pointsNeeded));
+
+    private static Visit VisitOn(int day, bool free, int points, int needed) => new()
     {
-        var points = LoyaltyCard.Points(VisitsOnDays(3), [ChangeOn(10, PointAdjustmentKind.PaperCard, 5)], Seven);
-
-        Assert.Equal(5, points);
-    }
-
-    [Theory]
-    [InlineData(3, 7)]
-    [InlineData(-3, 0)]
-    public void A_correction_never_leaves_the_card_outside_0_to_7(int change, int expectedPoints)
-    {
-        PointAdjustment[] changes =
-        [
-            ChangeOn(0, PointAdjustmentKind.PaperCard, change > 0 ? 6 : 1),
-            ChangeOn(1, PointAdjustmentKind.Correction, change),
-        ];
-
-        Assert.Equal(expectedPoints, LoyaltyCard.Points([], changes, Seven));
-    }
+        CustomerId = "c",
+        VisitedAt = Start.AddDays(day),
+        IsFreeVisit = free,
+        PointsAfter = points,
+        PointsNeeded = needed,
+    };
 }

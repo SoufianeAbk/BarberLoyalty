@@ -16,4 +16,12 @@ public class Visit : IShopData
 
     // The code that was scanned. The database allows one visit per code.
     public int VisitTokenId { get; set; }
+
+    // What this visit did to the card, as it was worked out then: whether it was the free one, the
+    // points the card had after it, and how many filled a card at the shop at that time.
+    public bool IsFreeVisit { get; set; }
+
+    public int PointsAfter { get; set; }
+
+    public int PointsNeeded { get; set; }
 }

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Text.Json;
 using BarberLoyalty.Web;
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Services;
@@ -80,6 +81,64 @@ public sealed class RunningApp : IAsyncLifetime
         return shop.Id;
     }
 
+    // One more shop, with its barber signed in.
+    internal async Task<ShopWithBarber> OpenShopAsync(int pointsNeeded = Shop.DefaultPointsNeeded)
+    {
+        var email = NewEmail();
+        var id = await AddShopAsync(email, pointsNeeded);
+        var barber = NewBrowser();
+        await barber.SignInAsync(email);
+        return new ShopWithBarber(id, email, barber);
+    }
+
+    // A new customer with their phone, who has been to this shop once.
+    internal async Task<CustomerWithPhone> NewCustomerAsync(int shopId, string name)
+    {
+        var email = NewEmail();
+        var phone = NewBrowser();
+        await phone.RegisterAsync(name, email);
+        await ScanAsync(shopId, phone);
+        return new CustomerWithPhone(await IdOfAsync(email), email, phone);
+    }
+
+    // The barber of this shop makes a code and the customer scans it with their phone, saying
+    // yes when the app asks whether they want to join. Returns what the scanner was told.
+    internal async Task<JsonElement> ScanAsync(int shopId, Browser phone)
+    {
+        string code;
+        using (var scope = CreateScope(shopId))
+        {
+            code = (await scope.ServiceProvider.GetRequiredService<VisitService>().CreateTokenAsync()).Code;
+        }
+
+        var scanner = await phone.PageAsync("/Scan");
+        var answer = await RedeemAsync(("code", code));
+        if (answer.GetProperty("status").GetString() == "JoinNeeded")
+        {
+            answer = await RedeemAsync(("code", code), ("join", "true"));
+        }
+
+        Assert.Equal("Accepted", answer.GetProperty("status").GetString());
+        return answer;
+
+        async Task<JsonElement> RedeemAsync(params (string, string)[] fields)
+        {
+            var response = await phone.PostAsync("/Scan/Redeem", scanner, fields);
+            using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            return document.RootElement.Clone();
+        }
+    }
+
+    internal async Task<string> IdOfAsync(string email)
+    {
+        using var scope = CreateScope(shopId: null);
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        return (await users.FindByEmailAsync(email))!.Id;
+    }
+
+    // An address nobody has used yet.
+    internal static string NewEmail() => $"{Guid.NewGuid():N}@example.test";
+
     // A new visitor with no cookies.
     internal Browser NewBrowser() => new(app!.Urls.First(), codes);
 
@@ -97,8 +156,14 @@ public sealed class RunningApp : IAsyncLifetime
 
     internal string? CodeSentTo(string email) => codes.For(email);
 
-    // The emails about appointments, which are caught like the sign-in codes.
+    // The emails about appointments and the invitations for barbers, which are caught like the
+    // sign-in codes.
     internal RecordingMailer Mail { get; } = new();
+
+    internal RecordingInvitations Invitations { get; } = new();
+
+    // Where the app listens.
+    internal string Address => app!.Urls.First();
 
     public async Task InitializeAsync()
     {
@@ -129,6 +194,7 @@ public sealed class RunningApp : IAsyncLifetime
             {
                 services.AddSingleton<ISignInCodeSender>(codes);
                 services.AddSingleton<IAppointmentMailer>(Mail);
+                services.AddSingleton<IInvitationMailer>(Invitations);
                 ReplaceServices?.Invoke(services);
             });
 
@@ -157,6 +223,18 @@ public sealed class RunningApp : IAsyncLifetime
 
         await app.DisposeAsync();
     }
+}
+
+// A shop with its barber signed in.
+internal sealed record ShopWithBarber(int Id, string Email, Browser Barber) : IDisposable
+{
+    public void Dispose() => Barber.Dispose();
+}
+
+// A customer with their phone.
+internal sealed record CustomerWithPhone(string Id, string Email, Browser Phone) : IDisposable
+{
+    public void Dispose() => Phone.Dispose();
 }
 
 // Keeps the last code for each address, like a mailbox.

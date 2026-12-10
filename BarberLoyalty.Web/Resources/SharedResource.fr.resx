@@ -371,7 +371,7 @@
     <value>Votre carte de fidélité</value>
   </data>
   <data name="WelcomeText" xml:space="preserve">
-    <value>Vous recevez un point à chaque visite. Après 7 points, votre prochaine coupe est gratuite, avec un cadeau.</value>
+    <value>Vous recevez un point à chaque visite. Quand votre carte est pleine, la visite suivante est gratuite.</value>
   </data>
   <data name="CardTitle" xml:space="preserve">
     <value>Ma carte</value>
@@ -891,5 +891,215 @@
   </data>
   <data name="LeftShop" xml:space="preserve">
     <value>Vous avez quitté {0}. Votre carte dans ce salon a été effacée.</value>
+  </data>
+  <data name="FreeVisitReward" xml:space="preserve">
+    <value>GRATUIT&#160;: {0}</value>
+  </data>
+  <data name="NextVisitFreeReward" xml:space="preserve">
+    <value>La prochaine visite est gratuite&#160;: {0}.</value>
+  </data>
+  <data name="CardToGoOneReward" xml:space="preserve">
+    <value>Encore 1 visite, puis c’est gratuit&#160;: {0}.</value>
+  </data>
+  <data name="CardToGoManyReward" xml:space="preserve">
+    <value>Encore {0} visites, puis c’est gratuit&#160;: {1}.</value>
+  </data>
+  <data name="NavSettings" xml:space="preserve">
+    <value>Réglages</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Réglages du salon</value>
+  </data>
+  <data name="ShopSectionTitle" xml:space="preserve">
+    <value>Votre salon</value>
+  </data>
+  <data name="ShopNameLabel" xml:space="preserve">
+    <value>Nom du salon</value>
+  </data>
+  <data name="ShopNameRequired" xml:space="preserve">
+    <value>Indiquez le nom du salon.</value>
+  </data>
+  <data name="ShopNameTooLong" xml:space="preserve">
+    <value>Le nom compte au maximum {0} caractères.</value>
+  </data>
+  <data name="ContactEmailLabel" xml:space="preserve">
+    <value>Adresse e-mail de contact</value>
+  </data>
+  <data name="ContactEmailHint" xml:space="preserve">
+    <value>Les clients peuvent y envoyer leurs questions sur leurs données. Vous pouvez la laisser vide.</value>
+  </data>
+  <data name="ProgramTitle" xml:space="preserve">
+    <value>Carte de fidélité</value>
+  </data>
+  <data name="PointsNeededLabel" xml:space="preserve">
+    <value>Points pour une visite gratuite</value>
+  </data>
+  <data name="PointsNeededHint" xml:space="preserve">
+    <value>Un nouveau nombre compte à partir de maintenant. Les cartes gardent leurs points, et une carte pleine le reste.</value>
+  </data>
+  <data name="PointsNeededWrong" xml:space="preserve">
+    <value>Choisissez un nombre de {0} à {1}.</value>
+  </data>
+  <data name="RewardLabel" xml:space="preserve">
+    <value>Ce que le client reçoit gratuitement</value>
+  </data>
+  <data name="RewardHint" xml:space="preserve">
+    <value>Par exemple&#160;: coupe + taille de la barbe. Laissez vide pour&#160;: coupe + cadeau.</value>
+  </data>
+  <data name="RewardTooLong" xml:space="preserve">
+    <value>Ce texte compte au maximum {0} caractères.</value>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>Les réglages sont enregistrés.</value>
+  </data>
+  <data name="NavShops" xml:space="preserve">
+    <value>Salons</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>Salons</value>
+  </data>
+  <data name="PlatformIntro" xml:space="preserve">
+    <value>Tous les salons de coiffure de la plateforme, avec les totaux seulement. Les clients d’un salon sont réservés à son coiffeur.</value>
+  </data>
+  <data name="ShopCustomersTotal" xml:space="preserve">
+    <value>Clients&#160;: {0}</value>
+  </data>
+  <data name="ShopVisitsTotal" xml:space="preserve">
+    <value>Visites&#160;: {0}</value>
+  </data>
+  <data name="NoBarberYet" xml:space="preserve">
+    <value>Pas encore de coiffeur</value>
+  </data>
+  <data name="NewShopTitle" xml:space="preserve">
+    <value>Nouveau salon</value>
+  </data>
+  <data name="BarberEmailLabel" xml:space="preserve">
+    <value>Adresse e-mail du coiffeur</value>
+  </data>
+  <data name="CreateShop" xml:space="preserve">
+    <value>Créer le salon et inviter</value>
+  </data>
+  <data name="ShopCreated" xml:space="preserve">
+    <value>{0} est prêt. Nous avons envoyé une invitation à {1}.</value>
+  </data>
+  <data name="ShopCreatedNoMail" xml:space="preserve">
+    <value>{0} est prêt, mais l’e-mail n’a pas pu être envoyé. Demandez à {1} d’ouvrir l’application et de se connecter avec cette adresse.</value>
+  </data>
+  <data name="BackToShops" xml:space="preserve">
+    <value>Tous les salons</value>
+  </data>
+  <data name="ShopSince" xml:space="preserve">
+    <value>Ajouté le {0}</value>
+  </data>
+  <data name="BarbersTitle" xml:space="preserve">
+    <value>Qui gère ce salon</value>
+  </data>
+  <data name="NoBarbers" xml:space="preserve">
+    <value>Personne ne gère encore ce salon.</value>
+  </data>
+  <data name="RemoveBarber" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="RemoveBarberWarning" xml:space="preserve">
+    <value>Cette personne perd l’accès immédiatement, et son écran de comptoir ouvert se ferme. Son compte reste.</value>
+  </data>
+  <data name="RemoveBarberConfirm" xml:space="preserve">
+    <value>Oui, retirer</value>
+  </data>
+  <data name="BarberRemoved" xml:space="preserve">
+    <value>{0} ne gère plus ce salon.</value>
+  </data>
+  <data name="InviteBarberTitle" xml:space="preserve">
+    <value>Inviter un coiffeur</value>
+  </data>
+  <data name="InviteButton" xml:space="preserve">
+    <value>Envoyer l’invitation</value>
+  </data>
+  <data name="BarberInvited" xml:space="preserve">
+    <value>Nous avons envoyé une invitation à {0}.</value>
+  </data>
+  <data name="BarberInvitedAgain" xml:space="preserve">
+    <value>{0} gère déjà ce salon. Nous avons renvoyé l’invitation.</value>
+  </data>
+  <data name="BarberInvitedNoMail" xml:space="preserve">
+    <value>{0} peut gérer ce salon, mais l’e-mail n’a pas pu être envoyé. Demandez à cette personne d’ouvrir l’application et de se connecter avec cette adresse.</value>
+  </data>
+  <data name="BarberElsewhere" xml:space="preserve">
+    <value>Cette adresse e-mail gère déjà un autre salon.</value>
+  </data>
+  <data name="InviteEmailSubject" xml:space="preserve">
+    <value>Votre invitation à gérer {0}</value>
+  </data>
+  <data name="InviteEmailIntro" xml:space="preserve">
+    <value>Vous êtes invité à gérer {0} dans {1}, la carte de fidélité numérique pour les salons de coiffure.</value>
+  </data>
+  <data name="InviteEmailSignIn" xml:space="preserve">
+    <value>Ouvrez {0} sur la tablette ou le téléphone que vous utilisez au salon, et ajoutez l’application à l’écran d’accueil. Connectez-vous ensuite avec cette adresse e-mail. Nous vous envoyons un code&#160;: vous n’avez pas besoin de mot de passe.</value>
+  </data>
+  <data name="InviteEmailIgnore" xml:space="preserve">
+    <value>Vous ne vous attendiez pas à ce message&#160;? Vous pouvez l’ignorer.</value>
+  </data>
+  <data name="ShopIsDisabled" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="ShopDisabledSince" xml:space="preserve">
+    <value>Désactivé depuis le {0}. Ses coiffeurs n’y ont plus accès, et les clients ne peuvent ni y scanner ni y réserver.</value>
+  </data>
+  <data name="EnableShop" xml:space="preserve">
+    <value>Réactiver le salon</value>
+  </data>
+  <data name="ShopEnabledDone" xml:space="preserve">
+    <value>{0} est de nouveau actif.</value>
+  </data>
+  <data name="EnableShopFirst" xml:space="preserve">
+    <value>Réactivez d’abord le salon, puis invitez un coiffeur.</value>
+  </data>
+  <data name="DisableShopTitle" xml:space="preserve">
+    <value>Désactiver ce salon</value>
+  </data>
+  <data name="DisableShopWarning" xml:space="preserve">
+    <value>Ses coiffeurs perdent l’accès immédiatement. Les clients ne peuvent plus y scanner ni y réserver, et les rendez-vous à venir sont annulés par e-mail. Tout le reste est conservé, et vous pouvez réactiver le salon.</value>
+  </data>
+  <data name="DisableShopConfirm" xml:space="preserve">
+    <value>Désactiver le salon</value>
+  </data>
+  <data name="ShopDisabledDone" xml:space="preserve">
+    <value>{0} est désactivé. Rendez-vous annulés&#160;: {1}.</value>
+  </data>
+  <data name="ShopDisabledNoMail" xml:space="preserve">
+    <value>Aucun e-mail n’a pu être envoyé pour {0} des rendez-vous annulés.</value>
+  </data>
+  <data name="DeleteShopTitle" xml:space="preserve">
+    <value>Supprimer {0}&#160;?</value>
+  </data>
+  <data name="DeleteShopWarning" xml:space="preserve">
+    <value>Le salon est effacé définitivement&#160;: les cartes que les clients y ont, toutes les visites et tous les points, tous les rendez-vous et ses réglages. Les comptes des clients et leurs cartes dans d’autres salons restent. Cette action est irréversible.</value>
+  </data>
+  <data name="DeleteShopConfirm" xml:space="preserve">
+    <value>Supprimer définitivement le salon</value>
+  </data>
+  <data name="ShopDeleted" xml:space="preserve">
+    <value>{0} est supprimé.</value>
+  </data>
+  <data name="ShopDisabledTitle" xml:space="preserve">
+    <value>Salon désactivé</value>
+  </data>
+  <data name="ShopDisabledBarber" xml:space="preserve">
+    <value>{0} est désactivé sur cette plateforme&#160;: vous ne pouvez pas utiliser ses écrans. Rien n’est perdu. Adressez-vous à l’administrateur de la plateforme.</value>
+  </data>
+  <data name="ShopUnavailable" xml:space="preserve">
+    <value>Ce salon n’est pas disponible pour le moment&#160;: vous ne pouvez ni y scanner ni y réserver. Vos points sont conservés.</value>
+  </data>
+  <data name="ShopUnavailableShort" xml:space="preserve">
+    <value>Indisponible pour le moment</value>
+  </data>
+  <data name="ScanShopDisabled" xml:space="preserve">
+    <value>Ce salon n’est pas disponible pour le moment. Rien n’a été enregistré.</value>
+  </data>
+  <data name="ShopDisabledEmailAdvice" xml:space="preserve">
+    <value>Toutes nos excuses&#160;! Il n’est pas possible d’y réserver un autre moment dans l’application pour l’instant.</value>
   </data>
 </root>

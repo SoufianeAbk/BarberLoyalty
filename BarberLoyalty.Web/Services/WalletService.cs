@@ -3,8 +3,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BarberLoyalty.Web.Services;
 
-// One card in a customer's list.
-public sealed record CardSummary(int ShopId, string ShopName, int Points, int PointsNeeded);
+// One card in a customer's list. Reward is what the shop gives for a full card, null for the
+// usual one. IsDisabled says that the platform has switched the shop off for now.
+public sealed record CardSummary(
+    int ShopId, string ShopName, int Points, int PointsNeeded, string? Reward, bool IsDisabled);
 
 // All cards of one customer, one for each shop they joined. It only ever reads the rows of the
 // account it is asked about.
@@ -35,7 +37,9 @@ public sealed class WalletService(ApplicationDbContext db, ShopAccess shops)
                 shop.Id,
                 shop.Name,
                 LoyaltyCard.Points(visits[shop.Id], adjustments[shop.Id], shop.PointsNeeded),
-                shop.PointsNeeded))
+                shop.PointsNeeded,
+                shop.Reward,
+                shop.IsDisabled))
             .ToList();
     }
 }

@@ -7,6 +7,7 @@
     var name = card.Name.Length > 0 ? card.Name : card.Email;
     var full = LoyaltyCard.IsFreeVisit(card.Points, card.PointsNeeded);
     var toGo = card.PointsNeeded - card.Points;
+    var disabled = (bool)ViewData["ShopDisabled"]!;
 }
 
 @section Hero {
@@ -32,28 +33,36 @@
 
         <p id="points" class="result-progress text-center mb-0">@L["PointsOfMax", card.Points, card.PointsNeeded]</p>
         <p class="text-center mb-0 @(full ? "text-success fw-semibold" : "text-secondary")">
-            @(full ? L["NextVisitFree"] : toGo == 1 ? L["CardToGoOne"] : L["CardToGoMany", toGo])
+            @(full ? Rewards.NextVisitFree(card.Reward, L) : Rewards.ToGo(toGo, card.Reward, L))
         </p>
     </section>
 
-    <a class="btn btn-primary btn-lg w-100 mb-3" asp-controller="Scan" asp-action="Index">@L["ScanButton"]</a>
-
-    @if (Model.NextAppointment is { } next)
+    @if (disabled)
     {
-        <div class="list-group mb-4">
-            <a class="list-group-item list-group-item-action" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">
-                <span class="d-block small text-secondary">@L["NextAppointment"]</span>
-                <span class="d-block fw-semibold text-body first-capital">@L["AppointmentDateAndTime", next.Day.ToString(L["AppointmentDayFormat"].Value), next.StartsAt.ToString("HH:mm")]</span>
-                @if (next.IsPrivateVisit)
-                {
-                    <span class="d-block mt-1"><span class="visit-badge">@L["PrivateVisit"]</span></span>
-                }
-            </a>
-        </div>
+        @* Nothing to scan or book for now. The card and its history stay to look at. *@
+        <div class="alert alert-warning mb-4">@L["ShopUnavailable"]</div>
     }
     else
     {
-        <a class="btn btn-outline-secondary btn-lg w-100 mb-4" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">@L["BookAppointment"]</a>
+        <a class="btn btn-primary btn-lg w-100 mb-3" asp-controller="Scan" asp-action="Index">@L["ScanButton"]</a>
+
+        @if (Model.NextAppointment is { } next)
+        {
+            <div class="list-group mb-4">
+                <a class="list-group-item list-group-item-action" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">
+                    <span class="d-block small text-secondary">@L["NextAppointment"]</span>
+                    <span class="d-block fw-semibold text-body first-capital">@L["AppointmentDateAndTime", next.Day.ToString(L["AppointmentDayFormat"].Value), next.StartsAt.ToString("HH:mm")]</span>
+                    @if (next.IsPrivateVisit)
+                    {
+                        <span class="d-block mt-1"><span class="visit-badge">@L["PrivateVisit"]</span></span>
+                    }
+                </a>
+            </div>
+        }
+        else
+        {
+            <a class="btn btn-outline-secondary btn-lg w-100 mb-4" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">@L["BookAppointment"]</a>
+        }
     }
 
     <section class="mb-4">
@@ -85,7 +94,7 @@
                             </span>
                             <span class="d-block small text-secondary">@ShopCalendar.InShopTime(entry.At).ToString(L["HistoryDateFormat"].Value)</span>
                         </span>
-                        <span class="fs-5">@L["PointsOfMax", entry.PointsAfter, card.PointsNeeded]</span>
+                        <span class="fs-5">@L["PointsOfMax", entry.PointsAfter, entry.PointsNeeded]</span>
                     </li>
                 }
             </ul>

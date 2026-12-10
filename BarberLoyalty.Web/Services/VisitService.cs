@@ -12,6 +12,9 @@ public enum VisitStatus
 
     // A code of a shop that the person runs. They are not its customer.
     OwnShop,
+
+    // The platform has switched the shop of the code off.
+    ShopDisabled,
     UnknownCode,
     Expired,
     AlreadyUsed,
@@ -19,14 +22,16 @@ public enum VisitStatus
     TooManyAttempts,
 }
 
-// Points (after the visit), IsFreeVisit and PointsNeeded (what fills a card at that shop) only
-// mean something when the status is Accepted, and ShopName when it is JoinNeeded.
+// Points (after the visit), IsFreeVisit, PointsNeeded (what fills a card at that shop) and
+// Reward (what its free visit gives, null for the usual one) only mean something when the status
+// is Accepted, and ShopName when it is JoinNeeded.
 public sealed record VisitResult(
     VisitStatus Status,
     int Points = 0,
     bool IsFreeVisit = false,
     int PointsNeeded = Shop.DefaultPointsNeeded,
-    string? ShopName = null);
+    string? ShopName = null,
+    string? Reward = null);
 
 // A code on the admin screen: how long it still works, and the visit that was made with it.
 public sealed record CodeState(VisitToken Token, TimeSpan TimeLeft, RecordedVisit? Visit);
@@ -137,7 +142,7 @@ public sealed class VisitService(
     }
 
     private async Task<VisitResult> RedeemAsync(
-        string customerId, VisitToken? token, bool join, CancellationToken cancellationToken)
+        string customerId, VisitToken? token, bool join, CancellationToken cancellationToken, int attempt = 1)
     {
         var now = clock.GetUtcNow();
 
@@ -164,16 +169,23 @@ public sealed class VisitService(
             return new VisitResult(VisitStatus.OwnShop);
         }
 
+        // The membership is read before the points on the card: when a visit or change lands after
+        // this, saving fails.
+        var member = await db.ShopCustomers.SingleOrDefaultAsync(
+            row => row.CustomerId == customerId, cancellationToken);
+        var shop = await db.Shops.AsNoTracking().SingleAsync(row => row.Id == token.ShopId, cancellationToken);
+
+        // A code made just before the shop was switched off is worth nothing, and nobody joins it.
+        if (shop.IsDisabled)
+        {
+            return new VisitResult(VisitStatus.ShopDisabled);
+        }
+
         // The first visit to a shop joins it, once the customer has agreed: the shop then sees
         // their name and email address. Until then the code stays unused.
-        var isMember = await db.ShopCustomers.AnyAsync(member => member.CustomerId == customerId, cancellationToken);
-        if (!isMember && !join)
+        if (member is null && !join)
         {
-            var shopName = await db.Shops
-                .Where(shop => shop.Id == token.ShopId)
-                .Select(shop => shop.Name)
-                .SingleAsync(cancellationToken);
-            return new VisitResult(VisitStatus.JoinNeeded, ShopName: shopName);
+            return new VisitResult(VisitStatus.JoinNeeded, ShopName: shop.Name);
         }
 
         var day = ShopCalendar.DayOf(now);
@@ -182,13 +194,16 @@ public sealed class VisitService(
             return new VisitResult(VisitStatus.AlreadyVisitedToday);
         }
 
-        var pointsNeeded = await cards.GetPointsNeededAsync(cancellationToken);
-        var pointsBefore = await cards.GetPointsAsync(customerId, cancellationToken);
+        var card = await cards.GetStateAsync(customerId, cancellationToken);
 
-        if (!isMember)
+        if (member is null)
         {
             db.ShopCustomers.Add(
                 new ShopCustomer { ShopId = token.ShopId, CustomerId = customerId, JoinedAt = now });
+        }
+        else
+        {
+            member.CardVersion++;
         }
 
         token.UsedAt = now;
@@ -196,9 +211,12 @@ public sealed class VisitService(
         {
             ShopId = token.ShopId,
             CustomerId = customerId,
-            VisitedAt = now,
+            VisitedAt = card.NextEntryAt(now),
             Day = day,
             VisitTokenId = token.Id,
+            IsFreeVisit = LoyaltyCard.IsFreeVisit(card.Points, card.PointsNeeded),
+            PointsAfter = LoyaltyCard.AfterVisit(card.Points, card.PointsNeeded),
+            PointsNeeded = card.PointsNeeded,
         };
         db.Visits.Add(visit);
 
@@ -224,27 +242,29 @@ public sealed class VisitService(
                 return new VisitResult(VisitStatus.AlreadyVisitedToday);
             }
 
+            // The barber changed the card at that very moment. The code was not used, so the
+            // visit is worked out again from the card as it is now.
+            if (exception is DbUpdateConcurrencyException && attempt < CardService.Attempts)
+            {
+                var again = await db.VisitTokens.SingleOrDefaultAsync(t => t.Id == token.Id, cancellationToken);
+                return await RedeemAsync(customerId, again, join, cancellationToken, attempt + 1);
+            }
+
             throw;
         }
 
-        var result = new VisitResult(
-            VisitStatus.Accepted,
-            LoyaltyCard.AfterVisit(pointsBefore, pointsNeeded),
-            LoyaltyCard.IsFreeVisit(pointsBefore, pointsNeeded),
-            pointsNeeded);
-        await TellAdminAsync(visit, result);
-        return result;
+        await TellAdminAsync(visit);
+        return new VisitResult(
+            VisitStatus.Accepted, visit.PointsAfter, visit.IsFreeVisit, visit.PointsNeeded, Reward: shop.Reward);
     }
 
     // The visit is stored. A failure here must not turn the scan into an error: the admin
     // screen also asks for the result itself.
-    private async Task TellAdminAsync(Visit visit, VisitResult result)
+    private async Task TellAdminAsync(Visit visit)
     {
         try
         {
-            var name = await NameOfAsync(visit.CustomerId, CancellationToken.None);
-            await notifier.VisitRecordedAsync(
-                new RecordedVisit(visit.ShopId, visit.VisitTokenId, name, result.Points, result.IsFreeVisit));
+            await notifier.VisitRecordedAsync(await DescribeAsync(visit, CancellationToken.None));
         }
         catch (Exception exception)
         {
@@ -254,18 +274,14 @@ public sealed class VisitService(
     }
 
     // A visit with the result it had when it was made, whatever changed on the card since.
-    private async Task<RecordedVisit> DescribeAsync(Visit visit, CancellationToken cancellationToken)
-    {
-        var pointsNeeded = await cards.GetPointsNeededAsync(cancellationToken);
-        var pointsBefore = await cards.GetPointsBeforeAsync(visit.CustomerId, visit.VisitedAt, cancellationToken);
-
-        return new RecordedVisit(
+    private async Task<RecordedVisit> DescribeAsync(Visit visit, CancellationToken cancellationToken) =>
+        new(
             visit.ShopId,
             visit.VisitTokenId,
             await NameOfAsync(visit.CustomerId, cancellationToken),
-            LoyaltyCard.AfterVisit(pointsBefore, pointsNeeded),
-            LoyaltyCard.IsFreeVisit(pointsBefore, pointsNeeded));
-    }
+            visit.PointsAfter,
+            visit.IsFreeVisit,
+            visit.PointsNeeded);
 
     // The name the admin sees. An account without a name shows its email address.
     private async Task<string> NameOfAsync(string customerId, CancellationToken cancellationToken)
