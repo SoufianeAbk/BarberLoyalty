@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using BarberLoyalty.Web.Areas.Platform.Models;
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Services;
@@ -34,7 +33,7 @@ public sealed class ShopsController(
             ModelState.AddModelError("New.Name", L["ShopNameTooLong", Shop.MaxNameLength]);
         }
 
-        if (!IsEmailAddress(email))
+        if (!EmailAddresses.IsValid(email))
         {
             ModelState.AddModelError("New.BarberEmail", L["EmailInvalid"]);
         }
@@ -76,7 +75,7 @@ public sealed class ShopsController(
         }
 
         email = email?.Trim() ?? "";
-        if (!IsEmailAddress(email))
+        if (!EmailAddresses.IsValid(email))
         {
             TempData["Warning"] = L["EmailInvalid"].Value;
             return RedirectToAction(nameof(Details), new { id });
@@ -189,7 +188,4 @@ public sealed class ShopsController(
 
     private Task<bool> InviteByEmailAsync(string email, string shopName) =>
         mailer.SendAsync(email, shopName, $"{Request.Scheme}://{Request.Host}{Request.PathBase}");
-
-    private static bool IsEmailAddress(string email) =>
-        email.Length is > 0 and <= 256 && new EmailAddressAttribute().IsValid(email);
 }

@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Models;
 using BarberLoyalty.Web.Services;
@@ -47,7 +46,7 @@ public class AccountController(
             ModelState.AddModelError(nameof(model.Name), L["NameTooLong", CustomerName.MaxLength]);
         }
 
-        if (email.Length > 256 || !new EmailAddressAttribute().IsValid(email))
+        if (!EmailAddresses.IsValid(email))
         {
             ModelState.AddModelError(nameof(model.Email), L["EmailInvalid"]);
         }
@@ -80,7 +79,7 @@ public class AccountController(
     public async Task<IActionResult> Login(LoginViewModel model)
     {
         var email = model.Email?.Trim() ?? "";
-        if (email.Length > 256 || !new EmailAddressAttribute().IsValid(email))
+        if (!EmailAddresses.IsValid(email))
         {
             ModelState.AddModelError(nameof(model.Email), L["EmailInvalid"]);
             return View(model);

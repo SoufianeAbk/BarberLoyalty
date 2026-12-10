@@ -24,12 +24,18 @@ public sealed class SignInService(
     public async Task RequestCodeAsync(string email)
     {
         email = email.Trim();
+        // Checked here and not only by the page: no other address may ever be looked up.
+        if (!EmailAddresses.IsValid(email))
+        {
+            return;
+        }
 
         // Both are looked up for every address, so that the answer does not take longer for one.
         var hasAccount = await users.FindByEmailAsync(email) is not null;
         var isAdmin = await IsAdminAsync(email);
         if (!hasAccount && !isAdmin)
         {
+            codes.CountRequest(users.NormalizeEmail(email));
             return;
         }
 
@@ -55,6 +61,11 @@ public sealed class SignInService(
             throw new ArgumentException("A name has 1 to " + CustomerName.MaxLength + " characters.", nameof(name));
         }
 
+        if (!EmailAddresses.IsValid(email))
+        {
+            throw new ArgumentException("An account cannot have this email address.", nameof(email));
+        }
+
         var isNew = await users.FindByEmailAsync(email) is null;
         if (codes.Create(users.NormalizeEmail(email), isNew ? name : null) is not { } code)
         {
@@ -69,7 +80,8 @@ public sealed class SignInService(
     {
         email = email.Trim();
 
-        if (codes.Verify(users.NormalizeEmail(email), code, out var name) != SignInCodeResult.Accepted)
+        if (!EmailAddresses.IsValid(email)
+            || codes.Verify(users.NormalizeEmail(email), code, out var name) != SignInCodeResult.Accepted)
         {
             return null;
         }
