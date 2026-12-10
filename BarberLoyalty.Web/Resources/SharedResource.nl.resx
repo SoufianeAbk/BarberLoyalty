@@ -483,31 +483,43 @@
     <value>Privacybeleid</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
-    <value>BarberLoyalty is de digitale klantenkaart van één kapperszaak. Ze vervangt de papieren kaart en je kunt er afspraken mee boeken. Op deze pagina lees je welke gegevens de app bewaart, waarom, en wat jij daaraan kunt doen.</value>
+    <value>BarberLoyalty is een digitale klantenkaart voor kapperszaken. Ze vervangt de papieren kaart en je kunt er afspraken mee boeken. Op deze pagina lees je welke gegevens bewaard worden, wie ervoor verantwoordelijk is en wat jij daaraan kunt doen.</value>
   </data>
   <data name="PrivacyUpdated" xml:space="preserve">
-    <value>Laatst bijgewerkt: 9 december 2026</value>
+    <value>Laatst bijgewerkt: 10 december 2026</value>
   </data>
   <data name="PrivacyWhoTitle" xml:space="preserve">
     <value>Wie is verantwoordelijk</value>
   </data>
-  <data name="PrivacyWhoNamed" xml:space="preserve">
-    <value>{0} is verantwoordelijk voor de gegevens in deze app.</value>
+  <data name="PrivacyWhoPlatform" xml:space="preserve">
+    <value>{0} beheert BarberLoyalty en is verantwoordelijk voor je account: je naam, je e-mailadres en het aanmelden. Je hebt één account voor alle kapperszaken.</value>
   </data>
-  <data name="PrivacyWhoUnnamed" xml:space="preserve">
-    <value>De kapperszaak die je deze app gaf, is verantwoordelijk voor de gegevens erin.</value>
+  <data name="PrivacyWhoPlatformUnnamed" xml:space="preserve">
+    <value>De beheerder van BarberLoyalty is verantwoordelijk voor je account: je naam, je e-mailadres en het aanmelden. Je hebt één account voor alle kapperszaken.</value>
   </data>
-  <data name="PrivacyQuestions" xml:space="preserve">
-    <value>Vragen over je gegevens? Mail naar</value>
+  <data name="PrivacyWhoShops" xml:space="preserve">
+    <value>Elke kapperszaak waar je een kaart hebt, is verantwoordelijk voor wat ze over je bewaart: je kaart, je bezoeken en je afspraken daar. BarberLoyalty bewaart dat voor de zaak en doet er alleen mee wat nodig is om de app te laten werken.</value>
   </data>
-  <data name="PrivacyQuestionsInShop" xml:space="preserve">
-    <value>Vragen over je gegevens? Stel ze aan de kapper in de zaak.</value>
+  <data name="PrivacyQuestionsPlatform" xml:space="preserve">
+    <value>Vragen over je account? Mail naar</value>
+  </data>
+  <data name="PrivacyQuestionsViaShop" xml:space="preserve">
+    <value>Vragen over je account? Stel ze aan je kapper, die ze kan doorgeven.</value>
+  </data>
+  <data name="PrivacyShopsTitle" xml:space="preserve">
+    <value>Jouw kapperszaken</value>
+  </data>
+  <data name="PrivacyShopsIntro" xml:space="preserve">
+    <value>Deze kapperszaken bewaren gegevens over je. Met vragen daarover kun je bij de zaak terecht:</value>
+  </data>
+  <data name="PrivacyShopNoEmail" xml:space="preserve">
+    <value>Geen e-mailadres: vraag het in de zaak.</value>
   </data>
   <data name="PrivacyKeepTitle" xml:space="preserve">
     <value>Wat de app bewaart</value>
   </data>
   <data name="PrivacyKeepIntro" xml:space="preserve">
-    <value>Alleen wat de klantenkaart en de afspraken nodig hebben:</value>
+    <value>Alleen wat je klantenkaarten en afspraken nodig hebben:</value>
   </data>
   <data name="PrivacyKeepName" xml:space="preserve">
     <value>je naam</value>
@@ -515,26 +527,38 @@
   <data name="PrivacyKeepEmail" xml:space="preserve">
     <value>je e-mailadres</value>
   </data>
+  <data name="PrivacyKeepShops" xml:space="preserve">
+    <value>bij welke kapperszaken je een kaart hebt</value>
+  </data>
   <data name="PrivacyKeepVisits" xml:space="preserve">
     <value>je bezoeken: de datum en het uur van elk bezoek, en of het een gratis bezoek was</value>
   </data>
   <data name="PrivacyKeepChanges" xml:space="preserve">
     <value>wijzigingen die de zaak aan je punten deed, bijvoorbeeld om een fout recht te zetten of je papieren kaart over te zetten: de datum en de wijziging</value>
   </data>
+  <data name="PrivacyKeepBarbers" xml:space="preserve">
+    <value>Beheer je een kapperszaak, dan bewaart de app ook het e-mailadres waarop je bent uitgenodigd, zodat je je bij je zaak kunt aanmelden.</value>
+  </data>
   <data name="PrivacyNotKept" xml:space="preserve">
-    <value>De app vraagt geen wachtwoord, telefoonnummer, geboortedatum, locatie of betaalgegevens, en alleen om je adres als je een privébezoek boekt. Ze gebruikt de camera van je telefoon alleen om de QR-code te lezen, en er verlaat geen foto of video je telefoon.</value>
+    <value>De app vraagt geen wachtwoord, telefoonnummer, geboortedatum, locatie of betaalgegevens, en je adres alleen als je een privébezoek boekt. Ze gebruikt de camera van je telefoon alleen om de QR-code te lezen, en er verlaat geen foto of video je telefoon.</value>
   </data>
   <data name="PrivacyWhyTitle" xml:space="preserve">
     <value>Waarom de app dat bewaart</value>
   </data>
   <data name="PrivacyWhyText" xml:space="preserve">
-    <value>Met je naam en e-mailadres meld je je aan en weet de zaak van wie de kaart is. Je bezoeken en puntwijzigingen zijn de kaart zelf: ze bepalen je punten en wanneer je gratis knipbeurt eraan komt. Met je afspraken plant de zaak haar dag, en de taal wordt bewaard zodat e-mails over een afspraak in die taal zijn. Het adres van een privébezoek laat de kapper weten waar de afspraak plaatsvindt. De gegevens worden voor niets anders gebruikt: geen reclame, geen tracking, en ze worden niet verkocht.</value>
+    <value>Met je naam en e-mailadres meld je je aan en weet een kapperszaak van wie de kaart is. Je bezoeken en puntwijzigingen zijn de kaart zelf: ze bepalen je punten en wanneer je gratis bezoek eraan komt. Met je afspraken plant een zaak haar dag, en de taal wordt bewaard zodat e-mails over een afspraak in die taal zijn. Het adres van een privébezoek laat de kapper weten waar de afspraak plaatsvindt. Dit alles is nodig om je de kaarten en afspraken te geven waar je om vraagt. De gegevens worden voor niets anders gebruikt: geen reclame, geen tracking, en ze worden niet verkocht.</value>
   </data>
   <data name="PrivacySeeTitle" xml:space="preserve">
     <value>Wie kan het zien</value>
   </data>
-  <data name="PrivacySeeText" xml:space="preserve">
-    <value>De eigenaar van de zaak ziet je naam, e-mailadres, bezoeken, puntwijzigingen en afspraken (bij een privébezoek ook je adres), en kan je punten rechtzetten, een afspraak annuleren of je als klant verwijderen. Andere klanten zien niets over jou: voor hen is een moment dat jij boekte gewoon niet vrij. De app draait op Microsoft Azure in de Europese Unie, dus Microsoft bewaart de gegevens voor de zaak. De e-mails met je aanmeldcode en over je afspraken worden verstuurd door Brevo, een Frans bedrijf, dat je e-mailadres en de inhoud van de e-mail ontvangt. Beide doen dit alleen om de app te laten werken.</value>
+  <data name="PrivacySeeShops" xml:space="preserve">
+    <value>Een kapperszaak ziet alleen haar eigen klanten: je naam, e-mailadres, bezoeken, puntwijzigingen en afspraken daar, bij een privébezoek ook je adres. Ze kan je punten rechtzetten, een afspraak annuleren of je als klant verwijderen. Je kaarten bij andere zaken ziet ze niet. Andere klanten zien niets over jou: voor hen is een moment dat jij boekte gewoon niet vrij.</value>
+  </data>
+  <data name="PrivacySeeOperator" xml:space="preserve">
+    <value>De app toont de beheerder van BarberLoyalty hoeveel klanten en bezoeken elke zaak heeft, niet wie dat zijn. De beheerder kan wel bij de database zelf, en doet dat alleen om de app te laten werken en problemen op te lossen.</value>
+  </data>
+  <data name="PrivacySeeServices" xml:space="preserve">
+    <value>De app draait op Microsoft Azure in de Europese Unie, dus Microsoft bewaart de gegevens. De e-mails met je aanmeldcode en over je afspraken worden verstuurd door Brevo, een Frans bedrijf, dat je e-mailadres en de inhoud van de e-mail ontvangt. Beide doen dit alleen om de app te laten werken.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies en opslag op je telefoon</value>
@@ -546,16 +570,22 @@
     <value>Hoe lang het bewaard wordt</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Tot jij je account verwijdert. Verwijdert de zaak je als klant, dan verdwijnt je kaart daar, met de bezoeken, puntwijzigingen en afspraken. Een geannuleerde afspraak wordt meteen gewist, en een voorbije na ongeveer een maand. Reservekopieën van de database, voor als er iets stukgaat, kunnen je gegevens daarna nog tot 7 dagen bevatten. Een aanmeldcode is 10 minuten geldig. Om misbruik tegen te gaan, onthoudt de server ook een dag lang hoeveel aanmeldcodes er voor een e-mailadres en vanaf welk internetadres gevraagd zijn. Dat staat alleen in het geheugen van de server, niet in de database. Brevo houdt zelf een overzicht bij van de verstuurde e-mails, zo lang als zijn eigen regels bepalen.</value>
+    <value>Je account blijft bewaard tot je het verwijdert. Wat een kapperszaak over je bewaart, verdwijnt als je die zaak verlaat, als de zaak je als klant verwijdert of als je je account verwijdert. Stopt een kapperszaak met BarberLoyalty, dan wordt ze meteen uitgeschakeld, en na 30 dagen wordt alles wat ze bewaarde gewist.</value>
+  </data>
+  <data name="PrivacyHowLongMore" xml:space="preserve">
+    <value>Een geannuleerde afspraak wordt meteen gewist, en een voorbije na ongeveer een maand. Reservekopieën van de database, voor als er iets stukgaat, kunnen je gegevens tot 7 dagen na het wissen nog bevatten. Een aanmeldcode is 10 minuten geldig. Om misbruik tegen te gaan, onthoudt de server ook een dag lang hoeveel aanmeldcodes er voor een e-mailadres en vanaf welk internetadres gevraagd zijn. Dat staat alleen in het geheugen van de server, niet in de database. Brevo houdt zelf een overzicht bij van de verstuurde e-mails, zo lang als zijn eigen regels bepalen.</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
     <value>Jouw keuzes</value>
   </data>
+  <data name="PrivacyLeaveText" xml:space="preserve">
+    <value>Wil je wissen wat één kapperszaak over je bewaart, open dan je kaart daar en kies “Deze zaak verlaten”.</value>
+  </data>
   <data name="PrivacyDeleteText" xml:space="preserve">
-    <value>Je kunt je account altijd zelf verwijderen: open Mijn kaart en kies “Mijn account verwijderen”. Je naam, e-mailadres, bezoeken, puntwijzigingen en afspraken worden dan definitief gewist.</value>
+    <value>Je kunt ook altijd je hele account verwijderen: kies onderaan je kaart “Mijn account verwijderen”. Je naam, e-mailadres en alles wat de kapperszaken over je bewaren, worden dan definitief gewist.</value>
   </data>
   <data name="PrivacyRightsText" xml:space="preserve">
-    <value>Je kunt de zaak om een kopie van je gegevens vragen, of vragen om ze te verbeteren. Vind je dat er niet goed met je gegevens wordt omgegaan, dan kun je klacht indienen bij de gegevensbeschermingsautoriteit van je land.</value>
+    <value>Je kunt een kapperszaak om een kopie vragen van wat ze over je bewaart, of vragen om het te verbeteren. Voor je account vraag je dat aan de beheerder van BarberLoyalty. Vind je dat er niet goed met je gegevens wordt omgegaan, dan kun je een klacht indienen bij de gegevensbeschermingsautoriteit van je land. In België is dat de Gegevensbeschermingsautoriteit.</value>
   </data>
 
   <data name="AccountSectionTitle" xml:space="preserve">
@@ -960,7 +990,7 @@
     <value>Zaken</value>
   </data>
   <data name="PlatformIntro" xml:space="preserve">
-    <value>Alle kapperszaken op het platform, met alleen totalen. De klanten van een zaak zijn voor haar kapper.</value>
+    <value>Alle kapperszaken op het platform, met alleen totalen. Wie de klanten van een zaak zijn, ziet alleen haar kapper.</value>
   </data>
   <data name="ShopCustomersTotal" xml:space="preserve">
     <value>Klanten: {0}</value>
@@ -1023,7 +1053,7 @@
     <value>{0} beheert deze zaak al. We hebben de uitnodiging opnieuw gemaild.</value>
   </data>
   <data name="BarberInvitedNoMail" xml:space="preserve">
-    <value>{0} kan deze zaak beheren, maar de e-mail kon niet verzonden worden. Vraag om de app te openen en met dat adres aan te melden.</value>
+    <value>{0} kan deze zaak beheren, maar de e-mail kon niet verzonden worden. Vraag die persoon om de app te openen en met dat adres aan te melden.</value>
   </data>
   <data name="BarberElsewhere" xml:space="preserve">
     <value>Dit e-mailadres beheert al een andere zaak.</value>
@@ -1099,5 +1129,8 @@
   </data>
   <data name="ShopDisabledEmailAdvice" xml:space="preserve">
     <value>Onze excuses! Je kunt daar voorlopig geen ander moment boeken in de app.</value>
+  </data>
+  <data name="ShopDeleteDue" xml:space="preserve">
+    <value>Is de zaak gestopt met BarberLoyalty? Verwijder ze dan op {0}: volgens het privacybeleid verdwijnen de gegevens na 30 dagen.</value>
   </data>
 </root>

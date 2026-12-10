@@ -483,31 +483,43 @@
     <value>Privacy policy</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
-    <value>BarberLoyalty is the digital loyalty card of one barbershop. It replaces the paper card and lets you book appointments. This page explains which data the app keeps, why, and what you can do about it.</value>
+    <value>BarberLoyalty is a digital loyalty card for barbershops. It replaces the paper card and lets you book appointments. This page explains which data is kept, who is responsible for it, and what you can do about it.</value>
   </data>
   <data name="PrivacyUpdated" xml:space="preserve">
-    <value>Last updated: 9 December 2026</value>
+    <value>Last updated: 10 December 2026</value>
   </data>
   <data name="PrivacyWhoTitle" xml:space="preserve">
     <value>Who is responsible</value>
   </data>
-  <data name="PrivacyWhoNamed" xml:space="preserve">
-    <value>{0} is responsible for the data in this app.</value>
+  <data name="PrivacyWhoPlatform" xml:space="preserve">
+    <value>{0} runs BarberLoyalty and is responsible for your account: your name, your email address and signing in. You have one account for all barbershops.</value>
   </data>
-  <data name="PrivacyWhoUnnamed" xml:space="preserve">
-    <value>The barbershop that gave you this app is responsible for the data in it.</value>
+  <data name="PrivacyWhoPlatformUnnamed" xml:space="preserve">
+    <value>The people who run BarberLoyalty are responsible for your account: your name, your email address and signing in. You have one account for all barbershops.</value>
   </data>
-  <data name="PrivacyQuestions" xml:space="preserve">
-    <value>Questions about your data? Email</value>
+  <data name="PrivacyWhoShops" xml:space="preserve">
+    <value>Each barbershop where you have a card is responsible for what it keeps about you: your card, your visits and your appointments there. BarberLoyalty looks after this for the shop, and only does with it what is needed to run the app.</value>
   </data>
-  <data name="PrivacyQuestionsInShop" xml:space="preserve">
-    <value>Questions about your data? Ask the barber in the shop.</value>
+  <data name="PrivacyQuestionsPlatform" xml:space="preserve">
+    <value>Questions about your account? Email</value>
+  </data>
+  <data name="PrivacyQuestionsViaShop" xml:space="preserve">
+    <value>Questions about your account? Ask your barber, who can pass them on.</value>
+  </data>
+  <data name="PrivacyShopsTitle" xml:space="preserve">
+    <value>Your barbershops</value>
+  </data>
+  <data name="PrivacyShopsIntro" xml:space="preserve">
+    <value>These barbershops keep data about you. For questions about it, contact the shop:</value>
+  </data>
+  <data name="PrivacyShopNoEmail" xml:space="preserve">
+    <value>No email address: ask in the shop.</value>
   </data>
   <data name="PrivacyKeepTitle" xml:space="preserve">
     <value>What the app keeps</value>
   </data>
   <data name="PrivacyKeepIntro" xml:space="preserve">
-    <value>Only what the loyalty card and the appointments need:</value>
+    <value>Only what your loyalty cards and appointments need:</value>
   </data>
   <data name="PrivacyKeepName" xml:space="preserve">
     <value>your name</value>
@@ -515,11 +527,17 @@
   <data name="PrivacyKeepEmail" xml:space="preserve">
     <value>your email address</value>
   </data>
+  <data name="PrivacyKeepShops" xml:space="preserve">
+    <value>which barbershops you have a card at</value>
+  </data>
   <data name="PrivacyKeepVisits" xml:space="preserve">
     <value>your visits: the date and time of each visit, and whether it was a free visit</value>
   </data>
   <data name="PrivacyKeepChanges" xml:space="preserve">
     <value>changes the shop made to your points, for example to fix a mistake or to move your paper card: the date and the change</value>
+  </data>
+  <data name="PrivacyKeepBarbers" xml:space="preserve">
+    <value>If you run a barbershop, the app also keeps the email address you were invited with, so that you can sign in to your shop.</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
     <value>The app does not ask for a password, phone number, date of birth, location or payment details, and it asks for your address only when you book a private visit. It uses the camera of your phone only to read the QR code, and no picture or video leaves your phone.</value>
@@ -528,13 +546,19 @@
     <value>Why the app keeps it</value>
   </data>
   <data name="PrivacyWhyText" xml:space="preserve">
-    <value>Your name and email address let you sign in and tell the shop whose card it is. Your visits and point changes are the card itself: they decide your points and when your free haircut is due. Your appointments let the shop plan its day, and the language is kept so that emails about an appointment are written in it. The address of a private visit tells the barber where to go. The data is not used for anything else: no advertising, no tracking, and it is not sold.</value>
+    <value>Your name and email address let you sign in and tell a barbershop whose card it is. Your visits and point changes are the card itself: they decide your points and when your free visit is due. Your appointments let a shop plan its day, and the language is kept so that emails about an appointment are written in it. The address of a private visit tells the barber where to go. All this is needed to give you the cards and appointments you ask for. The data is not used for anything else: no advertising, no tracking, and it is not sold.</value>
   </data>
   <data name="PrivacySeeTitle" xml:space="preserve">
     <value>Who can see it</value>
   </data>
-  <data name="PrivacySeeText" xml:space="preserve">
-    <value>The shop owner can see your name, email address, visits, point changes and appointments (including the address of a private visit), and can fix your points, cancel an appointment or remove you from the shop. Other customers cannot see anything about you: for them, a time you booked is simply not free. The app runs on Microsoft Azure in the European Union, so Microsoft stores the data for the shop. The emails with your sign-in code and about your appointments are sent by Brevo, a French company, which receives your email address and what is in the email. Both only do this to run the app.</value>
+  <data name="PrivacySeeShops" xml:space="preserve">
+    <value>A barbershop sees only its own customers: your name, email address, visits, point changes and appointments there, including the address of a private visit. It can fix your points, cancel an appointment or remove you from the shop. It cannot see your cards at other shops. Other customers cannot see anything about you: for them, a time you booked is simply not free.</value>
+  </data>
+  <data name="PrivacySeeOperator" xml:space="preserve">
+    <value>The app shows the people who run BarberLoyalty how many customers and visits each shop has, not who they are. They can reach the database itself, and only do so to keep the app running and to fix problems.</value>
+  </data>
+  <data name="PrivacySeeServices" xml:space="preserve">
+    <value>The app runs on Microsoft Azure in the European Union, so Microsoft stores the data. The emails with your sign-in code and about your appointments are sent by Brevo, a French company, which receives your email address and what is in the email. Both only do this to run the app.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies and storage on your phone</value>
@@ -546,16 +570,22 @@
     <value>How long it is kept</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Until you delete your account. When the shop removes you, your card there goes, with its visits, point changes and appointments. A cancelled appointment is removed at once, and a past one after about a month. Backups of the database, kept in case something breaks, can still hold your data for up to 7 days after that. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address and from which internet address. That is only kept in its memory, not in the database. Brevo keeps its own record of the emails it sent, for as long as its rules say.</value>
+    <value>Your account is kept until you delete it. What a barbershop keeps about you goes when you leave that shop, when the shop removes you, or when you delete your account. When a barbershop stops using BarberLoyalty, it is switched off at once, and after 30 days everything it kept is deleted.</value>
+  </data>
+  <data name="PrivacyHowLongMore" xml:space="preserve">
+    <value>A cancelled appointment is removed at once, and a past one after about a month. Backups of the database, kept in case something breaks, can still hold your data for up to 7 days after it was removed. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address and from which internet address. That is only kept in its memory, not in the database. Brevo keeps its own record of the emails it sent, for as long as its rules say.</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
     <value>Your choices</value>
   </data>
+  <data name="PrivacyLeaveText" xml:space="preserve">
+    <value>To remove what one barbershop keeps about you, open your card there and choose “Leave this shop”.</value>
+  </data>
   <data name="PrivacyDeleteText" xml:space="preserve">
-    <value>You can delete your account yourself at any time: open My card and choose “Delete my account”. Your name, email address, visits, point changes and appointments are then removed for good.</value>
+    <value>You can also delete your whole account at any time: choose “Delete my account” at the bottom of your card. Your name, email address and everything the barbershops keep about you are then removed for good.</value>
   </data>
   <data name="PrivacyRightsText" xml:space="preserve">
-    <value>You can ask the shop for a copy of your data, or to have it corrected. If you think your data is not handled well, you can complain to the data protection authority in your country.</value>
+    <value>You can ask a barbershop for a copy of what it keeps about you, or to correct it, and ask the people who run BarberLoyalty the same about your account. If you think your data is not handled well, you can complain to the data protection authority of your country. In Belgium that is the Data Protection Authority.</value>
   </data>
 
   <data name="AccountSectionTitle" xml:space="preserve">
@@ -1099,5 +1129,8 @@
   </data>
   <data name="ShopDisabledEmailAdvice" xml:space="preserve">
     <value>Sorry! You cannot book another time there in the app for now.</value>
+  </data>
+  <data name="ShopDeleteDue" xml:space="preserve">
+    <value>Has it stopped using BarberLoyalty? Then delete it on {0}: the privacy policy says its data goes after 30 days.</value>
   </data>
 </root>

@@ -9,7 +9,7 @@ namespace BarberLoyalty.Tests;
 
 // What happens when the app that knows several shops is published over the app for one: the
 // migration AddShops gives everything in the database to shop 1, and the startup step gives that
-// shop its name and its barber.
+// shop its barber.
 public class FirstShopTests
 {
     [Fact]
@@ -55,19 +55,19 @@ public class FirstShopTests
     }
 
     [Fact]
-    public async Task Starting_the_app_gives_shop_1_its_name_and_its_barber_once()
+    public async Task Starting_the_app_gives_shop_1_its_barber_once()
     {
         await using var database = new TemporaryDatabase();
         await database.MigrateToJustBeforeAsync("AddShops");
         await FillAsTheOneShopAppDidAsync(database.Context);
         await database.Migrator.MigrateAsync();
 
-        await StartAsync(database, "Barber@Example.test", " Kapsalon Test ", "vragen@kapsalon.example");
+        await StartAsync(database, "Barber@Example.test");
 
         await AssertShopAsync(database);
 
-        // The next start changes nothing, also when the settings have changed since.
-        await StartAsync(database, "someone.else@example.test", "Another name", "other@example.test");
+        // The next start changes nothing, also when the setting has changed since.
+        await StartAsync(database, "someone.else@example.test");
 
         await AssertShopAsync(database);
     }
@@ -79,7 +79,7 @@ public class FirstShopTests
         await database.MigrateToJustBeforeAsync("AddShops");
 
         // On a developer's computer the app can start before "dotnet ef database update".
-        await StartAsync(database, "barber@example.test", "Kapsalon Test", null);
+        await StartAsync(database, "barber@example.test");
 
         Assert.Equal(0, await CountAsync(
             database.Context, "SELECT COUNT(*) AS [Value] FROM sys.tables WHERE name = N'Shops'"));
@@ -89,7 +89,8 @@ public class FirstShopTests
     {
         var db = database.Context;
         var shop = await db.Shops.AsNoTracking().SingleAsync();
-        Assert.Equal(("Kapsalon Test", "vragen@kapsalon.example"), (shop.Name, shop.ContactEmail));
+        // Its name is for its barber to give.
+        Assert.Equal((Shop.PlaceholderName, (string?)null), (shop.Name, shop.ContactEmail));
         var barber = await db.ShopAdmins.AsNoTracking().SingleAsync();
         Assert.Equal((Shop.FirstId, "BARBER@EXAMPLE.TEST"), (barber.ShopId, barber.NormalizedEmail));
         // The barber's own account is no longer a customer; everyone else still is.
@@ -98,19 +99,13 @@ public class FirstShopTests
             await db.ShopCustomers.Select(row => row.CustomerId).Order().ToListAsync());
     }
 
-    // What the app does when it starts, with these settings.
-    private static async Task StartAsync(
-        TemporaryDatabase database, string adminEmail, string shopName, string? contactEmail)
+    // What the app does when it starts, with this Admin:Email setting.
+    private static async Task StartAsync(TemporaryDatabase database, string adminEmail)
     {
         await using var services = new ServiceCollection()
             .AddLogging()
             .AddBarberLoyalty(database.ConnectionString)
             .Configure<AdminOptions>(options => options.Email = adminEmail)
-            .Configure<ShopOptions>(options =>
-            {
-                options.Name = shopName;
-                options.ContactEmail = contactEmail;
-            })
             .BuildServiceProvider();
 
         var setup = new FirstShopSetup(

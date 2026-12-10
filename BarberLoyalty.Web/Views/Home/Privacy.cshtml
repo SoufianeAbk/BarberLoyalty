@@ -15,16 +15,41 @@
 
     <section aria-labelledby="privacy-who">
         <h2 id="privacy-who" class="h5">@L["PrivacyWhoTitle"]</h2>
-        <p id="privacy-shop">@(Model.ShopName is null ? L["PrivacyWhoUnnamed"] : L["PrivacyWhoNamed", Model.ShopName])</p>
-        @if (Model.ContactEmail is null)
+        <p id="privacy-platform">@(Model.Operator is null ? L["PrivacyWhoPlatformUnnamed"] : L["PrivacyWhoPlatform", Model.Operator])</p>
+        <p>@L["PrivacyWhoShops"]</p>
+        @if (Model.OperatorEmail is null)
         {
-            <p id="privacy-contact">@L["PrivacyQuestionsInShop"]</p>
+            <p id="privacy-contact">@L["PrivacyQuestionsViaShop"]</p>
         }
         else
         {
-            <p id="privacy-contact">@L["PrivacyQuestions"] <a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a>.</p>
+            <p id="privacy-contact">@L["PrivacyQuestionsPlatform"] <a href="mailto:@Model.OperatorEmail">@Model.OperatorEmail</a>.</p>
         }
     </section>
+
+    @if (Model.Shops.Count > 0)
+    {
+        <section aria-labelledby="privacy-shops">
+            <h2 id="privacy-shops" class="h5">@L["PrivacyShopsTitle"]</h2>
+            <p class="mb-2">@L["PrivacyShopsIntro"]</p>
+            <ul class="list-group mb-3">
+                @foreach (var shop in Model.Shops)
+                {
+                    <li class="list-group-item text-break">
+                        <span class="d-block fw-semibold">@ShopNames.Shown(shop.Name, L)</span>
+                        @if (shop.ContactEmail is null)
+                        {
+                            <span class="text-secondary small">@L["PrivacyShopNoEmail"]</span>
+                        }
+                        else
+                        {
+                            <a class="small" href="mailto:@shop.ContactEmail">@shop.ContactEmail</a>
+                        }
+                    </li>
+                }
+            </ul>
+        </section>
+    }
 
     <section aria-labelledby="privacy-keep">
         <h2 id="privacy-keep" class="h5">@L["PrivacyKeepTitle"]</h2>
@@ -32,11 +57,13 @@
         <ul>
             <li>@L["PrivacyKeepName"]</li>
             <li>@L["PrivacyKeepEmail"]</li>
+            <li>@L["PrivacyKeepShops"]</li>
             <li>@L["PrivacyKeepVisits"]</li>
             <li>@L["PrivacyKeepChanges"]</li>
             <li>@L["PrivacyKeepAppointments"]</li>
             <li>@L["PrivacyKeepAddress"]</li>
         </ul>
+        <p>@L["PrivacyKeepBarbers"]</p>
         <p>@L["PrivacyNotKept"]</p>
     </section>
 
@@ -47,7 +74,9 @@
 
     <section aria-labelledby="privacy-see">
         <h2 id="privacy-see" class="h5">@L["PrivacySeeTitle"]</h2>
-        <p>@L["PrivacySeeText"]</p>
+        <p>@L["PrivacySeeShops"]</p>
+        <p>@L["PrivacySeeOperator"]</p>
+        <p>@L["PrivacySeeServices"]</p>
     </section>
 
     <section aria-labelledby="privacy-cookies">
@@ -58,10 +87,12 @@
     <section aria-labelledby="privacy-how-long">
         <h2 id="privacy-how-long" class="h5">@L["PrivacyHowLongTitle"]</h2>
         <p>@L["PrivacyHowLongText"]</p>
+        <p>@L["PrivacyHowLongMore"]</p>
     </section>
 
     <section aria-labelledby="privacy-choices">
         <h2 id="privacy-choices" class="h5">@L["PrivacyChoicesTitle"]</h2>
+        <p>@L["PrivacyLeaveText"]</p>
         <p>@L["PrivacyDeleteText"]</p>
         <p>@L["PrivacyRightsText"]</p>
     </section>

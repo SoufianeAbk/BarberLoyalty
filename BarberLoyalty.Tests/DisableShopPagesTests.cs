@@ -42,6 +42,8 @@ public class DisableShopPagesTests(RunningApp app) : IClassFixture<RunningApp>
         // The platform admin sees it, and cannot invite anyone to it for now.
         var details = await admin.PageAsync($"{Shops}/Details/{off.Id}");
         Assert.Contains("Disabled since", details);
+        // And when to delete it, if it stopped for good.
+        Assert.Contains("the privacy policy says its data goes after 30 days", details);
         var email = RunningApp.NewEmail();
         await admin.PostAsync($"{Shops}/Invite/{off.Id}", details, ("email", email));
         Assert.Contains("Enable the shop first", await admin.PageAsync($"{Shops}/Details/{off.Id}"));

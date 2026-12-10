@@ -14,7 +14,7 @@ public class HomeController(
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
     IAuthorizationService authorization,
-    IOptions<ShopOptions> shop) : Controller
+    IOptions<PlatformOptions> platform) : Controller
 {
     // The start page of the app. A customer goes to their card, or to the list when they do not
     // have exactly one. A barber goes to the counter screen, or, while their shop is switched off,
@@ -60,10 +60,18 @@ public class HomeController(
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Install() => View();
 
-    // The privacy policy. The shop's name and contact address come from the settings.
+    // The privacy policy, open to everyone. Who runs the platform comes from the settings. A
+    // customer who is signed in also sees which shops keep data about them, so it is not kept.
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Privacy() =>
-        View(new PrivacyViewModel(Clean(shop.Value.Name), Clean(shop.Value.ContactEmail)));
+    public async Task<IActionResult> Privacy(CancellationToken cancellationToken)
+    {
+        var theirs = users.GetUserId(User) is { } userId
+            ? await shops.FindCardShopContactsAsync(userId, cancellationToken)
+            : [];
+
+        return View(new PrivacyViewModel(
+            Clean(platform.Value.Name), Clean(platform.Value.ContactEmail), theirs));
+    }
 
     // Shown by the service worker (wwwroot/sw.js) when the app is opened without a connection.
     // It holds nothing personal and differs only by language, so the phone may keep a copy.

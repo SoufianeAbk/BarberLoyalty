@@ -76,6 +76,19 @@ public sealed class ShopAccess(
             .OrderBy(shopId => shopId)
             .ToListAsync(cancellationToken);
 
+    // The shops this account has a card at, with the contact address each one gave, for the
+    // privacy policy.
+    public async Task<IReadOnlyList<ShopContact>> FindCardShopContactsAsync(
+        string userId, CancellationToken cancellationToken = default)
+    {
+        var cards = CardsOf(userId);
+        return await db.Shops
+            .Where(shop => cards.Any(member => member.ShopId == shop.Id))
+            .OrderBy(shop => shop.Id)
+            .Select(shop => new ShopContact(shop.Name, shop.ContactEmail))
+            .ToListAsync(cancellationToken);
+    }
+
     // Makes this the current shop when the account has a card there, and returns it. Null when
     // it has not joined that shop, and when it runs it.
     public async Task<Shop?> UseCardAsync(string userId, int shopId, CancellationToken cancellationToken = default)
@@ -115,6 +128,9 @@ public sealed class ShopAccess(
             .Where(member => member.CustomerId == userId && !run.Contains(member.ShopId));
     }
 }
+
+// A shop as its customers can reach it. ContactEmail is null when its barber gave none.
+public sealed record ShopContact(string Name, string? ContactEmail);
 
 public static class ShopAdminQueries
 {

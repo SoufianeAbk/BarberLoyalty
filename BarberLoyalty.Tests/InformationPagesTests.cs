@@ -1,5 +1,7 @@
 using System.Net;
+using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Services;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BarberLoyalty.Tests;
@@ -145,6 +147,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         // and appointments.
         Assert.Contains("your name", page);
         Assert.Contains("your email address", page);
+        Assert.Contains("which barbershops you have a card at", page);
         Assert.Contains("your visits: the date and time of each visit", page);
         Assert.Contains("changes the shop made to your points", page);
         Assert.Contains("your appointments: the date, the time and the language you booked in", page);
@@ -161,31 +164,93 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("Why the app keeps it", page);
         Assert.Contains("Who can see it", page);
         Assert.Contains("no advertising cookies, no tracking and no analytics", page);
-        Assert.Contains("Until you delete your account. When the shop removes you, your card there goes, with its visits, point changes and appointments.", page);
-        // The customer can delete their own data in the app. The shop owner can remove them from
-        // the shop, but not delete the account.
-        Assert.Contains("open My card and choose “Delete my account”", page);
-        Assert.Contains("The shop owner can see your name, email address, visits, point changes and appointments (including the address of a private visit), and can fix your points, cancel an appointment or remove you from the shop.", page);
+        Assert.Contains("What a barbershop keeps about you goes when you leave that shop, when the shop removes you, or when you delete your account.", page);
+        Assert.Contains("When a barbershop stops using BarberLoyalty, it is switched off at once, and after 30 days everything it kept is deleted.", page);
+        // The customer can leave one shop or delete the whole account in the app.
+        Assert.Contains("open your card there and choose “Leave this shop”", page);
+        Assert.Contains("choose “Delete my account” at the bottom of your card", page);
         // It is not the empty text of the project template any more.
         Assert.DoesNotContain("Use this page to detail", page);
     }
 
     [Fact]
-    public async Task Without_shop_settings_the_policy_sends_people_to_the_barber_and_shows_no_address()
+    public async Task The_policy_says_what_a_shop_and_the_platform_are_each_responsible_for()
     {
         using var visitor = app.NewBrowser();
 
         var page = Decode(await visitor.PageAsync("/Home/Privacy"));
 
-        Assert.Contains("The barbershop that gave you this app is responsible for the data in it.", page);
-        Assert.Contains("Questions about your data? Ask the barber in the shop.", page);
+        Assert.Contains("The people who run BarberLoyalty are responsible for your account", page);
+        Assert.Contains("Each barbershop where you have a card is responsible for what it keeps about you", page);
+        Assert.Contains("A barbershop sees only its own customers", page);
+        Assert.Contains("It cannot see your cards at other shops.", page);
+        Assert.Contains("how many customers and visits each shop has, not who they are", page);
+        // A barber's own address is kept too, to sign in with.
+        Assert.Contains("the app also keeps the email address you were invited with", page);
+    }
+
+    [Fact]
+    public async Task A_customer_sees_the_shops_that_keep_data_about_them_and_no_other()
+    {
+        var theirs = await app.AddShopAsync(RunningApp.NewEmail());
+        var another = await app.AddShopAsync(RunningApp.NewEmail());
+        await SetContactAsync(theirs, "Kapper Hier", "hier@example.test");
+        await SetContactAsync(another, "Kapper Elders", "elders@example.test");
+        using var customer = app.NewBrowser();
+        var email = RunningApp.NewEmail();
+        await customer.RegisterAsync("Wie Leest Dit", email);
+
+        // Without a card there is no shop to list.
+        Assert.DoesNotContain("Your barbershops", Decode(await customer.PageAsync("/Home/Privacy")));
+
+        await app.JoinAsync(email, theirs);
+        var page = Decode(await customer.PageAsync("/Home/Privacy"));
+
+        Assert.Contains("Your barbershops", page);
+        Assert.Contains("Kapper Hier", page);
+        Assert.Contains("<a class=\"small\" href=\"mailto:hier@example.test\">hier@example.test</a>", page);
+        Assert.DoesNotContain("Kapper Elders", page);
+        Assert.DoesNotContain("elders@example.test", page);
+
+        // Nor does a visitor see it.
+        using var visitor = app.NewBrowser();
+        var forVisitor = Decode(await visitor.PageAsync("/Home/Privacy"));
+        Assert.DoesNotContain("Your barbershops", forVisitor);
+        Assert.DoesNotContain("hier@example.test", forVisitor);
+    }
+
+    [Fact]
+    public async Task A_shop_without_a_contact_address_is_listed_with_the_way_to_reach_it()
+    {
+        var shop = await app.AddShopAsync(RunningApp.NewEmail());
+        await SetContactAsync(shop, "Kapper Zonder Mail", null);
+        using var customer = app.NewBrowser();
+        var email = RunningApp.NewEmail();
+        await customer.RegisterAsync("Vraagt Het Ter Plaatse", email);
+        await app.JoinAsync(email, shop);
+
+        var page = Decode(await customer.PageAsync("/Home/Privacy"));
+
+        Assert.Contains("Kapper Zonder Mail", page);
+        Assert.Contains("No email address: ask in the shop.", page);
+    }
+
+    [Fact]
+    public async Task Without_platform_settings_the_policy_sends_people_to_their_barber_and_shows_no_address()
+    {
+        using var visitor = app.NewBrowser();
+
+        var page = Decode(await visitor.PageAsync("/Home/Privacy"));
+
+        Assert.Contains("The people who run BarberLoyalty are responsible for your account", page);
+        Assert.Contains("Questions about your account? Ask your barber, who can pass them on.", page);
         Assert.DoesNotContain("mailto:", page);
         // The owner's sign-in address is the owner's, and nothing for a policy page.
         Assert.DoesNotContain(RunningApp.AdminEmail, page);
     }
 
     [Fact]
-    public async Task The_policy_names_the_shop_and_its_contact_address_from_the_settings()
+    public async Task The_policy_names_who_runs_the_platform_from_the_settings()
     {
         await WithSettingsAsync(
             async browser =>
@@ -194,32 +259,32 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
                 var page = Decode(raw);
 
                 // The settings are trimmed, and whatever is in them is shown as text, never as markup.
-                Assert.Contains("Knip & <i>Co</i> is responsible for the data in this app.", page);
-                Assert.Contains("Knip &amp; &lt;i&gt;Co&lt;/i&gt; is responsible", raw);
+                Assert.Contains("Knip & <i>Co</i> runs BarberLoyalty and is responsible for your account", page);
+                Assert.Contains("Knip &amp; &lt;i&gt;Co&lt;/i&gt; runs BarberLoyalty", raw);
                 Assert.DoesNotContain("<i>Co</i>", raw);
-                Assert.Contains("Questions about your data? Email", page);
+                Assert.Contains("Questions about your account? Email", page);
                 Assert.Contains("<a href=\"mailto:vragen@knip.example\">vragen@knip.example</a>.", page);
-                Assert.DoesNotContain("The barbershop that gave you this app", page);
-                Assert.DoesNotContain("Ask the barber in the shop", page);
+                Assert.DoesNotContain("The people who run BarberLoyalty are responsible", page);
+                Assert.DoesNotContain("Ask your barber, who can pass them on", page);
             },
-            "--Shop:Name=  Knip & <i>Co</i>  ",
-            "--Shop:ContactEmail= vragen@knip.example ");
+            "--Platform:Name=  Knip & <i>Co</i>  ",
+            "--Platform:ContactEmail= vragen@knip.example ");
     }
 
     [Fact]
-    public async Task Blank_shop_settings_count_as_not_set()
+    public async Task Blank_platform_settings_count_as_not_set()
     {
         await WithSettingsAsync(
             async browser =>
             {
                 var page = Decode(await browser.PageAsync("/Home/Privacy"));
 
-                Assert.Contains("The barbershop that gave you this app is responsible for the data in it.", page);
-                Assert.Contains("Ask the barber in the shop.", page);
+                Assert.Contains("The people who run BarberLoyalty are responsible for your account", page);
+                Assert.Contains("Ask your barber, who can pass them on.", page);
                 Assert.DoesNotContain("mailto:", page);
             },
-            "--Shop:Name=   ",
-            "--Shop:ContactEmail=");
+            "--Platform:Name=   ",
+            "--Platform:ContactEmail=");
     }
 
     // ---- When something goes wrong
@@ -338,6 +403,16 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
     // ---- Helpers
 
+    // What a barber does on their settings page.
+    private async Task SetContactAsync(int shopId, string name, string? contactEmail)
+    {
+        using var scope = app.CreateScope(shopId);
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        await db.Shops.Where(shop => shop.Id == shopId).ExecuteUpdateAsync(set => set
+            .SetProperty(shop => shop.Name, name)
+            .SetProperty(shop => shop.ContactEmail, contactEmail));
+    }
+
     // A mail service that is down.
     private sealed class FailingSender : ISignInCodeSender
     {
@@ -358,7 +433,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         return browser.SendAsync(request);
     }
 
-    // A visitor of an app that was started with these settings, for example "--Shop:Name=Knip".
+    // A visitor of an app that was started with these settings, for example "--Platform:Name=Knip".
     private static async Task WithSettingsAsync(Func<Browser, Task> check, params string[] settings)
     {
         var configured = new RunningApp("Development", settings);

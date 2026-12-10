@@ -485,31 +485,43 @@
     <value>Politique de confidentialité</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
-    <value>BarberLoyalty est la carte de fidélité numérique d’un salon de barbier. Elle remplace la carte en papier et permet de prendre rendez-vous. Cette page explique quelles données l’application conserve, pourquoi, et ce que vous pouvez faire à ce sujet.</value>
+    <value>BarberLoyalty est une carte de fidélité numérique pour les salons de coiffure. Elle remplace la carte en papier et permet de prendre rendez-vous. Cette page explique quelles données sont conservées, qui en est responsable et ce que vous pouvez faire à ce sujet.</value>
   </data>
   <data name="PrivacyUpdated" xml:space="preserve">
-    <value>Dernière mise à jour&#160;: 9 décembre 2026</value>
+    <value>Dernière mise à jour&#160;: 10 décembre 2026</value>
   </data>
   <data name="PrivacyWhoTitle" xml:space="preserve">
     <value>Qui est responsable</value>
   </data>
-  <data name="PrivacyWhoNamed" xml:space="preserve">
-    <value>{0} est responsable des données de cette application.</value>
+  <data name="PrivacyWhoPlatform" xml:space="preserve">
+    <value>{0} gère BarberLoyalty et est responsable de votre compte&#160;: votre nom, votre adresse e-mail et la connexion. Vous avez un seul compte pour tous les salons.</value>
   </data>
-  <data name="PrivacyWhoUnnamed" xml:space="preserve">
-    <value>Le salon qui vous a donné cette application est responsable des données qu’elle contient.</value>
+  <data name="PrivacyWhoPlatformUnnamed" xml:space="preserve">
+    <value>Les personnes qui gèrent BarberLoyalty sont responsables de votre compte&#160;: votre nom, votre adresse e-mail et la connexion. Vous avez un seul compte pour tous les salons.</value>
   </data>
-  <data name="PrivacyQuestions" xml:space="preserve">
-    <value>Des questions sur vos données&#160;? Écrivez à</value>
+  <data name="PrivacyWhoShops" xml:space="preserve">
+    <value>Chaque salon où vous avez une carte est responsable de ce qu’il conserve sur vous&#160;: votre carte, vos visites et vos rendez-vous chez lui. BarberLoyalty conserve ces données pour le salon et ne s’en sert que pour faire fonctionner l’application.</value>
   </data>
-  <data name="PrivacyQuestionsInShop" xml:space="preserve">
-    <value>Des questions sur vos données&#160;? Posez-les au coiffeur, au salon.</value>
+  <data name="PrivacyQuestionsPlatform" xml:space="preserve">
+    <value>Des questions sur votre compte&#160;? Écrivez à</value>
+  </data>
+  <data name="PrivacyQuestionsViaShop" xml:space="preserve">
+    <value>Des questions sur votre compte&#160;? Posez-les à votre coiffeur, qui les transmettra.</value>
+  </data>
+  <data name="PrivacyShopsTitle" xml:space="preserve">
+    <value>Vos salons</value>
+  </data>
+  <data name="PrivacyShopsIntro" xml:space="preserve">
+    <value>Ces salons conservent des données sur vous. Pour toute question à ce sujet, contactez le salon&#160;:</value>
+  </data>
+  <data name="PrivacyShopNoEmail" xml:space="preserve">
+    <value>Pas d’adresse e-mail&#160;: demandez au salon.</value>
   </data>
   <data name="PrivacyKeepTitle" xml:space="preserve">
     <value>Ce que l’application conserve</value>
   </data>
   <data name="PrivacyKeepIntro" xml:space="preserve">
-    <value>Uniquement ce dont la carte de fidélité et les rendez-vous ont besoin&#160;:</value>
+    <value>Uniquement ce dont vos cartes de fidélité et vos rendez-vous ont besoin&#160;:</value>
   </data>
   <data name="PrivacyKeepName" xml:space="preserve">
     <value>votre nom</value>
@@ -517,11 +529,17 @@
   <data name="PrivacyKeepEmail" xml:space="preserve">
     <value>votre adresse e-mail</value>
   </data>
+  <data name="PrivacyKeepShops" xml:space="preserve">
+    <value>les salons où vous avez une carte</value>
+  </data>
   <data name="PrivacyKeepVisits" xml:space="preserve">
     <value>vos visites&#160;: la date et l’heure de chaque visite, et s’il s’agissait d’une visite gratuite</value>
   </data>
   <data name="PrivacyKeepChanges" xml:space="preserve">
     <value>les modifications de vos points faites par le salon, par exemple pour corriger une erreur ou reprendre votre carte en papier&#160;: la date et la modification</value>
+  </data>
+  <data name="PrivacyKeepBarbers" xml:space="preserve">
+    <value>Si vous gérez un salon, l’application conserve aussi l’adresse e-mail qui a reçu votre invitation, pour que vous puissiez vous connecter à votre salon.</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
     <value>L’application ne demande ni mot de passe, ni numéro de téléphone, ni date de naissance, ni localisation, ni données de paiement, et elle ne demande votre adresse que pour une visite privée. Elle n’utilise la caméra de votre téléphone que pour lire le code QR, et aucune photo ni vidéo ne quitte votre téléphone.</value>
@@ -530,13 +548,19 @@
     <value>Pourquoi l’application les conserve</value>
   </data>
   <data name="PrivacyWhyText" xml:space="preserve">
-    <value>Votre nom et votre adresse e-mail vous permettent de vous connecter et indiquent au salon à qui appartient la carte. Vos visites et les modifications de points sont la carte elle-même&#160;: elles déterminent vos points et le moment de votre coupe gratuite. Vos rendez-vous permettent au salon d’organiser sa journée, et la langue est conservée pour que les e-mails sur un rendez-vous soient écrits dans cette langue. L’adresse d’une visite privée indique au coiffeur où se rendre. Les données ne servent à rien d’autre&#160;: pas de publicité, pas de suivi, et elles ne sont pas vendues.</value>
+    <value>Votre nom et votre adresse e-mail vous permettent de vous connecter et indiquent à un salon à qui appartient la carte. Vos visites et les modifications de points sont la carte elle-même&#160;: elles déterminent vos points et le moment de votre visite gratuite. Vos rendez-vous permettent à un salon d’organiser sa journée, et la langue est conservée pour que les e-mails sur un rendez-vous soient écrits dans cette langue. L’adresse d’une visite privée indique au coiffeur où se rendre. Tout cela est nécessaire pour vous offrir les cartes et les rendez-vous que vous demandez. Les données ne servent à rien d’autre&#160;: pas de publicité, pas de suivi, et elles ne sont pas vendues.</value>
   </data>
   <data name="PrivacySeeTitle" xml:space="preserve">
     <value>Qui peut les voir</value>
   </data>
-  <data name="PrivacySeeText" xml:space="preserve">
-    <value>Le propriétaire du salon peut voir votre nom, votre adresse e-mail, vos visites, les modifications de points et vos rendez-vous (avec l’adresse pour une visite privée), et peut corriger vos points, annuler un rendez-vous ou vous retirer de ses clients. Les autres clients ne voient rien de vous&#160;: pour eux, un moment que vous avez réservé n’est simplement pas libre. L’application fonctionne sur Microsoft Azure dans l’Union européenne&#160;: Microsoft stocke donc les données pour le salon. Les e-mails avec votre code de connexion et sur vos rendez-vous sont envoyés par Brevo, une entreprise française, qui reçoit votre adresse e-mail et le contenu de l’e-mail. Toutes deux le font uniquement pour faire fonctionner l’application.</value>
+  <data name="PrivacySeeShops" xml:space="preserve">
+    <value>Un salon ne voit que ses propres clients&#160;: votre nom, votre adresse e-mail, vos visites, les modifications de points et vos rendez-vous chez lui, avec l’adresse pour une visite privée. Il peut corriger vos points, annuler un rendez-vous ou vous retirer de ses clients. Il ne voit pas vos cartes dans d’autres salons. Les autres clients ne voient rien de vous&#160;: pour eux, un moment que vous avez réservé n’est simplement pas libre.</value>
+  </data>
+  <data name="PrivacySeeOperator" xml:space="preserve">
+    <value>L’application montre aux personnes qui gèrent BarberLoyalty combien de clients et de visites compte chaque salon, mais pas qui sont ces clients. Elles ont accès à la base de données elle-même, et ne s’en servent que pour faire fonctionner l’application et résoudre des problèmes.</value>
+  </data>
+  <data name="PrivacySeeServices" xml:space="preserve">
+    <value>L’application fonctionne sur Microsoft Azure dans l’Union européenne&#160;: Microsoft stocke donc les données. Les e-mails avec votre code de connexion et sur vos rendez-vous sont envoyés par Brevo, une entreprise française, qui reçoit votre adresse e-mail et le contenu de l’e-mail. Toutes deux le font uniquement pour faire fonctionner l’application.</value>
   </data>
   <data name="PrivacyCookiesTitle" xml:space="preserve">
     <value>Cookies et stockage sur votre téléphone</value>
@@ -548,16 +572,22 @@
     <value>Combien de temps elles sont conservées</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Jusqu’à ce que vous supprimiez votre compte. Si le salon vous retire de ses clients, votre carte chez lui est effacée, avec ses visites, modifications de points et rendez-vous. Un rendez-vous annulé est effacé tout de suite, et un rendez-vous passé après environ un mois. Des sauvegardes de la base de données, au cas où quelque chose tomberait en panne, peuvent encore contenir vos données jusqu’à 7 jours après. Un code de connexion est valable 10 minutes. Pour éviter les abus, le serveur retient aussi pendant un jour combien de codes de connexion ont été demandés pour une adresse e-mail et depuis quelle adresse Internet. Cela reste uniquement dans sa mémoire, pas dans la base de données. Brevo tient son propre registre des e-mails envoyés, aussi longtemps que ses règles le prévoient.</value>
+    <value>Votre compte est conservé jusqu’à ce que vous le supprimiez. Ce qu’un salon conserve sur vous est effacé quand vous quittez ce salon, quand le salon vous retire de ses clients ou quand vous supprimez votre compte. Quand un salon arrête d’utiliser BarberLoyalty, il est désactivé tout de suite, et tout ce qu’il conservait est effacé après 30 jours.</value>
+  </data>
+  <data name="PrivacyHowLongMore" xml:space="preserve">
+    <value>Un rendez-vous annulé est effacé tout de suite, et un rendez-vous passé après environ un mois. Des sauvegardes de la base de données, au cas où quelque chose tomberait en panne, peuvent encore contenir vos données jusqu’à 7 jours après leur effacement. Un code de connexion est valable 10 minutes. Pour éviter les abus, le serveur retient aussi pendant un jour combien de codes de connexion ont été demandés pour une adresse e-mail et depuis quelle adresse Internet. Cela reste uniquement dans sa mémoire, pas dans la base de données. Brevo tient son propre registre des e-mails envoyés, aussi longtemps que ses règles le prévoient.</value>
   </data>
   <data name="PrivacyChoicesTitle" xml:space="preserve">
     <value>Vos choix</value>
   </data>
+  <data name="PrivacyLeaveText" xml:space="preserve">
+    <value>Pour effacer ce qu’un seul salon conserve sur vous, ouvrez votre carte chez lui et choisissez «&#160;Quitter ce salon&#160;».</value>
+  </data>
   <data name="PrivacyDeleteText" xml:space="preserve">
-    <value>Vous pouvez supprimer vous-même votre compte à tout moment&#160;: ouvrez Ma carte et choisissez «&#160;Supprimer mon compte&#160;». Votre nom, votre adresse e-mail, vos visites, les modifications de points et vos rendez-vous sont alors effacés définitivement.</value>
+    <value>Vous pouvez aussi supprimer tout votre compte à tout moment&#160;: choisissez «&#160;Supprimer mon compte&#160;» en bas de votre carte. Votre nom, votre adresse e-mail et tout ce que les salons conservent sur vous sont alors effacés définitivement.</value>
   </data>
   <data name="PrivacyRightsText" xml:space="preserve">
-    <value>Vous pouvez demander au salon une copie de vos données ou leur correction. Si vous estimez que vos données ne sont pas bien traitées, vous pouvez introduire une plainte auprès de l’autorité de protection des données de votre pays.</value>
+    <value>Vous pouvez demander à un salon une copie de ce qu’il conserve sur vous, ou sa correction, et demander la même chose pour votre compte aux personnes qui gèrent BarberLoyalty. Si vous estimez que vos données ne sont pas bien traitées, vous pouvez introduire une plainte auprès de l’autorité de protection des données de votre pays. En Belgique, c’est l’Autorité de protection des données.</value>
   </data>
 
   <data name="AccountSectionTitle" xml:space="preserve">
@@ -962,7 +992,7 @@
     <value>Salons</value>
   </data>
   <data name="PlatformIntro" xml:space="preserve">
-    <value>Tous les salons de coiffure de la plateforme, avec les totaux seulement. Les clients d’un salon sont réservés à son coiffeur.</value>
+    <value>Tous les salons de coiffure de la plateforme, avec les totaux seulement. Seul le coiffeur d’un salon voit qui sont ses clients.</value>
   </data>
   <data name="ShopCustomersTotal" xml:space="preserve">
     <value>Clients&#160;: {0}</value>
@@ -1101,5 +1131,8 @@
   </data>
   <data name="ShopDisabledEmailAdvice" xml:space="preserve">
     <value>Toutes nos excuses&#160;! Il n’est pas possible d’y réserver un autre moment dans l’application pour l’instant.</value>
+  </data>
+  <data name="ShopDeleteDue" xml:space="preserve">
+    <value>Le salon a-t-il arrêté d’utiliser BarberLoyalty&#160;? Supprimez-le alors le {0}&#160;: selon la politique de confidentialité, ses données sont effacées après 30 jours.</value>
   </data>
 </root>
