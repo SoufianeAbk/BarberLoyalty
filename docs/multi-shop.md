@@ -2,7 +2,7 @@
 
 BarberLoyalty is a platform: many barbershops use the same app, and each shop has its own customers and its own loyalty program. This document explains how to get there from the one-shop app that exists today. `AGENTS.md` has the rules; this file has the reasons, the data model and the phases.
 
-**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Only contracts and billing (question 5) are still open. Phases 8 and 9 were built on 2026-12-09 and phase 10 on 2026-12-10; they are not on Azure until the owner has tested them and they are published. Phases 11 and 12 are not started and need the owner's go-ahead.
+**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Phases 8 and 9 were built on 2026-12-09, phases 10 and 11 on 2026-12-10; they are not on Azure until the owner has tested them and they are published. Phase 12 is not started and needs the owner's go-ahead.
 
 ## The concept
 
@@ -140,18 +140,27 @@ A Development-only tool in `DevToolsController` adds a second shop with its own 
 - **Deleting a shop.** Only a disabled one. Its cards, visits, point changes, codes, agenda, settings and list of barbers are erased in one transaction. Accounts stay. The owner chose "disable first, then delete" on 2026-12-10.
 - **Shop 1** can be removed like any other. While it exists and has no barber, the app makes the `Admin:Email` address its barber again when it starts.
 
+## Phase 11: privacy and legal
+
+**Goal.** The privacy policy fits several shops, and there is an agreement for each shop to sign. No database change. The owner made the legal choices below on 2026-12-10. Both texts are drafts and not legal advice: a lawyer should check them before customers rely on them.
+
+- **Who is responsible.** Each barbershop is the controller of what it keeps about its customers (cards, visits, point changes, appointments), and the platform processes that for it. The platform is the controller of the account: name, email address and signing in.
+- **The policy page** names whoever runs the platform, from the settings `Platform:Name` and `Platform:ContactEmail` (both optional). A signed-in customer also sees the shops they have a card at, with each shop's contact email, and no other shop.
+- **The `Shop` settings are gone.** A shop's name and contact live in the database only, and its barber edits them under Settings. So when phases 8 to 11 are published for the first time, shop 1 shows as "BarberLoyalty" until its barber fills in a name.
+- **The agreement.** A draft in Dutch, [overeenkomst-kapperszaak.md](overeenkomst-kapperszaak.md): free for now, with two months' notice before charging, and the processing terms of article 28 GDPR. The parties' details are left blank.
+- **A shop that stops** is disabled at once, can ask for a copy of its data for 30 days, and is then deleted. The page of a disabled shop shows the platform admin on which day. The app deletes nothing by itself, and it has no export: a copy has to be made from the database by hand.
+
 ## Later phases
 
-- **11. Privacy and legal.** The policy says which shop holds which data and who is responsible for what. Text for the agreement between the platform and each shop, ideally checked by a lawyer. Dutch and French of everything new.
 - **12. Capacity.** Size App Service and the database by the number of shops, plus backups and monitoring. Ask before creating anything that costs money.
 
 ## Open questions
 
-The owner confirmed the assumed answers below on 2026-12-09. Only question 5 is still open.
+The owner confirmed the assumed answers below on 2026-12-09, and answered part of question 5 on 2026-12-10.
 
 1. Can a shop have several barbers or chairs, and can one barber run several shops? Several barbers or chairs change the logins and the agenda (one of each is assumed). A barber in several shops gets the lowest shop id in phase 8, until a switch exists.
 2. May a barber be a customer of another shop? Yes, since phase 9 (decision 10).
 3. Do shops see their customers' email addresses or only names? They keep seeing both, as today, and the join confirmation says so.
 4. Paper cards: a customer who has not joined a shop yet cannot be given points by its barber, so they join by scanning first, which also records that visit. This is assumed to be fine: letting the barber add a registered customer by email instead would reveal whether an address has an account. The owner confirmed this again when phase 9 was built.
-5. Contracts and billing: how shops join and pay, and whether the owner needs a company and terms first. This is outside the app for now; the data model leaves room for a shop status or plan.
+5. Contracts and billing: the platform is free for now, with two months' notice before it charges (phase 11). Still open: how shops would pay then, and whether the owner needs a company first. This is outside the app; the data model leaves room for a shop plan.
 6. Logo and colours per shop, or one look for all? One look for all, for now (decision 6).

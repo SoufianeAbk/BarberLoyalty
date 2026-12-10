@@ -9,7 +9,7 @@ public class Shop
     // The shop that the app started with: everything from before there were shops belongs to it.
     public const int FirstId = 1;
 
-    // What shop 1 is called until it gets the name from the settings (see FirstShop).
+    // What shop 1 is called until its barber gives it a name.
     public const string PlaceholderName = "Shop 1";
 
     // The number of points every shop starts with.
@@ -25,6 +25,10 @@ public class Shop
     public const int MaxContactEmailLength = 256;
 
     public const int MaxRewardLength = 100;
+
+    // How long a shop that stopped using the platform is kept before the platform admin deletes
+    // it. The privacy policy and the agreement with each shop say so.
+    public const int DaysKeptAfterStopping = 30;
 
     public int Id { get; set; }
 

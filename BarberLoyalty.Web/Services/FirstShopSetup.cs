@@ -1,14 +1,13 @@
 using BarberLoyalty.Web.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 
 namespace BarberLoyalty.Web.Services;
 
 // Gets shop 1, the shop the app started with, ready when the app starts. The migration that made
-// it cannot know the settings, so this gives it its name and contact from the Shop settings and
-// its barber from Admin:Email, as long as it has none of its own. Running it again changes
-// nothing.
+// it cannot know the settings, so this gives it its barber from Admin:Email, as long as it has
+// none. Its name and contact address are that barber's to set, in the app. Running it again
+// changes nothing.
 public sealed class FirstShopSetup(IServiceScopeFactory scopes, ILogger<FirstShopSetup> logger) : IHostedService
 {
     public async Task StartAsync(CancellationToken cancellationToken)
@@ -26,19 +25,12 @@ public sealed class FirstShopSetup(IServiceScopeFactory scopes, ILogger<FirstSho
         }
 
         // The platform admin can delete a shop, this one too. Then there is nothing to set up.
-        if (await db.Shops.SingleOrDefaultAsync(s => s.Id == Shop.FirstId, cancellationToken) is not { } shop)
+        if (!await db.Shops.AnyAsync(s => s.Id == Shop.FirstId, cancellationToken))
         {
             return;
         }
 
         services.GetRequiredService<ICurrentShop>().Use(Shop.FirstId);
-
-        if (shop.Name == Shop.PlaceholderName)
-        {
-            var settings = services.GetRequiredService<IOptions<ShopOptions>>().Value;
-            shop.Name = Setting(settings.Name, Shop.MaxNameLength) ?? shop.Name;
-            shop.ContactEmail = Setting(settings.ContactEmail, Shop.MaxContactEmailLength) ?? shop.ContactEmail;
-        }
 
         if (!await db.ShopAdmins.AnyAsync(a => a.ShopId == Shop.FirstId, cancellationToken))
         {
@@ -63,8 +55,4 @@ public sealed class FirstShopSetup(IServiceScopeFactory scopes, ILogger<FirstSho
     }
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
-
-    // A setting without the spaces around it, cut to what fits, or null when it is not filled in.
-    private static string? Setting(string? value, int maxLength) =>
-        value?.Trim() is { Length: > 0 } text ? text[..Math.Min(text.Length, maxLength)] : null;
 }

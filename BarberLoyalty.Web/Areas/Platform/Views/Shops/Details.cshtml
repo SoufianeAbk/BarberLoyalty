@@ -21,6 +21,7 @@
         <section class="card p-3 mb-4" aria-labelledby="disabled-heading">
             <h2 id="disabled-heading" class="h5 text-danger">@L["ShopIsDisabled"]</h2>
             <p>@L["ShopDisabledSince", ShopCalendar.InShopTime(disabledAt).ToString(L["HistoryDateFormat"].Value)]</p>
+            <p class="small">@L["ShopDeleteDue", ShopCalendar.InShopTime(disabledAt.AddDays(BarberLoyalty.Web.Data.Shop.DaysKeptAfterStopping)).ToString(L["AppointmentDayFormat"].Value)]</p>
             <form method="post" asp-action="Enable" asp-route-id="@shop.Id">
                 <button type="submit" class="btn btn-primary btn-lg w-100">@L["EnableShop"]</button>
             </form>

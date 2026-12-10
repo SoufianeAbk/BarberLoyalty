@@ -149,11 +149,11 @@ $settings = [ordered]@{
         'Authentication=Active Directory Managed Identity;Connect Timeout=60'
 }
 $answers = [ordered]@{
-    Admin__Email       = Read-Host '  E-mailadres van de beheerder (jij)'
-    Brevo__SenderEmail = Read-Host '  Afzenderadres dat je in Brevo hebt bevestigd'
-    Brevo__ApiKey      = Read-Secret '  Brevo API-sleutel (wordt niet getoond)'
-    Shop__Name         = Read-Host '  Naam van de zaak (mag leeg)'
-    Shop__ContactEmail = Read-Host '  Contactadres in het privacybeleid (mag leeg)'
+    Admin__Email           = Read-Host '  E-mailadres van de beheerder (jij)'
+    Brevo__SenderEmail     = Read-Host '  Afzenderadres dat je in Brevo hebt bevestigd'
+    Brevo__ApiKey          = Read-Secret '  Brevo API-sleutel (wordt niet getoond)'
+    Platform__Name         = Read-Host '  Wie het platform beheert, jij of je bedrijf (mag leeg)'
+    Platform__ContactEmail = Read-Host '  Contactadres in het privacybeleid (mag leeg)'
 }
 foreach ($key in $answers.Keys) {
     if ($answers[$key].Trim()) { $settings[$key] = $answers[$key].Trim() }

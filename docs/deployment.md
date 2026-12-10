@@ -45,7 +45,9 @@ Het script toont je abonnement en maakt pas iets nadat je `ja` typt. Daarna vraa
 - je e-mailadres als beheerder
 - het afzenderadres uit Brevo
 - de API-sleutel (je ziet niets terwijl je plakt)
-- de naam van de zaak en een contactadres voor het privacybeleid (mag leeg)
+- wie het platform beheert (jij of je bedrijf) en een contactadres, voor het privacybeleid (mag leeg, maar vul ze in voor je klanten hebt)
+
+De naam en het contactadres van je zaak staan niet in deze instellingen. Die vul je in de app zelf in: meld je aan als beheerder en open Instellingen.
 
 Reken op 5 tot 10 minuten. De app komt in België (`belgiumcentral`) en de database in Frankrijk (`francecentral`), want Azure biedt de gratis database niet in België aan. Weigert Azure de database ook in Frankrijk, probeer dan Zweden:
 
@@ -112,6 +114,7 @@ Ze is om te testen, niet voor je klanten:
 - App Service B1 (ongeveer € 12 per maand) en Azure SQL Basic (ongeveer € 4,50 per maand), zonder btw. Prijzen van december 2026.
 - Een eigen domein (ongeveer € 10 tot € 15 per jaar), ook bevestigd in Brevo.
 - De Nederlandse en Franse vertaling (fase 7).
+- Een jurist die het privacybeleid in de app en de [overeenkomst met elke kapperszaak](overeenkomst-kapperszaak.md) heeft nagekeken.
 
 ## Alles weer verwijderen
 

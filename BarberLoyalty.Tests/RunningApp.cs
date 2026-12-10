@@ -28,7 +28,7 @@ public sealed class RunningApp : IAsyncLifetime
     {
     }
 
-    // Settings are given as the app reads them from its arguments, for example "--Shop:Name=Knip".
+    // Settings are given as the app reads them from its arguments, for example "--Platform:Name=Knip".
     internal RunningApp(string environment, params string[] settings)
     {
         this.environment = environment;
