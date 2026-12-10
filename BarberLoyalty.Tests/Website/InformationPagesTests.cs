@@ -170,7 +170,8 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("which barbershops you have a card at", page);
         Assert.Contains("your visits: the date and time of each visit", page);
         Assert.Contains("changes the shop made to your points", page);
-        Assert.Contains("your appointments: the date, the time and the language you booked in", page);
+        Assert.Contains("your appointments: the date, the time, the barber and the language you booked in", page);
+        Assert.Contains("A shop can also list the names of its barbers, which its customers see when they book, and the days they are away.", page);
         // The address of a private visit is kept, and the policy says so and why.
         Assert.Contains("for a private visit, the address you give, so that the barber knows where to come", page);
         Assert.Contains("The address of a private visit tells the barber where to go.", page);

@@ -19,8 +19,9 @@ The app started as a one-shop app and the goal is to offer it to more barbershop
 
 The app is a platform for several barbershops. Never build anything for "the" shop.
 
-- A shop is one barbershop. It has a name, its own customers, its own loyalty program (points needed and reward) and its own agenda (opening hours, closed days, appointments).
-- Everything that belongs to a shop carries its `ShopId`: visits, visit codes, point changes, appointments, opening hours, closed days and booking settings. Queries on that data are scoped to one shop by default.
+- A shop is one barbershop. It has a name, its own customers, its own loyalty program (points needed and reward) and its own agenda (opening hours, closed days, barbers and appointments).
+- A shop can list its barbers. Each barber has an own agenda within the shop's opening hours, with fixed days off and leave. A customer books with one of them or with no preference. A shop that lists none has one agenda. A barber in this list is only a name, not a login.
+- Everything that belongs to a shop carries its `ShopId`: visits, visit codes, point changes, appointments, opening hours, closed days, booking settings, barbers and their leave. Queries on that data are scoped to one shop by default.
 - A customer has one account for the whole platform and one card per shop. Scanning a shop's visit code for the first time, after a confirmation, joins that shop.
 - A shop only sees its own customers and what they did at that shop, never another shop's data.
 - Roles: platform admin (the `Admin:Email` setting), shop admin (the barber of one shop, invited by email by the platform admin) and customer. The platform admin manages shops, not customers.
@@ -72,6 +73,7 @@ If two phones scan the same code, only one may succeed. Limit attempts on the ba
 
 - Store only name, email, which shops a customer joined, and visit records.
 - A shop sees the name, email and card of its own customers only, plus what they booked at that shop.
+- Of a shop's barbers, store only the name its customers see and the days they are away.
 - Customers can delete their account and data in the app, or leave one shop, which removes only that shop's records. A shop admin can remove a customer from their own shop, but not delete the account.
 - Include a privacy policy page. It says which shop holds which data and what the roles of the shop and of the platform are.
 
@@ -97,7 +99,8 @@ Phases 1 to 7 are done. The platform phases follow `docs/multi-shop.md`, which h
 9. **Customer wallet.** One account, one card per shop: join a shop by scanning (with a confirmation), a list of cards, booking per shop, leave a shop.
 10. **Onboarding and shop settings.** The platform admin creates a shop and invites its admin by email. Each shop sets its name, contact, points needed and reward.
 11. **Privacy and legal.** A privacy policy that fits shops and the platform, and text for the agreement with each shop. Check the Dutch and French of everything new.
-12. **Capacity.** Size Azure (App Service and database) by the number of shops, plus backups and monitoring. Ask before creating anything that costs money.
+12. **Capacity.** Size Azure (App Service and database) by the number of shops, plus backups and monitoring. Ask before creating anything that costs money. Waits for the launch.
+13. **Several barbers.** A shop lists its barbers, a customer chooses one or has no preference, and each barber has days off. Built before phase 12.
 
 ## Working rules
 

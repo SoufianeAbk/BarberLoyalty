@@ -10,7 +10,8 @@ internal sealed record SentAppointmentMail(
     TimeOnly Start,
     string Language,
     string? HomeAddress = null,
-    string ShopName = "");
+    string ShopName = "",
+    string? Barber = null);
 
 // Keeps the emails about appointments instead of sending them. Set Works to false for a mail
 // service that is down, or Throws for one that breaks its promise not to throw.
@@ -29,14 +30,15 @@ internal sealed class RecordingMailer : IAppointmentMailer
         DateOnly day,
         TimeOnly start,
         string language,
-        string? homeAddress = null)
+        string? homeAddress = null,
+        string? barber = null)
     {
         if (Throws)
         {
             throw new InvalidOperationException("The mail service exploded.");
         }
 
-        Sent.Enqueue(new SentAppointmentMail(email, mail, day, start, language, homeAddress, shopName));
+        Sent.Enqueue(new SentAppointmentMail(email, mail, day, start, language, homeAddress, shopName, barber));
         return Task.FromResult(Works);
     }
 }

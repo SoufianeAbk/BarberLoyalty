@@ -228,6 +228,8 @@ public sealed class PlatformShopService(
             await db.PointAdjustments.IgnoreQueryFilters().Where(row => row.ShopId == shopId).ExecuteDeleteAsync();
             await db.ShopCustomers.IgnoreQueryFilters().Where(row => row.ShopId == shopId).ExecuteDeleteAsync();
             await db.Appointments.IgnoreQueryFilters().Where(row => row.ShopId == shopId).ExecuteDeleteAsync();
+            await db.BarberLeaves.IgnoreQueryFilters().Where(row => row.ShopId == shopId).ExecuteDeleteAsync();
+            await db.Barbers.IgnoreQueryFilters().Where(row => row.ShopId == shopId).ExecuteDeleteAsync();
             await db.OpeningHours.IgnoreQueryFilters().Where(row => row.ShopId == shopId).ExecuteDeleteAsync();
             await db.ClosedDays.IgnoreQueryFilters().Where(row => row.ShopId == shopId).ExecuteDeleteAsync();
             await db.BookingSettings.IgnoreQueryFilters().Where(row => row.ShopId == shopId).ExecuteDeleteAsync();

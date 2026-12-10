@@ -2,7 +2,7 @@
 
 BarberLoyalty is a platform: many barbershops use the same app, and each shop has its own customers and its own loyalty program. This document explains how to get there from the one-shop app that exists today. `AGENTS.md` has the rules; this file has the reasons, the data model and the phases.
 
-**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Phases 8 and 9 were built on 2026-12-09, phases 10 and 11 on 2026-12-10; they are not on Azure until the owner has tested them and they are published. Phase 12 is not started and needs the owner's go-ahead.
+**Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Phases 8 and 9 were built on 2026-12-09, phases 10 and 11 on 2026-12-10, and all four were published to Azure on 2026-12-10. Phase 13 was built on 2026-12-10; it is not on Azure until the owner has tested it and it is published. Phase 12 waits for the launch (the owner, 2026-12-10).
 
 ## The concept
 
@@ -24,7 +24,7 @@ Confirmed by the owner on 2026-12-09.
 
 | # | Question | Default | Alternative |
 |---|---|---|---|
-| 1 | What is a shop? | A barbershop with one barber login and one chair | Several barbers or chairs per shop (staff logins, an agenda per chair) |
+| 1 | What is a shop? | A barbershop with one barber login and one chair. Changed in phase 13: several barbers, each with an agenda, still without logins of their own | Several barbers or chairs per shop (staff logins, an agenda per chair) |
 | 2 | Customer accounts | One account for the platform, one card per shop | A separate account per shop |
 | 3 | Joining a shop | Scan the shop's code, then confirm "Join X? X will see your name and email" | Join by link or by searching for the shop |
 | 4 | Onboarding | The platform admin creates the shop and invites the barber | Shops sign up themselves (needs checks and billing) |
@@ -150,6 +150,17 @@ A Development-only tool in `DevToolsController` adds a second shop with its own 
 - **The agreement.** A draft in Dutch, [overeenkomst-kapperszaak.md](overeenkomst-kapperszaak.md): free for now, with two months' notice before charging, and the processing terms of article 28 GDPR. The parties' details are left blank.
 - **A shop that stops** is disabled at once, can ask for a copy of its data for 30 days, and is then deleted. The page of a disabled shop shows the platform admin on which day. The app deletes nothing by itself, and it has no export: a copy has to be made from the database by hand.
 
+## Phase 13: several barbers
+
+**Goal.** A shop where several barbers work at the same time can take a booking for each of them. The owner asked for this on 2026-12-10, so it was built before phase 12, and chose: the customer picks a barber or has no preference, and each barber has own days off.
+
+- **The barbers of a shop.** Under Agenda, Barbers, the shop lists who cuts hair: only a name, which its customers see. It is not a login; who can open the shop's screens is still decided by the invitations of phase 10.
+- **An agenda per barber.** A time can be taken once for each barber, and a customer cannot have the same time twice. A shop that lists no barbers keeps its one agenda. The first barber added gets the appointments that are there already.
+- **Choosing.** With two or more barbers the customer picks one, or "No preference" and gets the free barber with the fewest appointments that day. The confirmation email and the agenda say who it is.
+- **Days off.** Everyone follows the shop's opening hours. Each barber has fixed days off in the week and periods of leave, up to a year ahead. Appointments already booked on such a day stay: the shop sees how many there are and cancels them itself, which emails the customer.
+- **Removing a barber** is refused while a customer still has an appointment with them.
+- **Database** (migration `AddBarbers`). New tables `Barbers` and `BarberLeaves`, and `Appointments.BarberId`, which stays empty in a shop without barbers. The unique index on appointments becomes (`ShopId`, `Day`, `StartsAt`, `BarberId`).
+
 ## Later phases
 
 - **12. Capacity.** Size App Service and the database by the number of shops, plus backups and monitoring. Ask before creating anything that costs money.
@@ -158,7 +169,7 @@ A Development-only tool in `DevToolsController` adds a second shop with its own 
 
 The owner confirmed the assumed answers below on 2026-12-09, and answered part of question 5 on 2026-12-10.
 
-1. Can a shop have several barbers or chairs, and can one barber run several shops? Several barbers or chairs change the logins and the agenda (one of each is assumed). A barber in several shops gets the lowest shop id in phase 8, until a switch exists.
+1. Can a shop have several barbers or chairs, and can one barber run several shops? Several barbers: yes, since phase 13, each with an agenda but without a login of their own. A barber in several shops gets the lowest shop id, until a switch exists.
 2. May a barber be a customer of another shop? Yes, since phase 9 (decision 10).
 3. Do shops see their customers' email addresses or only names? They keep seeing both, as today, and the join confirmation says so.
 4. Paper cards: a customer who has not joined a shop yet cannot be given points by its barber, so they join by scanning first, which also records that visit. This is assumed to be fine: letting the barber add a registered customer by email instead would reveal whether an address has an account. The owner confirmed this again when phase 9 was built.
