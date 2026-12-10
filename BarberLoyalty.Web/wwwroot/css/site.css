@@ -63,8 +63,8 @@ html {
     linear-gradient(180deg, var(--red-700) 0%, var(--red-500) 100%);
 }
 
-/* The name and the links on a floating bar of glass. The room above it keeps them clear of the
-   status bar of a phone. */
+/* The name, with the menu under it once someone has signed in, on a floating bar of glass. The
+   room above it keeps it clear of the status bar of a phone. */
 .app-header .navbar {
   padding-top: 0.95rem;
 }

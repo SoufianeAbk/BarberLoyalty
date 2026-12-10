@@ -25,9 +25,6 @@
   <data name="NavCard" xml:space="preserve">
     <value>My card</value>
   </data>
-  <data name="NavRegister" xml:space="preserve">
-    <value>Register</value>
-  </data>
   <data name="NavNewVisit" xml:space="preserve">
     <value>New visit</value>
   </data>
