@@ -537,7 +537,7 @@
     <value>If you run a barbershop, the app also keeps the email address you were invited with, so that you can sign in to your shop.</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
-    <value>The app does not ask for a password, phone number, date of birth, location or payment details, and it asks for your address only when you book a private visit. It uses the camera of your phone only to read the QR code, and no picture or video leaves your phone.</value>
+    <value>For a loyalty card or an appointment, the app does not ask for a password, phone number, date of birth, location or payment details, and it asks for your address only when you book a private visit.It uses the camera of your phone only to read the QR code, and no picture or video leaves your phone.</value>
   </data>
   <data name="PrivacyWhyTitle" xml:space="preserve">
     <value>Why the app keeps it</value>
@@ -1066,6 +1066,138 @@
   </data>
   <data name="InviteEmailIgnore" xml:space="preserve">
     <value>Did you not expect this? Then you can ignore this email.</value>
+  </data>
+  <data name="ChooseIntro" xml:space="preserve">
+    <value>What do you want to use the app for?</value>
+  </data>
+  <data name="ChooseCustomer" xml:space="preserve">
+    <value>I'm a customer</value>
+  </data>
+  <data name="ChooseCustomerText" xml:space="preserve">
+    <value>Your loyalty card on your phone, and appointments with your barber.</value>
+  </data>
+  <data name="ChooseShop" xml:space="preserve">
+    <value>I have a barbershop</value>
+  </data>
+  <data name="ChooseShopText" xml:space="preserve">
+    <value>Loyalty cards and appointments for your own customers.</value>
+  </data>
+  <data name="ShopRequestTitle" xml:space="preserve">
+    <value>Add your barbershop</value>
+  </data>
+  <data name="ShopRegisterIntro" xml:space="preserve">
+    <value>Step 1 of 2: your own account. We send you a code to confirm your email address. After that you tell us about your barbershop.</value>
+  </data>
+  <data name="YourNameLabel" xml:space="preserve">
+    <value>Your name</value>
+  </data>
+  <data name="ShopRequestPrivacyNote" xml:space="preserve">
+    <value>We keep your name, your email address and what you tell us about your barbershop, to check your request and to run your shop.</value>
+  </data>
+  <data name="ShopRequestIntro" xml:space="preserve">
+    <value>Tell us about your barbershop. We check every request before a shop goes live, and email you when yours is approved.</value>
+  </data>
+  <data name="ShopAddressLabel" xml:space="preserve">
+    <value>Address of the shop</value>
+  </data>
+  <data name="ShopPhoneLabel" xml:space="preserve">
+    <value>Phone number of the shop</value>
+  </data>
+  <data name="ShopAddressRequired" xml:space="preserve">
+    <value>Enter the address of the shop.</value>
+  </data>
+  <data name="ShopAddressTooLong" xml:space="preserve">
+    <value>The address has at most {0} characters.</value>
+  </data>
+  <data name="PhoneInvalid" xml:space="preserve">
+    <value>Enter a phone number, for example 03 123 45 67.</value>
+  </data>
+  <data name="ShopLocationHint" xml:space="preserve">
+    <value>Customers do not see the address and the phone number. You can leave them empty.</value>
+  </data>
+  <data name="SendShopRequest" xml:space="preserve">
+    <value>Send request</value>
+  </data>
+  <data name="SaveShopRequest" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="ShopRequestSent" xml:space="preserve">
+    <value>Your request is sent.</value>
+  </data>
+  <data name="ShopRequestSaved" xml:space="preserve">
+    <value>Your changes are saved.</value>
+  </data>
+  <data name="ShopRequestWaitingTitle" xml:space="preserve">
+    <value>Waiting for approval</value>
+  </data>
+  <data name="ShopRequestWaitingText" xml:space="preserve">
+    <value>We check your barbershop and email the answer to {0}. Until then you can still change the details.</value>
+  </data>
+  <data name="OwnShopQuestion" xml:space="preserve">
+    <value>Do you have a barbershop?</value>
+  </data>
+  <data name="OwnShopLink" xml:space="preserve">
+    <value>Add it to the app</value>
+  </data>
+  <data name="ShopRequestsTitle" xml:space="preserve">
+    <value>New requests</value>
+  </data>
+  <data name="ShopRequestFrom" xml:space="preserve">
+    <value>Asked by {0} ({1}) on {2}</value>
+  </data>
+  <data name="ApproveShop" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="TurnDownShop" xml:space="preserve">
+    <value>Turn down</value>
+  </data>
+  <data name="TurnDownShopWarning" xml:space="preserve">
+    <value>The request is deleted, and they get an email that the shop is not added.</value>
+  </data>
+  <data name="TurnDownShopConfirm" xml:space="preserve">
+    <value>Yes, turn it down</value>
+  </data>
+  <data name="ShopApproved" xml:space="preserve">
+    <value>{0} is approved. {1} gets an email.</value>
+  </data>
+  <data name="ShopApprovedNoMail" xml:space="preserve">
+    <value>{0} is approved, but the email to {1} could not be sent. Let them know yourself.</value>
+  </data>
+  <data name="ShopTurnedDown" xml:space="preserve">
+    <value>The request for {0} is turned down. {1} gets an email.</value>
+  </data>
+  <data name="ShopTurnedDownNoMail" xml:space="preserve">
+    <value>The request for {0} is turned down, but the email to {1} could not be sent. Let them know yourself.</value>
+  </data>
+  <data name="ShopRequestGone" xml:space="preserve">
+    <value>This request is not there any more.</value>
+  </data>
+  <data name="ShopRequestRunsShop" xml:space="preserve">
+    <value>{0} already runs a shop, so this request cannot be approved. You can turn it down.</value>
+  </data>
+  <data name="ShopRequestEmailSubject" xml:space="preserve">
+    <value>A barbershop wants to join</value>
+  </data>
+  <data name="ShopRequestEmailText" xml:space="preserve">
+    <value>A barbershop asked to be added to BarberLoyalty. Open the app and go to Shops to see the request, and to approve it or turn it down.</value>
+  </data>
+  <data name="ShopApprovedEmailSubject" xml:space="preserve">
+    <value>{0} is approved</value>
+  </data>
+  <data name="ShopApprovedEmailIntro" xml:space="preserve">
+    <value>Good news: {0} is now on {1}, and you can run it.</value>
+  </data>
+  <data name="ShopTurnedDownEmailSubject" xml:space="preserve">
+    <value>Your request for {0}</value>
+  </data>
+  <data name="ShopTurnedDownEmailIntro" xml:space="preserve">
+    <value>We have not added {0} to {1}. Your own account stays.</value>
+  </data>
+  <data name="ShopTurnedDownEmailContact" xml:space="preserve">
+    <value>Questions about this? Write to {0}.</value>
+  </data>
+  <data name="PrivacyKeepShopRequests" xml:space="preserve">
+    <value>If you ask to add your barbershop, the app keeps the name, address and phone number of the shop, so that the people who run BarberLoyalty can check your request. They see your name and email address with it. Once approved, the details stay with your shop, and you can change them in its settings. A request that is turned down is deleted, and so is a waiting one when you delete your account.</value>
   </data>
   <data name="ShopIsDisabled" xml:space="preserve">
     <value>Disabled</value>

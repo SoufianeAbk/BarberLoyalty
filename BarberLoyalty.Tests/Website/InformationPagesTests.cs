@@ -78,7 +78,8 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.DoesNotContain("Back to the start", forVisitor);
         Assert.Contains("Back to the start", forCustomer);
         Assert.DoesNotContain("Create an account", forCustomer);
-        Assert.DoesNotContain("href=\"/Account/Register\"", forCustomer);
+        Assert.Contains("href=\"/Account/Choose\"", forVisitor);
+        Assert.DoesNotContain("href=\"/Account/Choose\"", forCustomer);
     }
 
     // Signing in and creating an account are on the pages themselves, not in the bar at the top.
@@ -89,7 +90,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         using var customer = app.NewBrowser();
         await customer.RegisterAsync("Boven Aan", $"{Guid.NewGuid():N}@example.test");
 
-        foreach (var address in new[] { "/", "/Home/Install", "/Home/Privacy", "/Account/Login", "/Account/Register" })
+        foreach (var address in new[] { "/", "/Home/Install", "/Home/Privacy", "/Account/Login", "/Account/Choose", "/Account/Register" })
         {
             var top = Top(await visitor.PageAsync(address));
             Assert.Contains("navbar-brand", top);
@@ -207,6 +208,9 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("how many customers and visits each shop has, not who they are", page);
         // A barber's own address is kept too, to sign in with.
         Assert.Contains("the app also keeps the email address you were invited with", page);
+        // And what a barbershop that asks to join fills in, and who sees it.
+        Assert.Contains("the app keeps the name, address and phone number of the shop", page);
+        Assert.Contains("A request that is turned down is deleted", page);
     }
 
     [Fact]

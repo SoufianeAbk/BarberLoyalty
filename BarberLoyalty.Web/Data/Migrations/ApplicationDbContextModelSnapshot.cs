@@ -16,13 +16,13 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210094337_AddShopDisabled";
+    public override string LastMigrationId => "20261210162545_AddShopRequests";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -239,6 +239,10 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
+                b.Property<string>("Address")
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
                 b.Property<string>("ContactEmail")
                     .HasMaxLength(256)
                     .HasColumnType("nvarchar(256)");
@@ -253,6 +257,10 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("Phone")
+                    .HasMaxLength(30)
+                    .HasColumnType("nvarchar(30)");
 
                 b.Property<int>("PointsNeeded")
                     .HasColumnType("int");
@@ -304,6 +312,49 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CustomerId");
 
                 b.ToTable("ShopCustomers");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.ShopRequest", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("AccountId")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("Address")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Language")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("nvarchar(8)");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("Phone")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .HasColumnType("nvarchar(30)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("AccountId")
+                    .IsUnique();
+
+                b.ToTable("ShopRequests");
             });
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.Visit", b =>
@@ -609,6 +660,15 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("ShopId")
                     .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.ShopRequest", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.ApplicationUser", null)
+                    .WithMany()
+                    .HasForeignKey("AccountId")
+                    .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
 

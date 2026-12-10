@@ -3,9 +3,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BarberLoyalty.Web.Services;
 
-// What a shop is called, where questions about it go, and its loyalty card. ContactEmail is null
-// when there is none, and Reward when the shop gives the usual one.
-public sealed record ShopSettings(string Name, string? ContactEmail, int PointsNeeded, string? Reward);
+// What a shop is called, where questions about it go, its loyalty card, and where it is and its
+// phone number. ContactEmail, Address and Phone are null when there is none, and Reward when the
+// shop gives the usual one.
+public sealed record ShopSettings(
+    string Name,
+    string? ContactEmail,
+    int PointsNeeded,
+    string? Reward,
+    string? Address = null,
+    string? Phone = null);
 
 // The settings of the current shop, which its barber changes. There is no way to name a shop
 // here: it is always the current one.
@@ -16,7 +23,8 @@ public sealed class ShopSettingsService(ApplicationDbContext db, ICurrentShop cu
         var shopId = currentShop.Require();
         return db.Shops
             .Where(shop => shop.Id == shopId)
-            .Select(shop => new ShopSettings(shop.Name, shop.ContactEmail, shop.PointsNeeded, shop.Reward))
+            .Select(shop => new ShopSettings(
+                shop.Name, shop.ContactEmail, shop.PointsNeeded, shop.Reward, shop.Address, shop.Phone))
             .SingleAsync(cancellationToken);
     }
 
@@ -34,6 +42,8 @@ public sealed class ShopSettingsService(ApplicationDbContext db, ICurrentShop cu
         shop.ContactEmail = settings.ContactEmail;
         shop.PointsNeeded = settings.PointsNeeded;
         shop.Reward = settings.Reward;
+        shop.Address = settings.Address;
+        shop.Phone = settings.Phone;
         await db.SaveChangesAsync(cancellationToken);
     }
 }

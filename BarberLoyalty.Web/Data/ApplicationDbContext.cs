@@ -13,6 +13,9 @@ namespace BarberLoyalty.Web.Data
 
         public DbSet<ShopAdmin> ShopAdmins => Set<ShopAdmin>();
 
+        // The barbershops waiting to be approved. They are no shops yet, so no ShopId.
+        public DbSet<ShopRequest> ShopRequests => Set<ShopRequest>();
+
         // Everything below belongs to a shop (IShopData): a query only finds the rows of the current
         // shop.
         public DbSet<ShopCustomer> ShopCustomers => Set<ShopCustomer>();
@@ -48,6 +51,18 @@ namespace BarberLoyalty.Web.Data
                     .WithMany()
                     .HasForeignKey(a => a.ShopId)
                     .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            builder.Entity<ShopRequest>(request =>
+            {
+                // One request per account: sending it again changes it.
+                request.HasIndex(r => r.AccountId).IsUnique();
+
+                // Deleting an account deletes its request.
+                request.HasOne<ApplicationUser>()
+                    .WithMany()
+                    .HasForeignKey(r => r.AccountId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             builder.Entity<ShopCustomer>(member =>

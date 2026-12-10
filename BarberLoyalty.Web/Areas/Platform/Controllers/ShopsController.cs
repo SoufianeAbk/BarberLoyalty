@@ -7,15 +7,20 @@ using Microsoft.Extensions.Localization;
 namespace BarberLoyalty.Web.Areas.Platform.Controllers;
 
 // The shops on the platform: the list with its totals, adding one, who runs each, switching one
-// off and deleting it. Nothing here shows a customer.
+// off and deleting it. Nothing here shows a customer. Barbershops that asked to join are listed
+// here too, and answered in ShopRequestsController.
 public sealed class ShopsController(
     PlatformShopService shops,
+    ShopRequestService requests,
     IInvitationMailer mailer,
     IStringLocalizer<SharedResource> L) : PlatformController
 {
     [HttpGet]
     public async Task<IActionResult> Index(CancellationToken cancellationToken) =>
-        View(new ShopListViewModel(await shops.ListAsync(cancellationToken), new NewShopForm()));
+        View(new ShopListViewModel(
+            await shops.ListAsync(cancellationToken),
+            new NewShopForm(),
+            await requests.ListAsync(cancellationToken)));
 
     // A new shop, with an invitation for its barber.
     [HttpPost]
@@ -58,7 +63,7 @@ public sealed class ShopsController(
             ModelState.AddModelError("New.BarberEmail", L["BarberElsewhere"]);
         }
 
-        return View(nameof(Index), new ShopListViewModel(await shops.ListAsync(), form));
+        return View(nameof(Index), new ShopListViewModel(await shops.ListAsync(), form, await requests.ListAsync()));
     }
 
     [HttpGet]

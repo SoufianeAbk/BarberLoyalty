@@ -70,6 +70,7 @@ public static class ServiceRegistration
         services.AddScoped<BookingService>();
         services.AddScoped<ShopSettingsService>();
         services.AddScoped<PlatformShopService>();
+        services.AddScoped<ShopRequestService>();
 
         // The live result on the admin screen.
         services.AddSignalR();
@@ -134,6 +135,25 @@ public static class ServiceRegistration
 
         services.Configure<BrevoOptions>(configuration.GetSection("Brevo"));
         services.AddHttpClient<IInvitationMailer, BrevoInvitationMailer>(UseBrevo);
+        return services;
+    }
+
+    // And the emails about barbershops that ask to join.
+    public static IServiceCollection AddShopRequestMailer(
+        this IServiceCollection services, IHostEnvironment environment, IConfiguration configuration)
+    {
+        if (environment.IsDevelopment())
+        {
+            return services.AddSingleton<IShopRequestMailer, ConsoleShopRequestMailer>();
+        }
+
+        if (!HasBrevo(configuration))
+        {
+            return services.AddSingleton<IShopRequestMailer, MissingShopRequestMailer>();
+        }
+
+        services.Configure<BrevoOptions>(configuration.GetSection("Brevo"));
+        services.AddHttpClient<IShopRequestMailer, BrevoShopRequestMailer>(UseBrevo);
         return services;
     }
 

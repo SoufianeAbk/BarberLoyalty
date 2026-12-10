@@ -1,12 +1,15 @@
 @model RegisterViewModel
 @{
-    ViewData["Title"] = L["RegisterTitle"].Value;
+    // A barbershop makes the same account first, and fills in the shop on the next page.
+    var forShop = Model.ReturnUrl == Url.Action("Index", "ShopRequest");
+    var title = forShop ? L["ShopRequestTitle"] : L["RegisterTitle"];
+    ViewData["Title"] = title.Value;
 }
 
 @section Hero {
     <div class="narrow-page">
-        <h1 class="h3">@L["RegisterTitle"]</h1>
-        <p class="text-secondary">@L["RegisterIntro"]</p>
+        <h1 class="h3">@title</h1>
+        <p class="text-secondary">@(forShop ? L["ShopRegisterIntro"] : L["RegisterIntro"])</p>
     </div>
 }
 
@@ -14,7 +17,7 @@
     <form method="post" asp-controller="Account" asp-action="Register">
         <input type="hidden" asp-for="ReturnUrl" />
 
-        <label asp-for="Name" class="form-label">@L["NameLabel"]</label>
+        <label asp-for="Name" class="form-label">@(forShop ? L["YourNameLabel"] : L["NameLabel"])</label>
         <input asp-for="Name" class="form-control form-control-lg" autocomplete="name" autocapitalize="words" maxlength="100" required />
         <span asp-validation-for="Name" class="text-danger d-block"></span>
 
@@ -31,7 +34,7 @@
     </p>
 
     <p class="text-secondary small">
-        @L["RegisterPrivacyNote"]
+        @(forShop ? L["ShopRequestPrivacyNote"] : L["RegisterPrivacyNote"])
         <a asp-controller="Home" asp-action="Privacy">@L["FooterPrivacy"]</a>
     </p>
 

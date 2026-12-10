@@ -1,0 +1,37 @@
+@using BarberLoyalty.Web.Data
+@model ShopRequestViewModel
+@{
+    ViewData["Title"] = L["ShopRequestTitle"].Value;
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3">@(Model.Waiting ? L["ShopRequestWaitingTitle"] : L["ShopRequestTitle"])</h1>
+        <p class="text-secondary text-break">@(Model.Waiting ? L["ShopRequestWaitingText", Model.Email] : L["ShopRequestIntro"])</p>
+    </div>
+}
+
+<div class="narrow-page">
+    <partial name="_Messages" />
+
+    <form method="post" asp-controller="ShopRequest" asp-action="Index" class="card p-3">
+        <label asp-for="Name" class="form-label">@L["ShopNameLabel"]</label>
+        <input asp-for="Name" class="form-control form-control-lg" autocomplete="organization" maxlength="@Shop.MaxNameLength" required />
+        <span asp-validation-for="Name" class="text-danger d-block"></span>
+
+        <label asp-for="Address" class="form-label mt-3">@L["ShopAddressLabel"]</label>
+        <input asp-for="Address" class="form-control form-control-lg" autocomplete="street-address" maxlength="@Shop.MaxAddressLength" required />
+        <span asp-validation-for="Address" class="text-danger d-block"></span>
+
+        <label asp-for="Phone" class="form-label mt-3">@L["ShopPhoneLabel"]</label>
+        <input asp-for="Phone" type="tel" class="form-control form-control-lg" autocomplete="tel" maxlength="@Shop.MaxPhoneLength" required />
+        <span asp-validation-for="Phone" class="text-danger d-block"></span>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">@(Model.Waiting ? L["SaveShopRequest"] : L["SendShopRequest"])</button>
+    </form>
+
+    <p class="text-secondary small mt-3">
+        @L["ShopRequestPrivacyNote"]
+        <a asp-controller="Home" asp-action="Privacy">@L["FooterPrivacy"]</a>
+    </p>
+</div>

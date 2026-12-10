@@ -7,6 +7,10 @@ public sealed class ShopSettingsForm
 
     public string? ContactEmail { get; set; }
 
+    public string? Address { get; set; }
+
+    public string? Phone { get; set; }
+
     public int PointsNeeded { get; set; }
 
     public string? Reward { get; set; }

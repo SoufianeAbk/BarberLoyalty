@@ -30,6 +30,14 @@
     }
 
     <ul class="list-group mb-4">
+        @if (Model.Address is { } address)
+        {
+            <li class="list-group-item text-break">@address</li>
+        }
+        @if (Model.Phone is { } phone)
+        {
+            <li class="list-group-item"><a href="tel:@phone">@phone</a></li>
+        }
         <li class="list-group-item">@L["ShopCustomersTotal", shop.Customers]</li>
         <li class="list-group-item">@L["ShopVisitsTotal", shop.Visits]</li>
     </ul>

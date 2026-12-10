@@ -25,7 +25,7 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.True(response.Headers.CacheControl!.NoStore);
         Assert.Contains("Your loyalty card", page);
-        Assert.Contains("href=\"/Account/Register\"", page);
+        Assert.Contains("href=\"/Account/Choose\"", page);
         Assert.Contains("href=\"/Account/Login\"", page);
         Assert.DoesNotContain("Hi,", page);
     }

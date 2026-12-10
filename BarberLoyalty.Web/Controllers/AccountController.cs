@@ -24,6 +24,13 @@ public class AccountController(
     [HttpGet]
     public IActionResult Login(string? returnUrl = null) => View(new LoginViewModel { ReturnUrl = returnUrl });
 
+    // "Create account" first asks who it is for: a customer, or a barbershop that wants to join.
+    [HttpGet]
+    public IActionResult Choose(string? returnUrl = null) =>
+        User.Identity?.IsAuthenticated == true
+            ? RedirectToAction("Index", "Home")
+            : View(new RegisterViewModel { ReturnUrl = returnUrl });
+
     [HttpGet]
     public IActionResult Register(string? returnUrl = null) =>
         User.Identity?.IsAuthenticated == true

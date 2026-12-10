@@ -1,0 +1,34 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = L["RegisterTitle"].Value;
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3">@L["RegisterTitle"]</h1>
+        <p class="text-secondary">@L["ChooseIntro"]</p>
+    </div>
+}
+
+<div class="narrow-page">
+    <nav class="list-group mb-3" aria-label="@L["ChooseIntro"]">
+        <a class="list-group-item list-group-item-action py-3" asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">
+            <span class="d-block fs-5 fw-semibold text-body">@L["ChooseCustomer"]</span>
+            <span class="d-block text-secondary">@L["ChooseCustomerText"]</span>
+        </a>
+        <a class="list-group-item list-group-item-action py-3" asp-action="Register" asp-route-returnUrl="@Url.Action("Index", "ShopRequest")">
+            <span class="d-block fs-5 fw-semibold text-body">@L["ChooseShop"]</span>
+            <span class="d-block text-secondary">@L["ChooseShopText"]</span>
+        </a>
+    </nav>
+
+    <p class="text-center mt-3">
+        @L["HaveAccount"]
+        <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">@L["SignInTitle"]</a>
+    </p>
+
+    <p class="text-secondary small" data-install-hint>
+        @L["InstallHint"]
+        <a asp-controller="Home" asp-action="Install">@L["InstallLink"]</a>
+    </p>
+</div>

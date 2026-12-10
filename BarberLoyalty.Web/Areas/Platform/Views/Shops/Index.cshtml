@@ -13,6 +13,33 @@
 <div class="narrow-page">
     <partial name="_Messages" />
 
+    @if (Model.Requests.Count > 0)
+    {
+        <section class="mb-4" aria-labelledby="requests-heading">
+            <h2 id="requests-heading" class="h5">@L["ShopRequestsTitle"]</h2>
+            @foreach (var request in Model.Requests)
+            {
+                <article class="card p-3 mb-3">
+                    <h3 class="h6 fw-semibold text-break">@request.ShopName</h3>
+                    <p class="mb-1 text-break">@request.Address</p>
+                    <p class="mb-2"><a href="tel:@request.Phone">@request.Phone</a></p>
+                    <p class="small text-secondary text-break">@L["ShopRequestFrom", request.ApplicantName, request.ApplicantEmail, ShopCalendar.InShopTime(request.CreatedAt).ToString(L["HistoryDateFormat"].Value)]</p>
+                    <form method="post" asp-controller="ShopRequests" asp-action="Approve" asp-route-id="@request.Id">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">@L["ApproveShop"]</button>
+                    </form>
+                    @* Opens to ask once more: the request is gone after this. *@
+                    <details class="mt-2">
+                        <summary class="small">@L["TurnDownShop"]</summary>
+                        <p class="small mt-2 mb-2">@L["TurnDownShopWarning"]</p>
+                        <form method="post" asp-controller="ShopRequests" asp-action="TurnDown" asp-route-id="@request.Id">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">@L["TurnDownShopConfirm"]</button>
+                        </form>
+                    </details>
+                </article>
+            }
+        </section>
+    }
+
     <nav class="list-group mb-4" aria-label="@L["PlatformTitle"]">
         @foreach (var shop in Model.Shops)
         {

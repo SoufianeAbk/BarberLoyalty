@@ -11,6 +11,7 @@ namespace BarberLoyalty.Web.Controllers;
 
 public class HomeController(
     ShopAccess shops,
+    ShopRequestService requests,
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
     IAuthorizationService authorization,
@@ -18,8 +19,9 @@ public class HomeController(
 {
     // The start page of the app. A customer goes to their card, or to the list when they do not
     // have exactly one. A barber goes to the counter screen, or, while their shop is switched off,
-    // to the page that says so. The platform admin without a shop of their own goes to the shops,
-    // and anyone else is asked to register or sign in. It is personal, so never cached.
+    // to the page that says so. The platform admin without a shop of their own goes to the shops.
+    // Someone whose barbershop waits for approval, and who has no card, sees that. Anyone else is
+    // asked to register or sign in. It is personal, so never cached.
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
@@ -50,7 +52,13 @@ public class HomeController(
             return RedirectToAction(nameof(Index));
         }
 
-        return await shops.FindCardShopsAsync(account.Id, cancellationToken) is [var only]
+        var cards = await shops.FindCardShopsAsync(account.Id, cancellationToken);
+        if (cards.Count == 0 && await requests.FindOfAsync(account.Id, cancellationToken) is not null)
+        {
+            return RedirectToAction("Index", "ShopRequest");
+        }
+
+        return cards is [var only]
             ? RedirectToAction("Index", "Card", new { shopId = only })
             : RedirectToAction("List", "Card");
     }

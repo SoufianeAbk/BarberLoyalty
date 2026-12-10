@@ -202,7 +202,9 @@ public class RegistrationTests(RunningApp app) : IClassFixture<RunningApp>
     {
         using var visitor = app.NewBrowser();
 
-        Assert.Contains("href=\"/Account/Register\"", await visitor.PageAsync("/Account/Login"));
+        // First to the choice between a customer and a barbershop, and from there to registering.
+        Assert.Contains("href=\"/Account/Choose\"", await visitor.PageAsync("/Account/Login"));
+        Assert.Contains("href=\"/Account/Register\"", await visitor.PageAsync("/Account/Choose"));
         Assert.Contains("href=\"/Account/Login\"", await visitor.PageAsync("/Account/Register"));
     }
 

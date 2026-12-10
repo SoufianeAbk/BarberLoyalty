@@ -24,6 +24,7 @@ public static class BarberLoyaltyApp
         builder.Services.AddSignInCodeSender(builder.Environment, builder.Configuration);
         builder.Services.AddAppointmentMailer(builder.Environment, builder.Configuration);
         builder.Services.AddInvitationMailer(builder.Environment, builder.Configuration);
+        builder.Services.AddShopRequestMailer(builder.Environment, builder.Configuration);
         builder.Services.Configure<AdminOptions>(builder.Configuration.GetSection("Admin"));
         builder.Services.Configure<PlatformOptions>(builder.Configuration.GetSection("Platform"));
         // Gives shop 1 its barber, from Admin:Email, before the app takes requests.

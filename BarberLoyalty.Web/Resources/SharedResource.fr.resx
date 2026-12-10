@@ -539,7 +539,7 @@
     <value>Si vous gérez un salon, l’application conserve aussi l’adresse e-mail qui a reçu votre invitation, pour que vous puissiez vous connecter à votre salon.</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
-    <value>L’application ne demande ni mot de passe, ni numéro de téléphone, ni date de naissance, ni localisation, ni données de paiement, et elle ne demande votre adresse que pour une visite privée. Elle n’utilise la caméra de votre téléphone que pour lire le code QR, et aucune photo ni vidéo ne quitte votre téléphone.</value>
+    <value>Pour une carte de fidélité ou un rendez-vous, l’application ne demande ni mot de passe, ni numéro de téléphone, ni date de naissance, ni localisation, ni données de paiement, et elle ne demande votre adresse que pour une visite privée.Elle n’utilise la caméra de votre téléphone que pour lire le code QR, et aucune photo ni vidéo ne quitte votre téléphone.</value>
   </data>
   <data name="PrivacyWhyTitle" xml:space="preserve">
     <value>Pourquoi l’application les conserve</value>
@@ -1068,6 +1068,138 @@
   </data>
   <data name="InviteEmailIgnore" xml:space="preserve">
     <value>Vous ne vous attendiez pas à ce message&#160;? Vous pouvez l’ignorer.</value>
+  </data>
+  <data name="ChooseIntro" xml:space="preserve">
+    <value>Pourquoi voulez-vous utiliser l’application&#160;?</value>
+  </data>
+  <data name="ChooseCustomer" xml:space="preserve">
+    <value>Je suis client</value>
+  </data>
+  <data name="ChooseCustomerText" xml:space="preserve">
+    <value>Votre carte de fidélité sur votre téléphone, et vos rendez-vous chez votre coiffeur.</value>
+  </data>
+  <data name="ChooseShop" xml:space="preserve">
+    <value>J’ai un salon de coiffure</value>
+  </data>
+  <data name="ChooseShopText" xml:space="preserve">
+    <value>Des cartes de fidélité et des rendez-vous pour vos propres clients.</value>
+  </data>
+  <data name="ShopRequestTitle" xml:space="preserve">
+    <value>Inscrire votre salon</value>
+  </data>
+  <data name="ShopRegisterIntro" xml:space="preserve">
+    <value>Étape 1 sur 2&#160;: votre propre compte. Nous vous envoyons un code pour confirmer votre adresse e-mail. Vous indiquez ensuite les informations de votre salon.</value>
+  </data>
+  <data name="YourNameLabel" xml:space="preserve">
+    <value>Votre nom</value>
+  </data>
+  <data name="ShopRequestPrivacyNote" xml:space="preserve">
+    <value>Nous conservons votre nom, votre adresse e-mail et les informations sur votre salon, pour examiner votre demande et faire fonctionner votre salon.</value>
+  </data>
+  <data name="ShopRequestIntro" xml:space="preserve">
+    <value>Indiquez les informations de votre salon. Nous examinons chaque demande avant d’activer un salon, et vous envoyons un e-mail dès que le vôtre est accepté.</value>
+  </data>
+  <data name="ShopAddressLabel" xml:space="preserve">
+    <value>Adresse du salon</value>
+  </data>
+  <data name="ShopPhoneLabel" xml:space="preserve">
+    <value>Numéro de téléphone du salon</value>
+  </data>
+  <data name="ShopAddressRequired" xml:space="preserve">
+    <value>Indiquez l’adresse du salon.</value>
+  </data>
+  <data name="ShopAddressTooLong" xml:space="preserve">
+    <value>L’adresse compte au maximum {0} caractères.</value>
+  </data>
+  <data name="PhoneInvalid" xml:space="preserve">
+    <value>Indiquez un numéro de téléphone, par exemple 03 123 45 67.</value>
+  </data>
+  <data name="ShopLocationHint" xml:space="preserve">
+    <value>Les clients ne voient ni l’adresse ni le numéro de téléphone. Vous pouvez les laisser vides.</value>
+  </data>
+  <data name="SendShopRequest" xml:space="preserve">
+    <value>Envoyer la demande</value>
+  </data>
+  <data name="SaveShopRequest" xml:space="preserve">
+    <value>Enregistrer les modifications</value>
+  </data>
+  <data name="ShopRequestSent" xml:space="preserve">
+    <value>Votre demande est envoyée.</value>
+  </data>
+  <data name="ShopRequestSaved" xml:space="preserve">
+    <value>Vos modifications sont enregistrées.</value>
+  </data>
+  <data name="ShopRequestWaitingTitle" xml:space="preserve">
+    <value>En attente d’acceptation</value>
+  </data>
+  <data name="ShopRequestWaitingText" xml:space="preserve">
+    <value>Nous examinons votre salon et envoyons la réponse à {0}. D’ici là, vous pouvez encore modifier les informations.</value>
+  </data>
+  <data name="OwnShopQuestion" xml:space="preserve">
+    <value>Vous avez un salon de coiffure&#160;?</value>
+  </data>
+  <data name="OwnShopLink" xml:space="preserve">
+    <value>Inscrivez votre salon</value>
+  </data>
+  <data name="ShopRequestsTitle" xml:space="preserve">
+    <value>Nouvelles demandes</value>
+  </data>
+  <data name="ShopRequestFrom" xml:space="preserve">
+    <value>Demandé par {0} ({1}) le {2}</value>
+  </data>
+  <data name="ApproveShop" xml:space="preserve">
+    <value>Accepter</value>
+  </data>
+  <data name="TurnDownShop" xml:space="preserve">
+    <value>Refuser</value>
+  </data>
+  <data name="TurnDownShopWarning" xml:space="preserve">
+    <value>La demande est supprimée et la personne reçoit un e-mail disant que le salon n’est pas ajouté.</value>
+  </data>
+  <data name="TurnDownShopConfirm" xml:space="preserve">
+    <value>Oui, refuser</value>
+  </data>
+  <data name="ShopApproved" xml:space="preserve">
+    <value>{0} est accepté. {1} reçoit un e-mail.</value>
+  </data>
+  <data name="ShopApprovedNoMail" xml:space="preserve">
+    <value>{0} est accepté, mais l’e-mail à {1} n’a pas pu être envoyé. Prévenez la personne vous-même.</value>
+  </data>
+  <data name="ShopTurnedDown" xml:space="preserve">
+    <value>La demande pour {0} est refusée. {1} reçoit un e-mail.</value>
+  </data>
+  <data name="ShopTurnedDownNoMail" xml:space="preserve">
+    <value>La demande pour {0} est refusée, mais l’e-mail à {1} n’a pas pu être envoyé. Prévenez la personne vous-même.</value>
+  </data>
+  <data name="ShopRequestGone" xml:space="preserve">
+    <value>Cette demande n’existe plus.</value>
+  </data>
+  <data name="ShopRequestRunsShop" xml:space="preserve">
+    <value>{0} gère déjà un salon, cette demande ne peut donc pas être acceptée. Vous pouvez la refuser.</value>
+  </data>
+  <data name="ShopRequestEmailSubject" xml:space="preserve">
+    <value>Un salon de coiffure souhaite s’inscrire</value>
+  </data>
+  <data name="ShopRequestEmailText" xml:space="preserve">
+    <value>Un salon de coiffure demande à être ajouté à BarberLoyalty. Ouvrez l’application et allez dans Salons pour voir la demande, puis l’accepter ou la refuser.</value>
+  </data>
+  <data name="ShopApprovedEmailSubject" xml:space="preserve">
+    <value>{0} est accepté</value>
+  </data>
+  <data name="ShopApprovedEmailIntro" xml:space="preserve">
+    <value>Bonne nouvelle&#160;: {0} est maintenant sur {1}, et vous pouvez le gérer.</value>
+  </data>
+  <data name="ShopTurnedDownEmailSubject" xml:space="preserve">
+    <value>Votre demande pour {0}</value>
+  </data>
+  <data name="ShopTurnedDownEmailIntro" xml:space="preserve">
+    <value>Nous n’avons pas ajouté {0} à {1}. Votre compte reste actif.</value>
+  </data>
+  <data name="ShopTurnedDownEmailContact" xml:space="preserve">
+    <value>Des questions à ce sujet&#160;? Écrivez à {0}.</value>
+  </data>
+  <data name="PrivacyKeepShopRequests" xml:space="preserve">
+    <value>Si vous inscrivez votre salon de coiffure, l’application conserve le nom, l’adresse et le numéro de téléphone du salon, pour que les responsables de BarberLoyalty puissent examiner votre demande. Ils voient aussi votre nom et votre adresse e-mail. Une fois la demande acceptée, ces informations restent liées à votre salon et vous pouvez les modifier dans ses réglages. Une demande refusée est supprimée, tout comme une demande en attente quand vous supprimez votre compte.</value>
   </data>
   <data name="ShopIsDisabled" xml:space="preserve">
     <value>Désactivé</value>
