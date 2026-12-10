@@ -15,6 +15,9 @@ public static class BarberLoyaltyApp
     {
         var builder = WebApplication.CreateBuilder(options);
 
+        // The answers do not say which web server this is.
+        builder.WebHost.ConfigureKestrel(kestrel => kestrel.AddServerHeader = false);
+
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
         builder.Services.AddBarberLoyalty(connectionString);
@@ -64,6 +67,9 @@ public static class BarberLoyaltyApp
             // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
             app.UseHsts();
         }
+
+        // Before everything that answers, so that files and error pages get them too.
+        app.UseSecurityHeaders();
 
         // An address that does not work shows a page of the app, not an empty screen. Only when
         // a browser opens a page: scans, the live connection and the files of a page keep their

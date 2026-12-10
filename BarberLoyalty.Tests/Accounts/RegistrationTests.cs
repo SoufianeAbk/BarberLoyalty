@@ -142,6 +142,50 @@ public class RegistrationTests(RunningApp app) : IClassFixture<RunningApp>
     }
 
     [Fact]
+    public async Task Asking_to_sign_in_over_and_over_does_not_show_who_has_an_account()
+    {
+        var known = NewEmail();
+        using var customer = app.NewBrowser();
+        await customer.RegisterAsync("Klant", known);
+        var unknown = NewEmail();
+        using var visitor = app.NewBrowser();
+        var login = await visitor.PageAsync("/Account/Login");
+
+        foreach (var email in new[] { known, unknown })
+        {
+            for (var request = 1; request <= SignInCodeStore.MaxCodesPerPeriod; request++)
+            {
+                await visitor.PostAsync("/Account/Login", login, ("Email", email));
+            }
+
+            // Both have had their codes for today, whether or not an email went out.
+            var answer = await visitor.PostAsync("/Account/Register", login, ("Name", "Nina"), ("Email", email));
+            Assert.Contains(
+                "Too many codes were asked for this address today.", await answer.Content.ReadAsStringAsync());
+        }
+
+        Assert.Null(app.CodeSentTo(unknown));
+    }
+
+    // Someone who is registering and presses "Sign in" in between keeps the code they got.
+    [Fact]
+    public async Task Asking_to_sign_in_before_the_account_exists_leaves_the_code_of_the_registration()
+    {
+        var email = NewEmail();
+        using var visitor = app.NewBrowser();
+        var form = await visitor.PageAsync("/Account/Register");
+        var codePage = await (await visitor.PostAsync("/Account/Register", form, ("Name", "Nina"), ("Email", email)))
+            .Content.ReadAsStringAsync();
+        var code = app.CodeSentTo(email)!;
+
+        await visitor.PostAsync("/Account/Login", form, ("Email", email));
+        var answer = await visitor.PostAsync("/Account/Code", codePage, ("Email", email), ("Code", code));
+
+        Assert.Equal(HttpStatusCode.Redirect, answer.StatusCode);
+        Assert.Equal("Nina", (await FindAsync(email))!.Name);
+    }
+
+    [Fact]
     public async Task Someone_who_is_signed_in_is_sent_home_from_the_registration_page()
     {
         using var customer = app.NewBrowser();

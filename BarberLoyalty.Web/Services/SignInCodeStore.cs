@@ -54,24 +54,29 @@ public sealed class SignInCodeStore(TimeProvider clock)
 
         lock (gate)
         {
-            RemoveOld(now);
-
-            if (!entries.TryGetValue(address, out var entry))
-            {
-                entries[address] = entry = new Entry();
-            }
-
-            if (entry.Created.Count >= MaxCodesPerPeriod)
+            if (Count(address, now) is not { } entry)
             {
                 return null;
             }
 
-            entry.Created.Enqueue(now);
             entry.Code = RandomNumberGenerator.GetInt32(1_000_000).ToString("D6", CultureInfo.InvariantCulture);
             entry.Name = name;
             entry.ExpiresAt = now + CodeLifetime;
             entry.FailedAttempts = 0;
             return entry.Code;
+        }
+    }
+
+    // Counts a request for an address that gets no code, so that its codes run out like those of
+    // an address with an account. Otherwise registering would tell the two apart: only one with
+    // an account would have had too many. A code that is still waiting stays.
+    public void CountRequest(string address)
+    {
+        var now = clock.GetUtcNow();
+
+        lock (gate)
+        {
+            Count(address, now);
         }
     }
 
@@ -127,6 +132,26 @@ public sealed class SignInCodeStore(TimeProvider clock)
             entry.Name = null;
             return SignInCodeResult.Accepted;
         }
+    }
+
+    // One more request for this address. Null when it has had all it gets. Only called with
+    // the gate closed.
+    private Entry? Count(string address, DateTimeOffset now)
+    {
+        RemoveOld(now);
+
+        if (!entries.TryGetValue(address, out var entry))
+        {
+            entries[address] = entry = new Entry();
+        }
+
+        if (entry.Created.Count >= MaxCodesPerPeriod)
+        {
+            return null;
+        }
+
+        entry.Created.Enqueue(now);
+        return entry;
     }
 
     // Forgets addresses without a recent code, so that the list does not keep growing,
