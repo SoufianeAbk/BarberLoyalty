@@ -369,7 +369,7 @@
     <value>Jouw klantenkaart</value>
   </data>
   <data name="WelcomeText" xml:space="preserve">
-    <value>Je krijgt een punt bij elk bezoek. Na 7 punten is je volgende knipbeurt gratis, met een cadeau.</value>
+    <value>Je krijgt een punt bij elk bezoek. Is je kaart vol, dan is je volgende bezoek gratis.</value>
   </data>
   <data name="CardTitle" xml:space="preserve">
     <value>Mijn kaart</value>
@@ -889,5 +889,215 @@
   </data>
   <data name="LeftShop" xml:space="preserve">
     <value>Je hebt {0} verlaten. Je kaart daar is verwijderd.</value>
+  </data>
+  <data name="FreeVisitReward" xml:space="preserve">
+    <value>GRATIS: {0}</value>
+  </data>
+  <data name="NextVisitFreeReward" xml:space="preserve">
+    <value>Het volgende bezoek is gratis: {0}.</value>
+  </data>
+  <data name="CardToGoOneReward" xml:space="preserve">
+    <value>Nog 1 bezoek, dan is dit gratis: {0}.</value>
+  </data>
+  <data name="CardToGoManyReward" xml:space="preserve">
+    <value>Nog {0} bezoeken, dan is dit gratis: {1}.</value>
+  </data>
+  <data name="NavSettings" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Instellingen van je zaak</value>
+  </data>
+  <data name="ShopSectionTitle" xml:space="preserve">
+    <value>Je zaak</value>
+  </data>
+  <data name="ShopNameLabel" xml:space="preserve">
+    <value>Naam van de zaak</value>
+  </data>
+  <data name="ShopNameRequired" xml:space="preserve">
+    <value>Vul de naam van de zaak in.</value>
+  </data>
+  <data name="ShopNameTooLong" xml:space="preserve">
+    <value>De naam heeft hoogstens {0} tekens.</value>
+  </data>
+  <data name="ContactEmailLabel" xml:space="preserve">
+    <value>E-mailadres voor vragen</value>
+  </data>
+  <data name="ContactEmailHint" xml:space="preserve">
+    <value>Hier kunnen klanten terecht met vragen over hun gegevens. Je mag dit leeg laten.</value>
+  </data>
+  <data name="ProgramTitle" xml:space="preserve">
+    <value>Klantenkaart</value>
+  </data>
+  <data name="PointsNeededLabel" xml:space="preserve">
+    <value>Punten voor een gratis bezoek</value>
+  </data>
+  <data name="PointsNeededHint" xml:space="preserve">
+    <value>Een nieuw aantal geldt vanaf nu. Kaarten houden hun punten, en een volle kaart blijft vol.</value>
+  </data>
+  <data name="PointsNeededWrong" xml:space="preserve">
+    <value>Kies een getal van {0} tot {1}.</value>
+  </data>
+  <data name="RewardLabel" xml:space="preserve">
+    <value>Wat de klant gratis krijgt</value>
+  </data>
+  <data name="RewardHint" xml:space="preserve">
+    <value>Bijvoorbeeld: knipbeurt + baard trimmen. Laat leeg voor: knipbeurt + cadeau.</value>
+  </data>
+  <data name="RewardTooLong" xml:space="preserve">
+    <value>Deze tekst heeft hoogstens {0} tekens.</value>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>De instellingen zijn opgeslagen.</value>
+  </data>
+  <data name="NavShops" xml:space="preserve">
+    <value>Zaken</value>
+  </data>
+  <data name="PlatformTitle" xml:space="preserve">
+    <value>Zaken</value>
+  </data>
+  <data name="PlatformIntro" xml:space="preserve">
+    <value>Alle kapperszaken op het platform, met alleen totalen. De klanten van een zaak zijn voor haar kapper.</value>
+  </data>
+  <data name="ShopCustomersTotal" xml:space="preserve">
+    <value>Klanten: {0}</value>
+  </data>
+  <data name="ShopVisitsTotal" xml:space="preserve">
+    <value>Bezoeken: {0}</value>
+  </data>
+  <data name="NoBarberYet" xml:space="preserve">
+    <value>Nog geen kapper</value>
+  </data>
+  <data name="NewShopTitle" xml:space="preserve">
+    <value>Nieuwe zaak</value>
+  </data>
+  <data name="BarberEmailLabel" xml:space="preserve">
+    <value>E-mailadres van de kapper</value>
+  </data>
+  <data name="CreateShop" xml:space="preserve">
+    <value>Zaak maken en uitnodigen</value>
+  </data>
+  <data name="ShopCreated" xml:space="preserve">
+    <value>{0} is klaar. We hebben een uitnodiging gemaild naar {1}.</value>
+  </data>
+  <data name="ShopCreatedNoMail" xml:space="preserve">
+    <value>{0} is klaar, maar de e-mail kon niet verzonden worden. Vraag {1} om de app te openen en met dat adres aan te melden.</value>
+  </data>
+  <data name="BackToShops" xml:space="preserve">
+    <value>Alle zaken</value>
+  </data>
+  <data name="ShopSince" xml:space="preserve">
+    <value>Toegevoegd op {0}</value>
+  </data>
+  <data name="BarbersTitle" xml:space="preserve">
+    <value>Wie deze zaak beheert</value>
+  </data>
+  <data name="NoBarbers" xml:space="preserve">
+    <value>Nog niemand beheert deze zaak.</value>
+  </data>
+  <data name="RemoveBarber" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="RemoveBarberWarning" xml:space="preserve">
+    <value>Die persoon verliest meteen de toegang, en het open toonbankscherm sluit. Het account blijft bestaan.</value>
+  </data>
+  <data name="RemoveBarberConfirm" xml:space="preserve">
+    <value>Ja, verwijderen</value>
+  </data>
+  <data name="BarberRemoved" xml:space="preserve">
+    <value>{0} beheert deze zaak niet meer.</value>
+  </data>
+  <data name="InviteBarberTitle" xml:space="preserve">
+    <value>Kapper uitnodigen</value>
+  </data>
+  <data name="InviteButton" xml:space="preserve">
+    <value>Uitnodiging versturen</value>
+  </data>
+  <data name="BarberInvited" xml:space="preserve">
+    <value>We hebben een uitnodiging gemaild naar {0}.</value>
+  </data>
+  <data name="BarberInvitedAgain" xml:space="preserve">
+    <value>{0} beheert deze zaak al. We hebben de uitnodiging opnieuw gemaild.</value>
+  </data>
+  <data name="BarberInvitedNoMail" xml:space="preserve">
+    <value>{0} kan deze zaak beheren, maar de e-mail kon niet verzonden worden. Vraag om de app te openen en met dat adres aan te melden.</value>
+  </data>
+  <data name="BarberElsewhere" xml:space="preserve">
+    <value>Dit e-mailadres beheert al een andere zaak.</value>
+  </data>
+  <data name="InviteEmailSubject" xml:space="preserve">
+    <value>Je uitnodiging om {0} te beheren</value>
+  </data>
+  <data name="InviteEmailIntro" xml:space="preserve">
+    <value>Je bent uitgenodigd om {0} te beheren in {1}, de digitale klantenkaart voor kapperszaken.</value>
+  </data>
+  <data name="InviteEmailSignIn" xml:space="preserve">
+    <value>Open {0} op de tablet of telefoon die je in de zaak gebruikt, en zet de app op het beginscherm. Meld je daarna aan met dit e-mailadres. Je krijgt een code per e-mail: je hebt geen wachtwoord nodig.</value>
+  </data>
+  <data name="InviteEmailIgnore" xml:space="preserve">
+    <value>Had je dit niet verwacht? Dan mag je deze e-mail negeren.</value>
+  </data>
+  <data name="ShopIsDisabled" xml:space="preserve">
+    <value>Uitgeschakeld</value>
+  </data>
+  <data name="ShopDisabledSince" xml:space="preserve">
+    <value>Uitgeschakeld sinds {0}. De kappers hebben geen toegang en klanten kunnen er niet scannen of boeken.</value>
+  </data>
+  <data name="EnableShop" xml:space="preserve">
+    <value>Zaak weer inschakelen</value>
+  </data>
+  <data name="ShopEnabledDone" xml:space="preserve">
+    <value>{0} is weer ingeschakeld.</value>
+  </data>
+  <data name="EnableShopFirst" xml:space="preserve">
+    <value>Schakel de zaak eerst weer in en nodig dan een kapper uit.</value>
+  </data>
+  <data name="DisableShopTitle" xml:space="preserve">
+    <value>Deze zaak uitschakelen</value>
+  </data>
+  <data name="DisableShopWarning" xml:space="preserve">
+    <value>De kappers verliezen meteen de toegang. Klanten kunnen er niet meer scannen of boeken, en afspraken die nog komen worden per e-mail geannuleerd. Al de rest blijft bewaard en je kunt de zaak weer inschakelen.</value>
+  </data>
+  <data name="DisableShopConfirm" xml:space="preserve">
+    <value>Zaak uitschakelen</value>
+  </data>
+  <data name="ShopDisabledDone" xml:space="preserve">
+    <value>{0} is uitgeschakeld. Geannuleerde afspraken: {1}.</value>
+  </data>
+  <data name="ShopDisabledNoMail" xml:space="preserve">
+    <value>Voor {0} van de geannuleerde afspraken kon geen e-mail worden verstuurd.</value>
+  </data>
+  <data name="DeleteShopTitle" xml:space="preserve">
+    <value>{0} verwijderen?</value>
+  </data>
+  <data name="DeleteShopWarning" xml:space="preserve">
+    <value>Dit wist de zaak definitief: de kaarten die klanten daar hebben, alle bezoeken en punten, alle afspraken en de instellingen. Accounts van klanten en hun kaarten bij andere zaken blijven bestaan. Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="DeleteShopConfirm" xml:space="preserve">
+    <value>Zaak definitief verwijderen</value>
+  </data>
+  <data name="ShopDeleted" xml:space="preserve">
+    <value>{0} is verwijderd.</value>
+  </data>
+  <data name="ShopDisabledTitle" xml:space="preserve">
+    <value>Zaak uitgeschakeld</value>
+  </data>
+  <data name="ShopDisabledBarber" xml:space="preserve">
+    <value>{0} is uitgeschakeld op dit platform, dus je kunt de schermen van de zaak niet gebruiken. Er gaat niets verloren. Vraag ernaar bij de beheerder van het platform.</value>
+  </data>
+  <data name="ShopUnavailable" xml:space="preserve">
+    <value>Deze zaak is nu niet beschikbaar, dus je kunt hier niet scannen of boeken. Je punten blijven bewaard.</value>
+  </data>
+  <data name="ShopUnavailableShort" xml:space="preserve">
+    <value>Nu niet beschikbaar</value>
+  </data>
+  <data name="ScanShopDisabled" xml:space="preserve">
+    <value>Deze zaak is nu niet beschikbaar. Er is niets geregistreerd.</value>
+  </data>
+  <data name="ShopDisabledEmailAdvice" xml:space="preserve">
+    <value>Onze excuses! Je kunt daar voorlopig geen ander moment boeken in de app.</value>
   </data>
 </root>

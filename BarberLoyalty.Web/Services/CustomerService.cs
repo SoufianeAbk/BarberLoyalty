@@ -7,8 +7,15 @@ namespace BarberLoyalty.Web.Services;
 public sealed record CustomerSummary(string Id, string Name, string Email, int Points);
 
 // One customer of the current shop with the history of their card there, newest first.
+// PointsNeeded and Reward are the program of the shop today (Reward is null for the usual one).
 public sealed record CustomerDetails(
-    string Id, string Name, string Email, int Points, int PointsNeeded, IReadOnlyList<CardEvent> History);
+    string Id,
+    string Name,
+    string Email,
+    int Points,
+    int PointsNeeded,
+    string? Reward,
+    IReadOnlyList<CardEvent> History);
 
 // The customers of the current shop, as its barber sees them. Whoever runs the shop is not one.
 public sealed class CustomerService(
@@ -75,15 +82,16 @@ public sealed class CustomerService(
         var adjustments = await db.PointAdjustments.AsNoTracking()
             .Where(adjustment => adjustment.CustomerId == id)
             .ToListAsync(cancellationToken);
-        var pointsNeeded = await cards.GetPointsNeededAsync(cancellationToken);
-        var history = LoyaltyCard.History(visits, adjustments, pointsNeeded).Reverse().ToList();
+        var program = await cards.GetProgramAsync(cancellationToken);
+        var history = LoyaltyCard.History(visits, adjustments).Reverse().ToList();
 
         return new CustomerDetails(
             customer.Id,
             customer.Name,
             customer.Email ?? "",
-            history.FirstOrDefault()?.PointsAfter ?? 0,
-            pointsNeeded,
+            LoyaltyCard.PointsNow(history.FirstOrDefault(), program.PointsNeeded),
+            program.PointsNeeded,
+            program.Reward,
             history);
     }
 
@@ -97,17 +105,30 @@ public sealed class CustomerService(
             return false;
         }
 
-        // These queries only find rows of the current shop. One save: all of it goes, or nothing.
-        db.Appointments.RemoveRange(
-            await db.Appointments.Where(a => a.CustomerId == id).ToListAsync(cancellationToken));
-        db.Visits.RemoveRange(
-            await db.Visits.Where(v => v.CustomerId == id).ToListAsync(cancellationToken));
-        db.PointAdjustments.RemoveRange(
-            await db.PointAdjustments.Where(a => a.CustomerId == id).ToListAsync(cancellationToken));
-        db.ShopCustomers.RemoveRange(
-            await db.ShopCustomers.Where(m => m.CustomerId == id).ToListAsync(cancellationToken));
-        await db.SaveChangesAsync(cancellationToken);
-        return true;
+        for (var attempt = 1; ; attempt++)
+        {
+            // These queries only find rows of the current shop. One save: all of it goes, or
+            // nothing. The membership is read first: when a visit or point change lands after
+            // that, saving fails, so none is left behind.
+            var membership = await db.ShopCustomers.Where(m => m.CustomerId == id).ToListAsync(cancellationToken);
+            db.Appointments.RemoveRange(
+                await db.Appointments.Where(a => a.CustomerId == id).ToListAsync(cancellationToken));
+            db.Visits.RemoveRange(
+                await db.Visits.Where(v => v.CustomerId == id).ToListAsync(cancellationToken));
+            db.PointAdjustments.RemoveRange(
+                await db.PointAdjustments.Where(a => a.CustomerId == id).ToListAsync(cancellationToken));
+            db.ShopCustomers.RemoveRange(membership);
+
+            try
+            {
+                await db.SaveChangesAsync(cancellationToken);
+                return true;
+            }
+            catch (DbUpdateConcurrencyException) when (attempt < CardService.Attempts)
+            {
+                db.ChangeTracker.Clear();
+            }
+        }
     }
 
     // Removes the account for good, as its owner asked. The database removes what every shop had

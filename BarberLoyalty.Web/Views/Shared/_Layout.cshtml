@@ -1,13 +1,17 @@
 ﻿@using BarberLoyalty.Web.Controllers
+@using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Identity
 @inject ShopAccess Shops
 @inject UserManager<BarberLoyalty.Web.Data.ApplicationUser> Users
+@inject IAuthorizationService Authorization
 @{
     var signedIn = User.Identity?.IsAuthenticated == true;
     // The error page may be showing because the database does not answer. It asks it nothing,
     // and leaves out the links that depend on the answer.
     var failed = Context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>() is not null;
     var runsShop = signedIn && !failed && await Shops.FindShopOfAdminAsync(User) is not null;
+    var runsPlatform = signedIn && !failed
+        && (await Authorization.AuthorizeAsync(User, BarberLoyalty.Web.Services.Policies.PlatformAdmin)).Succeeded;
     // Whoever runs a shop gets the links of the admin screens, except on the pages of the
     // customer side, where they are a customer like any other.
     var adminMenu = runsShop && Context.GetEndpoint()?.Metadata.GetMetadata<CustomerSideAttribute>() is null;
@@ -25,6 +29,12 @@
         else if (cards.Count == 1)
         {
             bookAt = cards[0];
+        }
+
+        // There is nothing to book at a shop that is switched off.
+        if (bookAt is { } chosen && await Shops.IsDisabledAsync(chosen))
+        {
+            bookAt = null;
         }
     }
 }
@@ -69,6 +79,9 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-area="Admin" asp-controller="Customers" asp-action="Index">@L["NavCustomers"]</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Settings" asp-action="Index">@L["NavSettings"]</a>
+                        </li>
                         @* The switch to the customer side, for a barber who is a customer elsewhere. *@
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List">@L["NavCards"]</a>
@@ -109,6 +122,12 @@
                     {
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Register">@L["NavRegister"]</a>
+                        </li>
+                    }
+                    @if (runsPlatform)
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Platform" asp-controller="Shops" asp-action="Index">@L["NavShops"]</a>
                         </li>
                     }
                     <li class="nav-item">

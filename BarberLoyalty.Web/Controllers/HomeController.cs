@@ -2,6 +2,7 @@ using System.Diagnostics;
 using BarberLoyalty.Web.Data;
 using BarberLoyalty.Web.Models;
 using BarberLoyalty.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
@@ -12,11 +13,13 @@ public class HomeController(
     ShopAccess shops,
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
+    IAuthorizationService authorization,
     IOptions<ShopOptions> shop) : Controller
 {
     // The start page of the app. A customer goes to their card, or to the list when they do not
-    // have exactly one. A barber goes to the counter screen, and anyone else is asked to
-    // register or sign in. It is personal, so never cached.
+    // have exactly one. A barber goes to the counter screen, or, while their shop is switched off,
+    // to the page that says so. The platform admin without a shop of their own goes to the shops,
+    // and anyone else is asked to register or sign in. It is personal, so never cached.
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
@@ -28,6 +31,16 @@ public class HomeController(
         if (await shops.FindShopOfAdminAsync(User) is not null)
         {
             return RedirectToAction("Index", "Visits", new { area = "Admin" });
+        }
+
+        if ((await authorization.AuthorizeAsync(User, Policies.PlatformAdmin)).Succeeded)
+        {
+            return RedirectToAction("Index", "Shops", new { area = "Platform" });
+        }
+
+        if (await shops.FindDisabledShopOfAdminAsync(User) is not null)
+        {
+            return RedirectToAction("AccessDenied", "Account");
         }
 
         if (await users.GetUserAsync(User) is not { } account)

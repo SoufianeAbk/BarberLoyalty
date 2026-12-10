@@ -20,7 +20,7 @@
         <p id="points" class="result-progress mb-0">@L["PointsOfMax", Model.Points, Model.PointsNeeded]</p>
         @if (LoyaltyCard.IsFreeVisit(Model.Points, Model.PointsNeeded))
         {
-            <p class="text-success fw-semibold">@L["NextVisitFree"]</p>
+            <p class="text-success fw-semibold text-break">@Rewards.NextVisitFree(Model.Reward, L)</p>
         }
     </section>
 
@@ -86,7 +86,7 @@
                                     @L["HistoryCorrection", entry.Adjustment.Value.ToString("+0;-0")]
                                 }
                             </td>
-                            <td class="text-end">@L["PointsOfMax", entry.PointsAfter, Model.PointsNeeded]</td>
+                            <td class="text-end">@L["PointsOfMax", entry.PointsAfter, entry.PointsNeeded]</td>
                         </tr>
                     }
                 </tbody>

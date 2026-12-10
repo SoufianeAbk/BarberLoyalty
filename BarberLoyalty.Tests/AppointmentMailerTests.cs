@@ -31,6 +31,7 @@ public class AppointmentMailerTests
     [InlineData(AppointmentMail.Booked, "fr", "Votre rendez-vous du mardi 16 juin à 10:00", "Votre rendez-vous chez Knip & Co est réservé", "mardi 16 juin à 10:00")]
     [InlineData(AppointmentMail.CancelledByCustomer, "nl", "Geannuleerd: je afspraak op dinsdag 16 juni om 10:00", "Je hebt je afspraak bij Knip & Co geannuleerd:", "dinsdag 16 juni om 10:00")]
     [InlineData(AppointmentMail.CancelledByShop, "en", "Cancelled: your appointment on Tuesday 16 June at 10:00", "Knip & Co had to cancel your appointment:", "Tuesday 16 June at 10:00")]
+    [InlineData(AppointmentMail.CancelledShopDisabled, "nl", "Geannuleerd: je afspraak op dinsdag 16 juni om 10:00", "Knip & Co heeft je afspraak moeten annuleren:", "dinsdag 16 juni om 10:00")]
     public async Task The_email_says_what_happened_when_in_the_language_of_the_booking(
         AppointmentMail mail, string language, string subject, string intro, string when)
     {
@@ -51,6 +52,17 @@ public class AppointmentMailerTests
         // A link would open in the browser instead of the installed app.
         Assert.DoesNotContain("href", html);
         Assert.Empty(log.Messages);
+    }
+
+    [Fact]
+    public async Task The_email_about_a_shop_that_is_switched_off_does_not_ask_to_book_again()
+    {
+        await Mailer().SendAsync(Recipient, Shop, AppointmentMail.CancelledShopDisabled, Day, Start, "en");
+
+        using var body = JsonDocument.Parse(brevo.Body);
+        var html = WebUtility.HtmlDecode(body.RootElement.GetProperty("htmlContent").GetString()!);
+        Assert.Contains("You cannot book another time there in the app for now.", html);
+        Assert.DoesNotContain("Choose another time", html);
     }
 
     [Theory]

@@ -20,6 +20,7 @@ public static class BarberLoyaltyApp
         builder.Services.AddBarberLoyalty(connectionString);
         builder.Services.AddSignInCodeSender(builder.Environment, builder.Configuration);
         builder.Services.AddAppointmentMailer(builder.Environment, builder.Configuration);
+        builder.Services.AddInvitationMailer(builder.Environment, builder.Configuration);
         builder.Services.Configure<AdminOptions>(builder.Configuration.GetSection("Admin"));
         builder.Services.Configure<ShopOptions>(builder.Configuration.GetSection("Shop"));
         // Gives shop 1 its name and its barber from those two, before the app takes requests.
@@ -81,6 +82,13 @@ public static class BarberLoyaltyApp
         app.MapStaticAssets();
 
         app.MapHub<AdminHub>(AdminHub.Path);
+
+        // The pages of the platform admin start at their list of shops.
+        app.MapAreaControllerRoute(
+            name: "platform",
+            areaName: "Platform",
+            pattern: "Platform/{controller=Shops}/{action=Index}/{id?}")
+            .WithStaticAssets();
 
         app.MapControllerRoute(
             name: "areas",

@@ -50,6 +50,12 @@ public sealed class AppointmentsController(
     public async Task<IActionResult> Book(
         int shopId, DateOnly? day, TimeOnly? time, bool privateVisit, CancellationToken cancellationToken)
     {
+        // The list of appointments says why nothing can be booked.
+        if ((bool)ViewData["ShopDisabled"]!)
+        {
+            return RedirectToAction(nameof(Index), new { shopId });
+        }
+
         var free = await bookings.GetBookableDaysAsync(cancellationToken);
         if (day is not { } chosenDay || time is not { } chosenTime
             || !free.Any(bookable => bookable.Day == chosenDay && bookable.Times.Contains(chosenTime)))
@@ -103,7 +109,8 @@ public sealed class AppointmentsController(
                 TempData["Warning"] = L["ConfirmationNotSent"].Value;
             }
         }
-        else
+        // For a shop that is switched off, the page that follows says so itself.
+        else if (result.Status != BookingStatus.ShopDisabled)
         {
             TempData["Warning"] = result.Status == BookingStatus.TooMany
                 ? L["TooManyAppointments", Agenda.MaxUpcoming].Value

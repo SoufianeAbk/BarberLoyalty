@@ -157,9 +157,10 @@
         if (answer.cardUrl) cardLink.href = answer.cardUrl;
         resultProgress.hidden = !accepted;
         resultProgress.textContent = answer.isFreeVisit
-            ? texts.msgFree
+            ? answer.freeText
             : format(texts.msgPoints, answer.points, answer.maxPoints);
         resultProgress.classList.toggle("is-free", answer.isFreeVisit);
+        resultProgress.classList.toggle("is-long", answer.isFreeVisit && answer.freeText.length > 30);
         result.classList.toggle("is-ok", accepted);
         result.classList.toggle("is-refused", !accepted);
         result.hidden = false;

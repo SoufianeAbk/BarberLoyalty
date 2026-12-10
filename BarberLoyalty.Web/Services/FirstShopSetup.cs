@@ -25,8 +25,13 @@ public sealed class FirstShopSetup(IServiceScopeFactory scopes, ILogger<FirstSho
             return;
         }
 
+        // The platform admin can delete a shop, this one too. Then there is nothing to set up.
+        if (await db.Shops.SingleOrDefaultAsync(s => s.Id == Shop.FirstId, cancellationToken) is not { } shop)
+        {
+            return;
+        }
+
         services.GetRequiredService<ICurrentShop>().Use(Shop.FirstId);
-        var shop = await db.Shops.SingleAsync(s => s.Id == Shop.FirstId, cancellationToken);
 
         if (shop.Name == Shop.PlaceholderName)
         {

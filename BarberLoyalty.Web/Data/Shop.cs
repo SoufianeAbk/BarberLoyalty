@@ -15,9 +15,16 @@ public class Shop
     // The number of points every shop starts with.
     public const int DefaultPointsNeeded = 7;
 
+    // What a barber can choose: from a free visit every other time to a card of 20 stamps.
+    public const int MinPointsNeeded = 1;
+
+    public const int MaxPointsNeeded = 20;
+
     public const int MaxNameLength = 100;
 
     public const int MaxContactEmailLength = 256;
+
+    public const int MaxRewardLength = 100;
 
     public int Id { get; set; }
 
@@ -30,5 +37,18 @@ public class Shop
     // How many points fill a card. The visit after that is the free one.
     public int PointsNeeded { get; set; } = DefaultPointsNeeded;
 
+    // What the free visit gives, in the barber's own words. Null for the usual free haircut and
+    // gift, which the app says in the language of whoever reads it (see Rewards).
+    [MaxLength(MaxRewardLength)]
+    public string? Reward { get; set; }
+
     public DateTimeOffset CreatedAt { get; set; }
+
+    // Set while the platform admin has switched the shop off: its barbers have no access, and
+    // customers cannot scan or book there. Everything is kept, so switching it on again brings it
+    // back. Only a shop that is off can be deleted. In a query, ask for DisabledAt: the property
+    // below only exists in the app.
+    public DateTimeOffset? DisabledAt { get; set; }
+
+    public bool IsDisabled => DisabledAt is not null;
 }

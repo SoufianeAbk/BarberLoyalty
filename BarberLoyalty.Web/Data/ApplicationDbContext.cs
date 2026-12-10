@@ -54,6 +54,7 @@ namespace BarberLoyalty.Web.Data
             {
                 // Not clustered: with the long id of an account, the key is just over the limit for that.
                 member.HasKey(m => new { m.ShopId, m.CustomerId }).IsClustered(false);
+                member.Property(m => m.CardVersion).IsConcurrencyToken();
 
                 // Deleting a customer takes them out of every shop.
                 member.HasOne<ApplicationUser>()

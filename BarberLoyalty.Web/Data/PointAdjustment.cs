@@ -16,6 +16,12 @@ public class PointAdjustment : IShopData
     // Correction: the number of points added (negative: removed).
     // PaperCard: the number of points the card was set to.
     public int Value { get; set; }
+
+    // The points the card had after this change, and how many filled a card at the shop at that
+    // time.
+    public int PointsAfter { get; set; }
+
+    public int PointsNeeded { get; set; }
 }
 
 public enum PointAdjustmentKind

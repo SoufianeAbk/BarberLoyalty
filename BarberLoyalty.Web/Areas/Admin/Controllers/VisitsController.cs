@@ -33,7 +33,7 @@ public sealed class VisitsController(VisitService visits, CardService cards) : A
             state.Token.BackupCode.Insert(3, " "),
             SecondsLeft(state),
             state.Visit,
-            await cards.GetPointsNeededAsync(cancellationToken)));
+            (await cards.GetProgramAsync(cancellationToken)).Reward));
     }
 
     // The screen asks this when it may have missed the live message.

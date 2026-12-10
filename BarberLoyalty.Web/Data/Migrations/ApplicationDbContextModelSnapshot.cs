@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209190849_AddShops";
+    public override string LastMigrationId => "20261210094337_AddShopDisabled";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -210,6 +210,12 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Kind")
                     .HasColumnType("int");
 
+                b.Property<int>("PointsAfter")
+                    .HasColumnType("int");
+
+                b.Property<int>("PointsNeeded")
+                    .HasColumnType("int");
+
                 b.Property<int>("ShopId")
                     .HasColumnType("int");
 
@@ -240,6 +246,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset>("CreatedAt")
                     .HasColumnType("datetimeoffset");
 
+                b.Property<DateTimeOffset?>("DisabledAt")
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
@@ -247,6 +256,10 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<int>("PointsNeeded")
                     .HasColumnType("int");
+
+                b.Property<string>("Reward")
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
                 b.HasKey("Id");
 
@@ -277,6 +290,10 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("CustomerId")
                     .HasColumnType("nvarchar(450)");
 
+                b.Property<int>("CardVersion")
+                    .IsConcurrencyToken()
+                    .HasColumnType("int");
+
                 b.Property<DateTimeOffset>("JoinedAt")
                     .HasColumnType("datetimeoffset");
 
@@ -303,6 +320,15 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<DateOnly>("Day")
                     .HasColumnType("date");
+
+                b.Property<bool>("IsFreeVisit")
+                    .HasColumnType("bit");
+
+                b.Property<int>("PointsAfter")
+                    .HasColumnType("int");
+
+                b.Property<int>("PointsNeeded")
+                    .HasColumnType("int");
 
                 b.Property<int>("ShopId")
                     .HasColumnType("int");

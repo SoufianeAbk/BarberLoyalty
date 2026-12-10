@@ -8,7 +8,7 @@ namespace BarberLoyalty.Web.Hubs;
 // there is nothing a client can call. Each shop's screens are a group of their own, so a message
 // about one shop never reaches another.
 [Authorize(Policy = Policies.ShopAdmin)]
-public sealed class AdminHub(ShopAccess shops) : Hub
+public sealed class AdminHub(ShopAccess shops, AdminScreens screens) : Hub
 {
     public const string Path = "/hubs/admin";
 
@@ -20,14 +20,32 @@ public sealed class AdminHub(ShopAccess shops) : Hub
 
     public override async Task OnConnectedAsync()
     {
-        // A connection has services of its own, so the shop is looked up again here.
-        if (await shops.UseShopOfAdminAsync(Context.User!) is not { } shopId)
+        // Noted before the question below: when the barber is removed at this very moment, either
+        // the answer is already no, or the removal finds this connection and closes it.
+        screens.Opened(Context);
+        try
         {
-            Context.Abort();
-            return;
-        }
+            // A connection has services of its own, so the shop is looked up again here.
+            if (await shops.UseShopOfAdminAsync(Context.User!) is not { } shopId)
+            {
+                Context.Abort();
+                return;
+            }
 
-        await Groups.AddToGroupAsync(Context.ConnectionId, GroupOf(shopId));
-        await base.OnConnectedAsync();
+            await Groups.AddToGroupAsync(Context.ConnectionId, GroupOf(shopId));
+            await base.OnConnectedAsync();
+        }
+        catch
+        {
+            // A connection that fails here is not told to OnDisconnectedAsync.
+            screens.Closed(Context.ConnectionId);
+            throw;
+        }
+    }
+
+    public override Task OnDisconnectedAsync(Exception? exception)
+    {
+        screens.Closed(Context.ConnectionId);
+        return base.OnDisconnectedAsync(exception);
     }
 }

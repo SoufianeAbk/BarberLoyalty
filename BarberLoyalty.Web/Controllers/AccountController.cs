@@ -127,7 +127,13 @@ public class AccountController(
         return RedirectToAction("Index", "Home");
     }
 
-    public IActionResult AccessDenied() => View();
+    // Also where a barber ends up while the platform has switched their shop off. The page then
+    // says that.
+    public async Task<IActionResult> AccessDenied()
+    {
+        ViewData["DisabledShop"] = await shops.FindDisabledShopOfAdminAsync(User);
+        return View();
+    }
 
     // Deleting your own account, step 1: a page that says what goes. Whoever runs a shop or the
     // platform cannot delete their account here, so they are sent to the start page. So is a

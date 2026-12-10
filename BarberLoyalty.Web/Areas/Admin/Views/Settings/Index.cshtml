@@ -1,0 +1,50 @@
+@model ShopSettingsForm
+@{
+    ViewData["Title"] = L["SettingsTitle"].Value;
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <h1 class="h3">@L["SettingsTitle"]</h1>
+    </div>
+}
+
+<div class="narrow-page">
+    <partial name="_Messages" />
+
+    <form method="post" asp-action="Index">
+        <section class="card p-3 mb-3" aria-labelledby="shop-heading">
+            <h2 id="shop-heading" class="h5">@L["ShopSectionTitle"]</h2>
+
+            <label asp-for="Name" class="form-label">@L["ShopNameLabel"]</label>
+            <input asp-for="Name" class="form-control form-control-lg" autocapitalize="words" maxlength="@Shop.MaxNameLength" required />
+            <span asp-validation-for="Name" class="text-danger d-block"></span>
+
+            <label asp-for="ContactEmail" class="form-label mt-3">@L["ContactEmailLabel"]</label>
+            <input asp-for="ContactEmail" type="email" class="form-control form-control-lg" maxlength="@Shop.MaxContactEmailLength" aria-describedby="contact-hint" />
+            <span asp-validation-for="ContactEmail" class="text-danger d-block"></span>
+            <div id="contact-hint" class="form-text">@L["ContactEmailHint"]</div>
+        </section>
+
+        <section class="card p-3 mb-3" aria-labelledby="program-heading">
+            <h2 id="program-heading" class="h5">@L["ProgramTitle"]</h2>
+
+            <label asp-for="PointsNeeded" class="form-label">@L["PointsNeededLabel"]</label>
+            <select asp-for="PointsNeeded" class="form-select form-select-lg" aria-describedby="points-hint">
+                @for (var points = Shop.MinPointsNeeded; points <= Shop.MaxPointsNeeded; points++)
+                {
+                    <option value="@points">@points</option>
+                }
+            </select>
+            <span asp-validation-for="PointsNeeded" class="text-danger d-block"></span>
+            <div id="points-hint" class="form-text">@L["PointsNeededHint"]</div>
+
+            <label asp-for="Reward" class="form-label mt-3">@L["RewardLabel"]</label>
+            <input asp-for="Reward" class="form-control form-control-lg" maxlength="@Shop.MaxRewardLength" aria-describedby="reward-hint" />
+            <span asp-validation-for="Reward" class="text-danger d-block"></span>
+            <div id="reward-hint" class="form-text">@L["RewardHint"]</div>
+        </section>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100">@L["SaveSettings"]</button>
+    </form>
+</div>
