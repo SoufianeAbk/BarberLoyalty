@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <Using Include="Xunit" />
+    <!-- What the tests in all folders share. -->
+    <Using Include="BarberLoyalty.Tests.Helpers" />
   </ItemGroup>
 
 </Project>

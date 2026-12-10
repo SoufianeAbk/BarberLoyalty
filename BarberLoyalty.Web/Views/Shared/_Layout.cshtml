@@ -64,85 +64,76 @@
                     <img src="~/icons/icon-192.png" asp-append-version="true" alt="" width="28" height="28" />
                     @L["AppName"]
                 </a>
-                <ul class="navbar-nav flex-row flex-wrap justify-content-center align-items-center column-gap-3 row-gap-0">
-                    @if (adminMenu)
-                    {
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavNewVisit"]</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="PrivateVisits">@L["PrivateVisitsTitle"]</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="Index">@L["NavAgenda"]</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="Admin" asp-controller="Customers" asp-action="Index">@L["NavCustomers"]</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="Admin" asp-controller="Settings" asp-action="Index">@L["NavSettings"]</a>
-                        </li>
-                        @* The switch to the customer side, for a barber who is a customer elsewhere. *@
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List">@L["NavCards"]</a>
-                        </li>
-                    }
-                    else if (signedIn && !failed)
-                    {
-                        <li class="nav-item">
-                            @if (cards.Count == 1)
-                            {
-                                <a class="nav-link" asp-area="" asp-controller="Card" asp-action="Index" asp-route-shopId="@cards[0]">@L["NavCard"]</a>
-                            }
-                            else
-                            {
-                                <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List">@L[cards.Count == 0 ? "NavCard" : "NavCards"]</a>
-                            }
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Scan" asp-action="Index">@L["NavScan"]</a>
-                        </li>
-                        @if (bookAt is { } shopId)
+                @* A visitor gets the name only: signing in and creating an account are on the pages. *@
+                @if (signedIn)
+                {
+                    <ul class="navbar-nav flex-row flex-wrap justify-content-center align-items-center column-gap-3 row-gap-0">
+                        @if (adminMenu)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">@L["NavAppointments"]</a>
+                                <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavNewVisit"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId" asp-route-privateVisit="true">@L["PrivateVisit"]</a>
+                                <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="PrivateVisits">@L["PrivateVisitsTitle"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="Index">@L["NavAgenda"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Admin" asp-controller="Customers" asp-action="Index">@L["NavCustomers"]</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Admin" asp-controller="Settings" asp-action="Index">@L["NavSettings"]</a>
+                            </li>
+                            @* The switch to the customer side, for a barber who is a customer elsewhere. *@
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List">@L["NavCards"]</a>
                             </li>
                         }
-                        @if (runsShop)
+                        else if (!failed)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavMyShop"]</a>
+                                @if (cards.Count == 1)
+                                {
+                                    <a class="nav-link" asp-area="" asp-controller="Card" asp-action="Index" asp-route-shopId="@cards[0]">@L["NavCard"]</a>
+                                }
+                                else
+                                {
+                                    <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List">@L[cards.Count == 0 ? "NavCard" : "NavCards"]</a>
+                                }
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Scan" asp-action="Index">@L["NavScan"]</a>
+                            </li>
+                            @if (bookAt is { } shopId)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">@L["NavAppointments"]</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId" asp-route-privateVisit="true">@L["PrivateVisit"]</a>
+                                </li>
+                            }
+                            @if (runsShop)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavMyShop"]</a>
+                                </li>
+                            }
+                        }
+                        @if (runsPlatform)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="Platform" asp-controller="Shops" asp-action="Index">@L["NavShops"]</a>
                             </li>
                         }
-                    }
-                    else if (!signedIn)
-                    {
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Register">@L["NavRegister"]</a>
-                        </li>
-                    }
-                    @if (runsPlatform)
-                    {
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="Platform" asp-controller="Shops" asp-action="Index">@L["NavShops"]</a>
-                        </li>
-                    }
-                    <li class="nav-item">
-                        @if (signedIn)
-                        {
                             <form method="post" asp-area="" asp-controller="Account" asp-action="Logout">
                                 <button type="submit" class="nav-link btn btn-link">@L["SignOut"]</button>
                             </form>
-                        }
-                        else
-                        {
-                            <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Login">@L["SignInButton"]</a>
-                        }
-                    </li>
-                </ul>
+                        </li>
+                    </ul>
+                }
             </div>
         </nav>
         @if (IsSectionDefined("Hero"))
