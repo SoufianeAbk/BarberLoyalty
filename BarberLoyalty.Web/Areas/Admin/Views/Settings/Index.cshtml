@@ -24,6 +24,15 @@
             <input asp-for="ContactEmail" type="email" class="form-control form-control-lg" maxlength="@Shop.MaxContactEmailLength" aria-describedby="contact-hint" />
             <span asp-validation-for="ContactEmail" class="text-danger d-block"></span>
             <div id="contact-hint" class="form-text">@L["ContactEmailHint"]</div>
+
+            <label asp-for="Address" class="form-label mt-3">@L["ShopAddressLabel"]</label>
+            <input asp-for="Address" class="form-control form-control-lg" autocomplete="street-address" maxlength="@Shop.MaxAddressLength" aria-describedby="location-hint" />
+            <span asp-validation-for="Address" class="text-danger d-block"></span>
+
+            <label asp-for="Phone" class="form-label mt-3">@L["ShopPhoneLabel"]</label>
+            <input asp-for="Phone" type="tel" class="form-control form-control-lg" autocomplete="tel" maxlength="@Shop.MaxPhoneLength" aria-describedby="location-hint" />
+            <span asp-validation-for="Phone" class="text-danger d-block"></span>
+            <div id="location-hint" class="form-text">@L["ShopLocationHint"]</div>
         </section>
 
         <section class="card p-3 mb-3" aria-labelledby="program-heading">

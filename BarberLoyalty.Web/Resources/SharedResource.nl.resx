@@ -537,7 +537,7 @@
     <value>Beheer je een kapperszaak, dan bewaart de app ook het e-mailadres waarop je bent uitgenodigd, zodat je je bij je zaak kunt aanmelden.</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
-    <value>De app vraagt geen wachtwoord, telefoonnummer, geboortedatum, locatie of betaalgegevens, en je adres alleen als je een privébezoek boekt. Ze gebruikt de camera van je telefoon alleen om de QR-code te lezen, en er verlaat geen foto of video je telefoon.</value>
+    <value>Voor een klantenkaart of een afspraak vraagt de app geen wachtwoord, telefoonnummer, geboortedatum, locatie of betaalgegevens, en je adres alleen als je een privébezoek boekt.Ze gebruikt de camera van je telefoon alleen om de QR-code te lezen, en er verlaat geen foto of video je telefoon.</value>
   </data>
   <data name="PrivacyWhyTitle" xml:space="preserve">
     <value>Waarom de app dat bewaart</value>
@@ -1066,6 +1066,138 @@
   </data>
   <data name="InviteEmailIgnore" xml:space="preserve">
     <value>Had je dit niet verwacht? Dan mag je deze e-mail negeren.</value>
+  </data>
+  <data name="ChooseIntro" xml:space="preserve">
+    <value>Waarvoor wil je de app gebruiken?</value>
+  </data>
+  <data name="ChooseCustomer" xml:space="preserve">
+    <value>Ik ben klant</value>
+  </data>
+  <data name="ChooseCustomerText" xml:space="preserve">
+    <value>Je klantenkaart op je telefoon, en afspraken bij je kapper.</value>
+  </data>
+  <data name="ChooseShop" xml:space="preserve">
+    <value>Ik heb een kapperszaak</value>
+  </data>
+  <data name="ChooseShopText" xml:space="preserve">
+    <value>Klantenkaarten en afspraken voor je eigen klanten.</value>
+  </data>
+  <data name="ShopRequestTitle" xml:space="preserve">
+    <value>Je kapperszaak aanmelden</value>
+  </data>
+  <data name="ShopRegisterIntro" xml:space="preserve">
+    <value>Stap 1 van 2: je eigen account. We sturen je een code om je e-mailadres te bevestigen. Daarna vul je de gegevens van je zaak in.</value>
+  </data>
+  <data name="YourNameLabel" xml:space="preserve">
+    <value>Je naam</value>
+  </data>
+  <data name="ShopRequestPrivacyNote" xml:space="preserve">
+    <value>We bewaren je naam, je e-mailadres en wat je over je zaak invult, om je aanvraag na te kijken en je zaak te laten werken.</value>
+  </data>
+  <data name="ShopRequestIntro" xml:space="preserve">
+    <value>Vul de gegevens van je zaak in. We kijken elke aanvraag na voor een zaak actief wordt, en sturen je een e-mail zodra de jouwe is goedgekeurd.</value>
+  </data>
+  <data name="ShopAddressLabel" xml:space="preserve">
+    <value>Adres van de zaak</value>
+  </data>
+  <data name="ShopPhoneLabel" xml:space="preserve">
+    <value>Telefoonnummer van de zaak</value>
+  </data>
+  <data name="ShopAddressRequired" xml:space="preserve">
+    <value>Vul het adres van de zaak in.</value>
+  </data>
+  <data name="ShopAddressTooLong" xml:space="preserve">
+    <value>Het adres heeft hoogstens {0} tekens.</value>
+  </data>
+  <data name="PhoneInvalid" xml:space="preserve">
+    <value>Vul een telefoonnummer in, bijvoorbeeld 03 123 45 67.</value>
+  </data>
+  <data name="ShopLocationHint" xml:space="preserve">
+    <value>Klanten zien het adres en het telefoonnummer niet. Je mag ze leeg laten.</value>
+  </data>
+  <data name="SendShopRequest" xml:space="preserve">
+    <value>Aanvraag versturen</value>
+  </data>
+  <data name="SaveShopRequest" xml:space="preserve">
+    <value>Wijzigingen opslaan</value>
+  </data>
+  <data name="ShopRequestSent" xml:space="preserve">
+    <value>Je aanvraag is verstuurd.</value>
+  </data>
+  <data name="ShopRequestSaved" xml:space="preserve">
+    <value>Je wijzigingen zijn opgeslagen.</value>
+  </data>
+  <data name="ShopRequestWaitingTitle" xml:space="preserve">
+    <value>Wacht op goedkeuring</value>
+  </data>
+  <data name="ShopRequestWaitingText" xml:space="preserve">
+    <value>We kijken je zaak na en sturen het antwoord naar {0}. Tot dan kun je de gegevens nog aanpassen.</value>
+  </data>
+  <data name="OwnShopQuestion" xml:space="preserve">
+    <value>Heb je zelf een kapperszaak?</value>
+  </data>
+  <data name="OwnShopLink" xml:space="preserve">
+    <value>Meld je zaak aan</value>
+  </data>
+  <data name="ShopRequestsTitle" xml:space="preserve">
+    <value>Nieuwe aanvragen</value>
+  </data>
+  <data name="ShopRequestFrom" xml:space="preserve">
+    <value>Aangevraagd door {0} ({1}) op {2}</value>
+  </data>
+  <data name="ApproveShop" xml:space="preserve">
+    <value>Goedkeuren</value>
+  </data>
+  <data name="TurnDownShop" xml:space="preserve">
+    <value>Afwijzen</value>
+  </data>
+  <data name="TurnDownShopWarning" xml:space="preserve">
+    <value>De aanvraag wordt verwijderd, en de aanvrager krijgt een e-mail dat de zaak niet wordt toegevoegd.</value>
+  </data>
+  <data name="TurnDownShopConfirm" xml:space="preserve">
+    <value>Ja, afwijzen</value>
+  </data>
+  <data name="ShopApproved" xml:space="preserve">
+    <value>{0} is goedgekeurd. {1} krijgt een e-mail.</value>
+  </data>
+  <data name="ShopApprovedNoMail" xml:space="preserve">
+    <value>{0} is goedgekeurd, maar de e-mail naar {1} kon niet verstuurd worden. Laat het zelf even weten.</value>
+  </data>
+  <data name="ShopTurnedDown" xml:space="preserve">
+    <value>De aanvraag voor {0} is afgewezen. {1} krijgt een e-mail.</value>
+  </data>
+  <data name="ShopTurnedDownNoMail" xml:space="preserve">
+    <value>De aanvraag voor {0} is afgewezen, maar de e-mail naar {1} kon niet verstuurd worden. Laat het zelf even weten.</value>
+  </data>
+  <data name="ShopRequestGone" xml:space="preserve">
+    <value>Deze aanvraag bestaat niet meer.</value>
+  </data>
+  <data name="ShopRequestRunsShop" xml:space="preserve">
+    <value>{0} beheert al een zaak, dus deze aanvraag kan niet goedgekeurd worden. Je kunt ze afwijzen.</value>
+  </data>
+  <data name="ShopRequestEmailSubject" xml:space="preserve">
+    <value>Een kapperszaak wil meedoen</value>
+  </data>
+  <data name="ShopRequestEmailText" xml:space="preserve">
+    <value>Een kapperszaak vraagt om aan BarberLoyalty toegevoegd te worden. Open de app en ga naar Zaken om de aanvraag te bekijken en goed te keuren of af te wijzen.</value>
+  </data>
+  <data name="ShopApprovedEmailSubject" xml:space="preserve">
+    <value>{0} is goedgekeurd</value>
+  </data>
+  <data name="ShopApprovedEmailIntro" xml:space="preserve">
+    <value>Goed nieuws: {0} staat nu op {1}, en je kunt de zaak beheren.</value>
+  </data>
+  <data name="ShopTurnedDownEmailSubject" xml:space="preserve">
+    <value>Je aanvraag voor {0}</value>
+  </data>
+  <data name="ShopTurnedDownEmailIntro" xml:space="preserve">
+    <value>We hebben {0} niet toegevoegd aan {1}. Je eigen account blijft bestaan.</value>
+  </data>
+  <data name="ShopTurnedDownEmailContact" xml:space="preserve">
+    <value>Vragen hierover? Schrijf naar {0}.</value>
+  </data>
+  <data name="PrivacyKeepShopRequests" xml:space="preserve">
+    <value>Meld je je kapperszaak aan, dan bewaart de app de naam, het adres en het telefoonnummer van de zaak, zodat wie BarberLoyalty beheert je aanvraag kan nakijken. Die ziet daarbij ook je naam en e-mailadres. Na goedkeuring blijven de gegevens bij je zaak en kun je ze aanpassen bij de instellingen. Een afgewezen aanvraag wordt verwijderd, en een wachtende ook als je je account verwijdert.</value>
   </data>
   <data name="ShopIsDisabled" xml:space="preserve">
     <value>Uitgeschakeld</value>

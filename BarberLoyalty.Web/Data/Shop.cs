@@ -26,6 +26,10 @@ public class Shop
 
     public const int MaxRewardLength = 100;
 
+    public const int MaxAddressLength = 200;
+
+    public const int MaxPhoneLength = 30;
+
     // How long a shop that stopped using the platform is kept before the platform admin deletes
     // it. The privacy policy and the agreement with each shop say so.
     public const int DaysKeptAfterStopping = 30;
@@ -37,6 +41,14 @@ public class Shop
 
     [MaxLength(MaxContactEmailLength)]
     public string? ContactEmail { get; set; }
+
+    // Where the shop is and its phone number. Null when it never said, as for a shop that the
+    // platform admin added by hand.
+    [MaxLength(MaxAddressLength)]
+    public string? Address { get; set; }
+
+    [MaxLength(MaxPhoneLength)]
+    public string? Phone { get; set; }
 
     // How many points fill a card. The visit after that is the free one.
     public int PointsNeeded { get; set; } = DefaultPointsNeeded;

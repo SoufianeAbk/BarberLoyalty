@@ -156,11 +156,13 @@ public sealed class RunningApp : IAsyncLifetime
 
     internal string? CodeSentTo(string email) => codes.For(email);
 
-    // The emails about appointments and the invitations for barbers, which are caught like the
-    // sign-in codes.
+    // The emails about appointments, the invitations for barbers and the emails about barbershops
+    // that ask to join, which are caught like the sign-in codes.
     internal RecordingMailer Mail { get; } = new();
 
     internal RecordingInvitations Invitations { get; } = new();
+
+    internal RecordingShopMails ShopMails { get; } = new();
 
     // Where the app listens.
     internal string Address => app!.Urls.First();
@@ -195,6 +197,7 @@ public sealed class RunningApp : IAsyncLifetime
                 services.AddSingleton<ISignInCodeSender>(codes);
                 services.AddSingleton<IAppointmentMailer>(Mail);
                 services.AddSingleton<IInvitationMailer>(Invitations);
+                services.AddSingleton<IShopRequestMailer>(ShopMails);
                 ReplaceServices?.Invoke(services);
             });
 

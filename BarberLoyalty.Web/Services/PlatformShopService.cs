@@ -16,8 +16,9 @@ public sealed record ShopTotals(
     int Visits,
     int Barbers);
 
-// One shop, with the email addresses of whoever runs it.
-public sealed record PlatformShop(ShopTotals Totals, IReadOnlyList<string> Barbers);
+// One shop, with the email addresses of whoever runs it, and where to find and call it, if it
+// said so.
+public sealed record PlatformShop(ShopTotals Totals, IReadOnlyList<string> Barbers, string? Address, string? Phone);
 
 public enum InviteResult
 {
@@ -66,8 +67,14 @@ public sealed class PlatformShopService(
             .OrderBy(email => email)
             .ToListAsync(cancellationToken);
 
+        var contact = await db.Shops
+            .Where(shop => shop.Id == shopId)
+            .Select(shop => new { shop.Address, shop.Phone })
+            .SingleAsync(cancellationToken);
+
         // Stored in capitals, so that any way of typing it matches.
-        return new PlatformShop(totals, barbers.Select(email => email.ToLowerInvariant()).ToList());
+        return new PlatformShop(
+            totals, barbers.Select(email => email.ToLowerInvariant()).ToList(), contact.Address, contact.Phone);
     }
 
     // A new shop with its first barber. It starts with the usual loyalty card, which the barber

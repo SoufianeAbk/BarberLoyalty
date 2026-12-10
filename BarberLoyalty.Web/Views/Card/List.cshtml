@@ -1,5 +1,7 @@
 @using BarberLoyalty.Web.Data
 @model CardsViewModel
+@inject ShopAccess Shops
+@inject PlatformAdminAccount PlatformAdmin
 @{
     ViewData["Title"] = (Model.Cards.Count == 0 ? L["CardTitle"] : L["NavCards"]).Value;
 }
@@ -47,6 +49,15 @@
     }
 
     <a class="btn btn-primary btn-lg w-100 mb-4" asp-controller="Scan" asp-action="Index">@L["ScanButton"]</a>
+
+    @* The way to the form for a barber who made an account and did not fill in their shop yet. *@
+    @if (Model.Cards.Count == 0 && !PlatformAdmin.Matches(Model.Email) && !await Shops.RunsAShopAsync(Model.Email))
+    {
+        <p class="text-center mb-4">
+            @L["OwnShopQuestion"]
+            <a asp-controller="ShopRequest" asp-action="Index">@L["OwnShopLink"]</a>
+        </p>
+    }
 
     <partial name="_Account" model="Model.Email" />
 </div>

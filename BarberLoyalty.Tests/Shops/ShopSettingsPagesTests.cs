@@ -48,6 +48,39 @@ public class ShopSettingsPagesTests(RunningApp app) : IClassFixture<RunningApp>
     }
 
     [Fact]
+    public async Task A_shop_can_have_an_address_and_a_phone_number()
+    {
+        using var shop = await app.OpenShopAsync();
+        using var other = await app.OpenShopAsync();
+
+        var saved = await SaveAsync(("Address", "  Markt 5,  9000 Gent "), ("Phone", "09 123 45 67"));
+
+        Assert.Equal(Settings, saved.Headers.Location!.ToString());
+        var theirs = await ShopAsync(shop.Id);
+        Assert.Equal(("Markt 5, 9000 Gent", "09 123 45 67"), (theirs.Address, theirs.Phone));
+        Assert.Contains("value=\"09 123 45 67\"", await shop.Barber.PageAsync(Settings));
+        // The other shop has nothing of it.
+        Assert.Null((await ShopAsync(other.Id)).Address);
+        Assert.DoesNotContain("Markt 5", await other.Barber.PageAsync(Settings));
+
+        var wrong = await SaveAsync(("Phone", "bel maar"));
+        Assert.Contains("Enter a phone number", await wrong.Content.ReadAsStringAsync());
+        Assert.Equal("09 123 45 67", (await ShopAsync(shop.Id)).Phone);
+
+        // Both may be left empty.
+        await SaveAsync();
+        var empty = await ShopAsync(shop.Id);
+        Assert.Null(empty.Address);
+        Assert.Null(empty.Phone);
+
+        async Task<HttpResponseMessage> SaveAsync(params (string, string)[] fields) =>
+            await shop.Barber.PostAsync(
+                Settings,
+                await shop.Barber.PageAsync(Settings),
+                [("Name", "Met Adres"), ("PointsNeeded", "7"), .. fields]);
+    }
+
+    [Fact]
     public async Task Only_the_barber_of_a_shop_gets_to_its_settings()
     {
         using var shop = await app.OpenShopAsync();
