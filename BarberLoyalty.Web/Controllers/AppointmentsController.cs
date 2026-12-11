@@ -19,6 +19,7 @@ namespace BarberLoyalty.Web.Controllers;
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 public sealed class AppointmentsController(
     BookingService bookings,
+    BarberService barbers,
     UserManager<ApplicationUser> users,
     TimeProvider clock,
     IStringLocalizer<SharedResource> L) : Controller
@@ -26,29 +27,37 @@ public sealed class AppointmentsController(
     private string CustomerId => users.GetUserId(User)!;
 
     // privateVisit is for a visit at home: the same times, and the address is asked for on the way.
+    // barber is the one the customer wants, or nothing for no preference.
     [HttpGet("")]
-    public async Task<IActionResult> Index(DateOnly? day, bool privateVisit, CancellationToken cancellationToken)
+    public async Task<IActionResult> Index(
+        DateOnly? day, bool privateVisit, int? barber, CancellationToken cancellationToken)
     {
         var now = clock.GetUtcNow();
+        var team = await barbers.ListAsync(cancellationToken);
         var upcoming = (await bookings.GetUpcomingAsync(CustomerId, cancellationToken))
             .Select(appointment => new UpcomingAppointment(
-                appointment, ShopCalendar.At(appointment.Day, appointment.StartsAt) > now))
+                appointment,
+                ShopCalendar.At(appointment.Day, appointment.StartsAt) > now,
+                team.FirstOrDefault(one => one.Id == appointment.BarberId)?.Name))
             .ToList();
         var atLimit = upcoming.Count(entry => entry.CanCancel) >= Agenda.MaxUpcoming;
-        var days = atLimit ? [] : await bookings.GetBookableDaysAsync(cancellationToken);
+        var chosen = Chosen(team, barber);
+        var days = atLimit ? [] : await bookings.GetBookableDaysAsync(chosen?.Id, cancellationToken);
 
         return View(new AppointmentsViewModel(
             upcoming,
             days,
             days.FirstOrDefault(free => free.Day == day) ?? days.FirstOrDefault(),
             atLimit,
-            privateVisit));
+            privateVisit,
+            team.Count > 1 ? team : [],
+            chosen?.Id));
     }
 
     // Booking, step 1: the chosen time, to confirm.
     [HttpGet("Book")]
     public async Task<IActionResult> Book(
-        int shopId, DateOnly? day, TimeOnly? time, bool privateVisit, CancellationToken cancellationToken)
+        int shopId, DateOnly? day, TimeOnly? time, bool privateVisit, int? barber, CancellationToken cancellationToken)
     {
         // The list of appointments says why nothing can be booked.
         if ((bool)ViewData["ShopDisabled"]!)
@@ -56,18 +65,33 @@ public sealed class AppointmentsController(
             return RedirectToAction(nameof(Index), new { shopId });
         }
 
-        var free = await bookings.GetBookableDaysAsync(cancellationToken);
+        var team = await barbers.ListAsync(cancellationToken);
+        var chosen = Chosen(team, barber);
+        var free = await bookings.GetBookableDaysAsync(chosen?.Id, cancellationToken);
         if (day is not { } chosenDay || time is not { } chosenTime
             || !free.Any(bookable => bookable.Day == chosenDay && bookable.Times.Contains(chosenTime)))
         {
             TempData["Warning"] = L["TimeNotFree"].Value;
             return RedirectToAction(
                 nameof(Index),
-                new { shopId, day = day?.ToString("yyyy-MM-dd"), privateVisit = AsRoute(privateVisit) });
+                new
+                {
+                    shopId,
+                    day = day?.ToString("yyyy-MM-dd"),
+                    privateVisit = AsRoute(privateVisit),
+                    barber = chosen?.Id,
+                });
         }
 
         var schedule = await bookings.GetScheduleAsync(cancellationToken);
-        return View(new ChosenTimeViewModel(chosenDay, chosenTime, schedule.Minutes, privateVisit));
+        return View(new ChosenTimeViewModel(
+            chosenDay,
+            chosenTime,
+            schedule.Minutes,
+            privateVisit,
+            CanChoose: team.Count > 1,
+            BarberId: chosen?.Id,
+            Barber: chosen?.Name));
     }
 
     // Step 2: book it. The server checks again that the time is still free, and for a private
@@ -75,7 +99,7 @@ public sealed class AppointmentsController(
     [HttpPost("Book")]
     [ActionName("Book")]
     public async Task<IActionResult> BookConfirmed(
-        int shopId, DateOnly? day, TimeOnly? time, bool privateVisit, string? address)
+        int shopId, DateOnly? day, TimeOnly? time, bool privateVisit, string? address, int? barber)
     {
         if (day is not { } chosenDay || time is not { } chosenTime)
         {
@@ -87,14 +111,27 @@ public sealed class AppointmentsController(
             chosenDay,
             chosenTime,
             CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
-            privateVisit ? address ?? "" : null);
+            privateVisit ? address ?? "" : null,
+            barber);
 
         if (result.Status == BookingStatus.BadAddress)
         {
             // Back to the same page, with what was typed, to ask again.
             ModelState.AddModelError("address", L["PrivateVisitAddressRequired"].Value);
             var schedule = await bookings.GetScheduleAsync();
-            return View("Book", new ChosenTimeViewModel(chosenDay, chosenTime, schedule.Minutes, true, address));
+            var team = await barbers.ListAsync();
+            var chosen = team.FirstOrDefault(one => one.Id == barber);
+            return View(
+                "Book",
+                new ChosenTimeViewModel(
+                    chosenDay,
+                    chosenTime,
+                    schedule.Minutes,
+                    true,
+                    address,
+                    team.Count > 1,
+                    chosen?.Id,
+                    chosen?.Name));
         }
 
         if (result.Status is BookingStatus.Booked or BookingStatus.AlreadyYours)
@@ -132,7 +169,10 @@ public sealed class AppointmentsController(
             return RedirectToAction(nameof(Index), new { shopId });
         }
 
-        return View(appointment);
+        var barber = appointment.BarberId is { } who
+            ? (await barbers.FindAsync(who, cancellationToken))?.Name
+            : null;
+        return View(new UpcomingAppointment(appointment, CanCancel: true, barber));
     }
 
     // Step 2. Only an appointment of the signed-in customer at this shop can go this way.
@@ -160,4 +200,8 @@ public sealed class AppointmentsController(
     // A route value that is left out of the address when it is not needed, so that an ordinary visit
     // keeps its short address.
     private static string? AsRoute(bool privateVisit) => privateVisit ? "true" : null;
+
+    // The barber a customer asked for. There is only a choice when the shop has more than one.
+    private static Barber? Chosen(IReadOnlyList<Barber> team, int? asked) =>
+        team.Count > 1 ? team.FirstOrDefault(one => one.Id == asked) : null;
 }

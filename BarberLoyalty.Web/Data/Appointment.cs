@@ -2,12 +2,15 @@ using System.ComponentModel.DataAnnotations;
 
 namespace BarberLoyalty.Web.Data;
 
-// A time in the agenda of a shop, which has one barber. Cancelling removes it.
+// A time in the agenda of a shop, with one of its barbers. Cancelling removes it.
 public class Appointment : IShopData
 {
     public int Id { get; set; }
 
     public int ShopId { get; set; }
+
+    // Whose agenda it is in. Null while the shop lists no barbers and has one agenda.
+    public int? BarberId { get; set; }
 
     // Null when the shop keeps the time for itself, for example for someone who walks in.
     public string? CustomerId { get; set; }

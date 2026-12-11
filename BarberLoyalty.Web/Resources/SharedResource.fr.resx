@@ -536,7 +536,7 @@
     <value>les modifications de vos points faites par le salon, par exemple pour corriger une erreur ou reprendre votre carte en papier&#160;: la date et la modification</value>
   </data>
   <data name="PrivacyKeepBarbers" xml:space="preserve">
-    <value>Si vous gérez un salon, l’application conserve aussi l’adresse e-mail qui a reçu votre invitation, pour que vous puissiez vous connecter à votre salon.</value>
+    <value>Si vous gérez un salon, l’application conserve aussi l’adresse e-mail qui a reçu votre invitation, pour que vous puissiez vous connecter à votre salon. Un salon peut aussi indiquer les noms de ses coiffeurs, que ses clients voient en réservant, et leurs jours d’absence.</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
     <value>Pour une carte de fidélité ou un rendez-vous, l’application ne demande ni mot de passe, ni numéro de téléphone, ni date de naissance, ni localisation, ni données de paiement, et elle ne demande votre adresse que pour une visite privée.Elle n’utilise la caméra de votre téléphone que pour lire le code QR, et aucune photo ni vidéo ne quitte votre téléphone.</value>
@@ -833,7 +833,7 @@
     <value>Toutes nos excuses&#160;! Choisissez un autre moment dans l’application, ou demandez au salon.</value>
   </data>
   <data name="PrivacyKeepAppointments" xml:space="preserve">
-    <value>vos rendez-vous&#160;: la date, l’heure et la langue dans laquelle vous avez réservé</value>
+    <value>vos rendez-vous&#160;: la date, l’heure, le coiffeur et la langue dans laquelle vous avez réservé</value>
   </data>
   <data name="PrivacyKeepAddress" xml:space="preserve">
     <value>pour une visite privée&#160;: l’adresse que vous indiquez, afin que le coiffeur sache où se rendre</value>
@@ -1263,5 +1263,101 @@
   </data>
   <data name="ShopDeleteDue" xml:space="preserve">
     <value>Le salon a-t-il arrêté d’utiliser BarberLoyalty&#160;? Supprimez-le alors le {0}&#160;: selon la politique de confidentialité, ses données sont effacées après 30 jours.</value>
+  </data>
+  <data name="TeamTitle" xml:space="preserve">
+    <value>Coiffeurs</value>
+  </data>
+  <data name="TeamIntro" xml:space="preserve">
+    <value>Ajoutez toutes les personnes qui coupent les cheveux ici. À partir de deux, les clients choisissent avec qui ils prennent rendez-vous.</value>
+  </data>
+  <data name="TeamEmpty" xml:space="preserve">
+    <value>Aucun coiffeur pour l’instant&#160;: chaque moment ne peut être réservé qu’une fois. Le premier que vous ajoutez reprend les rendez-vous existants.</value>
+  </data>
+  <data name="TeamNameLabel" xml:space="preserve">
+    <value>Nom, tel que les clients le voient</value>
+  </data>
+  <data name="TeamAdd" xml:space="preserve">
+    <value>Ajouter un coiffeur</value>
+  </data>
+  <data name="TeamAdded" xml:space="preserve">
+    <value>Coiffeur ajouté&#160;: {0}.</value>
+  </data>
+  <data name="TeamNameInvalid" xml:space="preserve">
+    <value>Saisissez un nom de {0} caractères au maximum.</value>
+  </data>
+  <data name="TeamNameTaken" xml:space="preserve">
+    <value>Un coiffeur porte déjà ce nom.</value>
+  </data>
+  <data name="TeamDaysOff" xml:space="preserve">
+    <value>Jours de congé chaque semaine</value>
+  </data>
+  <data name="TeamSave" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="TeamSaved" xml:space="preserve">
+    <value>Enregistré.</value>
+  </data>
+  <data name="TeamAwayToday" xml:space="preserve">
+    <value>Ne travaille pas ce jour-là.</value>
+  </data>
+  <data name="TeamRemove" xml:space="preserve">
+    <value>Supprimer ce coiffeur</value>
+  </data>
+  <data name="TeamRemoveTitle" xml:space="preserve">
+    <value>Supprimer {0}&#160;?</value>
+  </data>
+  <data name="TeamRemoveNote" xml:space="preserve">
+    <value>Les clients ne pourront plus réserver avec ce coiffeur. Ses anciens rendez-vous seront effacés.</value>
+  </data>
+  <data name="TeamKeep" xml:space="preserve">
+    <value>Le garder</value>
+  </data>
+  <data name="TeamRemoved" xml:space="preserve">
+    <value>Coiffeur supprimé&#160;: {0}.</value>
+  </data>
+  <data name="TeamHasAppointments" xml:space="preserve">
+    <value>Ce coiffeur a encore des rendez-vous à venir. Annulez-les d’abord dans l’agenda.</value>
+  </data>
+  <data name="AwayTitle" xml:space="preserve">
+    <value>Vacances et autres absences</value>
+  </data>
+  <data name="AwayNone" xml:space="preserve">
+    <value>Aucune absence prévue.</value>
+  </data>
+  <data name="AwayFirstDay" xml:space="preserve">
+    <value>Premier jour</value>
+  </data>
+  <data name="AwayLastDay" xml:space="preserve">
+    <value>Dernier jour</value>
+  </data>
+  <data name="AwayAdd" xml:space="preserve">
+    <value>Ajouter une absence</value>
+  </data>
+  <data name="AwayAdded" xml:space="preserve">
+    <value>L’absence a été ajoutée.</value>
+  </data>
+  <data name="AwayDatesInvalid" xml:space="preserve">
+    <value>Choisissez un premier et un dernier jour, d’aujourd’hui à dans un an.</value>
+  </data>
+  <data name="AwayRange" xml:space="preserve">
+    <value>du {0} au {1}</value>
+  </data>
+  <data name="AwayRemove" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="AwayAppointments" xml:space="preserve">
+    <value>Rendez-vous un jour où ce coiffeur est absent&#160;: {0}. Annulez-les dans l’agenda pour que ces clients soient prévenus.</value>
+  </data>
+  <data name="ChooseBarber" xml:space="preserve">
+    <value>Avec qui&#160;?</value>
+  </data>
+  <data name="AnyBarber" xml:space="preserve">
+    <value>Peu importe</value>
+  </data>
+  <data name="AnyBarberNote" xml:space="preserve">
+    <value>Peu importe&#160;: vous aurez un coiffeur libre à ce moment.</value>
+  </data>
+  <data name="AppointmentWithBarber" xml:space="preserve">
+    <value>Avec {0}</value>
   </data>
 </root>

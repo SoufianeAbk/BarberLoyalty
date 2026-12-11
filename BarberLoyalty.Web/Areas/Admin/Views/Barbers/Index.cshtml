@@ -1,0 +1,36 @@
+@model IReadOnlyList<Barber>
+@{
+    ViewData["Title"] = L["TeamTitle"].Value;
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <p class="mb-2"><a asp-controller="Agenda" asp-action="Index">&larr; @L["AgendaTitle"]</a></p>
+        <h1 class="h3">@L["TeamTitle"]</h1>
+        <p class="text-secondary">@L["TeamIntro"]</p>
+    </div>
+}
+
+<div class="narrow-page">
+    <partial name="_Messages" />
+
+    @if (Model.Count == 0)
+    {
+        <p class="text-secondary">@L["TeamEmpty"]</p>
+    }
+    else
+    {
+        <div class="list-group mb-3">
+            @foreach (var barber in Model)
+            {
+                <a class="list-group-item list-group-item-action fw-semibold text-break" asp-action="Edit" asp-route-id="@barber.Id">@barber.Name</a>
+            }
+        </div>
+    }
+
+    <form method="post" asp-action="Add" class="card p-3">
+        <label for="name" class="form-label">@L["TeamNameLabel"]</label>
+        <input id="name" name="name" type="text" class="form-control form-control-lg mb-2" maxlength="@Barber.MaxNameLength" required autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-lg w-100">@L["TeamAdd"]</button>
+    </form>
+</div>

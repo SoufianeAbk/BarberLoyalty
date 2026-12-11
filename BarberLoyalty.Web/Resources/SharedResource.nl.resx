@@ -534,7 +534,7 @@
     <value>wijzigingen die de zaak aan je punten deed, bijvoorbeeld om een fout recht te zetten of je papieren kaart over te zetten: de datum en de wijziging</value>
   </data>
   <data name="PrivacyKeepBarbers" xml:space="preserve">
-    <value>Beheer je een kapperszaak, dan bewaart de app ook het e-mailadres waarop je bent uitgenodigd, zodat je je bij je zaak kunt aanmelden.</value>
+    <value>Beheer je een kapperszaak, dan bewaart de app ook het e-mailadres waarop je bent uitgenodigd, zodat je je bij je zaak kunt aanmelden. Een zaak kan ook de namen van haar kappers invullen, die haar klanten bij het boeken zien, en de dagen waarop ze er niet zijn.</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
     <value>Voor een klantenkaart of een afspraak vraagt de app geen wachtwoord, telefoonnummer, geboortedatum, locatie of betaalgegevens, en je adres alleen als je een privébezoek boekt.Ze gebruikt de camera van je telefoon alleen om de QR-code te lezen, en er verlaat geen foto of video je telefoon.</value>
@@ -831,7 +831,7 @@
     <value>Onze excuses! Kies een ander moment in de app, of vraag het in de zaak.</value>
   </data>
   <data name="PrivacyKeepAppointments" xml:space="preserve">
-    <value>je afspraken: de datum, het uur en de taal waarin je boekte</value>
+    <value>je afspraken: de datum, het uur, de kapper en de taal waarin je boekte</value>
   </data>
   <data name="PrivacyKeepAddress" xml:space="preserve">
     <value>bij een privébezoek: het adres dat je opgeeft, zodat de kapper weet waar de afspraak plaatsvindt</value>
@@ -1261,5 +1261,101 @@
   </data>
   <data name="ShopDeleteDue" xml:space="preserve">
     <value>Is de zaak gestopt met BarberLoyalty? Verwijder ze dan op {0}: volgens het privacybeleid verdwijnen de gegevens na 30 dagen.</value>
+  </data>
+  <data name="TeamTitle" xml:space="preserve">
+    <value>Kappers</value>
+  </data>
+  <data name="TeamIntro" xml:space="preserve">
+    <value>Voeg iedereen toe die hier knipt. Zijn het er twee of meer, dan kiezen klanten bij wie ze boeken.</value>
+  </data>
+  <data name="TeamEmpty" xml:space="preserve">
+    <value>Nog geen kappers toegevoegd, dus elk tijdstip kan één keer geboekt worden. De eerste die je toevoegt, krijgt de afspraken die er al zijn.</value>
+  </data>
+  <data name="TeamNameLabel" xml:space="preserve">
+    <value>Naam, zoals klanten die zien</value>
+  </data>
+  <data name="TeamAdd" xml:space="preserve">
+    <value>Kapper toevoegen</value>
+  </data>
+  <data name="TeamAdded" xml:space="preserve">
+    <value>{0} is toegevoegd.</value>
+  </data>
+  <data name="TeamNameInvalid" xml:space="preserve">
+    <value>Typ een naam van hoogstens {0} tekens.</value>
+  </data>
+  <data name="TeamNameTaken" xml:space="preserve">
+    <value>Er is al een kapper met deze naam.</value>
+  </data>
+  <data name="TeamDaysOff" xml:space="preserve">
+    <value>Vaste vrije dagen</value>
+  </data>
+  <data name="TeamSave" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="TeamSaved" xml:space="preserve">
+    <value>Opgeslagen.</value>
+  </data>
+  <data name="TeamAwayToday" xml:space="preserve">
+    <value>Werkt deze dag niet.</value>
+  </data>
+  <data name="TeamRemove" xml:space="preserve">
+    <value>Kapper verwijderen</value>
+  </data>
+  <data name="TeamRemoveTitle" xml:space="preserve">
+    <value>{0} verwijderen?</value>
+  </data>
+  <data name="TeamRemoveNote" xml:space="preserve">
+    <value>Klanten kunnen niet meer bij deze kapper boeken. De oude afspraken van deze kapper worden gewist.</value>
+  </data>
+  <data name="TeamKeep" xml:space="preserve">
+    <value>Toch behouden</value>
+  </data>
+  <data name="TeamRemoved" xml:space="preserve">
+    <value>{0} is verwijderd.</value>
+  </data>
+  <data name="TeamHasAppointments" xml:space="preserve">
+    <value>Deze kapper heeft nog afspraken. Annuleer die eerst in de agenda.</value>
+  </data>
+  <data name="AwayTitle" xml:space="preserve">
+    <value>Verlof en andere dagen weg</value>
+  </data>
+  <data name="AwayNone" xml:space="preserve">
+    <value>Geen verlof gepland.</value>
+  </data>
+  <data name="AwayFirstDay" xml:space="preserve">
+    <value>Eerste dag</value>
+  </data>
+  <data name="AwayLastDay" xml:space="preserve">
+    <value>Laatste dag</value>
+  </data>
+  <data name="AwayAdd" xml:space="preserve">
+    <value>Verlof toevoegen</value>
+  </data>
+  <data name="AwayAdded" xml:space="preserve">
+    <value>Het verlof is toegevoegd.</value>
+  </data>
+  <data name="AwayDatesInvalid" xml:space="preserve">
+    <value>Kies een eerste en een laatste dag, vanaf vandaag tot een jaar vooruit.</value>
+  </data>
+  <data name="AwayRange" xml:space="preserve">
+    <value>{0} tot en met {1}</value>
+  </data>
+  <data name="AwayRemove" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="AwayAppointments" xml:space="preserve">
+    <value>Afspraken op dagen dat deze kapper er niet is: {0}. Annuleer ze in de agenda, dan krijgen die klanten bericht.</value>
+  </data>
+  <data name="ChooseBarber" xml:space="preserve">
+    <value>Bij wie?</value>
+  </data>
+  <data name="AnyBarber" xml:space="preserve">
+    <value>Geen voorkeur</value>
+  </data>
+  <data name="AnyBarberNote" xml:space="preserve">
+    <value>Geen voorkeur: je krijgt een kapper die dan vrij is.</value>
+  </data>
+  <data name="AppointmentWithBarber" xml:space="preserve">
+    <value>Bij {0}</value>
   </data>
 </root>

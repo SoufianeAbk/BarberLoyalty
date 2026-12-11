@@ -29,6 +29,10 @@
                    asp-route-day="@appointment.Day.ToString("yyyy-MM-dd")">
                     <span class="d-block fw-semibold first-capital">@appointment.Day.ToString(dayFormat)</span>
                     <span class="d-block">@L["AppointmentTimeRange", entry.StartsAt.ToString("HH:mm"), entry.EndsAt.ToString("HH:mm")]</span>
+                    @if (entry.BarberName is not null)
+                    {
+                        <span class="d-block text-break">@L["AppointmentWithBarber", entry.BarberName]</span>
+                    }
                     <span class="d-block fw-semibold text-break">@(string.IsNullOrEmpty(entry.CustomerName) ? entry.CustomerEmail : entry.CustomerName)</span>
                     <span class="d-block text-break">@appointment.HomeAddress</span>
                 </a>

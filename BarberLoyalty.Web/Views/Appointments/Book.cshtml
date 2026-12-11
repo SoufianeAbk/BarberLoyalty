@@ -19,6 +19,14 @@
     <div class="text-center mb-3">
         <p class="h5 mb-0 first-capital">@Model.Day.ToString(L["AppointmentDayFormat"].Value)</p>
         <p class="result-name mb-0">@L["AppointmentTimeRange", Model.Time.ToString("HH:mm"), Model.Time.AddMinutes(Model.Minutes).ToString("HH:mm")]</p>
+        @if (Model.Barber is not null)
+        {
+            <p class="mb-0 text-break">@L["AppointmentWithBarber", Model.Barber]</p>
+        }
+        else if (Model.CanChoose)
+        {
+            <p class="mb-0 text-secondary">@L["AnyBarberNote"]</p>
+        }
         @if (Model.PrivateVisit)
         {
             <p class="mb-0"><span class="visit-badge">@L["PrivateVisit"]</span></p>
@@ -28,6 +36,10 @@
     <form method="post" asp-action="Book" asp-route-shopId="@shopId">
         <input type="hidden" name="day" value="@day" />
         <input type="hidden" name="time" value="@Model.Time.ToString("HH:mm")" />
+        @if (Model.BarberId is not null)
+        {
+            <input type="hidden" name="barber" value="@Model.BarberId" />
+        }
         @if (Model.PrivateVisit)
         {
             <input type="hidden" name="privateVisit" value="true" />
@@ -46,5 +58,5 @@
         <button type="submit" class="btn btn-primary btn-lg w-100">@(Model.PrivateVisit ? L["BookPrivateButton"] : L["BookButton"])</button>
     </form>
     <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-action="Index" asp-route-shopId="@shopId" asp-route-day="@day"
-       asp-route-privateVisit="@(Model.PrivateVisit ? "true" : null)">@L["ChooseAnotherTime"]</a>
+       asp-route-privateVisit="@(Model.PrivateVisit ? "true" : null)" asp-route-barber="@Model.BarberId">@L["ChooseAnotherTime"]</a>
 </div>
