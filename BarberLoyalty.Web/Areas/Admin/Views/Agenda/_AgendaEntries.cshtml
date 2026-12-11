@@ -1,0 +1,60 @@
+@model AgendaList
+@{
+    var iso = Model.Day.ToString("yyyy-MM-dd");
+}
+
+<ul class="list-group mb-3">
+    @foreach (var entry in Model.Entries)
+    {
+        <li class="list-group-item d-flex align-items-center gap-3 @(entry.IsOver ? "opacity-50" : null)">
+            <span class="fw-semibold">@entry.StartsAt.ToString("HH:mm")</span>
+            <span class="flex-grow-1 text-break">
+                @if (entry.Appointment is null)
+                {
+                    <span class="text-secondary">@L["FreeTime"]</span>
+                }
+                else if (entry.Appointment.CustomerId is null)
+                {
+                    <span class="fst-italic">@L["KeptByShop"]</span>
+                }
+                else
+                {
+                    <a class="d-block fw-semibold" asp-controller="Customers" asp-action="Details"
+                       asp-route-id="@entry.Appointment.CustomerId">@(string.IsNullOrEmpty(entry.CustomerName) ? entry.CustomerEmail : entry.CustomerName)</a>
+                    <span class="d-block small text-secondary">@entry.CustomerEmail</span>
+                    @if (entry.Appointment.HomeAddress is { } address)
+                    {
+                        <span class="d-block small"><span class="visit-badge">@L["PrivateVisit"]</span> @address</span>
+                    }
+                }
+            </span>
+            @if (!entry.IsOver)
+            {
+                if (entry.Appointment is null)
+                {
+                    <form method="post" asp-action="Keep">
+                        <input type="hidden" name="day" value="@iso" />
+                        <input type="hidden" name="time" value="@entry.StartsAt.ToString("HH:mm")" />
+                        @if (entry.BarberId is not null)
+                        {
+                            <input type="hidden" name="barber" value="@entry.BarberId" />
+                        }
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">@L["KeepTime"]</button>
+                    </form>
+                }
+                else if (entry.Appointment.CustomerId is null)
+                {
+                    <form method="post" asp-action="Cancel" asp-route-id="@entry.Appointment.Id">
+                        <input type="hidden" name="day" value="@iso" />
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">@L["FreeAgain"]</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Cancel"
+                       asp-route-id="@entry.Appointment.Id" asp-route-day="@iso">@L["Cancel"]</a>
+                }
+            }
+        </li>
+    }
+</ul>

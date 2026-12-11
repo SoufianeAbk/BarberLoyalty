@@ -1,0 +1,92 @@
+@model BarberViewModel
+@{
+    var barber = Model.Barber;
+    ViewData["Title"] = barber.Name;
+    var calendar = System.Globalization.CultureInfo.CurrentUICulture.DateTimeFormat;
+    var dayFormat = L["AppointmentDayFormat"].Value;
+    DayOfWeek[] week =
+    [
+        DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday,
+        DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday,
+    ];
+}
+
+@section Hero {
+    <div class="narrow-page">
+        <p class="mb-2"><a asp-action="Index">&larr; @L["TeamTitle"]</a></p>
+        <h1 class="h3 text-break">@barber.Name</h1>
+    </div>
+}
+
+<div class="narrow-page">
+    <partial name="_Messages" />
+
+    @if (Model.AppointmentsWhileAway > 0)
+    {
+        <div class="alert alert-warning" role="status">@L["AwayAppointments", Model.AppointmentsWhileAway]</div>
+    }
+
+    <form method="post" asp-action="Edit" asp-route-id="@barber.Id" class="card p-3 mb-3">
+        <label for="name" class="form-label">@L["TeamNameLabel"]</label>
+        <input id="name" name="name" type="text" value="@barber.Name" class="form-control mb-3" maxlength="@Barber.MaxNameLength" required autocomplete="off" />
+        <fieldset class="mb-3">
+            <legend class="form-label fs-6">@L["TeamDaysOff"]</legend>
+            @foreach (var day in week)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="daysOff" value="@day" id="off-@day" checked="@barber.HasDayOff(day)" />
+                    <label class="form-check-label first-capital d-block" for="off-@day">@calendar.GetDayName(day)</label>
+                </div>
+            }
+        </fieldset>
+        <button type="submit" class="btn btn-primary w-100">@L["TeamSave"]</button>
+    </form>
+
+    <section class="card p-3 mb-3" aria-labelledby="leave-heading">
+        <h2 id="leave-heading" class="h5">@L["AwayTitle"]</h2>
+        @if (Model.Leave.Count == 0)
+        {
+            <p class="text-secondary">@L["AwayNone"]</p>
+        }
+        else
+        {
+            <ul class="list-group mb-3">
+                @foreach (var leave in Model.Leave)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                        <span class="first-capital">
+                            @if (leave.FirstDay == leave.LastDay)
+                            {
+                                @leave.FirstDay.ToString(dayFormat)
+                            }
+                            else
+                            {
+                                @L["AwayRange", leave.FirstDay.ToString(dayFormat), leave.LastDay.ToString(dayFormat)]
+                            }
+                        </span>
+                        <form method="post" asp-action="RemoveLeave" asp-route-id="@barber.Id">
+                            <input type="hidden" name="leave" value="@leave.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">@L["AwayRemove"]</button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        }
+
+        <form method="post" asp-action="AddLeave" asp-route-id="@barber.Id">
+            <div class="row g-2 mb-2">
+                <div class="col-6">
+                    <label for="first" class="form-label small mb-0">@L["AwayFirstDay"]</label>
+                    <input type="date" id="first" name="first" class="form-control" required />
+                </div>
+                <div class="col-6">
+                    <label for="last" class="form-label small mb-0">@L["AwayLastDay"]</label>
+                    <input type="date" id="last" name="last" class="form-control" required />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-outline-secondary w-100">@L["AwayAdd"]</button>
+        </form>
+    </section>
+
+    <a class="btn btn-outline-danger w-100" asp-action="Remove" asp-route-id="@barber.Id">@L["TeamRemove"]</a>
+</div>

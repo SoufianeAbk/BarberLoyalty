@@ -105,6 +105,9 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
+                b.Property<int?>("BarberId")
+                    .HasColumnType("int");
+
                 b.Property<DateTimeOffset>("CreatedAt")
                     .HasColumnType("datetimeoffset");
 
@@ -135,10 +138,70 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("CustomerId");
 
-                b.HasIndex("ShopId", "Day", "StartsAt")
+                b.HasIndex("ShopId", "BarberId");
+
+                b.HasIndex("ShopId", "CustomerId", "Day", "StartsAt")
+                    .IsUnique()
+                    .HasFilter("[CustomerId] IS NOT NULL");
+
+                b.HasIndex("ShopId", "Day", "StartsAt", "BarberId")
                     .IsUnique();
 
                 b.ToTable("Appointments");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.Barber", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("DaysOff")
+                    .HasColumnType("int");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ShopId", "Name")
+                    .IsUnique();
+
+                b.ToTable("Barbers");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.BarberLeave", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("BarberId")
+                    .HasColumnType("int");
+
+                b.Property<DateOnly>("FirstDay")
+                    .HasColumnType("date");
+
+                b.Property<DateOnly>("LastDay")
+                    .HasColumnType("date");
+
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ShopId", "BarberId");
+
+                b.ToTable("BarberLeaves");
             });
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.BookingSettings", b =>
@@ -594,6 +657,37 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .WithMany()
                     .HasForeignKey("ShopId")
                     .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("BarberLoyalty.Web.Data.Barber", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId", "BarberId")
+                    .HasPrincipalKey("ShopId", "Id")
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.Barber", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.BarberLeave", b =>
+            {
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("BarberLoyalty.Web.Data.Barber", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId", "BarberId")
+                    .HasPrincipalKey("ShopId", "Id")
+                    .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
 

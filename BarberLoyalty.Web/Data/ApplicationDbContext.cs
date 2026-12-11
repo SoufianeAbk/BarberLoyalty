@@ -28,6 +28,10 @@ namespace BarberLoyalty.Web.Data
 
         public DbSet<Appointment> Appointments => Set<Appointment>();
 
+        public DbSet<Barber> Barbers => Set<Barber>();
+
+        public DbSet<BarberLeave> BarberLeaves => Set<BarberLeave>();
+
         public DbSet<OpeningHours> OpeningHours => Set<OpeningHours>();
 
         public DbSet<ClosedDay> ClosedDays => Set<ClosedDay>();
@@ -113,10 +117,41 @@ namespace BarberLoyalty.Web.Data
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
+            builder.Entity<Barber>(barber =>
+            {
+                // Customers choose by name, so a shop uses each name once.
+                barber.HasIndex(b => new { b.ShopId, b.Name }).IsUnique();
+            });
+
+            builder.Entity<BarberLeave>(leave =>
+            {
+                // With the shop in the key, so that it can only be about a barber of its own shop.
+                leave.HasOne<Barber>()
+                    .WithMany()
+                    .HasForeignKey(l => new { l.ShopId, l.BarberId })
+                    .HasPrincipalKey(b => new { b.ShopId, b.Id })
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
             builder.Entity<Appointment>(appointment =>
             {
-                // A shop has one barber: a time can be taken once in each shop.
-                appointment.HasIndex(a => new { a.ShopId, a.Day, a.StartsAt }).IsUnique();
+                // A time can be taken once in the agenda of each barber. No filter, so that in a
+                // shop without barbers the one agenda it has takes a time once too.
+                appointment.HasIndex(a => new { a.ShopId, a.Day, a.StartsAt, a.BarberId })
+                    .IsUnique()
+                    .HasFilter(null);
+
+                // And a customer has one appointment at a time in a shop, whoever it is with.
+                appointment.HasIndex(a => new { a.ShopId, a.CustomerId, a.Day, a.StartsAt })
+                    .IsUnique()
+                    .HasFilter("[CustomerId] IS NOT NULL");
+
+                // A barber of this shop. Their appointments are dealt with before they are removed.
+                appointment.HasOne<Barber>()
+                    .WithMany()
+                    .HasForeignKey(a => new { a.ShopId, a.BarberId })
+                    .HasPrincipalKey(b => new { b.ShopId, b.Id })
+                    .OnDelete(DeleteBehavior.Restrict);
 
                 // Deleting a customer deletes their appointments. It must not leave them behind
                 // as times that the shop keeps for itself.
@@ -149,6 +184,8 @@ namespace BarberLoyalty.Web.Data
             BelongsToAShop<VisitToken>(builder);
             BelongsToAShop<PointAdjustment>(builder);
             BelongsToAShop<Appointment>(builder);
+            BelongsToAShop<Barber>(builder);
+            BelongsToAShop<BarberLeave>(builder);
             BelongsToAShop<OpeningHours>(builder);
             BelongsToAShop<ClosedDay>(builder);
             BelongsToAShop<BookingSettings>(builder);

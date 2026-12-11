@@ -534,7 +534,7 @@
     <value>changes the shop made to your points, for example to fix a mistake or to move your paper card: the date and the change</value>
   </data>
   <data name="PrivacyKeepBarbers" xml:space="preserve">
-    <value>If you run a barbershop, the app also keeps the email address you were invited with, so that you can sign in to your shop.</value>
+    <value>If you run a barbershop, the app also keeps the email address you were invited with, so that you can sign in to your shop. A shop can also list the names of its barbers, which its customers see when they book, and the days they are away.</value>
   </data>
   <data name="PrivacyNotKept" xml:space="preserve">
     <value>For a loyalty card or an appointment, the app does not ask for a password, phone number, date of birth, location or payment details, and it asks for your address only when you book a private visit.It uses the camera of your phone only to read the QR code, and no picture or video leaves your phone.</value>
@@ -831,7 +831,7 @@
     <value>Sorry! Choose another time in the app, or ask in the shop.</value>
   </data>
   <data name="PrivacyKeepAppointments" xml:space="preserve">
-    <value>your appointments: the date, the time and the language you booked in</value>
+    <value>your appointments: the date, the time, the barber and the language you booked in</value>
   </data>
   <data name="PrivacyKeepAddress" xml:space="preserve">
     <value>for a private visit, the address you give, so that the barber knows where to come</value>
@@ -1261,5 +1261,101 @@
   </data>
   <data name="ShopDeleteDue" xml:space="preserve">
     <value>Has it stopped using BarberLoyalty? Then delete it on {0}: the privacy policy says its data goes after 30 days.</value>
+  </data>
+  <data name="TeamTitle" xml:space="preserve">
+    <value>Barbers</value>
+  </data>
+  <data name="TeamIntro" xml:space="preserve">
+    <value>Add everyone who cuts hair here. With two or more, customers choose who they book with.</value>
+  </data>
+  <data name="TeamEmpty" xml:space="preserve">
+    <value>No barbers added yet, so each time can be booked once. The first one you add gets the appointments you already have.</value>
+  </data>
+  <data name="TeamNameLabel" xml:space="preserve">
+    <value>Name, as customers see it</value>
+  </data>
+  <data name="TeamAdd" xml:space="preserve">
+    <value>Add barber</value>
+  </data>
+  <data name="TeamAdded" xml:space="preserve">
+    <value>{0} has been added.</value>
+  </data>
+  <data name="TeamNameInvalid" xml:space="preserve">
+    <value>Type a name of at most {0} characters.</value>
+  </data>
+  <data name="TeamNameTaken" xml:space="preserve">
+    <value>There is already a barber with this name.</value>
+  </data>
+  <data name="TeamDaysOff" xml:space="preserve">
+    <value>Days off every week</value>
+  </data>
+  <data name="TeamSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="TeamSaved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="TeamAwayToday" xml:space="preserve">
+    <value>Not working this day.</value>
+  </data>
+  <data name="TeamRemove" xml:space="preserve">
+    <value>Remove barber</value>
+  </data>
+  <data name="TeamRemoveTitle" xml:space="preserve">
+    <value>Remove {0}?</value>
+  </data>
+  <data name="TeamRemoveNote" xml:space="preserve">
+    <value>Customers can no longer book with this barber. Their past appointments are deleted.</value>
+  </data>
+  <data name="TeamKeep" xml:space="preserve">
+    <value>Keep this barber</value>
+  </data>
+  <data name="TeamRemoved" xml:space="preserve">
+    <value>{0} has been removed.</value>
+  </data>
+  <data name="TeamHasAppointments" xml:space="preserve">
+    <value>This barber still has appointments to come. Cancel those in the agenda first.</value>
+  </data>
+  <data name="AwayTitle" xml:space="preserve">
+    <value>Holidays and other days away</value>
+  </data>
+  <data name="AwayNone" xml:space="preserve">
+    <value>No days away planned.</value>
+  </data>
+  <data name="AwayFirstDay" xml:space="preserve">
+    <value>First day</value>
+  </data>
+  <data name="AwayLastDay" xml:space="preserve">
+    <value>Last day</value>
+  </data>
+  <data name="AwayAdd" xml:space="preserve">
+    <value>Add days away</value>
+  </data>
+  <data name="AwayAdded" xml:space="preserve">
+    <value>The days away have been added.</value>
+  </data>
+  <data name="AwayDatesInvalid" xml:space="preserve">
+    <value>Choose a first and a last day, from today up to a year ahead.</value>
+  </data>
+  <data name="AwayRange" xml:space="preserve">
+    <value>{0} to {1}</value>
+  </data>
+  <data name="AwayRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="AwayAppointments" xml:space="preserve">
+    <value>Appointments on days this barber is away: {0}. Cancel them in the agenda, so that those customers hear about it.</value>
+  </data>
+  <data name="ChooseBarber" xml:space="preserve">
+    <value>With whom?</value>
+  </data>
+  <data name="AnyBarber" xml:space="preserve">
+    <value>No preference</value>
+  </data>
+  <data name="AnyBarberNote" xml:space="preserve">
+    <value>No preference: you get a barber who is free then.</value>
+  </data>
+  <data name="AppointmentWithBarber" xml:space="preserve">
+    <value>With {0}</value>
   </data>
 </root>

@@ -19,7 +19,8 @@ public interface IAppointmentMailer
 {
     // False when the email could not be sent. A mailer writes the reason to the log and does not
     // throw: the booking or the cancellation stands. shopName is that of the shop the appointment
-    // is at, and homeAddress that of a private visit.
+    // is at, homeAddress that of a private visit, and barber the name of who it is with, when the
+    // shop lists its barbers.
     Task<bool> SendAsync(
         string email,
         string shopName,
@@ -27,7 +28,8 @@ public interface IAppointmentMailer
         DateOnly day,
         TimeOnly start,
         string language,
-        string? homeAddress = null);
+        string? homeAddress = null,
+        string? barber = null);
 }
 
 // For development only: the email appears as a line in the console.
@@ -40,11 +42,14 @@ public sealed class ConsoleAppointmentMailer(ILogger<ConsoleAppointmentMailer> l
         DateOnly day,
         TimeOnly start,
         string language,
-        string? homeAddress = null)
+        string? homeAddress = null,
+        string? barber = null)
     {
         logger.LogInformation(
-            "Appointment email for {Email} from {Shop}: {Mail}, {Day:yyyy-MM-dd} at {Start:HH:mm} ({Language}){PrivateVisit}",
-            email, shopName, mail, day, start, language, homeAddress is null ? "" : ", private visit");
+            "Appointment email for {Email} from {Shop}: {Mail}, {Day:yyyy-MM-dd} at {Start:HH:mm} ({Language}){Barber}{PrivateVisit}",
+            email, shopName, mail, day, start, language,
+            barber is null ? "" : $", with {barber}",
+            homeAddress is null ? "" : ", private visit");
         return Task.FromResult(true);
     }
 }
@@ -59,7 +64,8 @@ public sealed class MissingAppointmentMailer(ILogger<MissingAppointmentMailer> l
         DateOnly day,
         TimeOnly start,
         string language,
-        string? homeAddress = null)
+        string? homeAddress = null,
+        string? barber = null)
     {
         logger.LogError("An appointment email could not be sent: set Brevo:ApiKey and Brevo:SenderEmail.");
         return Task.FromResult(false);
@@ -81,12 +87,13 @@ public sealed class BrevoAppointmentMailer(
         DateOnly day,
         TimeOnly start,
         string language,
-        string? homeAddress = null) =>
+        string? homeAddress = null,
+        string? barber = null) =>
         BrevoEmail.SendAsync(
             http,
             brevo.Value,
             logger,
-            Write(email, shopName, mail, day, start, language, homeAddress),
+            Write(email, shopName, mail, day, start, language, homeAddress, barber),
             what: "an appointment email");
 
     // The email in the language of the booking, whoever caused it.
@@ -97,7 +104,8 @@ public sealed class BrevoAppointmentMailer(
         DateOnly day,
         TimeOnly start,
         string language,
-        string? homeAddress)
+        string? homeAddress,
+        string? barber)
     {
         var previous = (CultureInfo.CurrentCulture, CultureInfo.CurrentUICulture);
         var culture = CultureInfo.GetCultureInfo(Languages.IsSupported(language) ? language : Languages.Default);
@@ -130,6 +138,7 @@ public sealed class BrevoAppointmentMailer(
                 L[subject, date, time],
                 BrevoEmail.Paragraph(L[intro, name]) +
                 BrevoEmail.Paragraph(L["AppointmentDateAndTime", date, time]) +
+                (barber is null ? "" : BrevoEmail.Paragraph(L["AppointmentWithBarber", barber])) +
                 privateVisit +
                 BrevoEmail.Paragraph(L[advice]));
         }

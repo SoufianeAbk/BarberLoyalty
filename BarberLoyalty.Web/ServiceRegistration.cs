@@ -68,6 +68,7 @@ public static class ServiceRegistration
         services.AddScoped<CustomerService>();
         services.AddScoped<WalletService>();
         services.AddScoped<BookingService>();
+        services.AddScoped<BarberService>();
         services.AddScoped<ShopSettingsService>();
         services.AddScoped<PlatformShopService>();
         services.AddScoped<ShopRequestService>();

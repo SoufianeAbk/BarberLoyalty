@@ -31,20 +31,31 @@ public sealed record Schedule(int Minutes, IReadOnlyDictionary<DayOfWeek, Openin
 
 public sealed record BookableDay(DateOnly Day, IReadOnlyList<TimeOnly> Times);
 
-// One line of the barber's day: a free time (no appointment), a time the shop keeps for itself
-// (an appointment without a customer), or the appointment of a customer.
+// One line of a day in the agenda: a free time (no appointment), a time the shop keeps for itself
+// (an appointment without a customer), or the appointment of a customer. BarberId says whose it
+// is; in a shop without barbers it is null.
 public sealed record AgendaEntry(
     TimeOnly StartsAt,
     TimeOnly EndsAt,
     Appointment? Appointment,
     string? CustomerName,
     string? CustomerEmail,
-    bool IsOver);
+    bool IsOver,
+    int? BarberId = null,
+    string? BarberName = null);
+
+// A barber as a day of the agenda shows them. Away is on one of their days off or on holiday.
+public sealed record AgendaBarber(int Id, string Name, bool IsAway);
 
 public sealed record AgendaDay(
-    DateOnly Day, bool IsClosedByShop, bool HasOpeningHours, IReadOnlyList<AgendaEntry> Entries);
+    DateOnly Day,
+    bool IsClosedByShop,
+    bool HasOpeningHours,
+    IReadOnlyList<AgendaEntry> Entries,
+    IReadOnlyList<AgendaBarber> Barbers);
 
-// Booking and cancelling in the agenda of the current shop, for its customers and for its barber.
+// Booking and cancelling in the agenda of the current shop, for its customers and for whoever
+// runs it. Each barber of the shop has an agenda of their own; a shop that lists none has one.
 // The server decides which times are free; what a request asks for is only a choice among them.
 public sealed class BookingService(
     ApplicationDbContext db,
@@ -108,9 +119,10 @@ public sealed class BookingService(
 
     // ---- Customers
 
-    // The days a customer can still choose, with their free times. None while the shop is
-    // switched off.
-    public async Task<IReadOnlyList<BookableDay>> GetBookableDaysAsync(CancellationToken cancellationToken = default)
+    // The days a customer can still choose, with their free times: with the barber they ask for,
+    // or with any. None while the shop is switched off.
+    public async Task<IReadOnlyList<BookableDay>> GetBookableDaysAsync(
+        int? barberId = null, CancellationToken cancellationToken = default)
     {
         if (await IsDisabledAsync(cancellationToken))
         {
@@ -119,8 +131,24 @@ public sealed class BookingService(
 
         var now = clock.GetUtcNow();
         var today = ShopCalendar.DayOf(now);
-        return await BookableAsync(
-            await GetScheduleAsync(cancellationToken), today, today.AddDays(Agenda.DaysAhead), now, cancellationToken);
+        var openings = await GetOpeningsAsync(
+            await GetScheduleAsync(cancellationToken), today, today.AddDays(Agenda.DaysAhead), cancellationToken);
+
+        var days = new List<BookableDay>();
+        for (var day = today; day <= today.AddDays(Agenda.DaysAhead); day = day.AddDays(1))
+        {
+            var times = openings.FreeOn(day, barberId, now)
+                .SelectMany(agenda => agenda.Times)
+                .Distinct()
+                .Order()
+                .ToList();
+            if (times.Count > 0)
+            {
+                days.Add(new BookableDay(day, times));
+            }
+        }
+
+        return days;
     }
 
     // A customer's appointments that are not over yet, the first one first.
@@ -141,13 +169,15 @@ public sealed class BookingService(
     }
 
     // homeAddress is given for a private visit, where the barber goes to the customer. It is
-    // checked here whatever the page did, and a visit that is not private gets none.
+    // checked here whatever the page did, and a visit that is not private gets none. Without a
+    // barberId the customer gets whoever is free, the quietest one of that day first.
     public async Task<BookingResult> BookAsync(
         string customerId,
         DateOnly day,
         TimeOnly start,
         string language,
         string? homeAddress = null,
+        int? barberId = null,
         CancellationToken cancellationToken = default)
     {
         if (await IsDisabledAsync(cancellationToken))
@@ -175,36 +205,50 @@ public sealed class BookingService(
         }
 
         var today = ShopCalendar.DayOf(now);
-        var schedule = await GetScheduleAsync(cancellationToken);
-        var free = day >= today && day <= today.AddDays(Agenda.DaysAhead)
-            && (await BookableAsync(schedule, day, day, now, cancellationToken))
-                .Any(bookable => bookable.Times.Contains(start));
-        if (!free)
+        if (day < today || day > today.AddDays(Agenda.DaysAhead))
         {
             return new BookingResult(BookingStatus.NotFree);
         }
 
-        var appointment = new Appointment
+        var schedule = await GetScheduleAsync(cancellationToken);
+        var openings = await GetOpeningsAsync(schedule, day, day, cancellationToken);
+        var free = openings.FreeOn(day, barberId, now)
+            .Where(agenda => agenda.Times.Contains(start))
+            .OrderBy(agenda => openings.Booked(day, agenda.BarberId))
+            .ThenBy(agenda => agenda.BarberId)
+            .Select(agenda => agenda.BarberId)
+            .ToList();
+
+        // The next one, when someone else takes an agenda while this runs.
+        foreach (var chosen in free)
         {
-            ShopId = currentShop.Require(),
-            CustomerId = customerId,
-            Day = day,
-            StartsAt = start,
-            EndsAt = start.AddMinutes(schedule.Minutes),
-            CreatedAt = now,
-            Language = language,
-            HomeAddress = address,
-        };
-        if (!await TryAddAsync(appointment, cancellationToken))
-        {
-            // Taken in the meantime, by someone else or by a second tap of this customer.
-            var theirs = await db.Appointments.AnyAsync(
-                a => a.Day == day && a.StartsAt == start && a.CustomerId == customerId, cancellationToken);
-            return new BookingResult(theirs ? BookingStatus.AlreadyYours : BookingStatus.NotFree);
+            var appointment = new Appointment
+            {
+                ShopId = currentShop.Require(),
+                BarberId = chosen,
+                CustomerId = customerId,
+                Day = day,
+                StartsAt = start,
+                EndsAt = start.AddMinutes(schedule.Minutes),
+                CreatedAt = now,
+                Language = language,
+                HomeAddress = address,
+            };
+            if (await TryAddAsync(appointment, cancellationToken))
+            {
+                await RemoveOldAsync(today, cancellationToken);
+                return new BookingResult(BookingStatus.Booked, await TellAsync(appointment, AppointmentMail.Booked));
+            }
+
+            // Taken in the meantime, by a second tap of this customer.
+            if (await db.Appointments.AnyAsync(
+                    a => a.Day == day && a.StartsAt == start && a.CustomerId == customerId, cancellationToken))
+            {
+                return new BookingResult(BookingStatus.AlreadyYours);
+            }
         }
 
-        await RemoveOldAsync(today, cancellationToken);
-        return new BookingResult(BookingStatus.Booked, await TellAsync(appointment, AppointmentMail.Booked));
+        return new BookingResult(BookingStatus.NotFree);
     }
 
     // A customer cancels their own appointment, up to the moment it starts.
@@ -232,7 +276,11 @@ public sealed class BookingService(
         await RemoveOldAsync(ShopCalendar.DayOf(now), cancellationToken);
 
         var schedule = await GetScheduleAsync(cancellationToken);
-        var closed = await db.ClosedDays.AnyAsync(c => c.Day == day, cancellationToken);
+        var openings = await GetOpeningsAsync(schedule, day, day, cancellationToken);
+        var team = openings.Barbers
+            .Select(barber => new AgendaBarber(barber.Id, barber.Name, !openings.IsWorking(barber, day)))
+            .ToList();
+        var names = team.ToDictionary(barber => barber.Id, barber => barber.Name);
         var booked = await (
             from appointment in db.Appointments.AsNoTracking()
             where appointment.Day == day
@@ -252,21 +300,33 @@ public sealed class BookingService(
                 row.Appointment,
                 row.Name,
                 row.Email,
-                ShopCalendar.At(day, row.Appointment.EndsAt) <= now))
+                ShopCalendar.At(day, row.Appointment.EndsAt) <= now,
+                row.Appointment.BarberId,
+                NameOf(names, row.Appointment.BarberId)))
             .ToList();
 
-        var hasHours = schedule.Week.TryGetValue(day.DayOfWeek, out var hours);
-        if (hours is not null && !closed)
+        // Free times that are over are of no use to anyone, so they are left out.
+        foreach (var (barberId, times) in openings.FreeOn(day, barberId: null))
         {
-            // Free times that are over are of no use to anyone, so they are left out.
-            entries.AddRange(Agenda
-                .FreeTimes(day, hours, schedule.Minutes, booked.Select(row => row.Appointment))
+            entries.AddRange(times
                 .Where(start => ShopCalendar.At(day, start.AddMinutes(schedule.Minutes)) > now)
                 .Select(start => new AgendaEntry(
-                    start, start.AddMinutes(schedule.Minutes), null, null, null, IsOver: false)));
+                    start,
+                    start.AddMinutes(schedule.Minutes),
+                    null,
+                    null,
+                    null,
+                    IsOver: false,
+                    barberId,
+                    NameOf(names, barberId))));
         }
 
-        return new AgendaDay(day, closed, hasHours, entries.OrderBy(entry => entry.StartsAt).ToList());
+        return new AgendaDay(
+            day,
+            openings.IsClosed(day),
+            schedule.Week.ContainsKey(day.DayOfWeek),
+            entries.OrderBy(entry => entry.StartsAt).ThenBy(entry => entry.BarberName).ToList(),
+            team);
     }
 
     // The private visits that are still to come, the first one first: where the barber has to go.
@@ -285,6 +345,8 @@ public sealed class BookingService(
                 Name = user == null ? null : user.Name,
                 Email = user == null ? null : user.Email,
             }).ToListAsync(cancellationToken);
+        var names = await db.Barbers.AsNoTracking()
+            .ToDictionaryAsync(barber => barber.Id, barber => barber.Name, cancellationToken);
 
         return rows
             .Select(row => new AgendaEntry(
@@ -293,18 +355,22 @@ public sealed class BookingService(
                 row.Appointment,
                 row.Name,
                 row.Email,
-                ShopCalendar.At(row.Appointment.Day, row.Appointment.EndsAt) <= now))
+                ShopCalendar.At(row.Appointment.Day, row.Appointment.EndsAt) <= now,
+                row.Appointment.BarberId,
+                NameOf(names, row.Appointment.BarberId)))
             .Where(entry => !entry.IsOver)
             .OrderBy(entry => entry.Appointment!.Day)
             .ThenBy(entry => entry.StartsAt)
             .ToList();
     }
 
-    // Keeps a free time for the shop, for example for someone who walks in or phones.
-    public async Task<bool> KeepAsync(DateOnly day, TimeOnly start, CancellationToken cancellationToken = default)
+    // Keeps a free time for the shop, for example for someone who walks in or phones, in the
+    // agenda of this barber.
+    public async Task<bool> KeepAsync(
+        DateOnly day, TimeOnly start, int? barberId = null, CancellationToken cancellationToken = default)
     {
-        var free = (await GetDayAsync(day, cancellationToken)).Entries
-            .FirstOrDefault(entry => entry.Appointment is null && entry.StartsAt == start);
+        var free = (await GetDayAsync(day, cancellationToken)).Entries.FirstOrDefault(
+            entry => entry.Appointment is null && entry.StartsAt == start && entry.BarberId == barberId);
 
         if (free is null)
         {
@@ -314,6 +380,7 @@ public sealed class BookingService(
         var kept = new Appointment
         {
             ShopId = currentShop.Require(),
+            BarberId = free.BarberId,
             Day = day,
             StartsAt = free.StartsAt,
             EndsAt = free.EndsAt,
@@ -409,9 +476,9 @@ public sealed class BookingService(
         return db.Shops.AnyAsync(shop => shop.Id == shopId && shop.DisabledAt != null, cancellationToken);
     }
 
-    // The days between these two on which a customer can still choose a time.
-    private async Task<IReadOnlyList<BookableDay>> BookableAsync(
-        Schedule schedule, DateOnly first, DateOnly last, DateTimeOffset now, CancellationToken cancellationToken)
+    // Everything that decides which times are free on the days between these two.
+    private async Task<Openings> GetOpeningsAsync(
+        Schedule schedule, DateOnly first, DateOnly last, CancellationToken cancellationToken)
     {
         var closed = await db.ClosedDays.AsNoTracking()
             .Where(c => c.Day >= first && c.Day <= last)
@@ -420,26 +487,19 @@ public sealed class BookingService(
         var taken = await db.Appointments.AsNoTracking()
             .Where(a => a.Day >= first && a.Day <= last)
             .ToListAsync(cancellationToken);
+        var barbers = await db.Barbers.AsNoTracking()
+            .OrderBy(barber => barber.Name)
+            .ThenBy(barber => barber.Id)
+            .ToListAsync(cancellationToken);
+        var leave = await db.BarberLeaves.AsNoTracking()
+            .Where(away => away.LastDay >= first && away.FirstDay <= last)
+            .ToListAsync(cancellationToken);
 
-        var days = new List<BookableDay>();
-        for (var day = first; day <= last; day = day.AddDays(1))
-        {
-            if (closed.Contains(day) || !schedule.Week.TryGetValue(day.DayOfWeek, out var hours))
-            {
-                continue;
-            }
-
-            var times = Agenda.FreeTimes(day, hours, schedule.Minutes, taken)
-                .Where(start => ShopCalendar.At(day, start) >= now + Agenda.ShortestNotice)
-                .ToList();
-            if (times.Count > 0)
-            {
-                days.Add(new BookableDay(day, times));
-            }
-        }
-
-        return days;
+        return new Openings(schedule, closed, taken, barbers, leave);
     }
+
+    private static string? NameOf(IReadOnlyDictionary<int, string> names, int? barberId) =>
+        barberId is { } id ? names.GetValueOrDefault(id) : null;
 
     // False when the time was taken between looking and saving: the database refuses a second one.
     private async Task<bool> TryAddAsync(Appointment appointment, CancellationToken cancellationToken)
@@ -455,7 +515,17 @@ public sealed class BookingService(
         {
             db.ChangeTracker.Clear();
             if (await db.Appointments.AnyAsync(
-                    a => a.Day == appointment.Day && a.StartsAt == appointment.StartsAt, cancellationToken))
+                    a => a.Day == appointment.Day && a.StartsAt == appointment.StartsAt
+                        && (a.BarberId == appointment.BarberId
+                            || (appointment.CustomerId != null && a.CustomerId == appointment.CustomerId)),
+                    cancellationToken))
+            {
+                return false;
+            }
+
+            // The barber was removed while this ran.
+            if (appointment.BarberId is { } barberId
+                && !await db.Barbers.AnyAsync(barber => barber.Id == barberId, cancellationToken))
             {
                 return false;
             }
@@ -493,6 +563,10 @@ public sealed class BookingService(
                 .Where(shop => shop.Id == appointment.ShopId)
                 .Select(shop => shop.Name)
                 .SingleAsync();
+            var barber = await db.Barbers.AsNoTracking()
+                .Where(b => b.Id == appointment.BarberId)
+                .Select(b => b.Name)
+                .SingleOrDefaultAsync();
             return email is not null && await mailer.SendAsync(
                 email,
                 shopName,
@@ -500,7 +574,8 @@ public sealed class BookingService(
                 appointment.Day,
                 appointment.StartsAt,
                 appointment.Language ?? Languages.Default,
-                appointment.HomeAddress);
+                appointment.HomeAddress,
+                barber);
         }
         catch (Exception exception)
         {
@@ -513,5 +588,45 @@ public sealed class BookingService(
     {
         var oldest = today.AddDays(-KeepDays);
         return db.Appointments.Where(a => a.Day < oldest).ExecuteDeleteAsync(cancellationToken);
+    }
+
+    // The hours, closed days, appointments and barbers of a stretch of days, to say what is free.
+    private sealed record Openings(
+        Schedule Schedule,
+        IReadOnlyList<DateOnly> Closed,
+        IReadOnlyList<Appointment> Taken,
+        IReadOnlyList<Barber> Barbers,
+        IReadOnlyList<BarberLeave> Leave)
+    {
+        public bool IsClosed(DateOnly day) => Closed.Contains(day);
+
+        public bool IsWorking(Barber barber, DateOnly day) => Agenda.IsWorking(barber, day, Leave);
+
+        // The free times of a day in each agenda: that of every barber who is there, or only of the
+        // one asked for. A shop without barbers has one agenda, with no barber. With the time a
+        // request is made, only the times a customer can still choose then.
+        public IEnumerable<(int? BarberId, IReadOnlyList<TimeOnly> Times)> FreeOn(
+            DateOnly day, int? barberId, DateTimeOffset? now = null)
+        {
+            if (IsClosed(day) || !Schedule.Week.TryGetValue(day.DayOfWeek, out var hours))
+            {
+                return [];
+            }
+
+            IEnumerable<int?> agendas = Barbers.Count == 0
+                ? (barberId is null ? [null] : [])
+                : Barbers
+                    .Where(barber => (barberId is null || barber.Id == barberId) && IsWorking(barber, day))
+                    .Select(barber => (int?)barber.Id);
+
+            return agendas.Select(agenda => (agenda, (IReadOnlyList<TimeOnly>)Agenda
+                .FreeTimes(day, hours, Schedule.Minutes, Taken.Where(a => a.BarberId == agenda))
+                .Where(start => now is null || ShopCalendar.At(day, start) >= now + Agenda.ShortestNotice)
+                .ToList()));
+        }
+
+        // How many appointments an agenda has on a day.
+        public int Booked(DateOnly day, int? barberId) =>
+            Taken.Count(a => a.Day == day && a.BarberId == barberId);
     }
 }

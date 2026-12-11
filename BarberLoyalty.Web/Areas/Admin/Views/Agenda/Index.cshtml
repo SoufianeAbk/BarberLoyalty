@@ -39,63 +39,45 @@
         <p class="text-secondary">@L["ClosedThisWeekday"]</p>
     }
 
-    @if (Model.Day.Entries.Count == 0)
+    @if (Model.Day.Barbers.Count == 0)
     {
-        <p class="text-secondary">@L["NothingOnThisDay"]</p>
+        if (Model.Day.Entries.Count == 0)
+        {
+            <p class="text-secondary">@L["NothingOnThisDay"]</p>
+        }
+        else
+        {
+            <partial name="_AgendaEntries" model="new AgendaList(day, Model.Day.Entries)" />
+        }
     }
     else
     {
-        <ul class="list-group mb-3">
-            @foreach (var entry in Model.Day.Entries)
-            {
-                <li class="list-group-item d-flex align-items-center gap-3 @(entry.IsOver ? "opacity-50" : null)">
-                    <span class="fw-semibold">@entry.StartsAt.ToString("HH:mm")</span>
-                    <span class="flex-grow-1 text-break">
-                        @if (entry.Appointment is null)
-                        {
-                            <span class="text-secondary">@L["FreeTime"]</span>
-                        }
-                        else if (entry.Appointment.CustomerId is null)
-                        {
-                            <span class="fst-italic">@L["KeptByShop"]</span>
-                        }
-                        else
-                        {
-                            <a class="d-block fw-semibold" asp-controller="Customers" asp-action="Details"
-                               asp-route-id="@entry.Appointment.CustomerId">@(string.IsNullOrEmpty(entry.CustomerName) ? entry.CustomerEmail : entry.CustomerName)</a>
-                            <span class="d-block small text-secondary">@entry.CustomerEmail</span>
-                            @if (entry.Appointment.HomeAddress is { } address)
-                            {
-                                <span class="d-block small"><span class="visit-badge">@L["PrivateVisit"]</span> @address</span>
-                            }
-                        }
-                    </span>
-                    @if (!entry.IsOver)
-                    {
-                        if (entry.Appointment is null)
-                        {
-                            <form method="post" asp-action="Keep">
-                                <input type="hidden" name="day" value="@iso" />
-                                <input type="hidden" name="time" value="@entry.StartsAt.ToString("HH:mm")" />
-                                <button type="submit" class="btn btn-sm btn-outline-secondary">@L["KeepTime"]</button>
-                            </form>
-                        }
-                        else if (entry.Appointment.CustomerId is null)
-                        {
-                            <form method="post" asp-action="Cancel" asp-route-id="@entry.Appointment.Id">
-                                <input type="hidden" name="day" value="@iso" />
-                                <button type="submit" class="btn btn-sm btn-outline-secondary">@L["FreeAgain"]</button>
-                            </form>
-                        }
-                        else
-                        {
-                            <a class="btn btn-sm btn-outline-danger" asp-action="Cancel"
-                               asp-route-id="@entry.Appointment.Id" asp-route-day="@iso">@L["Cancel"]</a>
-                        }
-                    }
-                </li>
-            }
-        </ul>
+        foreach (var barber in Model.Day.Barbers)
+        {
+            var theirs = Model.Day.Entries.Where(entry => entry.BarberId == barber.Id).ToList();
+            <section class="mb-3" aria-labelledby="barber-@barber.Id">
+                <h2 id="barber-@barber.Id" class="h5 text-break">@barber.Name</h2>
+                @if (barber.IsAway)
+                {
+                    <p class="text-secondary">@L["TeamAwayToday"]</p>
+                }
+                @if (theirs.Count > 0)
+                {
+                    <partial name="_AgendaEntries" model="new AgendaList(day, theirs)" />
+                }
+                else if (!barber.IsAway)
+                {
+                    <p class="text-secondary">@L["NothingOnThisDay"]</p>
+                }
+            </section>
+        }
+
+        // Anything that is in nobody's agenda, which should not happen, is still shown.
+        var others = Model.Day.Entries.Where(entry => Model.Day.Barbers.All(barber => barber.Id != entry.BarberId)).ToList();
+        if (others.Count > 0)
+        {
+            <partial name="_AgendaEntries" model="new AgendaList(day, others)" />
+        }
     }
 
     @if (day >= Model.Today)
@@ -118,4 +100,5 @@
     }
 
     <a class="btn @(Model.IsSetUp ? "btn-outline-secondary" : "btn-primary") w-100" asp-action="Hours">@L["OpeningHoursTitle"]</a>
+    <a class="btn btn-outline-secondary w-100 mt-2" asp-controller="Barbers" asp-action="Index">@L["TeamTitle"]</a>
 </div>

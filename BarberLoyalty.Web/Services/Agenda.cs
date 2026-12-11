@@ -56,6 +56,11 @@ public static class Agenda
             .ToList();
     }
 
+    // Whether a barber is there on a day: not one of their days off, and not while they are away.
+    public static bool IsWorking(Barber barber, DateOnly day, IEnumerable<BarberLeave> leave) =>
+        !barber.HasDayOff(day.DayOfWeek)
+        && !leave.Any(away => away.BarberId == barber.Id && away.Covers(day));
+
     // Opening hours that make sense: closing after opening, and a break within them or none.
     public static bool IsValid(OpeningHours hours) =>
         hours.Opens < hours.Closes

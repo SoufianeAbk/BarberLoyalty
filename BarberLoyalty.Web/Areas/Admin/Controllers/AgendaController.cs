@@ -30,11 +30,11 @@ public sealed class AgendaController(
     public async Task<IActionResult> PrivateVisits(CancellationToken cancellationToken) =>
         View(await bookings.GetPrivateVisitsAsync(cancellationToken));
 
-    // Keeps a free time for the shop.
+    // Keeps a free time for the shop, in the agenda of a barber when it has barbers.
     [HttpPost]
-    public async Task<IActionResult> Keep(DateOnly day, TimeOnly time)
+    public async Task<IActionResult> Keep(DateOnly day, TimeOnly time, int? barber)
     {
-        if (!await bookings.KeepAsync(day, time))
+        if (!await bookings.KeepAsync(day, time, barber))
         {
             TempData["Warning"] = L["TimeNotFree"].Value;
         }

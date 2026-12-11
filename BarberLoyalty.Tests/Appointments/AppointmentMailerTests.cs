@@ -95,6 +95,20 @@ public class AppointmentMailerTests
         Assert.DoesNotContain("Kerkstraat", cancelled);
     }
 
+    [Theory]
+    [InlineData("en", "With Bo")]
+    [InlineData("nl", "Bij Bo")]
+    [InlineData("fr", "Avec Bo")]
+    public async Task The_email_says_which_barber_it_is_with(string language, string line)
+    {
+        await Mailer().SendAsync(Recipient, Shop, AppointmentMail.Booked, Day, Start, language, barber: "Bo");
+        Assert.Contains(line, HtmlOfTheEmail());
+
+        // A shop that lists no barbers has nothing to say about it.
+        await Mailer().SendAsync(Recipient, Shop, AppointmentMail.Booked, Day, Start, language);
+        Assert.DoesNotContain(line, HtmlOfTheEmail());
+    }
+
     [Fact]
     public async Task A_visit_in_the_shop_has_no_line_about_an_address()
     {

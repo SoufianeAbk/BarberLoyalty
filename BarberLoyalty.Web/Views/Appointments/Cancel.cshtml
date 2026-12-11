@@ -1,8 +1,8 @@
-@using BarberLoyalty.Web.Data
-@model Appointment
+@model UpcomingAppointment
 @{
     ViewData["Title"] = L["CancelAppointmentTitle"].Value;
     var shopId = (int)ViewData["ShopId"]!;
+    var appointment = Model.Appointment;
 }
 
 @section Hero {
@@ -14,15 +14,19 @@
 
 <div class="narrow-page">
     <div class="text-center mb-3">
-        <p class="h5 mb-0 first-capital">@Model.Day.ToString(L["AppointmentDayFormat"].Value)</p>
-        <p class="result-name mb-0">@L["AppointmentTimeRange", Model.StartsAt.ToString("HH:mm"), Model.EndsAt.ToString("HH:mm")]</p>
-        @if (Model.HomeAddress is { } address)
+        <p class="h5 mb-0 first-capital">@appointment.Day.ToString(L["AppointmentDayFormat"].Value)</p>
+        <p class="result-name mb-0">@L["AppointmentTimeRange", appointment.StartsAt.ToString("HH:mm"), appointment.EndsAt.ToString("HH:mm")]</p>
+        @if (Model.Barber is not null)
+        {
+            <p class="mb-0 text-break">@L["AppointmentWithBarber", Model.Barber]</p>
+        }
+        @if (appointment.HomeAddress is { } address)
         {
             <p class="mb-0 text-break"><span class="visit-badge">@L["PrivateVisit"]</span> @address</p>
         }
     </div>
 
-    <form method="post" asp-action="Cancel" asp-route-shopId="@shopId" asp-route-id="@Model.Id">
+    <form method="post" asp-action="Cancel" asp-route-shopId="@shopId" asp-route-id="@appointment.Id">
         <button type="submit" class="btn btn-danger btn-lg w-100">@L["CancelAppointment"]</button>
     </form>
     <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-action="Index" asp-route-shopId="@shopId">@L["KeepAppointment"]</a>

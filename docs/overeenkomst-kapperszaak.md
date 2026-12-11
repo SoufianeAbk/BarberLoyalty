@@ -41,17 +41,17 @@ Het gebruik is voorlopig gratis. Wil het platform er geld voor vragen, dan meldt
 
 ### Wie waarvoor verantwoordelijk is
 
-- Voor de klantenkaart, de bezoeken, de puntwijzigingen en de afspraken van haar klanten is **de zaak de verwerkingsverantwoordelijke** en het platform de verwerker. Dit artikel gaat daarover.
+- Voor de klantenkaart, de bezoeken, de puntwijzigingen en de afspraken van haar klanten, en voor wat ze over haar kappers invult, is **de zaak de verwerkingsverantwoordelijke** en het platform de verwerker. Dit artikel gaat daarover.
 - Voor het account van een klant (naam, e-mailadres en aanmelden), dat bij alle zaken hetzelfde is, is **het platform zelf verantwoordelijk**.
 
 ### Wat het platform voor de zaak verwerkt
 
 | | |
 |---|---|
-| Van wie | de klanten van de zaak |
-| Welke gegevens | naam, e-mailadres, wanneer iemand klant werd, bezoeken, puntwijzigingen, afspraken met de taal waarin ze geboekt zijn, en bij een privébezoek het adres |
+| Van wie | de klanten van de zaak, en de kappers die ze in de app zet |
+| Welke gegevens | van klanten: naam, e-mailadres, wanneer iemand klant werd, bezoeken, puntwijzigingen, afspraken met de kapper en de taal waarin ze geboekt zijn, en bij een privébezoek het adres. Van kappers: de naam die klanten zien, vaste vrije dagen en verlof |
 | Waarvoor | de klantenkaart en de agenda van de zaak, en de e-mails over afspraken |
-| Hoe lang | zolang de overeenkomst loopt en de 30 dagen van artikel 5. Een voorbije afspraak wordt na ongeveer een maand gewist, een geannuleerde meteen |
+| Hoe lang | zolang de overeenkomst loopt en de 30 dagen van artikel 5. Een voorbije afspraak wordt na ongeveer een maand gewist, een geannuleerde meteen. Verwijdert de zaak een kapper, dan zijn zijn of haar gegevens meteen weg |
 
 ### Wat het platform belooft
 

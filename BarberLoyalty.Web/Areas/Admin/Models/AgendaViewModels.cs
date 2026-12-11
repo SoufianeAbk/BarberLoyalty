@@ -7,6 +7,13 @@ namespace BarberLoyalty.Web.Areas.Admin.Models;
 // least one open day.
 public sealed record AgendaViewModel(AgendaDay Day, DateOnly Today, bool IsSetUp);
 
+// The lines of a day, or those of one barber.
+public sealed record AgendaList(DateOnly Day, IReadOnlyList<AgendaEntry> Entries);
+
+// The page where a barber is changed: who it is, when they are away, and how many appointments
+// are still to come on days they are not there.
+public sealed record BarberViewModel(Barber Barber, IReadOnlyList<BarberLeave> Leave, int AppointmentsWhileAway);
+
 // The opening hours as the form shows them: all seven days, Monday first.
 public sealed class OpeningHoursForm
 {
