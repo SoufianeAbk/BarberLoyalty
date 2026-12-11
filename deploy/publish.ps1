@@ -28,8 +28,10 @@ dotnet publish "$root/BarberLoyalty.Web" --configuration Release --output "$work
 $zip = "$work/site.zip"
 [System.IO.Compression.ZipFile]::CreateFromDirectory("$work/site", $zip)
 
-az webapp deploy --resource-group $group --name $app --src-path $zip --type zip -o none
+# Niet wachten tot de app herstart is: die bevestiging van Azure komt soms niet, en dan
+# blijft dit script hangen terwijl de nieuwe versie al online staat.
+az webapp deploy --resource-group $group --name $app --src-path $zip --type zip --track-status false -o none
 
 $address = az webapp show --resource-group $group --name $app --query defaultHostName -o tsv
 Write-Host "Klaar: https://$address"
-Write-Host 'De eerste keer openen kan een minuut duren.'
+Write-Host 'De app herstart nu nog. Open ze na een paar minuten om te zien of alles werkt.'

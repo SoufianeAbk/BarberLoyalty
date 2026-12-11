@@ -71,7 +71,7 @@ Je kunt daar ook het blokkeren van onbekende adressen uitzetten. Dat is makkelij
 pwsh deploy/publish.ps1
 ```
 
-Dit test de app, bouwt ze, uploadt ze en toont het adres. De eerste keer openen duurt tot een minuut, want de app maakt dan ook de tabellen in de database.
+Dit test de app, bouwt ze, uploadt ze en toont het adres. Daarna herstart Azure de app, en die maakt dan ook de tabellen in de database of past ze aan. Het script wacht daar niet op: open het adres na een paar minuten om te zien of alles werkt. Zie je dan een foutpagina, bekijk dan de logs (zie [Als iets niet werkt](#als-iets-niet-werkt)).
 
 Voer deze opdracht opnieuw uit na elke wijziging. Ze zet erop wat op dat moment in de projectmap staat.
 
