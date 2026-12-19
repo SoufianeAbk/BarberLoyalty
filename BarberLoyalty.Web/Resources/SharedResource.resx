@@ -1002,7 +1002,7 @@
     <value>New shop</value>
   </data>
   <data name="BarberEmailLabel" xml:space="preserve">
-    <value>Email address of the barber</value>
+    <value>Email address of the person who runs the shop</value>
   </data>
   <data name="CreateShop" xml:space="preserve">
     <value>Create shop and invite</value>
@@ -1038,7 +1038,7 @@
     <value>{0} no longer runs this shop.</value>
   </data>
   <data name="InviteBarberTitle" xml:space="preserve">
-    <value>Invite a barber</value>
+    <value>Invite someone to run this shop</value>
   </data>
   <data name="InviteButton" xml:space="preserve">
     <value>Send invitation</value>

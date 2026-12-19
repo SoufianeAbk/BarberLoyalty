@@ -1004,7 +1004,7 @@
     <value>Nouveau salon</value>
   </data>
   <data name="BarberEmailLabel" xml:space="preserve">
-    <value>Adresse e-mail du coiffeur</value>
+    <value>Adresse e-mail de la personne qui gère le salon</value>
   </data>
   <data name="CreateShop" xml:space="preserve">
     <value>Créer le salon et inviter</value>
@@ -1040,7 +1040,7 @@
     <value>{0} ne gère plus ce salon.</value>
   </data>
   <data name="InviteBarberTitle" xml:space="preserve">
-    <value>Inviter un coiffeur</value>
+    <value>Inviter quelqu’un à gérer ce salon</value>
   </data>
   <data name="InviteButton" xml:space="preserve">
     <value>Envoyer l’invitation</value>
