@@ -989,7 +989,7 @@
     <value>Salons</value>
   </data>
   <data name="PlatformIntro" xml:space="preserve">
-    <value>Tous les salons de coiffure de la plateforme, avec les totaux seulement. Seul le coiffeur d’un salon voit qui sont ses clients.</value>
+    <value>Tous les salons de coiffure de la plateforme, avec les totaux seulement. Seule la personne qui gère un salon voit qui sont ses clients.</value>
   </data>
   <data name="ShopCustomersTotal" xml:space="preserve">
     <value>Clients&#160;: {0}</value>
@@ -998,7 +998,7 @@
     <value>Visites&#160;: {0}</value>
   </data>
   <data name="NoBarberYet" xml:space="preserve">
-    <value>Pas encore de coiffeur</value>
+    <value>Personne ne gère encore ce salon</value>
   </data>
   <data name="NewShopTitle" xml:space="preserve">
     <value>Nouveau salon</value>

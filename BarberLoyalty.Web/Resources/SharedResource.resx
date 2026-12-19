@@ -987,7 +987,7 @@
     <value>Shops</value>
   </data>
   <data name="PlatformIntro" xml:space="preserve">
-    <value>All barbershops on the platform, with totals only. A shop's customers are for its barber.</value>
+    <value>All barbershops on the platform, with totals only. Only the person who runs a shop sees its customers.</value>
   </data>
   <data name="ShopCustomersTotal" xml:space="preserve">
     <value>Customers: {0}</value>
@@ -996,7 +996,7 @@
     <value>Visits: {0}</value>
   </data>
   <data name="NoBarberYet" xml:space="preserve">
-    <value>No barber yet</value>
+    <value>Nobody runs this shop yet</value>
   </data>
   <data name="NewShopTitle" xml:space="preserve">
     <value>New shop</value>

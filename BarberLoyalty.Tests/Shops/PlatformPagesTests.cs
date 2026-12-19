@@ -244,7 +244,7 @@ public class PlatformPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
             var start = await admin.GetAsync("/");
             Assert.Equal("/Platform", start.Headers.Location!.ToString());
-            Assert.Contains("No barber yet", await admin.PageAsync("/Platform"));
+            Assert.Contains("Nobody runs this shop yet", await admin.PageAsync("/Platform"));
             var counter = await admin.GetAsync("/Admin/Customers");
             Assert.Equal("/Account/AccessDenied", counter.Headers.Location!.AbsolutePath);
         }

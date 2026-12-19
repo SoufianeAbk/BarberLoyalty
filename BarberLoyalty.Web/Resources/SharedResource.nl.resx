@@ -987,7 +987,7 @@
     <value>Zaken</value>
   </data>
   <data name="PlatformIntro" xml:space="preserve">
-    <value>Alle kapperszaken op het platform, met alleen totalen. Wie de klanten van een zaak zijn, ziet alleen haar kapper.</value>
+    <value>Alle kapperszaken op het platform, met alleen totalen. Wie de klanten van een zaak zijn, ziet alleen wie de zaak beheert.</value>
   </data>
   <data name="ShopCustomersTotal" xml:space="preserve">
     <value>Klanten: {0}</value>
@@ -996,7 +996,7 @@
     <value>Bezoeken: {0}</value>
   </data>
   <data name="NoBarberYet" xml:space="preserve">
-    <value>Nog geen kapper</value>
+    <value>Nog niemand beheert deze zaak</value>
   </data>
   <data name="NewShopTitle" xml:space="preserve">
     <value>Nieuwe zaak</value>
