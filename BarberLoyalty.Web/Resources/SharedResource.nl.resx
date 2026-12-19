@@ -1002,7 +1002,7 @@
     <value>Nieuwe zaak</value>
   </data>
   <data name="BarberEmailLabel" xml:space="preserve">
-    <value>E-mailadres van de kapper</value>
+    <value>E-mailadres van de persoon die de zaak beheert</value>
   </data>
   <data name="CreateShop" xml:space="preserve">
     <value>Zaak maken en uitnodigen</value>
@@ -1038,7 +1038,7 @@
     <value>{0} beheert deze zaak niet meer.</value>
   </data>
   <data name="InviteBarberTitle" xml:space="preserve">
-    <value>Kapper uitnodigen</value>
+    <value>Iemand uitnodigen om deze zaak te beheren</value>
   </data>
   <data name="InviteButton" xml:space="preserve">
     <value>Uitnodiging versturen</value>
