@@ -9,7 +9,8 @@
     // The error page may be showing because the database does not answer. It asks it nothing,
     // and leaves out the links that depend on the answer.
     var failed = Context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>() is not null;
-    var runsShop = signedIn && !failed && await Shops.FindShopOfAdminAsync(User) is not null;
+    var ownShop = signedIn && !failed ? await Shops.FindShopOfAdminAsync(User) : null;
+    var runsShop = ownShop is not null;
     var runsPlatform = signedIn && !failed
         && (await Authorization.AuthorizeAsync(User, BarberLoyalty.Web.Services.Policies.PlatformAdmin)).Succeeded;
     // Whoever runs a shop gets the links of the admin screens, except on the pages of the
@@ -37,6 +38,22 @@
             bookAt = null;
         }
     }
+
+    // At the top stands the shop this page is about, or else the app itself.
+    var appName = L["AppName"].Value;
+    var shopName = adminMenu && ownShop is { } own
+        ? ShopNames.Shown(await Shops.FindNameAsync(own), L)
+        : ViewData["ShopName"] as string;
+    var brand = string.IsNullOrEmpty(shopName) ? appName : shopName;
+
+    // The link of the page on screen is marked in the menu.
+    string? Here(string area, string controller, string? action = null, bool? privateVisit = null) =>
+        area == (ViewContext.RouteData.Values["area"] as string ?? "")
+        && controller == ViewContext.RouteData.Values["controller"] as string
+        && (action is null || action == ViewContext.RouteData.Values["action"] as string)
+        && (privateVisit is null || privateVisit == (Context.Request.Query["privateVisit"] == "true"))
+            ? "page"
+            : null;
 }
 <!DOCTYPE html>
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
@@ -52,41 +69,54 @@
     <link rel="apple-touch-icon" href="~/icons/apple-touch-icon.png" asp-append-version="true" />
     <link rel="icon" type="image/png" sizes="192x192" href="~/icons/icon-192.png" asp-append-version="true" />
 
+    @* Fetched right away, so that the titles do not change letters while the page appears. The address
+       is the one in site.css, without a version, or the browser would fetch the file twice. *@
+    <link rel="preload" href="~/lib/barlow-condensed/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <header class="app-header">
+    @{
+        // A window over the page: what is behind it cannot be reached until it is closed.
+        var covered = ViewData["Covered"] is true;
+    }
+    <header class="app-header" inert="@(covered ? "inert" : null)">
         <nav class="navbar navbar-dark" aria-label="@L["MainNavigation"]">
             <div class="container">
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <img src="~/icons/icon-192.png" asp-append-version="true" alt="" width="28" height="28" />
-                    @L["AppName"]
+                    <img src="~/icons/icon-192.png" asp-append-version="true" alt="" width="44" height="44" />
+                    <span class="brand-text">
+                        <span class="brand-name">@brand</span>
+                        @if (brand != appName)
+                        {
+                            <span class="brand-by">@L["PoweredBy", appName]</span>
+                        }
+                    </span>
                 </a>
                 @* A visitor gets the name only: signing in and creating an account are on the pages. *@
                 @if (signedIn)
                 {
-                    <ul class="navbar-nav flex-row flex-wrap justify-content-center align-items-center column-gap-3 row-gap-0">
+                    <ul class="navbar-nav app-menu">
                         @if (adminMenu)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavNewVisit"]</a>
+                                <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index" aria-current="@Here("Admin", "Visits")"><icon name="scan" />@L["NavNewVisit"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="PrivateVisits">@L["PrivateVisitsTitle"]</a>
+                                <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="PrivateVisits" aria-current="@Here("Admin", "Agenda", "PrivateVisits")"><icon name="home" />@L["PrivateVisitsTitle"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="Index">@L["NavAgenda"]</a>
+                                <a class="nav-link" asp-area="Admin" asp-controller="Agenda" asp-action="Index" aria-current="@Here("Admin", "Agenda", "Index")"><icon name="calendar" />@L["NavAgenda"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="Admin" asp-controller="Customers" asp-action="Index">@L["NavCustomers"]</a>
+                                <a class="nav-link" asp-area="Admin" asp-controller="Customers" asp-action="Index" aria-current="@Here("Admin", "Customers")"><icon name="users" />@L["NavCustomers"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="Admin" asp-controller="Settings" asp-action="Index">@L["NavSettings"]</a>
+                                <a class="nav-link" asp-area="Admin" asp-controller="Settings" asp-action="Index" aria-current="@Here("Admin", "Settings")"><icon name="settings" />@L["NavSettings"]</a>
                             </li>
                             @* The switch to the customer side, for a barber who is a customer elsewhere. *@
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List">@L["NavCards"]</a>
+                                <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List" aria-current="@Here("", "Card")"><icon name="card" />@L["NavCards"]</a>
                             </li>
                         }
                         else if (!failed)
@@ -94,47 +124,53 @@
                             <li class="nav-item">
                                 @if (cards.Count == 1)
                                 {
-                                    <a class="nav-link" asp-area="" asp-controller="Card" asp-action="Index" asp-route-shopId="@cards[0]">@L["NavCard"]</a>
+                                    <a class="nav-link" asp-area="" asp-controller="Card" asp-action="Index" asp-route-shopId="@cards[0]" aria-current="@Here("", "Card")"><icon name="card" />@L["NavCard"]</a>
                                 }
                                 else
                                 {
-                                    <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List">@L[cards.Count == 0 ? "NavCard" : "NavCards"]</a>
+                                    <a class="nav-link" asp-area="" asp-controller="Card" asp-action="List" aria-current="@Here("", "Card")"><icon name="card" />@L[cards.Count == 0 ? "NavCard" : "NavCards"]</a>
                                 }
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Scan" asp-action="Index">@L["NavScan"]</a>
+                                <a class="nav-link" asp-area="" asp-controller="Scan" asp-action="Index" aria-current="@Here("", "Scan")"><icon name="scan" />@L["NavScan"]</a>
                             </li>
                             @if (bookAt is { } shopId)
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId">@L["NavAppointments"]</a>
+                                    <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId" aria-current="@Here("", "Appointments", privateVisit: false)"><icon name="calendar" />@L["NavAppointments"]</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId" asp-route-privateVisit="true">@L["PrivateVisit"]</a>
+                                    <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index" asp-route-shopId="@shopId" asp-route-privateVisit="true" aria-current="@Here("", "Appointments", privateVisit: true)"><icon name="home" />@L["PrivateVisit"]</a>
                                 </li>
                             }
                             @if (runsShop)
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index">@L["NavMyShop"]</a>
+                                    <a class="nav-link" asp-area="Admin" asp-controller="Visits" asp-action="Index"><icon name="shop" />@L["NavMyShop"]</a>
                                 </li>
                             }
                         }
                         @if (runsPlatform)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="Platform" asp-controller="Shops" asp-action="Index">@L["NavShops"]</a>
+                                <a class="nav-link" asp-area="Platform" asp-controller="Shops" asp-action="Index" aria-current="@Here("Platform", "Shops")"><icon name="shop" />@L["NavShops"]</a>
                             </li>
                         }
                         <li class="nav-item">
                             <form method="post" asp-area="" asp-controller="Account" asp-action="Logout">
-                                <button type="submit" class="nav-link btn btn-link">@L["SignOut"]</button>
+                                <button type="submit" class="nav-link btn btn-link"><icon name="sign-out" />@L["SignOut"]</button>
                             </form>
                         </li>
                     </ul>
                 }
             </div>
         </nav>
+        @if (IsSectionDefined("Steps"))
+        {
+            <div class="container">
+                @await RenderSectionAsync("Steps")
+            </div>
+        }
         @if (IsSectionDefined("Hero"))
         {
             <div class="container hero">
@@ -142,7 +178,7 @@
             </div>
         }
     </header>
-    <div class="page-body flex-grow-1">
+    <div class="page-body flex-grow-1" inert="@(covered ? "inert" : null)">
         <div class="container">
             <main role="main" class="surface">
                 @RenderBody()
@@ -177,6 +213,7 @@
             </div>
         </footer>
     </div>
+    @await RenderSectionAsync("Overlay", required: false)
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

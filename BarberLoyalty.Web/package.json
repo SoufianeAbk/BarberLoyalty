@@ -5,6 +5,7 @@
     "vendor": "node scripts/vendor-libs.mjs"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "5.3.1",
     "@microsoft/signalr": "11.0.0",
     "barcode-detector": "3.2.5"
   }

@@ -5,8 +5,8 @@
 
 @section Hero {
     <div class="text-page">
-        <h1 class="h3">@L["PrivacyTitle"]</h1>
-        <p class="lead">@L["PrivacyIntro"]</p>
+        <h1>@L["PrivacyTitle"]</h1>
+        <p>@L["PrivacyIntro"]</p>
     </div>
 }
 
@@ -14,7 +14,7 @@
     <p class="text-secondary small">@L["PrivacyUpdated"]</p>
 
     <section aria-labelledby="privacy-who">
-        <h2 id="privacy-who" class="h5">@L["PrivacyWhoTitle"]</h2>
+        <h2 id="privacy-who" class="card-heading">@L["PrivacyWhoTitle"]</h2>
         <p id="privacy-platform">@(Model.Operator is null ? L["PrivacyWhoPlatformUnnamed"] : L["PrivacyWhoPlatform", Model.Operator])</p>
         <p>@L["PrivacyWhoShops"]</p>
         @if (Model.OperatorEmail is null)
@@ -30,7 +30,7 @@
     @if (Model.Shops.Count > 0)
     {
         <section aria-labelledby="privacy-shops">
-            <h2 id="privacy-shops" class="h5">@L["PrivacyShopsTitle"]</h2>
+            <h2 id="privacy-shops" class="card-heading">@L["PrivacyShopsTitle"]</h2>
             <p class="mb-2">@L["PrivacyShopsIntro"]</p>
             <ul class="list-group mb-3">
                 @foreach (var shop in Model.Shops)
@@ -52,7 +52,7 @@
     }
 
     <section aria-labelledby="privacy-keep">
-        <h2 id="privacy-keep" class="h5">@L["PrivacyKeepTitle"]</h2>
+        <h2 id="privacy-keep" class="card-heading">@L["PrivacyKeepTitle"]</h2>
         <p class="mb-2">@L["PrivacyKeepIntro"]</p>
         <ul>
             <li>@L["PrivacyKeepName"]</li>
@@ -69,30 +69,30 @@
     </section>
 
     <section aria-labelledby="privacy-why">
-        <h2 id="privacy-why" class="h5">@L["PrivacyWhyTitle"]</h2>
+        <h2 id="privacy-why" class="card-heading">@L["PrivacyWhyTitle"]</h2>
         <p>@L["PrivacyWhyText"]</p>
     </section>
 
     <section aria-labelledby="privacy-see">
-        <h2 id="privacy-see" class="h5">@L["PrivacySeeTitle"]</h2>
+        <h2 id="privacy-see" class="card-heading">@L["PrivacySeeTitle"]</h2>
         <p>@L["PrivacySeeShops"]</p>
         <p>@L["PrivacySeeOperator"]</p>
         <p>@L["PrivacySeeServices"]</p>
     </section>
 
     <section aria-labelledby="privacy-cookies">
-        <h2 id="privacy-cookies" class="h5">@L["PrivacyCookiesTitle"]</h2>
+        <h2 id="privacy-cookies" class="card-heading">@L["PrivacyCookiesTitle"]</h2>
         <p>@L["PrivacyCookiesText"]</p>
     </section>
 
     <section aria-labelledby="privacy-how-long">
-        <h2 id="privacy-how-long" class="h5">@L["PrivacyHowLongTitle"]</h2>
+        <h2 id="privacy-how-long" class="card-heading">@L["PrivacyHowLongTitle"]</h2>
         <p>@L["PrivacyHowLongText"]</p>
         <p>@L["PrivacyHowLongMore"]</p>
     </section>
 
     <section aria-labelledby="privacy-choices">
-        <h2 id="privacy-choices" class="h5">@L["PrivacyChoicesTitle"]</h2>
+        <h2 id="privacy-choices" class="card-heading">@L["PrivacyChoicesTitle"]</h2>
         <p>@L["PrivacyLeaveText"]</p>
         <p>@L["PrivacyDeleteText"]</p>
         <p>@L["PrivacyRightsText"]</p>

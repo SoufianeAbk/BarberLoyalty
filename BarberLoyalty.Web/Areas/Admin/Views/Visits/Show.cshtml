@@ -6,7 +6,7 @@
     var freeVisit = Rewards.FreeVisit(Model.Reward, L);
 }
 
-<div id="visit" class="narrow-page text-center"
+<div id="visit" class="ticket ticket-wide"
      data-token-id="@Model.TokenId"
      data-seconds-left="@Model.SecondsLeft"
      data-state="@(visit is not null ? "result" : codeWorks ? "code" : "expired")"
@@ -17,19 +17,21 @@
      data-msg-free="@freeVisit"
      data-msg-offline="@L["LiveConnectionLost"]">
 
-    <section id="visit-code" hidden="@(!codeWorks)">
-        <h1 class="h3">@L["ScanCodeTitle"]</h1>
+    <section id="visit-code" class="visit-code" hidden="@(!codeWorks)">
         @* The SVG is generated on the server from a server-generated code. *@
-        <div class="qr-code visit-qr mb-3" role="img" aria-label="@L["VisitQrImageLabel"]">
+        <div class="qr-code visit-qr" role="img" aria-label="@L["VisitQrImageLabel"]">
             @Html.Raw(Model.QrSvg)
         </div>
-        <p class="mb-0">@L["BackupCodeLabel"]</p>
-        <p class="backup-code">@Model.BackupCode</p>
-        <p id="countdown" class="text-secondary" role="timer">@L["TimeLeft", Model.SecondsLeft]</p>
+        <div class="visit-code-text">
+            <h1 class="ticket-title">@L["ScanCodeTitle"]</h1>
+            <p class="mb-0">@L["BackupCodeLabel"]</p>
+            <p class="backup-code">@Model.BackupCode</p>
+            <p id="countdown" class="countdown" role="timer">@L["TimeLeft", Model.SecondsLeft]</p>
+        </div>
     </section>
 
     <section id="visit-result" class="visit-result" role="status" hidden="@(visit is null)">
-        <h1 class="h4 text-secondary">@L["VisitRecordedTitle"]</h1>
+        <h1 class="ticket-label">@L["VisitRecordedTitle"]</h1>
         <p id="result-name" class="result-name">@visit?.CustomerName</p>
         <p id="result-progress" class="result-progress text-break @(visit?.IsFreeVisit == true ? "is-free" : null) @(freeVisit.Length > 30 ? "is-long" : null)">
             @if (visit is not null)
@@ -40,7 +42,7 @@
     </section>
 
     <section id="visit-expired" hidden="@(visit is not null || codeWorks)">
-        <h1 class="h3">@L["CodeExpiredTitle"]</h1>
+        <h1 class="ticket-title">@L["CodeExpiredTitle"]</h1>
         <p class="text-secondary">@L["CodeExpiredText"]</p>
     </section>
 

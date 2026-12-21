@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.RegularExpressions;
 using BarberLoyalty.Web.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -249,13 +250,18 @@ public class AppointmentPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var card = await customer.PageAsync("/Shops/1");
         var screen = await admin.PageAsync("/Admin");
 
-        var book = card.IndexOf("href=\"/Shops/1/Appointments\">Book</a>", StringComparison.Ordinal);
-        var privateVisit = card.IndexOf("href=\"/Shops/1/Appointments?privateVisit=true\">Private visit</a>", StringComparison.Ordinal);
-        Assert.True(book > 0 && privateVisit > book, "A customer finds Private visit right after Book.");
+        var customerMenu = Menu.Of(card);
+        var book = customerMenu.IndexOf(("/Shops/1/Appointments", "Book"));
+        Assert.True(book >= 0, "A customer can book from the menu.");
+        Assert.Equal(("/Shops/1/Appointments?privateVisit=true", "Private visit"), customerMenu[book + 1]);
         // New visit is the home page of the area, so its address is just /Admin.
-        var newVisit = screen.IndexOf("href=\"/Admin\">New visit</a>", StringComparison.Ordinal);
-        var visits = screen.IndexOf("href=\"/Admin/Agenda/PrivateVisits\">Private visits</a>", StringComparison.Ordinal);
-        Assert.True(newVisit > 0 && visits > newVisit, "The barber finds Private visits right after New visit.");
+        var barberMenu = Menu.Of(screen);
+        var newVisit = barberMenu.IndexOf(("/Admin", "New visit"));
+        Assert.True(newVisit >= 0, "The barber starts a visit from the menu.");
+        Assert.Equal(("/Admin/Agenda/PrivateVisits", "Private visits"), barberMenu[newVisit + 1]);
+        // The page on screen is marked.
+        Assert.Matches("<a class=\"nav-link\"[^>]*aria-current=\"page\"[^>]*>(?:(?!</a>)[\\s\\S])*New visit</a>", screen);
+        Assert.Single(Regex.Matches(screen, "aria-current=\"page\""));
     }
 
     [Fact]

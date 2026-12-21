@@ -13,6 +13,7 @@ The app started as a one-shop app and the goal is to offer it to more barbershop
 - QRCoder to generate QR codes
 - `barcode-detector` (npm) to scan in the browser. Do not use `html5-qrcode`
 - SignalR for the live result on the admin screen
+- Barlow Condensed (npm `@fontsource/barlow-condensed`) for titles, names and numbers, served from this app
 - Hosting: Azure App Service with a custom domain, HTTPS only
 
 ## Shops

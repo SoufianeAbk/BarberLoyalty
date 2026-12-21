@@ -31,6 +31,9 @@ public sealed record Schedule(int Minutes, IReadOnlyDictionary<DayOfWeek, Openin
 
 public sealed record BookableDay(DateOnly Day, IReadOnlyList<TimeOnly> Times);
 
+// The first time a customer can still choose with a barber.
+public sealed record FirstFreeTime(DateOnly Day, TimeOnly Time);
+
 // One line of a day in the agenda: a free time (no appointment), a time the shop keeps for itself
 // (an appointment without a customer), or the appointment of a customer. BarberId says whose it
 // is; in a shop without barbers it is null.
@@ -149,6 +152,42 @@ public sealed class BookingService(
         }
 
         return days;
+    }
+
+    // For each barber of the shop the first time a customer can still choose, so that the choice of
+    // a barber can say how soon that is. A barber without any is left out. None while the shop is
+    // switched off.
+    public async Task<IReadOnlyDictionary<int, FirstFreeTime>> GetFirstFreeTimesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var first = new Dictionary<int, FirstFreeTime>();
+        if (await IsDisabledAsync(cancellationToken))
+        {
+            return first;
+        }
+
+        var now = clock.GetUtcNow();
+        var today = ShopCalendar.DayOf(now);
+        var openings = await GetOpeningsAsync(
+            await GetScheduleAsync(cancellationToken), today, today.AddDays(Agenda.DaysAhead), cancellationToken);
+
+        for (var day = today; day <= today.AddDays(Agenda.DaysAhead); day = day.AddDays(1))
+        {
+            foreach (var (barberId, times) in openings.FreeOn(day, barberId: null, now))
+            {
+                if (barberId is { } id && times.Count > 0)
+                {
+                    first.TryAdd(id, new FirstFreeTime(day, times[0]));
+                }
+            }
+
+            if (first.Count == openings.Barbers.Count)
+            {
+                break;
+            }
+        }
+
+        return first;
     }
 
     // A customer's appointments that are not over yet, the first one first.

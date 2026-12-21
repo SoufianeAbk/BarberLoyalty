@@ -1,0 +1,22 @@
+@* The steps of a page that is part of something longer, with the one on screen marked. *@
+@model StepsViewModel
+
+<nav class="steps" aria-label="@L["StepsLabel"]">
+    <ol>
+        @for (var number = 1; number <= Model.Steps.Count; number++)
+        {
+            var step = Model.Steps[number - 1];
+            <li>
+                @if (number < Model.Current && step.Url is not null)
+                {
+                    <a class="step is-done" href="@step.Url"><span class="step-number">@number</span> @step.Text</a>
+                }
+                else
+                {
+                    <span class="step @(number == Model.Current ? "is-current" : number < Model.Current ? "is-done" : null)"
+                          aria-current="@(number == Model.Current ? "step" : null)"><span class="step-number">@number</span> @step.Text</span>
+                }
+            </li>
+        }
+    </ol>
+</nav>

@@ -3,24 +3,27 @@
     ViewData["Title"] = L["SignInTitle"].Value;
 }
 
-@section Hero {
-    <div class="narrow-page">
-        <h1 class="h3">@L["SignInTitle"]</h1>
-        <p class="text-secondary">@L["SignInIntro"]</p>
-    </div>
+@section Steps {
+    <partial name="_Steps" model="@(new StepsViewModel(1, [new(L["EmailLabel"].Value), new(L["StepCode"].Value)]))" />
 }
 
-<div class="narrow-page">
-    <form method="post" asp-controller="Account" asp-action="Login">
-        <input type="hidden" asp-for="ReturnUrl" />
-        <label asp-for="Email" class="form-label">@L["EmailLabel"]</label>
-        <input asp-for="Email" type="email" class="form-control form-control-lg" autocomplete="email" maxlength="256" required />
-        <span asp-validation-for="Email" class="text-danger d-block"></span>
-        <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">@L["SendCode"]</button>
-    </form>
+<div class="split">
+    <partial name="_HowItWorks" />
 
-    <p class="text-center mt-3">
-        @L["NewHere"]
-        <a asp-action="Choose" asp-route-returnUrl="@Model.ReturnUrl">@L["RegisterButton"]</a>
-    </p>
+    <div class="split-main split-centre">
+        <partial name="_Heading" model="@((L["SignInTitle"].Value, L["SignInIntro"].Value))" />
+
+        <form method="post" asp-controller="Account" asp-action="Login">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <label asp-for="Email" class="form-label">@L["EmailLabel"]</label>
+            <input asp-for="Email" type="email" class="form-control form-control-lg" placeholder="@L["EmailPlaceholder"]" autocomplete="email" maxlength="256" required />
+            <span asp-validation-for="Email" class="text-danger d-block"></span>
+            <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">@L["SendCode"]</button>
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+            @L["NewHere"]
+            <a asp-action="Choose" asp-route-returnUrl="@Model.ReturnUrl">@L["RegisterButton"]</a>
+        </p>
+    </div>
 </div>

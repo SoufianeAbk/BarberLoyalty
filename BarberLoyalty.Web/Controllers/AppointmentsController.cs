@@ -24,10 +24,14 @@ public sealed class AppointmentsController(
     TimeProvider clock,
     IStringLocalizer<SharedResource> L) : Controller
 {
+    // The time that was booked a moment ago, for the page that follows.
+    private const string JustBooked = "JustBooked";
+
     private string CustomerId => users.GetUserId(User)!;
 
     // privateVisit is for a visit at home: the same times, and the address is asked for on the way.
-    // barber is the one the customer wants, or nothing for no preference.
+    // barber is the one the customer wants. In a shop with more than one, the page first asks with
+    // whom; AppointmentsViewModel.AnyBarber says that there is no preference.
     [HttpGet("")]
     public async Task<IActionResult> Index(
         DateOnly? day, bool privateVisit, int? barber, CancellationToken cancellationToken)
@@ -42,7 +46,10 @@ public sealed class AppointmentsController(
             .ToList();
         var atLimit = upcoming.Count(entry => entry.CanCancel) >= Agenda.MaxUpcoming;
         var chosen = Chosen(team, barber);
-        var days = atLimit ? [] : await bookings.GetBookableDaysAsync(chosen?.Id, cancellationToken);
+        // Also when the barber in the address is not there any more.
+        var choosing = team.Count > 1 && chosen is null && barber != AppointmentsViewModel.AnyBarber;
+        var days = atLimit || choosing ? [] : await bookings.GetBookableDaysAsync(chosen?.Id, cancellationToken);
+        var booked = TempData[JustBooked] as string;
 
         return View(new AppointmentsViewModel(
             upcoming,
@@ -51,10 +58,20 @@ public sealed class AppointmentsController(
             atLimit,
             privateVisit,
             team.Count > 1 ? team : [],
-            chosen?.Id));
+            chosen?.Id,
+            (await bookings.GetScheduleAsync(cancellationToken)).Minutes)
+        {
+            ChoosingBarber = choosing,
+            Today = ShopCalendar.DayOf(now),
+            FirstFree = choosing && !atLimit
+                ? await bookings.GetFirstFreeTimesAsync(cancellationToken)
+                : new Dictionary<int, FirstFreeTime>(),
+            JustBooked = upcoming.FirstOrDefault(
+                entry => booked == AsBooked(entry.Appointment.Day, entry.Appointment.StartsAt)),
+        });
     }
 
-    // Booking, step 1: the chosen time, to confirm.
+    // Booking, the last step: the chosen time, to confirm.
     [HttpGet("Book")]
     public async Task<IActionResult> Book(
         int shopId, DateOnly? day, TimeOnly? time, bool privateVisit, int? barber, CancellationToken cancellationToken)
@@ -79,7 +96,7 @@ public sealed class AppointmentsController(
                     shopId,
                     day = day?.ToString("yyyy-MM-dd"),
                     privateVisit = AsRoute(privateVisit),
-                    barber = chosen?.Id,
+                    barber = team.Count > 1 ? chosen?.Id ?? AppointmentsViewModel.AnyBarber : (int?)null,
                 });
         }
 
@@ -94,7 +111,7 @@ public sealed class AppointmentsController(
             Barber: chosen?.Name));
     }
 
-    // Step 2: book it. The server checks again that the time is still free, and for a private
+    // Books it. The server checks again that the time is still free, and for a private
     // visit that there is an address.
     [HttpPost("Book")]
     [ActionName("Book")]
@@ -112,7 +129,7 @@ public sealed class AppointmentsController(
             chosenTime,
             CultureInfo.CurrentUICulture.TwoLetterISOLanguageName,
             privateVisit ? address ?? "" : null,
-            barber);
+            barber == AppointmentsViewModel.AnyBarber ? null : barber);
 
         if (result.Status == BookingStatus.BadAddress)
         {
@@ -141,6 +158,7 @@ public sealed class AppointmentsController(
             TempData["Message"] = privateVisit
                 ? L["PrivateVisitBooked", date, at].Value
                 : L["AppointmentBooked", date, at].Value;
+            TempData[JustBooked] = AsBooked(chosenDay, chosenTime);
             if (!result.Mailed)
             {
                 TempData["Warning"] = L["ConfirmationNotSent"].Value;
@@ -196,6 +214,8 @@ public sealed class AppointmentsController(
 
         return RedirectToAction(nameof(Index), new { shopId });
     }
+
+    private static string AsBooked(DateOnly day, TimeOnly time) => $"{day:yyyy-MM-dd} {time:HH:mm}";
 
     // A route value that is left out of the address when it is not needed, so that an ordinary visit
     // keeps its short address.

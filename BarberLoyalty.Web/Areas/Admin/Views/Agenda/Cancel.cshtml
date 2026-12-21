@@ -5,27 +5,22 @@
     var iso = appointment.Day.ToString("yyyy-MM-dd");
 }
 
-@section Hero {
-    <div class="narrow-page">
-        <h1 class="h3">@L["ShopCancelTitle"]</h1>
-    </div>
-}
-
-<div class="narrow-page">
-    <div class="text-center mb-3">
-        <p class="h5 mb-0 first-capital">@appointment.Day.ToString(L["AppointmentDayFormat"].Value)</p>
-        <p class="result-name mb-0">@L["AppointmentTimeRange", Model.StartsAt.ToString("HH:mm"), Model.EndsAt.ToString("HH:mm")]</p>
-        <p class="mb-0 text-break">@(string.IsNullOrEmpty(Model.CustomerName) ? Model.CustomerEmail : Model.CustomerName)</p>
-        @if (Model.BarberName is not null)
-        {
-            <p class="mb-0 text-break">@L["AppointmentWithBarber", Model.BarberName]</p>
-        }
-        @if (appointment.HomeAddress is { } address)
-        {
-            <p class="mb-0 text-break"><span class="visit-badge">@L["PrivateVisit"]</span> @address</p>
-        }
-    </div>
-    <p class="text-secondary text-center">@L["ShopCancelNote"]</p>
+<div class="ticket narrow-page">
+    <span class="avatar ticket-logo" aria-hidden="true"><icon name="calendar" /></span>
+    <h1 class="ticket-label">@L["ShopCancelTitle"]</h1>
+    <p class="ticket-number">@Model.StartsAt.ToString("HH:mm")</p>
+    <p class="ticket-lead first-capital">@appointment.Day.ToString(L["AppointmentDayFormat"].Value)</p>
+    <p class="ticket-line">@L["AppointmentTimeRange", Model.StartsAt.ToString("HH:mm"), Model.EndsAt.ToString("HH:mm")]</p>
+    <p class="ticket-line fw-semibold">@(string.IsNullOrEmpty(Model.CustomerName) ? Model.CustomerEmail : Model.CustomerName)</p>
+    @if (Model.BarberName is not null)
+    {
+        <p class="ticket-line">@L["AppointmentWithBarber", Model.BarberName]</p>
+    }
+    @if (appointment.HomeAddress is { } address)
+    {
+        <p class="ticket-line"><span class="visit-badge">@L["PrivateVisit"]</span> @address</p>
+    }
+    <p class="ticket-note"><icon name="mail" /><span>@L["ShopCancelNote"]</span></p>
 
     <form method="post" asp-action="Cancel" asp-route-id="@appointment.Id">
         <input type="hidden" name="day" value="@iso" />

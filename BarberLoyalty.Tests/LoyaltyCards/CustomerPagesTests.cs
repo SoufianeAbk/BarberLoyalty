@@ -111,7 +111,7 @@ public class CustomerPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
         // A barber can open it too, to scan at someone else's shop.
         var admin = await app.AdminAsync();
-        Assert.Contains("href=\"/Admin\">My shop</a>", await admin.PageAsync("/Scan"));
+        Assert.Contains(("/Admin", "My shop"), Menu.Of(await admin.PageAsync("/Scan")));
 
         using var customer = app.NewBrowser();
         await RegisterAsync(customer, "Scanner");

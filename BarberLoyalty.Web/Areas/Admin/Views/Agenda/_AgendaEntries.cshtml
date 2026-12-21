@@ -3,11 +3,11 @@
     var iso = Model.Day.ToString("yyyy-MM-dd");
 }
 
-<ul class="list-group mb-3">
+<ul class="list-group agenda-list mb-3">
     @foreach (var entry in Model.Entries)
     {
-        <li class="list-group-item d-flex align-items-center gap-3 @(entry.IsOver ? "opacity-50" : null)">
-            <span class="fw-semibold">@entry.StartsAt.ToString("HH:mm")</span>
+        <li class="list-group-item d-flex align-items-center gap-3 @(entry.IsOver ? "opacity-50" : null) @(entry.Appointment?.CustomerId is null ? null : "is-booked")">
+            <span class="accent">@entry.StartsAt.ToString("HH:mm")</span>
             <span class="flex-grow-1 text-break">
                 @if (entry.Appointment is null)
                 {

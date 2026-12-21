@@ -3,45 +3,47 @@
 }
 
 @section Hero {
-    <div class="text-page">
-        <h1 class="h3">@L["InstallTitle"]</h1>
-        <p class="lead">@L["InstallIntro"]</p>
+    <div class="wide-page">
+        <h1>@L["InstallTitle"]</h1>
+        <p>@L["InstallIntro"]</p>
     </div>
 }
 
-<div class="text-page">
+<div class="wide-page">
     @* In the installed app there is nothing to install: site.js hides what is marked
        data-install-hint and shows this note instead. *@
     <p class="alert alert-success" data-installed-only hidden>@L["InstalledNote"]</p>
 
     <div data-install-hint>
-        <section class="card mb-3" aria-labelledby="install-iphone">
-            <div class="card-body">
-                <h2 id="install-iphone" class="h5">@L["InstallIphoneTitle"]</h2>
-                <ol class="install-steps mb-0">
-                    <li>@L["InstallIphoneStep1"]</li>
-                    <li>@L["InstallIphoneStep2"]</li>
-                    <li>@L["InstallIphoneStep3"]</li>
-                    <li>@L["InstallIphoneStep4"]</li>
-                    <li>@L["InstallIphoneStep5"]</li>
-                </ol>
-            </div>
-        </section>
+        <div class="card-grid mb-4">
+            <section class="card" aria-labelledby="install-iphone">
+                <div class="card-body">
+                    <h2 id="install-iphone" class="card-heading">@L["InstallIphoneTitle"]</h2>
+                    <ol class="install-steps mb-0">
+                        <li>@L["InstallIphoneStep1"]</li>
+                        <li>@L["InstallIphoneStep2"]</li>
+                        <li>@L["InstallIphoneStep3"]</li>
+                        <li>@L["InstallIphoneStep4"]</li>
+                        <li>@L["InstallIphoneStep5"]</li>
+                    </ol>
+                </div>
+            </section>
 
-        <section class="card mb-3" aria-labelledby="install-android">
-            <div class="card-body">
-                <h2 id="install-android" class="h5">@L["InstallAndroidTitle"]</h2>
-                <ol class="install-steps mb-0">
-                    <li>@L["InstallAndroidStep1"]</li>
-                    <li>@L["InstallAndroidStep2"]</li>
-                    <li>@L["InstallAndroidStep3"]</li>
-                    <li>@L["InstallAndroidStep4"]</li>
-                </ol>
-            </div>
-        </section>
+            <section class="card" aria-labelledby="install-android">
+                <div class="card-body">
+                    <h2 id="install-android" class="card-heading">@L["InstallAndroidTitle"]</h2>
+                    <ol class="install-steps mb-0">
+                        <li>@L["InstallAndroidStep1"]</li>
+                        <li>@L["InstallAndroidStep2"]</li>
+                        <li>@L["InstallAndroidStep3"]</li>
+                        <li>@L["InstallAndroidStep4"]</li>
+                    </ol>
+                </div>
+            </section>
+        </div>
 
         <section class="mb-3" aria-labelledby="install-account">
-            <h2 id="install-account" class="h5">@L["InstallAccountTitle"]</h2>
+            <h2 id="install-account" class="group-title">@L["InstallAccountTitle"]</h2>
             <p>@L["InstallAccountText"]</p>
             <p>@L["InstallAccountExisting"]</p>
         </section>

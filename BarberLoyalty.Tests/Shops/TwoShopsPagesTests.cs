@@ -46,6 +46,32 @@ public class TwoShopsPagesTests(RunningApp app) : IClassFixture<RunningApp>
             "No customer matches this search.", await first.PageAsync("/Admin/Customers?search=Zaak%20Twee"));
     }
 
+    // The app is the same for everyone, so the top of the page says whose shop it is.
+    [Fact]
+    public async Task At_the_top_stands_the_name_of_the_shop_itself()
+    {
+        using var left = await OpenShopAsync();
+        using var right = await OpenShopAsync();
+        await NameAsync(left.Id, "Zaak Links");
+        await NameAsync(right.Id, "Zaak Rechts");
+        using var customer = await CustomerOfAsync(left.Id, "Komt Links");
+
+        var forBarber = await left.Barber.PageAsync("/Admin");
+        var forNeighbour = await right.Barber.PageAsync("/Admin");
+        var forCustomer = await customer.Phone.PageAsync($"/Shops/{left.Id}");
+        using var visitor = app.NewBrowser();
+        var forVisitor = await visitor.PageAsync("/");
+
+        Assert.Contains("class=\"brand-name\">Zaak Links</span>", forBarber);
+        Assert.Contains("Powered by BarberLoyalty", forBarber);
+        Assert.DoesNotContain("Zaak Rechts", forBarber);
+        Assert.Contains("class=\"brand-name\">Zaak Rechts</span>", forNeighbour);
+        Assert.DoesNotContain("Zaak Links", forNeighbour);
+        Assert.Contains("class=\"brand-name\">Zaak Links</span>", forCustomer);
+        Assert.Contains("class=\"brand-name\">BarberLoyalty</span>", forVisitor);
+        Assert.DoesNotContain("Powered by", forVisitor);
+    }
+
     [Fact]
     public async Task A_barber_cannot_open_change_or_remove_anything_of_another_shop()
     {
@@ -342,8 +368,8 @@ public class TwoShopsPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("3/5", there);
         Assert.DoesNotContain("/7", there);
         // On the page of a shop the menu books at that shop, and leads back to the list.
-        Assert.Contains($"href=\"/Shops/{other.Id}/Appointments\">Book</a>", there);
-        Assert.Contains("href=\"/Cards\">My cards</a>", there);
+        Assert.Contains(($"/Shops/{other.Id}/Appointments", "Book"), Menu.Of(there));
+        Assert.Contains(("/Cards", "My cards"), Menu.Of(there));
         Assert.DoesNotMatch($@"/Shops/{Shop.FirstId}\b", there);
     }
 
@@ -449,10 +475,10 @@ public class TwoShopsPagesTests(RunningApp app) : IClassFixture<RunningApp>
         using var other = await OpenShopAsync();
 
         // The menu of their shop has the way to their cards.
-        Assert.Contains("href=\"/Cards\">My cards</a>", await other.Barber.PageAsync("/Admin/Customers"));
+        Assert.Contains(("/Cards", "My cards"), Menu.Of(await other.Barber.PageAsync("/Admin/Customers")));
         var cards = await other.Barber.PageAsync("/Cards");
         Assert.Contains("No card yet", cards);
-        Assert.Contains("href=\"/Admin\">My shop</a>", cards);
+        Assert.Contains(("/Admin", "My shop"), Menu.Of(cards));
         Assert.DoesNotContain("href=\"/Admin/Customers\"", cards);
         // Whoever runs a shop cannot delete their account.
         Assert.DoesNotContain("/Account/Delete", cards);
@@ -468,7 +494,7 @@ public class TwoShopsPagesTests(RunningApp app) : IClassFixture<RunningApp>
         await ScanAtAsync(Shop.FirstId, other.Barber);
         var card = await other.Barber.PageAsync($"/Shops/{Shop.FirstId}");
         Assert.Contains("1/7", card);
-        Assert.Contains("href=\"/Admin\">My shop</a>", card);
+        Assert.Contains(("/Admin", "My shop"), Menu.Of(card));
         var agenda = $"/Shops/{Shop.FirstId}/Appointments";
         var confirm = await other.Barber.PageAsync($"{agenda}/Book?day={Day}&time=16%3A00");
         var booked = await other.Barber.PostAsync($"{agenda}/Book", confirm, ("day", Day), ("time", "16:00"));
@@ -614,6 +640,14 @@ public class TwoShopsPagesTests(RunningApp app) : IClassFixture<RunningApp>
     {
         using var scope = app.CreateScope(shopId);
         Assert.True(await scope.ServiceProvider.GetRequiredService<CardService>().TryCorrectAsync(customer, change));
+    }
+
+    private async Task NameAsync(int shopId, string name)
+    {
+        using var scope = app.CreateScope(shopId: null);
+        await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Shops
+            .Where(shop => shop.Id == shopId)
+            .ExecuteUpdateAsync(shop => shop.SetProperty(one => one.Name, name));
     }
 
     private async Task<int> CountShopsAsync()

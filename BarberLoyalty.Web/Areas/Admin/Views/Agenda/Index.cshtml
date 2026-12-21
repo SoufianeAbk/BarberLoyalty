@@ -6,99 +6,109 @@
 }
 
 @section Hero {
-    <div class="narrow-page">
-        <h1 class="h3">@L["AgendaTitle"]</h1>
-        <p class="h5 first-capital">@day.ToString(L["AppointmentDayFormat"].Value)</p>
+    <div class="wide-page">
+        <h1>@L["AgendaTitle"]</h1>
+        <p class="hero-lead first-capital">@day.ToString(L["AppointmentDayFormat"].Value)</p>
     </div>
 }
 
-<div class="narrow-page">
-    <partial name="_Messages" />
+<div class="split has-extra">
+    <div class="split-side">
+        <partial name="_Messages" />
 
-    <div class="d-flex gap-2 mb-3">
-        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-day="@day.AddDays(-1).ToString("yyyy-MM-dd")"
-           aria-label="@L["PreviousDay"]">&larr;</a>
+        <div class="day-picker">
+            <a class="btn btn-outline-secondary" asp-action="Index" asp-route-day="@day.AddDays(-1).ToString("yyyy-MM-dd")"
+               aria-label="@L["PreviousDay"]"><icon name="back" /></a>
+            <p class="day-picker-day"><span class="first-capital">@day.ToString("ddd")</span><span class="day-number">@day.Day</span><span class="first-capital">@day.ToString("MMM")</span></p>
+            <a class="btn btn-outline-secondary" asp-action="Index" asp-route-day="@day.AddDays(1).ToString("yyyy-MM-dd")"
+               aria-label="@L["NextDay"]"><icon name="next" /></a>
+        </div>
         <form method="get" asp-action="Index" class="input-group">
             <input type="date" name="day" value="@iso" class="form-control" aria-label="@L["ChooseDay"]" />
             <button type="submit" class="btn btn-outline-secondary">@L["ShowDay"]</button>
         </form>
-        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-day="@day.AddDays(1).ToString("yyyy-MM-dd")"
-           aria-label="@L["NextDay"]">&rarr;</a>
     </div>
 
-    @if (!Model.IsSetUp)
-    {
-        <div class="alert alert-warning" role="status">@L["SetOpeningHoursFirst"]</div>
-    }
-    else if (Model.Day.IsClosedByShop)
-    {
-        <div class="alert alert-warning" role="status">@L["DateClosed"]</div>
-    }
-    else if (!Model.Day.HasOpeningHours)
-    {
-        <p class="text-secondary">@L["ClosedThisWeekday"]</p>
-    }
-
-    @if (Model.Day.Barbers.Count == 0)
-    {
-        if (Model.Day.Entries.Count == 0)
+    <div class="split-main">
+        @if (!Model.IsSetUp)
         {
-            <p class="text-secondary">@L["NothingOnThisDay"]</p>
+            <div class="alert alert-warning" role="status">@L["SetOpeningHoursFirst"]</div>
+        }
+        else if (Model.Day.IsClosedByShop)
+        {
+            <div class="alert alert-warning" role="status">@L["DateClosed"]</div>
+        }
+        else if (!Model.Day.HasOpeningHours)
+        {
+            <p class="notice"><icon name="calendar" />@L["ClosedThisWeekday"]</p>
+        }
+
+        @if (Model.Day.Barbers.Count == 0)
+        {
+            if (Model.Day.Entries.Count == 0)
+            {
+                <p class="text-secondary">@L["NothingOnThisDay"]</p>
+            }
+            else
+            {
+                <partial name="_AgendaEntries" model="new AgendaList(day, Model.Day.Entries)" />
+            }
         }
         else
         {
-            <partial name="_AgendaEntries" model="new AgendaList(day, Model.Day.Entries)" />
+            <div class="barber-columns">
+                @foreach (var barber in Model.Day.Barbers)
+                {
+                    var theirs = Model.Day.Entries.Where(entry => entry.BarberId == barber.Id).ToList();
+                    <section aria-labelledby="barber-@barber.Id">
+                        <h2 id="barber-@barber.Id" class="barber-heading"><span class="avatar avatar-sm" aria-hidden="true">@Initials.Of(barber.Name)</span><span class="text-break">@barber.Name</span></h2>
+                        @if (barber.IsAway)
+                        {
+                            <p class="text-secondary">@L["TeamAwayToday"]</p>
+                        }
+                        @if (theirs.Count > 0)
+                        {
+                            <partial name="_AgendaEntries" model="new AgendaList(day, theirs)" />
+                        }
+                        else if (!barber.IsAway)
+                        {
+                            <p class="text-secondary">@L["NothingOnThisDay"]</p>
+                        }
+                    </section>
+                }
+            </div>
+
+            // Anything that is in nobody's agenda, which should not happen, is still shown.
+            var others = Model.Day.Entries.Where(entry => Model.Day.Barbers.All(barber => barber.Id != entry.BarberId)).ToList();
+            if (others.Count > 0)
+            {
+                <partial name="_AgendaEntries" model="new AgendaList(day, others)" />
+            }
         }
-    }
-    else
-    {
-        foreach (var barber in Model.Day.Barbers)
+    </div>
+
+    @* Under the days on a tablet, at the end on a phone. *@
+    <div class="split-extra">
+        @if (day >= Model.Today)
         {
-            var theirs = Model.Day.Entries.Where(entry => entry.BarberId == barber.Id).ToList();
-            <section class="mb-3" aria-labelledby="barber-@barber.Id">
-                <h2 id="barber-@barber.Id" class="h5 text-break">@barber.Name</h2>
-                @if (barber.IsAway)
-                {
-                    <p class="text-secondary">@L["TeamAwayToday"]</p>
-                }
-                @if (theirs.Count > 0)
-                {
-                    <partial name="_AgendaEntries" model="new AgendaList(day, theirs)" />
-                }
-                else if (!barber.IsAway)
-                {
-                    <p class="text-secondary">@L["NothingOnThisDay"]</p>
-                }
-            </section>
+            if (Model.Day.IsClosedByShop)
+            {
+                <form method="post" asp-action="Open" class="mb-3">
+                    <input type="hidden" name="day" value="@iso" />
+                    <button type="submit" class="btn btn-outline-secondary w-100">@L["OpenDateAgain"]</button>
+                </form>
+            }
+            else if (Model.Day.HasOpeningHours)
+            {
+                <form method="post" asp-action="Close" class="mb-3">
+                    <input type="hidden" name="day" value="@iso" />
+                    <button type="submit" class="btn btn-outline-secondary w-100">@L["CloseDate"]</button>
+                    <div class="form-text">@L["CloseDateNote"]</div>
+                </form>
+            }
         }
 
-        // Anything that is in nobody's agenda, which should not happen, is still shown.
-        var others = Model.Day.Entries.Where(entry => Model.Day.Barbers.All(barber => barber.Id != entry.BarberId)).ToList();
-        if (others.Count > 0)
-        {
-            <partial name="_AgendaEntries" model="new AgendaList(day, others)" />
-        }
-    }
-
-    @if (day >= Model.Today)
-    {
-        if (Model.Day.IsClosedByShop)
-        {
-            <form method="post" asp-action="Open" class="mb-3">
-                <input type="hidden" name="day" value="@iso" />
-                <button type="submit" class="btn btn-outline-secondary w-100">@L["OpenDateAgain"]</button>
-            </form>
-        }
-        else if (Model.Day.HasOpeningHours)
-        {
-            <form method="post" asp-action="Close" class="mb-3">
-                <input type="hidden" name="day" value="@iso" />
-                <button type="submit" class="btn btn-outline-secondary w-100">@L["CloseDate"]</button>
-                <div class="form-text">@L["CloseDateNote"]</div>
-            </form>
-        }
-    }
-
-    <a class="btn @(Model.IsSetUp ? "btn-outline-secondary" : "btn-primary") w-100" asp-action="Hours">@L["OpeningHoursTitle"]</a>
-    <a class="btn btn-outline-secondary w-100 mt-2" asp-controller="Barbers" asp-action="Index">@L["TeamTitle"]</a>
+        <a class="btn @(Model.IsSetUp ? "btn-outline-secondary" : "btn-primary") w-100" asp-action="Hours"><icon name="clock" />@L["OpeningHoursTitle"]</a>
+        <a class="btn btn-outline-secondary w-100 mt-2" asp-controller="Barbers" asp-action="Index"><icon name="scissors" />@L["TeamTitle"]</a>
+    </div>
 </div>

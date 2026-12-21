@@ -5,13 +5,9 @@
     ViewData["Title"] = title;
 }
 
-@section Hero {
-    <div class="narrow-page">
-        <h1 class="h3 text-break">@title</h1>
-    </div>
-}
-
-<div class="narrow-page">
+<div class="ticket narrow-page">
+    <span class="avatar ticket-logo" aria-hidden="true"><icon name="shop" /></span>
+    <h1 class="ticket-title text-break">@title</h1>
     <p>@L["DeleteShopWarning"]</p>
 
     <ul class="list-group mb-4">

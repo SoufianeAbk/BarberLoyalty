@@ -54,6 +54,66 @@ public class BarberPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("With Bo", await shop.Barber.PageAsync(WebUtility.HtmlDecode(cancel)));
     }
 
+    // First with whom, then when, and then the ticket.
+    [Fact]
+    public async Task A_customer_chooses_with_whom_before_the_time_and_gets_a_ticket()
+    {
+        using var shop = await OpenShopAsync();
+        using var customer = await app.NewCustomerAsync(shop.Id, "Stap Voor Stap");
+        var (amir, _) = await TwoBarbersAsync(shop);
+        var booking = $"/Shops/{shop.Id}/Appointments";
+
+        var withWhom = await customer.Phone.PageAsync(booking);
+        var forAnyone = await customer.Phone.PageAsync($"{booking}?barber=0&day={Day}");
+        var confirm = await customer.Phone.PageAsync($"{booking}/Book?day={Day}&time=10%3A00&barber=0");
+        // What the form on that page sends.
+        var barber = Regex.Match(confirm, "name=\"barber\" value=\"([^\"]*)\"").Groups[1].Value;
+        await customer.Phone.PostAsync(
+            $"{booking}/Book", confirm, ("day", Day), ("time", "10:00"), ("barber", barber));
+        var ticket = await customer.Phone.PageAsync(booking);
+        var later = await customer.Phone.PageAsync(booking);
+
+        // Every barber with their first free time, and no times yet.
+        Assert.Contains($"href=\"{booking}?barber={amir}\"", withWhom);
+        Assert.Contains($"href=\"{booking}?barber=0\"", withWhom);
+        Assert.Contains("First free", withWhom);
+        Assert.DoesNotContain($"{booking}/Book", withWhom);
+        // A private visit still asks with whom.
+        Assert.Contains($"href=\"{booking}?privateVisit=true\"", withWhom);
+        // No preference is kept until the end.
+        Assert.Contains("First available barber", forAnyone);
+        Assert.Contains($"href=\"{booking}/Book?day={Day}&amp;time=10%3A00&amp;barber=0\"", forAnyone);
+        Assert.Contains("No preference: you get a barber who is free then.", confirm);
+        // An address with no preference in it that is sent on as it is, books as well.
+        var again = await customer.Phone.PostAsync(
+            $"{booking}/Book", confirm, ("day", Day), ("time", "11:00"), ("barber", "0"));
+        Assert.Equal(HttpStatusCode.Redirect, again.StatusCode);
+        Assert.Contains("Your appointment is booked", await customer.Phone.PageAsync(booking));
+        // The ticket is there once, right after booking.
+        Assert.Contains("class=\"ticket-overlay\"", ticket);
+        Assert.Contains("Your appointment is booked", ticket);
+        Assert.DoesNotContain("ticket-overlay", later);
+        Assert.Contains("10:00", later);
+    }
+
+    // A barber who was removed, or never was there.
+    [Fact]
+    public async Task An_unknown_barber_in_the_address_asks_with_whom_again()
+    {
+        using var shop = await OpenShopAsync();
+        using var other = await OpenShopAsync();
+        using var customer = await app.NewCustomerAsync(shop.Id, "Oude Link");
+        await TwoBarbersAsync(shop);
+        var (theirs, _) = await TwoBarbersAsync(other);
+        var booking = $"/Shops/{shop.Id}/Appointments";
+
+        var page = await customer.Phone.PageAsync($"{booking}?barber={theirs}");
+
+        Assert.Contains("With whom?", page);
+        Assert.DoesNotMatch($"href=\"[^\"]*barber={theirs}\\b", page);
+        Assert.DoesNotContain($"{booking}/Book", page);
+    }
+
     [Fact]
     public async Task The_shop_blocks_a_time_for_one_barber()
     {

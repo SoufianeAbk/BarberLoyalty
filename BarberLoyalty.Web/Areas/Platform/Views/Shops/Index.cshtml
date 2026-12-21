@@ -4,62 +4,69 @@
 }
 
 @section Hero {
-    <div class="narrow-page">
-        <h1 class="h3">@L["PlatformTitle"]</h1>
-        <p class="text-secondary">@L["PlatformIntro"]</p>
+    <div class="wide-page">
+        <h1>@L["PlatformTitle"]</h1>
+        <p>@L["PlatformIntro"]</p>
     </div>
 }
 
-<div class="narrow-page">
-    <partial name="_Messages" />
+<div class="split is-side-last">
+    <div class="split-main">
+        <partial name="_Messages" />
 
-    @if (Model.Requests.Count > 0)
-    {
-        <section class="mb-4" aria-labelledby="requests-heading">
-            <h2 id="requests-heading" class="h5">@L["ShopRequestsTitle"]</h2>
-            @foreach (var request in Model.Requests)
-            {
-                <article class="card p-3 mb-3">
-                    <h3 class="h6 fw-semibold text-break">@request.ShopName</h3>
-                    <p class="mb-1 text-break">@request.Address</p>
-                    <p class="mb-2"><a href="tel:@request.Phone">@request.Phone</a></p>
-                    <p class="small text-secondary text-break">@L["ShopRequestFrom", request.ApplicantName, request.ApplicantEmail, ShopCalendar.InShopTime(request.CreatedAt).ToString(L["HistoryDateFormat"].Value)]</p>
-                    <form method="post" asp-controller="ShopRequests" asp-action="Approve" asp-route-id="@request.Id">
-                        <button type="submit" class="btn btn-primary btn-lg w-100">@L["ApproveShop"]</button>
-                    </form>
-                    @* Opens to ask once more: the request is gone after this. *@
-                    <details class="mt-2">
-                        <summary class="small">@L["TurnDownShop"]</summary>
-                        <p class="small mt-2 mb-2">@L["TurnDownShopWarning"]</p>
-                        <form method="post" asp-controller="ShopRequests" asp-action="TurnDown" asp-route-id="@request.Id">
-                            <button type="submit" class="btn btn-sm btn-outline-danger">@L["TurnDownShopConfirm"]</button>
-                        </form>
-                    </details>
-                </article>
-            }
-        </section>
-    }
-
-    <nav class="list-group mb-4" aria-label="@L["PlatformTitle"]">
-        @foreach (var shop in Model.Shops)
+        @if (Model.Requests.Count > 0)
         {
-            <a class="list-group-item list-group-item-action" asp-action="Details" asp-route-id="@shop.Id">
-                <span class="d-block fw-semibold text-body text-break">@ShopNames.Shown(shop.Name, L)</span>
-                <span class="d-block small text-secondary">@L["ShopCustomersTotal", shop.Customers] · @L["ShopVisitsTotal", shop.Visits]</span>
-                @if (shop.DisabledAt is not null)
-                {
-                    <span class="d-block small fw-semibold text-danger">@L["ShopIsDisabled"]</span>
-                }
-                else if (shop.Barbers == 0)
-                {
-                    <span class="d-block small fw-semibold text-danger">@L["NoBarberYet"]</span>
-                }
-            </a>
+            <section class="mb-4" aria-labelledby="requests-heading">
+                <h2 id="requests-heading" class="group-title">@L["ShopRequestsTitle"]</h2>
+                <div class="card-grid">
+                    @foreach (var request in Model.Requests)
+                    {
+                        <article class="card p-3">
+                            <h3 class="card-heading text-break">@request.ShopName</h3>
+                            <p class="mb-1 text-break">@request.Address</p>
+                            <p class="mb-2"><a href="tel:@request.Phone">@request.Phone</a></p>
+                            <p class="small text-secondary text-break">@L["ShopRequestFrom", request.ApplicantName, request.ApplicantEmail, ShopCalendar.InShopTime(request.CreatedAt).ToString(L["HistoryDateFormat"].Value)]</p>
+                            <form method="post" asp-controller="ShopRequests" asp-action="Approve" asp-route-id="@request.Id">
+                                <button type="submit" class="btn btn-primary btn-lg w-100">@L["ApproveShop"]</button>
+                            </form>
+                            @* Opens to ask once more: the request is gone after this. *@
+                            <details class="mt-2">
+                                <summary class="small">@L["TurnDownShop"]</summary>
+                                <p class="small mt-2 mb-2">@L["TurnDownShopWarning"]</p>
+                                <form method="post" asp-controller="ShopRequests" asp-action="TurnDown" asp-route-id="@request.Id">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">@L["TurnDownShopConfirm"]</button>
+                                </form>
+                            </details>
+                        </article>
+                    }
+                </div>
+            </section>
         }
-    </nav>
 
-    <section class="card p-3" aria-labelledby="new-shop-heading">
-        <h2 id="new-shop-heading" class="h5">@L["NewShopTitle"]</h2>
+        <nav class="tile-grid" aria-label="@L["PlatformTitle"]">
+            @foreach (var shop in Model.Shops)
+            {
+                <a class="tile" asp-action="Details" asp-route-id="@shop.Id">
+                    <span class="avatar avatar-sm" aria-hidden="true">@Initials.Of(ShopNames.Shown(shop.Name, L))</span>
+                    <span class="tile-text">
+                        <span class="tile-title">@ShopNames.Shown(shop.Name, L)</span>
+                        <span class="d-block small text-secondary">@L["ShopCustomersTotal", shop.Customers] · @L["ShopVisitsTotal", shop.Visits]</span>
+                        @if (shop.DisabledAt is not null)
+                        {
+                            <span class="d-block small fw-semibold text-danger">@L["ShopIsDisabled"]</span>
+                        }
+                        else if (shop.Barbers == 0)
+                        {
+                            <span class="d-block small fw-semibold text-danger">@L["NoBarberYet"]</span>
+                        }
+                    </span>
+                </a>
+            }
+        </nav>
+    </div>
+
+    <section class="split-side" aria-labelledby="new-shop-heading">
+        <h2 id="new-shop-heading" class="side-title">@L["NewShopTitle"]</h2>
         <form method="post" asp-action="Create">
             <label asp-for="New.Name" class="form-label">@L["ShopNameLabel"]</label>
             <input asp-for="New.Name" class="form-control form-control-lg" autocomplete="off" autocapitalize="words" maxlength="@Shop.MaxNameLength" required />

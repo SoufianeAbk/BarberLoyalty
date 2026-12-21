@@ -7,8 +7,8 @@
     var canDelete = !PlatformAdmin.Matches(Model) && !await Shops.RunsAShopAsync(Model);
 }
 
-<section class="border-top pt-3 mb-3" aria-labelledby="account-heading">
-    <h2 id="account-heading" class="h6">@L["AccountSectionTitle"]</h2>
+<section class="mb-3" aria-labelledby="account-heading">
+    <h2 id="account-heading" class="group-title">@L["AccountSectionTitle"]</h2>
     <p class="text-secondary small text-break mb-2">@L["AccountSignedInAs", Model]</p>
     @if (canDelete)
     {
