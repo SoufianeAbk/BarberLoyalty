@@ -1351,13 +1351,92 @@
   <data name="ChooseBarber" xml:space="preserve">
     <value>Avec qui&#160;?</value>
   </data>
-  <data name="AnyBarber" xml:space="preserve">
-    <value>Peu importe</value>
-  </data>
   <data name="AnyBarberNote" xml:space="preserve">
     <value>Peu importe&#160;: vous aurez un coiffeur libre à ce moment.</value>
   </data>
   <data name="AppointmentWithBarber" xml:space="preserve">
     <value>Avec {0}</value>
+  </data>
+
+  <data name="PoweredBy" xml:space="preserve">
+    <value>Propulsé par {0}</value>
+  </data>
+  <data name="Shortcuts" xml:space="preserve">
+    <value>Raccourcis</value>
+  </data>
+  <data name="StepsLabel" xml:space="preserve">
+    <value>Étapes</value>
+  </data>
+  <data name="StepYou" xml:space="preserve">
+    <value>Vous</value>
+  </data>
+  <data name="StepCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="StepBarber" xml:space="preserve">
+    <value>Coiffeur</value>
+  </data>
+  <data name="StepTime" xml:space="preserve">
+    <value>Heure</value>
+  </data>
+  <data name="StepConfirm" xml:space="preserve">
+    <value>Confirmer</value>
+  </data>
+  <data name="ChooseBarberIntro" xml:space="preserve">
+    <value>Touchez votre coiffeur. Ensuite, vous choisissez un jour et une heure.</value>
+  </data>
+  <data name="FirstAvailableBarber" xml:space="preserve">
+    <value>Premier coiffeur disponible</value>
+  </data>
+  <data name="FirstAvailableNote" xml:space="preserve">
+    <value>Peu importe&#160;? Voyez les moments libres de toute l’équipe</value>
+  </data>
+  <data name="BarberFirstFree" xml:space="preserve">
+    <value>Libre dès</value>
+  </data>
+  <data name="FreeToday" xml:space="preserve">
+    <value>Libre aujourd’hui</value>
+  </data>
+  <data name="BarberNotFree" xml:space="preserve">
+    <value>Aucun moment libre</value>
+  </data>
+  <data name="MinutesShort" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="DayMorning" xml:space="preserve">
+    <value>Matin</value>
+  </data>
+  <data name="DayAfternoon" xml:space="preserve">
+    <value>Après-midi</value>
+  </data>
+  <data name="DayEvening" xml:space="preserve">
+    <value>Soir</value>
+  </data>
+  <data name="TicketTitle" xml:space="preserve">
+    <value>Votre rendez-vous</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="HowTitle" xml:space="preserve">
+    <value>Comment ça marche</value>
+  </data>
+  <data name="HowScan" xml:space="preserve">
+    <value>Scannez le code à chaque visite</value>
+  </data>
+  <data name="HowPoint" xml:space="preserve">
+    <value>Recevez un point à chaque fois</value>
+  </data>
+  <data name="HowFree" xml:space="preserve">
+    <value>Carte pleine&#160;? Votre prochaine visite est gratuite</value>
+  </data>
+  <data name="HowBook" xml:space="preserve">
+    <value>Prenez vos rendez-vous dans l’application</value>
+  </data>
+  <data name="NamePlaceholder" xml:space="preserve">
+    <value>p. ex. Camille Martin</value>
+  </data>
+  <data name="EmailPlaceholder" xml:space="preserve">
+    <value>p. ex. camille@example.com</value>
   </data>
 </root>

@@ -16,6 +16,10 @@ public static class Agenda
     public static readonly IReadOnlyList<int> Lengths = [15, 20, 30, 45, 60];
     public const int DefaultLength = 30;
 
+    // Where the parts of a day start, in which the free times are shown together.
+    public static readonly TimeOnly AfternoonStarts = new(12, 0);
+    public static readonly TimeOnly EveningStarts = new(18, 0);
+
     // The usual opening hours of the shop, every day of the week: they are what a new database starts
     // with (see the migration SetUsualOpeningHours) and what the form fills in for a closed day.
     public static readonly TimeOnly UsualOpens = new(10, 0);

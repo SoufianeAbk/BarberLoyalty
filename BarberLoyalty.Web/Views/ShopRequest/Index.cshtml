@@ -4,17 +4,21 @@
     ViewData["Title"] = L["ShopRequestTitle"].Value;
 }
 
-@section Hero {
-    <div class="narrow-page">
-        <h1 class="h3">@(Model.Waiting ? L["ShopRequestWaitingTitle"] : L["ShopRequestTitle"])</h1>
-        <p class="text-secondary text-break">@(Model.Waiting ? L["ShopRequestWaitingText", Model.Email] : L["ShopRequestIntro"])</p>
-    </div>
+@section Steps {
+    @if (!Model.Waiting)
+    {
+        <partial name="_Steps" model="@(new StepsViewModel(3, [new(L["StepYou"].Value), new(L["StepCode"].Value), new(L["ShopSectionTitle"].Value)]))" />
+    }
 }
 
-<div class="narrow-page">
+<div class="form-page">
+    <partial name="_Heading" model="@((
+        (Model.Waiting ? L["ShopRequestWaitingTitle"] : L["ShopRequestTitle"]).Value,
+        (Model.Waiting ? L["ShopRequestWaitingText", Model.Email] : L["ShopRequestIntro"]).Value))" />
+
     <partial name="_Messages" />
 
-    <form method="post" asp-controller="ShopRequest" asp-action="Index" class="card p-3">
+    <form method="post" asp-controller="ShopRequest" asp-action="Index">
         <label asp-for="Name" class="form-label">@L["ShopNameLabel"]</label>
         <input asp-for="Name" class="form-control form-control-lg" autocomplete="organization" maxlength="@Shop.MaxNameLength" required />
         <span asp-validation-for="Name" class="text-danger d-block"></span>
@@ -27,11 +31,14 @@
         <input asp-for="Phone" type="tel" class="form-control form-control-lg" autocomplete="tel" maxlength="@Shop.MaxPhoneLength" required />
         <span asp-validation-for="Phone" class="text-danger d-block"></span>
 
-        <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">@(Model.Waiting ? L["SaveShopRequest"] : L["SendShopRequest"])</button>
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">@(Model.Waiting ? L["SaveShopRequest"] : L["SendShopRequest"])</button>
     </form>
 
-    <p class="text-secondary small mt-3">
-        @L["ShopRequestPrivacyNote"]
-        <a asp-controller="Home" asp-action="Privacy">@L["FooterPrivacy"]</a>
+    <p class="form-note mb-0">
+        <icon name="star" />
+        <span>
+            @L["ShopRequestPrivacyNote"]
+            <a asp-controller="Home" asp-action="Privacy">@L["FooterPrivacy"]</a>
+        </span>
     </p>
 </div>

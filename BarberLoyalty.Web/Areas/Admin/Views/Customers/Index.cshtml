@@ -4,18 +4,18 @@
 }
 
 @section Hero {
-    <div class="narrow-page">
-        <h1 class="h3">@L["CustomersTitle"]</h1>
+    <div class="wide-page">
+        <h1>@L["CustomersTitle"]</h1>
     </div>
 }
 
-<div class="narrow-page">
+<div class="wide-page">
     <partial name="_Messages" />
 
-    <form method="get" asp-action="Index" class="input-group mb-3" role="search">
+    <form method="get" asp-action="Index" class="input-group input-group-lg mb-4" role="search">
         <input type="search" name="search" value="@Model.Search" class="form-control" maxlength="256"
                placeholder="@L["SearchLabel"]" aria-label="@L["SearchLabel"]" />
-        <button type="submit" class="btn btn-outline-secondary">@L["SearchButton"]</button>
+        <button type="submit" class="btn btn-primary"><icon name="search" />@L["SearchButton"]</button>
     </form>
 
     @if (Model.Customers.Count == 0)
@@ -24,16 +24,16 @@
     }
     else
     {
-        <div class="list-group">
+        <div class="tile-grid">
             @foreach (var customer in Model.Customers)
             {
-                <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3"
-                   asp-action="Details" asp-route-id="@customer.Id">
-                    <span class="text-break">
-                        <span class="d-block fw-semibold">@(customer.Name.Length > 0 ? customer.Name : customer.Email)</span>
+                <a class="tile" asp-action="Details" asp-route-id="@customer.Id">
+                    <span class="avatar avatar-sm" aria-hidden="true">@Initials.Of(customer.Name.Length > 0 ? customer.Name : customer.Email)</span>
+                    <span class="tile-text">
+                        <span class="tile-title">@(customer.Name.Length > 0 ? customer.Name : customer.Email)</span>
                         <span class="d-block small text-secondary">@customer.Email</span>
                     </span>
-                    <span class="fs-5">@L["PointsOfMax", customer.Points, Model.PointsNeeded]</span>
+                    <span class="accent accent-lg">@L["PointsOfMax", customer.Points, Model.PointsNeeded]</span>
                 </a>
             }
         </div>

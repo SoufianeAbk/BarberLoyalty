@@ -1349,13 +1349,92 @@
   <data name="ChooseBarber" xml:space="preserve">
     <value>Bij wie?</value>
   </data>
-  <data name="AnyBarber" xml:space="preserve">
-    <value>Geen voorkeur</value>
-  </data>
   <data name="AnyBarberNote" xml:space="preserve">
     <value>Geen voorkeur: je krijgt een kapper die dan vrij is.</value>
   </data>
   <data name="AppointmentWithBarber" xml:space="preserve">
     <value>Bij {0}</value>
+  </data>
+
+  <data name="PoweredBy" xml:space="preserve">
+    <value>Mogelijk gemaakt door {0}</value>
+  </data>
+  <data name="Shortcuts" xml:space="preserve">
+    <value>Snelkoppelingen</value>
+  </data>
+  <data name="StepsLabel" xml:space="preserve">
+    <value>Stappen</value>
+  </data>
+  <data name="StepYou" xml:space="preserve">
+    <value>Jij</value>
+  </data>
+  <data name="StepCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="StepBarber" xml:space="preserve">
+    <value>Kapper</value>
+  </data>
+  <data name="StepTime" xml:space="preserve">
+    <value>Moment</value>
+  </data>
+  <data name="StepConfirm" xml:space="preserve">
+    <value>Bevestigen</value>
+  </data>
+  <data name="ChooseBarberIntro" xml:space="preserve">
+    <value>Tik op je kapper. Daarna kies je een dag en een uur.</value>
+  </data>
+  <data name="FirstAvailableBarber" xml:space="preserve">
+    <value>Eerste vrije kapper</value>
+  </data>
+  <data name="FirstAvailableNote" xml:space="preserve">
+    <value>Geen voorkeur? Bekijk de vrije momenten van het hele team</value>
+  </data>
+  <data name="BarberFirstFree" xml:space="preserve">
+    <value>Eerst vrij</value>
+  </data>
+  <data name="FreeToday" xml:space="preserve">
+    <value>Vandaag vrij</value>
+  </data>
+  <data name="BarberNotFree" xml:space="preserve">
+    <value>Geen vrije momenten</value>
+  </data>
+  <data name="MinutesShort" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="DayMorning" xml:space="preserve">
+    <value>Voormiddag</value>
+  </data>
+  <data name="DayAfternoon" xml:space="preserve">
+    <value>Namiddag</value>
+  </data>
+  <data name="DayEvening" xml:space="preserve">
+    <value>Avond</value>
+  </data>
+  <data name="TicketTitle" xml:space="preserve">
+    <value>Je afspraak</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="HowTitle" xml:space="preserve">
+    <value>Zo werkt het</value>
+  </data>
+  <data name="HowScan" xml:space="preserve">
+    <value>Scan de code bij elk bezoek</value>
+  </data>
+  <data name="HowPoint" xml:space="preserve">
+    <value>Krijg telkens een punt</value>
+  </data>
+  <data name="HowFree" xml:space="preserve">
+    <value>Kaart vol? Je volgende bezoek is gratis</value>
+  </data>
+  <data name="HowBook" xml:space="preserve">
+    <value>Boek je afspraken in de app</value>
+  </data>
+  <data name="NamePlaceholder" xml:space="preserve">
+    <value>bv. Jan Peeters</value>
+  </data>
+  <data name="EmailPlaceholder" xml:space="preserve">
+    <value>bv. jan@example.com</value>
   </data>
 </root>

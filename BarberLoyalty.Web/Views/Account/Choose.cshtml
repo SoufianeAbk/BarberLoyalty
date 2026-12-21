@@ -3,32 +3,33 @@
     ViewData["Title"] = L["RegisterTitle"].Value;
 }
 
-@section Hero {
-    <div class="narrow-page">
-        <h1 class="h3">@L["RegisterTitle"]</h1>
-        <p class="text-secondary">@L["ChooseIntro"]</p>
+<div class="split">
+    <partial name="_HowItWorks" />
+
+    <div class="split-main split-centre">
+        <partial name="_Heading" model="@((L["RegisterTitle"].Value, L["ChooseIntro"].Value))" />
+
+        <nav class="tile-grid tile-grid-two mb-4" aria-label="@L["ChooseIntro"]">
+            <a class="tile tile-tall" asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">
+                <span class="avatar" aria-hidden="true"><icon name="user" /></span>
+                <span class="tile-title">@L["ChooseCustomer"]</span>
+                <span class="text-secondary">@L["ChooseCustomerText"]</span>
+            </a>
+            <a class="tile tile-tall" asp-action="Register" asp-route-returnUrl="@Url.Action("Index", "ShopRequest")">
+                <span class="avatar" aria-hidden="true"><icon name="shop" /></span>
+                <span class="tile-title">@L["ChooseShop"]</span>
+                <span class="text-secondary">@L["ChooseShopText"]</span>
+            </a>
+        </nav>
+
+        <p class="text-center">
+            @L["HaveAccount"]
+            <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">@L["SignInTitle"]</a>
+        </p>
+
+        <p class="text-secondary small mb-0" data-install-hint>
+            @L["InstallHint"]
+            <a asp-controller="Home" asp-action="Install">@L["InstallLink"]</a>
+        </p>
     </div>
-}
-
-<div class="narrow-page">
-    <nav class="list-group mb-3" aria-label="@L["ChooseIntro"]">
-        <a class="list-group-item list-group-item-action py-3" asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">
-            <span class="d-block fs-5 fw-semibold text-body">@L["ChooseCustomer"]</span>
-            <span class="d-block text-secondary">@L["ChooseCustomerText"]</span>
-        </a>
-        <a class="list-group-item list-group-item-action py-3" asp-action="Register" asp-route-returnUrl="@Url.Action("Index", "ShopRequest")">
-            <span class="d-block fs-5 fw-semibold text-body">@L["ChooseShop"]</span>
-            <span class="d-block text-secondary">@L["ChooseShopText"]</span>
-        </a>
-    </nav>
-
-    <p class="text-center mt-3">
-        @L["HaveAccount"]
-        <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">@L["SignInTitle"]</a>
-    </p>
-
-    <p class="text-secondary small" data-install-hint>
-        @L["InstallHint"]
-        <a asp-controller="Home" asp-action="Install">@L["InstallLink"]</a>
-    </p>
 </div>

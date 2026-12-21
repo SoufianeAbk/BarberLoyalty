@@ -64,6 +64,11 @@ public sealed class ShopAccess(
         return shopId;
     }
 
+    // The name of a shop as it is stored, for the top of the screens of whoever runs it.
+    public async Task<string> FindNameAsync(int shopId, CancellationToken cancellationToken = default) =>
+        await db.Shops.Where(shop => shop.Id == shopId).Select(shop => shop.Name).FirstOrDefaultAsync(cancellationToken)
+        ?? "";
+
     // Whether the platform has switched this shop off.
     public Task<bool> IsDisabledAsync(int shopId, CancellationToken cancellationToken = default) =>
         db.Shops.AnyAsync(shop => shop.Id == shopId && shop.DisabledAt != null, cancellationToken);

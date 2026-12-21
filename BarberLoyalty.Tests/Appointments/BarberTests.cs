@@ -106,6 +106,26 @@ public class BarberTests(DatabaseFixture database) : IClassFixture<DatabaseFixtu
         Assert.Single(mail.Sent);
     }
 
+    [Fact]
+    public async Task The_choice_of_a_barber_says_how_soon_each_has_time()
+    {
+        var amir = await AddBarberAsync("Amir");
+        var bo = await AddBarberAsync("Bo");
+        var cem = await AddBarberAsync("Cem");
+        var dario = await AddBarberAsync("Dario");
+        await BookAsync(await shop.AddCustomerAsync(), "09:00", bo);
+        await OnBarbersAsync(barbers => barbers.UpdateAsync(cem, "Cem", [DayOfWeek.Tuesday]));
+        await OnBarbersAsync(barbers => barbers.UpdateAsync(dario, "Dario", [DayOfWeek.Tuesday, DayOfWeek.Wednesday]));
+
+        var first = await OnAgendaAsync(agenda => agenda.GetFirstFreeTimesAsync());
+
+        Assert.Equal(new FirstFreeTime(Tuesday, At("09:00")), first[amir]);
+        Assert.Equal(new FirstFreeTime(Tuesday, At("09:30")), first[bo]);
+        Assert.Equal(new FirstFreeTime(Wednesday, At("09:00")), first[cem]);
+        // Never there on the days the shop is open.
+        Assert.DoesNotContain(dario, first.Keys);
+    }
+
     // Someone else takes the first barber between the checks and the save, which two bookings at
     // the same time only do by chance. The other barber is still free.
     [Fact]
@@ -345,6 +365,7 @@ public class BarberTests(DatabaseFixture database) : IClassFixture<DatabaseFixtu
         // Their agenda knows nothing of these barbers.
         Assert.Empty((await OnAgendaAsync(agenda => agenda.GetDayAsync(Tuesday), other)).Barbers);
         Assert.Empty(await OnAgendaAsync(agenda => agenda.GetBookableDaysAsync(amir), other));
+        Assert.Empty(await OnAgendaAsync(agenda => agenda.GetFirstFreeTimesAsync(), other));
         Assert.False(await OnAgendaAsync(agenda => agenda.KeepAsync(Tuesday, At("09:00"), amir), other));
         var booking = await OnAgendaAsync(
             agenda => agenda.BookAsync(theirs, Tuesday, At("09:00"), "en", barberId: amir), other);
@@ -354,6 +375,38 @@ public class BarberTests(DatabaseFixture database) : IClassFixture<DatabaseFixtu
         Assert.Equal(
             ["Amir", "Bo"], (await OnBarbersAsync(barbers => barbers.ListAsync())).Select(barber => barber.Name));
         Assert.Single(await OnBarbersAsync(barbers => barbers.GetLeaveAsync(amir)));
+    }
+
+    [Fact]
+    public async Task The_first_free_times_are_those_of_the_barbers_of_that_shop_only()
+    {
+        var amir = await AddBarberAsync("Amir");
+        await BookAsync(await shop.AddCustomerAsync(), "09:00", amir);
+        var other = await shop.AnotherShopAsync();
+        await OpenAsync(other);
+        await OnBarbersAsync(barbers => barbers.AddAsync("Dana"), other);
+        var dana = Assert.Single(await OnBarbersAsync(barbers => barbers.ListAsync(), other)).Id;
+
+        var ours = await OnAgendaAsync(agenda => agenda.GetFirstFreeTimesAsync());
+        var theirs = await OnAgendaAsync(agenda => agenda.GetFirstFreeTimesAsync(), other);
+
+        Assert.Equal((amir, new FirstFreeTime(Tuesday, At("09:30"))), Only(ours));
+        Assert.Equal((dana, new FirstFreeTime(Tuesday, At("09:00"))), Only(theirs));
+
+        // A shop that is switched off has nothing to choose.
+        await using (var db = other.Open(out _))
+        {
+            await db.Shops.Where(row => row.Id == other.Id).ExecuteUpdateAsync(
+                row => row.SetProperty(one => one.DisabledAt, other.Clock.GetUtcNow()));
+        }
+
+        Assert.Empty(await OnAgendaAsync(agenda => agenda.GetFirstFreeTimesAsync(), other));
+
+        static (int, FirstFreeTime) Only(IReadOnlyDictionary<int, FirstFreeTime> times)
+        {
+            var (barber, time) = Assert.Single(times);
+            return (barber, time);
+        }
     }
 
     // What the app checks, the database enforces too.

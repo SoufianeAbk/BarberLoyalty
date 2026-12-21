@@ -2,23 +2,22 @@
     ViewData["Title"] = L["WelcomeTitle"].Value;
 }
 
-@section Hero {
-    <div class="narrow-page text-center">
-        <h1 class="h2">@L["WelcomeTitle"]</h1>
-        <p class="lead">@L["WelcomeText"]</p>
-    </div>
-}
-
 @section Art {
     <div class="page-art" aria-hidden="true"></div>
 }
 
-<div class="narrow-page text-center">
-    <a class="btn btn-primary btn-lg w-100" asp-controller="Account" asp-action="Choose">@L["RegisterButton"]</a>
-    <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-controller="Account" asp-action="Login">@L["SignInTitle"]</a>
+<div class="split">
+    <partial name="_HowItWorks" />
 
-    <p class="text-secondary small mt-4" data-install-hint>
-        @L["InstallHint"]
-        <a asp-controller="Home" asp-action="Install">@L["InstallLink"]</a>
-    </p>
+    <div class="split-main split-centre">
+        <partial name="_Heading" model="@((L["WelcomeTitle"].Value, L["WelcomeText"].Value))" />
+
+        <a class="btn btn-primary btn-lg w-100" asp-controller="Account" asp-action="Choose">@L["RegisterButton"]</a>
+        <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-controller="Account" asp-action="Login">@L["SignInTitle"]</a>
+
+        <p class="text-secondary small mt-4 mb-0" data-install-hint>
+            @L["InstallHint"]
+            <a asp-controller="Home" asp-action="Install">@L["InstallLink"]</a>
+        </p>
+    </div>
 </div>

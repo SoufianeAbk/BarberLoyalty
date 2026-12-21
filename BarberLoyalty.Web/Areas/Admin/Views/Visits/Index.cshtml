@@ -3,14 +3,37 @@
 }
 
 @section Hero {
-    <div class="narrow-page text-center">
-        <h1 class="h3">@L["NewVisitTitle"]</h1>
-        <p class="text-secondary">@L["NewVisitIntro"]</p>
+    <div class="wide-page">
+        <h1>@L["NewVisitTitle"]</h1>
+        <p>@L["NewVisitIntro"]</p>
     </div>
 }
 
-<div class="narrow-page text-center">
+<div class="wide-page">
     <form method="post" asp-action="New">
-        <button type="submit" class="btn btn-primary btn-lg w-100 py-4 fs-3">@L["NewVisitButton"]</button>
+        <button type="submit" class="btn btn-primary btn-lg w-100 btn-counter"><icon name="scan" />@L["NewVisitButton"]</button>
     </form>
+
+    <nav class="tile-grid is-menu mt-4" aria-label="@L["Shortcuts"]">
+        <a class="tile" asp-controller="Agenda" asp-action="Index">
+            <span class="avatar avatar-sm" aria-hidden="true"><icon name="calendar" /></span>
+            <span class="tile-text tile-title">@L["NavAgenda"]</span>
+            <icon name="next" />
+        </a>
+        <a class="tile" asp-controller="Agenda" asp-action="PrivateVisits">
+            <span class="avatar avatar-sm" aria-hidden="true"><icon name="home" /></span>
+            <span class="tile-text tile-title">@L["PrivateVisitsTitle"]</span>
+            <icon name="next" />
+        </a>
+        <a class="tile" asp-controller="Customers" asp-action="Index">
+            <span class="avatar avatar-sm" aria-hidden="true"><icon name="users" /></span>
+            <span class="tile-text tile-title">@L["NavCustomers"]</span>
+            <icon name="next" />
+        </a>
+        <a class="tile" asp-controller="Barbers" asp-action="Index">
+            <span class="avatar avatar-sm" aria-hidden="true"><icon name="scissors" /></span>
+            <span class="tile-text tile-title">@L["TeamTitle"]</span>
+            <icon name="next" />
+        </a>
+    </nav>
 </div>

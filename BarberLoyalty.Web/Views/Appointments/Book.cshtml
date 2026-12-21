@@ -6,32 +6,42 @@
     var day = Model.Day.ToString("yyyy-MM-dd");
     var shopId = (int)ViewData["ShopId"]!;
     var addressError = ViewData.ModelState["address"]?.Errors.FirstOrDefault()?.ErrorMessage;
+
+    var privateRoute = Model.PrivateVisit ? "true" : null;
+    var chooseTime = Url.Action("Index", new { shopId, day, privateVisit = privateRoute, barber = Model.BarberRoute });
+    var steps = Model.CanChoose
+        ? new StepsViewModel(
+            3,
+            [
+                new(L["StepBarber"].Value, Url.Action("Index", new { shopId, privateVisit = privateRoute })),
+                new(L["StepTime"].Value, chooseTime),
+                new(L["StepConfirm"].Value),
+            ])
+        : new StepsViewModel(2, [new(L["StepTime"].Value, chooseTime), new(L["StepConfirm"].Value)]);
 }
 
-@section Hero {
-    <div class="narrow-page">
-        <h1 class="h3">@title</h1>
-        <p class="mb-0 text-break">@ViewData["ShopName"]</p>
-    </div>
+@section Steps {
+    <partial name="_Steps" model="steps" />
 }
 
-<div class="narrow-page">
-    <div class="text-center mb-3">
-        <p class="h5 mb-0 first-capital">@Model.Day.ToString(L["AppointmentDayFormat"].Value)</p>
-        <p class="result-name mb-0">@L["AppointmentTimeRange", Model.Time.ToString("HH:mm"), Model.Time.AddMinutes(Model.Minutes).ToString("HH:mm")]</p>
-        @if (Model.Barber is not null)
-        {
-            <p class="mb-0 text-break">@L["AppointmentWithBarber", Model.Barber]</p>
-        }
-        else if (Model.CanChoose)
-        {
-            <p class="mb-0 text-secondary">@L["AnyBarberNote"]</p>
-        }
-        @if (Model.PrivateVisit)
-        {
-            <p class="mb-0"><span class="visit-badge">@L["PrivateVisit"]</span></p>
-        }
-    </div>
+<div class="ticket narrow-page">
+    <img class="ticket-logo" src="~/icons/icon-192.png" asp-append-version="true" alt="" width="64" height="64" />
+    <h1 class="ticket-label">@title</h1>
+    <p class="ticket-number">@Model.Time.ToString("HH:mm")</p>
+    <p class="ticket-lead first-capital">@Model.Day.ToString(L["AppointmentDayFormat"].Value)</p>
+    <p class="ticket-line">@L["AppointmentTimeRange", Model.Time.ToString("HH:mm"), Model.Time.AddMinutes(Model.Minutes).ToString("HH:mm")] · @ViewData["ShopName"]</p>
+    @if (Model.Barber is not null)
+    {
+        <p class="ticket-line">@L["AppointmentWithBarber", Model.Barber]</p>
+    }
+    else if (Model.CanChoose)
+    {
+        <p class="ticket-line">@L["AnyBarberNote"]</p>
+    }
+    @if (Model.PrivateVisit)
+    {
+        <p class="ticket-line"><span class="visit-badge">@L["PrivateVisit"]</span></p>
+    }
 
     <form method="post" asp-action="Book" asp-route-shopId="@shopId">
         <input type="hidden" name="day" value="@day" />
@@ -43,20 +53,21 @@
         @if (Model.PrivateVisit)
         {
             <input type="hidden" name="privateVisit" value="true" />
-            <label for="address" class="form-label">@L["PrivateVisitAddressLabel"]</label>
-            <input id="address" name="address" type="text" value="@Model.Address"
-                   class="form-control form-control-lg @(addressError is null ? null : "is-invalid")"
-                   maxlength="@Appointment.MaxAddressLength" required autocomplete="street-address"
-                   aria-describedby="address-help" />
-            @if (addressError is not null)
-            {
-                <div class="invalid-feedback d-block" role="alert">@addressError</div>
-            }
-            <div id="address-help" class="form-text mb-3">@L["PrivateVisitAddressHint"]</div>
+            <div class="ticket-field">
+                <label for="address" class="form-label">@L["PrivateVisitAddressLabel"]</label>
+                <input id="address" name="address" type="text" value="@Model.Address"
+                       class="form-control form-control-lg @(addressError is null ? null : "is-invalid")"
+                       maxlength="@Appointment.MaxAddressLength" required autocomplete="street-address"
+                       aria-describedby="address-help" />
+                @if (addressError is not null)
+                {
+                    <div class="invalid-feedback d-block" role="alert">@addressError</div>
+                }
+                <div id="address-help" class="form-text">@L["PrivateVisitAddressHint"]</div>
+            </div>
         }
-        <p class="text-secondary text-center">@L["BookingEmailNote"]</p>
+        <p class="ticket-note"><icon name="mail" /><span>@L["BookingEmailNote"]</span></p>
         <button type="submit" class="btn btn-primary btn-lg w-100">@(Model.PrivateVisit ? L["BookPrivateButton"] : L["BookButton"])</button>
     </form>
-    <a class="btn btn-outline-secondary btn-lg w-100 mt-2" asp-action="Index" asp-route-shopId="@shopId" asp-route-day="@day"
-       asp-route-privateVisit="@(Model.PrivateVisit ? "true" : null)" asp-route-barber="@Model.BarberId">@L["ChooseAnotherTime"]</a>
+    <a class="btn btn-outline-secondary btn-lg w-100 mt-2" href="@chooseTime">@L["ChooseAnotherTime"]</a>
 </div>

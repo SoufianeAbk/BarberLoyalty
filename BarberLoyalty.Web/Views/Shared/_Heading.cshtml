@@ -1,0 +1,10 @@
+@* The heading of the first pages: the picture of the app next to the title and what to do. *@
+@model (string Title, string Text)
+
+<div class="welcome">
+    <img src="~/icons/icon-192.png" asp-append-version="true" alt="" width="72" height="72" />
+    <div>
+        <h1 class="h2">@Model.Title</h1>
+        <p class="text-break">@Model.Text</p>
+    </div>
+</div>

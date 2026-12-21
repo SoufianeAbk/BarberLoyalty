@@ -17,6 +17,13 @@
         });
     }
 
+    // On a phone the days to choose from are one long row: the chosen one starts in the middle.
+    const chosenDay = document.querySelector(".day-strip [aria-current]");
+    if (chosenDay) {
+        const strip = chosenDay.parentElement;
+        strip.scrollLeft = chosenDay.offsetLeft - (strip.clientWidth - chosenDay.clientWidth) / 2;
+    }
+
     // "Standalone" is the installed app; iPhone reports it with navigator.standalone.
     const installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
     if (installed) {
