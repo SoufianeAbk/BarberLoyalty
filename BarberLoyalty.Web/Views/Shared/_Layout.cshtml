@@ -69,6 +69,9 @@
     <link rel="apple-touch-icon" href="~/icons/apple-touch-icon.png" asp-append-version="true" />
     <link rel="icon" type="image/png" sizes="192x192" href="~/icons/icon-192.png" asp-append-version="true" />
 
+    @* Fetched right away, so that the titles do not change letters while the page appears. The address
+       is the one in site.css, without a version, or the browser would fetch the file twice. *@
+    <link rel="preload" href="~/lib/barlow-condensed/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
