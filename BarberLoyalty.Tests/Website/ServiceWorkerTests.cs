@@ -79,8 +79,10 @@ public class ServiceWorkerTests(RunningApp app) : IClassFixture<RunningApp>
 
         Assert.Matches("<script src=\"/js/site\\.js\\?v=[^\"]+\"></script>", page);
         Assert.Contains("navigator.serviceWorker", SiteScript);
-        Assert.Contains(".register(`/sw.js?lang=${language}`", SiteScript);
+        Assert.Contains(".register(`/sw.js?lang=${language}&theme=${theme}`", SiteScript);
         Assert.Contains("encodeURIComponent(document.documentElement.lang)", SiteScript);
+        // Again when someone chooses light or dark, because the offline page has that too.
+        Assert.Contains("addEventListener(\"theme-chosen\", start)", SiteScript);
     }
 
     [Fact]

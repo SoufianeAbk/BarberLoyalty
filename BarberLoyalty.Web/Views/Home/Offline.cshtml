@@ -4,17 +4,42 @@
    would not load either. *@
 @{
     Layout = null;
+
+    // Dark as chosen with the button, or as the phone is when nobody pressed it.
+    var theme = Themes.Chosen(Context.Request);
+    const string dark = """
+        --ink: #f8eeee; --ink-soft: #c9b0b3; --heading: #ff9ca1;
+        --glow-one: rgba(234, 21, 36, .3); --glow-two: rgba(207, 0, 20, .26);
+        --fade: linear-gradient(180deg, #b50010 0%, #8c000c 18%, #690109 34%, #390307 56%, #140506 78%, #0b0506 94%);
+        --sheet: rgba(20, 10, 12, .7); --rim: rgba(255, 255, 255, .16); --gleam: rgba(255, 255, 255, .14);
+        --shade: rgba(0, 0, 0, .8); color-scheme: dark;
+        """;
 }
 <!DOCTYPE html>
 <html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#cf0014" />
+    <meta name="theme-color" content="@(theme == Themes.Dark ? "#b50010" : "#cf0014")" />
     <title>@L["OfflineTitle"] - @L["AppName"]</title>
     <style>
         /* The reds and the frosted glass of css/site.css, written out: this page loads no other
            file. */
+        :root {
+            --ink: #261619; --ink-soft: #6f585c; --heading: #99000d;
+            --glow-one: rgba(255, 143, 149, .5); --glow-two: rgba(153, 0, 13, .2);
+            --fade: linear-gradient(180deg, #cf0014 0%, #ea1524 18%, #ef4450 34%, #f7949b 56%, #fde0e2 78%, #fff 94%);
+            --sheet: rgba(255, 255, 255, .74); --rim: rgba(255, 255, 255, .65); --gleam: rgba(255, 255, 255, .9);
+            --shade: rgba(153, 0, 13, .55);
+        }
+        @if (theme == Themes.Dark)
+        {
+            <text>:root { @Html.Raw(dark) }</text>
+        }
+        else if (theme is null)
+        {
+            <text>@@media (prefers-color-scheme: dark) { :root { @Html.Raw(dark) } }</text>
+        }
         body {
             margin: 0;
             min-height: 100vh;
@@ -24,25 +49,25 @@
             align-items: center;
             justify-content: center;
             font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            color: #261619;
+            color: var(--ink);
             background:
-                radial-gradient(14rem 14rem at 0% 68%, rgba(255, 143, 149, .5), transparent 70%),
-                radial-gradient(18rem 18rem at 100% 32%, rgba(153, 0, 13, .2), transparent 70%),
-                linear-gradient(180deg, #cf0014 0%, #ea1524 18%, #ef4450 34%, #f7949b 56%, #fde0e2 78%, #fff 94%);
+                radial-gradient(14rem 14rem at 0% 68%, var(--glow-one), transparent 70%),
+                radial-gradient(18rem 18rem at 100% 32%, var(--glow-two), transparent 70%),
+                var(--fade);
             text-align: center;
         }
         main {
             max-width: 22rem;
             padding: 2rem 1.5rem;
-            border: 1px solid rgba(255, 255, 255, .65);
+            border: 1px solid var(--rim);
             border-radius: 1.5rem;
-            background: rgba(255, 255, 255, .74);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1.5rem 3rem -1.5rem rgba(153, 0, 13, .55);
+            background: var(--sheet);
+            box-shadow: inset 0 1px 0 var(--gleam), 0 1.5rem 3rem -1.5rem var(--shade);
             -webkit-backdrop-filter: blur(16px);
             backdrop-filter: blur(16px);
         }
-        h1 { margin: 0 0 .75rem; font-size: 1.5rem; color: #99000d; }
-        p { margin: 0 0 1.5rem; color: #6f585c; line-height: 1.5; }
+        h1 { margin: 0 0 .75rem; font-size: 1.5rem; color: var(--heading); }
+        p { margin: 0 0 1.5rem; color: var(--ink-soft); line-height: 1.5; }
         a {
             display: block;
             padding: .85rem 1rem;

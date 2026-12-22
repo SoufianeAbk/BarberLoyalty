@@ -1,6 +1,6 @@
 # Multi-shop platform
 
-BarberLoyalty is a platform: many barbershops use the same app, and each shop has its own customers and its own loyalty program. This document explains how to get there from the one-shop app that exists today. `AGENTS.md` has the rules; this file has the reasons, the data model and the phases.
+Loyalty Card is a platform: many barbershops use the same app, and each shop has its own customers and its own loyalty program. This document explains how to get there from the one-shop app that exists today. `AGENTS.md` has the rules; this file has the reasons, the data model and the phases.
 
 **Status:** plan of 2026-12-09. The owner confirmed the defaults on 2026-12-09: the decisions below and the answers assumed under Open questions. Phases 8 and 9 were built on 2026-12-09, phases 10 and 11 on 2026-12-10, and all four were published to Azure on 2026-12-10. Phase 13 was built on 2026-12-10; it is not on Azure until the owner has tested it and it is published. Phase 12 waits for the launch (the owner, 2026-12-10).
 

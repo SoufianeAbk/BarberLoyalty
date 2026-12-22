@@ -6,15 +6,19 @@
 
     // Only on https and on localhost; elsewhere the browser has no service workers.
     if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-            // The worker keeps the offline page in the language of the app. Another language
-            // gives the script another address, so the browser installs the worker again and
-            // with it fetches that page anew.
+        const start = () => {
+            // The worker keeps the offline page in the language of the app, light or dark as
+            // chosen. Another language or choice gives the script another address, so the browser
+            // installs the worker again and with it fetches that page anew.
             const language = encodeURIComponent(document.documentElement.lang);
+            const theme = encodeURIComponent(document.documentElement.dataset.theme);
             navigator.serviceWorker
-                .register(`/sw.js?lang=${language}`, { updateViaCache: "none" })
+                .register(`/sw.js?lang=${language}&theme=${theme}`, { updateViaCache: "none" })
                 .catch((error) => console.error("The service worker could not start.", error));
-        });
+        };
+        window.addEventListener("load", start);
+        // From the button in the header (see theme.js).
+        document.addEventListener("theme-chosen", start);
     }
 
     // On a phone the days to choose from are one long row: the chosen one starts in the middle.

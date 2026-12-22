@@ -2,13 +2,13 @@
 // because there is no connection, it shows the offline page instead of the browser's error.
 //
 // It stores exactly one file, the offline page, which holds nothing personal and is in the
-// language of the app at the time (see js/site.js). It never stores anything else: sign-in
+// language of the app at the time, light or dark as chosen (see js/site.js). It never stores anything else: sign-in
 // pages, the card, the admin pages and every scan request always come from the server, so
 // nothing personal or outdated can be shown from the phone's memory.
 "use strict";
 
 // The number goes up when the offline page changes, so that phones that have it fetch it anew.
-const CACHE = "offline-v4";
+const CACHE = "offline-v5";
 const OFFLINE_URL = "/Home/Offline";
 
 self.addEventListener("install", (event) => {

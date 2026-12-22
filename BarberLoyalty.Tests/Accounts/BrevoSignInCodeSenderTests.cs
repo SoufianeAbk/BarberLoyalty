@@ -20,8 +20,8 @@ public class BrevoSignInCodeSenderTests
     private readonly RecordingLog log = new();
 
     [Theory]
-    [InlineData("nl", "493817 is je aanmeldcode", "Je aanmeldcode voor BarberLoyalty:", "vervalt na 10 minuten")]
-    [InlineData("fr", "493817 est votre code de connexion", "Votre code de connexion pour BarberLoyalty", "expire après 10 minutes")]
+    [InlineData("nl", "493817 is je aanmeldcode", "Je aanmeldcode voor Loyalty Card:", "vervalt na 10 minuten")]
+    [InlineData("fr", "493817 est votre code de connexion", "Votre code de connexion pour Loyalty Card", "expire après 10 minutes")]
     public async Task The_email_is_written_in_the_language_of_the_request(
         string language, string subject, string intro, string lifetime)
     {
@@ -54,11 +54,11 @@ public class BrevoSignInCodeSenderTests
         var message = body.RootElement;
         Assert.Equal("shop@example.test", message.GetProperty("sender").GetProperty("email").GetString());
         // The account is one for all shops, so no shop signs this email.
-        Assert.Equal("BarberLoyalty", message.GetProperty("sender").GetProperty("name").GetString());
+        Assert.Equal("Loyalty Card", message.GetProperty("sender").GetProperty("name").GetString());
         Assert.Equal(Recipient, message.GetProperty("to")[0].GetProperty("email").GetString());
         Assert.Equal("493817 is your sign-in code", message.GetProperty("subject").GetString());
         var html = message.GetProperty("htmlContent").GetString()!;
-        Assert.Contains("Your sign-in code for BarberLoyalty:", html);
+        Assert.Contains("Your sign-in code for Loyalty Card:", html);
         Assert.Contains(">493817</p>", html);
         Assert.Contains("for 10 minutes", html);
         // Nothing about a code that was sent belongs in the log.

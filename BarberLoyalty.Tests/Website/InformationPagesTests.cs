@@ -187,7 +187,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("Who can see it", page);
         Assert.Contains("no advertising cookies, no tracking and no analytics", page);
         Assert.Contains("What a barbershop keeps about you goes when you leave that shop, when the shop removes you, or when you delete your account.", page);
-        Assert.Contains("When a barbershop stops using BarberLoyalty, it is switched off at once, and after 30 days everything it kept is deleted.", page);
+        Assert.Contains("When a barbershop stops using Loyalty Card, it is switched off at once, and after 30 days everything it kept is deleted.", page);
         // The customer can leave one shop or delete the whole account in the app.
         Assert.Contains("open your card there and choose “Leave this shop”", page);
         Assert.Contains("choose “Delete my account” at the bottom of your card", page);
@@ -202,7 +202,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
         var page = Decode(await visitor.PageAsync("/Home/Privacy"));
 
-        Assert.Contains("The people who run BarberLoyalty are responsible for your account", page);
+        Assert.Contains("The people who run Loyalty Card are responsible for your account", page);
         Assert.Contains("Each barbershop where you have a card is responsible for what it keeps about you", page);
         Assert.Contains("A barbershop sees only its own customers", page);
         Assert.Contains("It cannot see your cards at other shops.", page);
@@ -267,7 +267,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
 
         var page = Decode(await visitor.PageAsync("/Home/Privacy"));
 
-        Assert.Contains("The people who run BarberLoyalty are responsible for your account", page);
+        Assert.Contains("The people who run Loyalty Card are responsible for your account", page);
         Assert.Contains("Questions about your account? Ask your barber, who can pass them on.", page);
         Assert.DoesNotContain("mailto:", page);
         // The owner's sign-in address is the owner's, and nothing for a policy page.
@@ -284,12 +284,12 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
                 var page = Decode(raw);
 
                 // The settings are trimmed, and whatever is in them is shown as text, never as markup.
-                Assert.Contains("Knip & <i>Co</i> runs BarberLoyalty and is responsible for your account", page);
-                Assert.Contains("Knip &amp; &lt;i&gt;Co&lt;/i&gt; runs BarberLoyalty", raw);
+                Assert.Contains("Knip & <i>Co</i> runs Loyalty Card and is responsible for your account", page);
+                Assert.Contains("Knip &amp; &lt;i&gt;Co&lt;/i&gt; runs Loyalty Card", raw);
                 Assert.DoesNotContain("<i>Co</i>", raw);
                 Assert.Contains("Questions about your account? Email", page);
                 Assert.Contains("<a href=\"mailto:vragen@knip.example\">vragen@knip.example</a>.", page);
-                Assert.DoesNotContain("The people who run BarberLoyalty are responsible", page);
+                Assert.DoesNotContain("The people who run Loyalty Card are responsible", page);
                 Assert.DoesNotContain("Ask your barber, who can pass them on", page);
             },
             "--Platform:Name=  Knip & <i>Co</i>  ",
@@ -304,7 +304,7 @@ public class InformationPagesTests(RunningApp app) : IClassFixture<RunningApp>
             {
                 var page = Decode(await browser.PageAsync("/Home/Privacy"));
 
-                Assert.Contains("The people who run BarberLoyalty are responsible for your account", page);
+                Assert.Contains("The people who run Loyalty Card are responsible for your account", page);
                 Assert.Contains("Ask your barber, who can pass them on.", page);
                 Assert.DoesNotContain("mailto:", page);
             },

@@ -171,7 +171,7 @@ public class AppointmentMailerTests
         Assert.Contains("Your appointment at Barbier Bo is booked:", HtmlOfTheEmail());
 
         await Mailer().SendAsync(Recipient, BarberLoyalty.Web.Data.Shop.PlaceholderName, AppointmentMail.Booked, Day, Start, "en");
-        Assert.Equal("BarberLoyalty", SenderName());
+        Assert.Equal("Loyalty Card", SenderName());
 
         await Mailer().SendAsync(Recipient, new string('a', 100), AppointmentMail.Booked, Day, Start, "en");
         Assert.Equal(new string('a', 70), SenderName());

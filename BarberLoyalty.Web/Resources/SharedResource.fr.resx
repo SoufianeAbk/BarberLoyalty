@@ -16,7 +16,7 @@
   </resheader>
 
   <data name="AppName" xml:space="preserve">
-    <value>BarberLoyalty</value>
+    <value>Loyalty Card</value>
   </data>
   <data name="MainNavigation" xml:space="preserve">
     <value>Menu principal</value>
@@ -380,7 +380,7 @@
     <value>Vous êtes hors ligne</value>
   </data>
   <data name="OfflineText" xml:space="preserve">
-    <value>BarberLoyalty a besoin d’une connexion Internet pour afficher votre carte et enregistrer votre visite. Vérifiez votre connexion et réessayez.</value>
+    <value>Loyalty Card a besoin d’une connexion Internet pour afficher votre carte et enregistrer votre visite. Vérifiez votre connexion et réessayez.</value>
   </data>
   <data name="OfflineRetry" xml:space="preserve">
     <value>Réessayer</value>
@@ -416,6 +416,9 @@
   <data name="LanguageSwitch" xml:space="preserve">
     <value>Langue</value>
   </data>
+  <data name="DarkMode" xml:space="preserve">
+    <value>Mode sombre</value>
+  </data>
 
   <data name="InstallTitle" xml:space="preserve">
     <value>Installer l’application</value>
@@ -424,7 +427,7 @@
     <value>Comment installer l’application</value>
   </data>
   <data name="InstallIntro" xml:space="preserve">
-    <value>Placez BarberLoyalty sur votre écran d’accueil. Elle s’ouvre alors comme toute autre application, et votre carte est à portée de doigt.</value>
+    <value>Placez Loyalty Card sur votre écran d’accueil. Elle s’ouvre alors comme toute autre application, et votre carte est à portée de doigt.</value>
   </data>
   <data name="InstalledNote" xml:space="preserve">
     <value>Vous utilisez l’application installée&#160;: il n’y a rien à installer.</value>
@@ -445,7 +448,7 @@
     <value>Laissez «&#160;Ouvrir comme app web&#160;» activé, puis touchez Ajouter.</value>
   </data>
   <data name="InstallIphoneStep5" xml:space="preserve">
-    <value>Ouvrez BarberLoyalty depuis votre écran d’accueil.</value>
+    <value>Ouvrez Loyalty Card depuis votre écran d’accueil.</value>
   </data>
   <data name="InstallAndroidTitle" xml:space="preserve">
     <value>Android</value>
@@ -460,7 +463,7 @@
     <value>Touchez «&#160;Installer l’application&#160;» et confirmez.</value>
   </data>
   <data name="InstallAndroidStep4" xml:space="preserve">
-    <value>Ouvrez BarberLoyalty depuis votre écran d’accueil ou la liste de vos applications.</value>
+    <value>Ouvrez Loyalty Card depuis votre écran d’accueil ou la liste de vos applications.</value>
   </data>
   <data name="InstallAccountTitle" xml:space="preserve">
     <value>Créez votre compte dans l’application installée</value>
@@ -482,22 +485,22 @@
     <value>Politique de confidentialité</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
-    <value>BarberLoyalty est une carte de fidélité numérique pour les salons de coiffure. Elle remplace la carte en papier et permet de prendre rendez-vous. Cette page explique quelles données sont conservées, qui en est responsable et ce que vous pouvez faire à ce sujet.</value>
+    <value>Loyalty Card est une carte de fidélité numérique pour les salons de coiffure. Elle remplace la carte en papier et permet de prendre rendez-vous. Cette page explique quelles données sont conservées, qui en est responsable et ce que vous pouvez faire à ce sujet.</value>
   </data>
   <data name="PrivacyUpdated" xml:space="preserve">
-    <value>Dernière mise à jour&#160;: 10 décembre 2026</value>
+    <value>Dernière mise à jour&#160;: 22 décembre 2026</value>
   </data>
   <data name="PrivacyWhoTitle" xml:space="preserve">
     <value>Qui est responsable</value>
   </data>
   <data name="PrivacyWhoPlatform" xml:space="preserve">
-    <value>{0} gère BarberLoyalty et est responsable de votre compte&#160;: votre nom, votre adresse e-mail et la connexion. Vous avez un seul compte pour tous les salons.</value>
+    <value>{0} gère Loyalty Card et est responsable de votre compte&#160;: votre nom, votre adresse e-mail et la connexion. Vous avez un seul compte pour tous les salons.</value>
   </data>
   <data name="PrivacyWhoPlatformUnnamed" xml:space="preserve">
-    <value>Les personnes qui gèrent BarberLoyalty sont responsables de votre compte&#160;: votre nom, votre adresse e-mail et la connexion. Vous avez un seul compte pour tous les salons.</value>
+    <value>Les personnes qui gèrent Loyalty Card sont responsables de votre compte&#160;: votre nom, votre adresse e-mail et la connexion. Vous avez un seul compte pour tous les salons.</value>
   </data>
   <data name="PrivacyWhoShops" xml:space="preserve">
-    <value>Chaque salon où vous avez une carte est responsable de ce qu’il conserve sur vous&#160;: votre carte, vos visites et vos rendez-vous chez lui. BarberLoyalty conserve ces données pour le salon et ne s’en sert que pour faire fonctionner l’application.</value>
+    <value>Chaque salon où vous avez une carte est responsable de ce qu’il conserve sur vous&#160;: votre carte, vos visites et vos rendez-vous chez lui. Loyalty Card conserve ces données pour le salon et ne s’en sert que pour faire fonctionner l’application.</value>
   </data>
   <data name="PrivacyQuestionsPlatform" xml:space="preserve">
     <value>Des questions sur votre compte&#160;? Écrivez à</value>
@@ -554,7 +557,7 @@
     <value>Un salon ne voit que ses propres clients&#160;: votre nom, votre adresse e-mail, vos visites, les modifications de points et vos rendez-vous chez lui, avec l’adresse pour une visite privée. Il peut corriger vos points, annuler un rendez-vous ou vous retirer de ses clients. Il ne voit pas vos cartes dans d’autres salons. Les autres clients ne voient rien de vous&#160;: pour eux, un moment que vous avez réservé n’est simplement pas libre.</value>
   </data>
   <data name="PrivacySeeOperator" xml:space="preserve">
-    <value>L’application montre aux personnes qui gèrent BarberLoyalty combien de clients et de visites compte chaque salon, mais pas qui sont ces clients. Elles ont accès à la base de données elle-même, et ne s’en servent que pour faire fonctionner l’application et résoudre des problèmes.</value>
+    <value>L’application montre aux personnes qui gèrent Loyalty Card combien de clients et de visites compte chaque salon, mais pas qui sont ces clients. Elles ont accès à la base de données elle-même, et ne s’en servent que pour faire fonctionner l’application et résoudre des problèmes.</value>
   </data>
   <data name="PrivacySeeServices" xml:space="preserve">
     <value>L’application fonctionne sur Microsoft Azure dans l’Union européenne&#160;: Microsoft stocke donc les données. Les e-mails avec votre code de connexion et sur vos rendez-vous sont envoyés par Brevo, une entreprise française, qui reçoit votre adresse e-mail et le contenu de l’e-mail. Toutes deux le font uniquement pour faire fonctionner l’application.</value>
@@ -563,13 +566,13 @@
     <value>Cookies et stockage sur votre téléphone</value>
   </data>
   <data name="PrivacyCookiesText" xml:space="preserve">
-    <value>L’application utilise un cookie pour que vous restiez connecté. Il reste valable environ six mois tant que vous utilisez l’application, ou jusqu’à votre déconnexion. Un deuxième cookie protège les formulaires contre les abus. Si vous choisissez vous-même une langue, un troisième cookie retient ce choix pendant un an. L’application a besoin de ces cookies pour faire ce que vous lui demandez&#160;: il n’y a donc pas de bandeau cookies. Il n’y a ni cookies publicitaires, ni suivi, ni statistiques. L’application installée conserve aussi une page sur votre téléphone, la page «&#160;Vous êtes hors ligne&#160;», qui ne contient rien de personnel.</value>
+    <value>L’application utilise un cookie pour que vous restiez connecté. Il reste valable environ six mois tant que vous utilisez l’application, ou jusqu’à votre déconnexion. Un deuxième cookie protège les formulaires contre les abus. Si vous choisissez vous-même une langue, un troisième cookie retient ce choix pendant un an. Un quatrième fait de même si vous choisissez vous-même le mode clair ou sombre. L’application a besoin de ces cookies pour faire ce que vous lui demandez&#160;: il n’y a donc pas de bandeau cookies. Il n’y a ni cookies publicitaires, ni suivi, ni statistiques. L’application installée conserve aussi une page sur votre téléphone, la page «&#160;Vous êtes hors ligne&#160;», qui ne contient rien de personnel.</value>
   </data>
   <data name="PrivacyHowLongTitle" xml:space="preserve">
     <value>Combien de temps elles sont conservées</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Votre compte est conservé jusqu’à ce que vous le supprimiez. Ce qu’un salon conserve sur vous est effacé quand vous quittez ce salon, quand le salon vous retire de ses clients ou quand vous supprimez votre compte. Quand un salon arrête d’utiliser BarberLoyalty, il est désactivé tout de suite, et tout ce qu’il conservait est effacé après 30 jours.</value>
+    <value>Votre compte est conservé jusqu’à ce que vous le supprimiez. Ce qu’un salon conserve sur vous est effacé quand vous quittez ce salon, quand le salon vous retire de ses clients ou quand vous supprimez votre compte. Quand un salon arrête d’utiliser Loyalty Card, il est désactivé tout de suite, et tout ce qu’il conservait est effacé après 30 jours.</value>
   </data>
   <data name="PrivacyHowLongMore" xml:space="preserve">
     <value>Un rendez-vous annulé est effacé tout de suite, et un rendez-vous passé après environ un mois. Des sauvegardes de la base de données, au cas où quelque chose tomberait en panne, peuvent encore contenir vos données jusqu’à 7 jours après leur effacement. Un code de connexion est valable 10 minutes. Pour éviter les abus, le serveur retient aussi pendant un jour combien de codes de connexion ont été demandés pour une adresse e-mail et depuis quelle adresse Internet. Cela reste uniquement dans sa mémoire, pas dans la base de données. Brevo tient son propre registre des e-mails envoyés, aussi longtemps que ses règles le prévoient.</value>
@@ -584,7 +587,7 @@
     <value>Vous pouvez aussi supprimer tout votre compte à tout moment&#160;: choisissez «&#160;Supprimer mon compte&#160;» en bas de votre carte. Votre nom, votre adresse e-mail et tout ce que les salons conservent sur vous sont alors effacés définitivement.</value>
   </data>
   <data name="PrivacyRightsText" xml:space="preserve">
-    <value>Vous pouvez demander à un salon une copie de ce qu’il conserve sur vous, ou sa correction, et demander la même chose pour votre compte aux personnes qui gèrent BarberLoyalty. Si vous estimez que vos données ne sont pas bien traitées, vous pouvez introduire une plainte auprès de l’autorité de protection des données de votre pays. En Belgique, c’est l’Autorité de protection des données.</value>
+    <value>Vous pouvez demander à un salon une copie de ce qu’il conserve sur vous, ou sa correction, et demander la même chose pour votre compte aux personnes qui gèrent Loyalty Card. Si vous estimez que vos données ne sont pas bien traitées, vous pouvez introduire une plainte auprès de l’autorité de protection des données de votre pays. En Belgique, c’est l’Autorité de protection des données.</value>
   </data>
 
   <data name="AccountSectionTitle" xml:space="preserve">
@@ -1181,7 +1184,7 @@
     <value>Un salon de coiffure souhaite s’inscrire</value>
   </data>
   <data name="ShopRequestEmailText" xml:space="preserve">
-    <value>Un salon de coiffure demande à être ajouté à BarberLoyalty. Ouvrez l’application et allez dans Salons pour voir la demande, puis l’accepter ou la refuser.</value>
+    <value>Un salon de coiffure demande à être ajouté à Loyalty Card. Ouvrez l’application et allez dans Salons pour voir la demande, puis l’accepter ou la refuser.</value>
   </data>
   <data name="ShopApprovedEmailSubject" xml:space="preserve">
     <value>{0} est accepté</value>
@@ -1199,7 +1202,7 @@
     <value>Des questions à ce sujet&#160;? Écrivez à {0}.</value>
   </data>
   <data name="PrivacyKeepShopRequests" xml:space="preserve">
-    <value>Si vous inscrivez votre salon de coiffure, l’application conserve le nom, l’adresse et le numéro de téléphone du salon, pour que les responsables de BarberLoyalty puissent examiner votre demande. Ils voient aussi votre nom et votre adresse e-mail. Une fois la demande acceptée, ces informations restent liées à votre salon et vous pouvez les modifier dans ses réglages. Une demande refusée est supprimée, tout comme une demande en attente quand vous supprimez votre compte.</value>
+    <value>Si vous inscrivez votre salon de coiffure, l’application conserve le nom, l’adresse et le numéro de téléphone du salon, pour que les responsables de Loyalty Card puissent examiner votre demande. Ils voient aussi votre nom et votre adresse e-mail. Une fois la demande acceptée, ces informations restent liées à votre salon et vous pouvez les modifier dans ses réglages. Une demande refusée est supprimée, tout comme une demande en attente quand vous supprimez votre compte.</value>
   </data>
   <data name="ShopIsDisabled" xml:space="preserve">
     <value>Désactivé</value>
@@ -1262,7 +1265,7 @@
     <value>Toutes nos excuses&#160;! Il n’est pas possible d’y réserver un autre moment dans l’application pour l’instant.</value>
   </data>
   <data name="ShopDeleteDue" xml:space="preserve">
-    <value>Le salon a-t-il arrêté d’utiliser BarberLoyalty&#160;? Supprimez-le alors le {0}&#160;: selon la politique de confidentialité, ses données sont effacées après 30 jours.</value>
+    <value>Le salon a-t-il arrêté d’utiliser Loyalty Card&#160;? Supprimez-le alors le {0}&#160;: selon la politique de confidentialité, ses données sont effacées après 30 jours.</value>
   </data>
   <data name="TeamTitle" xml:space="preserve">
     <value>Coiffeurs</value>
