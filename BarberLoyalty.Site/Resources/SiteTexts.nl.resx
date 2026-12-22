@@ -220,13 +220,13 @@
     <value>Hoe begin ik?</value>
   </data>
   <data name="FaqStartText" xml:space="preserve">
-    <value>Je meldt je kapperszaak aan in de app. We kijken elke aanvraag na en mailen je zodra de jouwe is goedgekeurd. Daarna stel je je openingsuren, het aantal punten en de beloning in.</value>
+    <value>Je meldt je kapperszaak aan in de app. We kijken elke aanvraag na en mailen je zodra de jouwe is goedgekeurd. Daarna stel je je openingsuren, je prijzen, het aantal punten en de beloning in.</value>
   </data>
   <data name="FaqPrice" xml:space="preserve">
     <value>Wat kost het?</value>
   </data>
   <data name="FaqPriceText" xml:space="preserve">
-    <value>Vraag het ons via de contactpagina. We laten je dan weten wat het voor jouw zaak kost.</value>
+    <value>Voorlopig niets. Verandert dat, dan laten we het je minstens twee maanden vooraf weten, en kun je stoppen voor je iets betaalt.</value>
   </data>
   <data name="CtaTitle" xml:space="preserve">
     <value>Berg de papieren kaart op</value>
@@ -278,6 +278,9 @@
   </data>
   <data name="BookFive" xml:space="preserve">
     <value>In de zaak of bij de klant thuis</value>
+  </data>
+  <data name="BookSix" xml:space="preserve">
+    <value>Je eigen prijslijst, met prijzen die je zelf instelt</value>
   </data>
   <data name="AgendaTitle" xml:space="preserve">
     <value>Je hele team in één agenda</value>

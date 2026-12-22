@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210162545_AddShopRequests";
+    public override string LastMigrationId => "20261222155228_AddPriceList";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -292,6 +292,34 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ShopId");
 
                 b.ToTable("PointAdjustments");
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.PriceListItem", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(60)
+                    .HasColumnType("nvarchar(60)");
+
+                b.Property<decimal>("Price")
+                    .HasPrecision(6, 2)
+                    .HasColumnType("decimal(6,2)");
+
+                b.Property<int>("ShopId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ShopId", "Name")
+                    .IsUnique();
+
+                b.ToTable("PriceListItems");
             });
 
         modelBuilder.Entity("BarberLoyalty.Web.Data.Shop", b =>
@@ -726,6 +754,15 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
+                b.HasOne("BarberLoyalty.Web.Data.Shop", null)
+                    .WithMany()
+                    .HasForeignKey("ShopId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("BarberLoyalty.Web.Data.PriceListItem", b =>
+            {
                 b.HasOne("BarberLoyalty.Web.Data.Shop", null)
                     .WithMany()
                     .HasForeignKey("ShopId")

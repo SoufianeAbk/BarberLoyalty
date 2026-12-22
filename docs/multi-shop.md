@@ -162,6 +162,15 @@ A Development-only tool in `DevToolsController` adds a second shop with its own 
 - **Removing a barber** is refused while a customer still has an appointment with them.
 - **Database** (migration `AddBarbers`). New tables `Barbers` and `BarberLeaves`, and `Appointments.BarberId`, which stays empty in a shop without barbers. The unique index on appointments becomes (`ShopId`, `Day`, `StartsAt`, `BarberId`).
 
+## Phase 16: price list
+
+**Goal.** A shop sets its own prices, and its customers know what a visit costs before they come. The owner asked for this on 2026-12-22 and chose a list to read: a customer does not pick a service, and every appointment keeps the shop's one length.
+
+- **The list.** Under Settings, Price list, the shop adds what it does with a price in euros, up to 40 lines, in the order it adds them. A comma and a point are both fine.
+- **Who sees it.** Customers with a card at that shop, on the page to book: beside the days and times on a tablet, at the end on a phone with a link to it at the top. A shop without prices shows no list, and neither does a disabled shop.
+- **New shops.** The email that says a barbershop is approved now also says what to set first: opening hours, prices and the loyalty card.
+- **Database** (migration `AddPriceList`). A new table `PriceListItems`. Nothing that is there changes.
+
 ## Later phases
 
 - **12. Capacity.** Size App Service and the database by the number of shops, plus backups and monitoring. Ask before creating anything that costs money.

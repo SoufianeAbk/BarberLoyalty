@@ -1023,6 +1023,11 @@ a.step:hover {
     padding-right: calc(var(--pad) + 4px);
   }
 
+  /* Nothing above it on the narrow side. */
+  .split-extra.is-first {
+    padding-top: var(--pad);
+  }
+
   .split-centre {
     display: flex;
     flex-direction: column;
@@ -1320,6 +1325,37 @@ a.tile:active,
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
   gap: 0.4rem 1rem;
+}
+
+/* ---- Price list: what it is on the left, what it costs on the right */
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.price-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.price-amount {
+  flex: none;
+  white-space: nowrap;
+}
+
+.price-fields {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+}
+
+@media (min-width: 576px) {
+  .price-fields {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+  }
 }
 
 /* A note with an icon in front of it. */

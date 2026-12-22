@@ -12,6 +12,15 @@
 <div class="wide-page">
     <partial name="_Messages" />
 
+    <a class="feature-card mb-4" asp-controller="Prices" asp-action="Index">
+        <span class="avatar" aria-hidden="true"><icon name="tag" /></span>
+        <span class="feature-text">
+            <span class="d-block feature-title">@L["PricesTitle"]</span>
+            <span class="d-block small text-secondary">@L["PricesIntro"]</span>
+        </span>
+        <icon name="next" />
+    </a>
+
     <form method="post" asp-action="Index">
         <div class="card-grid">
             <section class="card p-3" aria-labelledby="shop-heading">

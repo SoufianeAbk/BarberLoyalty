@@ -220,13 +220,13 @@
     <value>Comment commencer&#160;?</value>
   </data>
   <data name="FaqStartText" xml:space="preserve">
-    <value>Vous inscrivez votre salon dans l’application. Nous examinons chaque demande et vous écrivons dès que la vôtre est acceptée. Ensuite, vous réglez vos heures d’ouverture, le nombre de points et la récompense.</value>
+    <value>Vous inscrivez votre salon dans l’application. Nous examinons chaque demande et vous écrivons dès que la vôtre est acceptée. Ensuite, vous réglez vos heures d’ouverture, vos tarifs, le nombre de points et la récompense.</value>
   </data>
   <data name="FaqPrice" xml:space="preserve">
     <value>Combien cela coûte-t-il&#160;?</value>
   </data>
   <data name="FaqPriceText" xml:space="preserve">
-    <value>Demandez-le-nous via la page de contact. Nous vous dirons ce que cela coûte pour votre salon.</value>
+    <value>Rien pour l’instant. Si cela change, nous vous prévenons au moins deux mois à l’avance, et vous pouvez arrêter avant de payer quoi que ce soit.</value>
   </data>
   <data name="CtaTitle" xml:space="preserve">
     <value>Rangez la carte en papier</value>
@@ -278,6 +278,9 @@
   </data>
   <data name="BookFive" xml:space="preserve">
     <value>Au salon ou au domicile du client</value>
+  </data>
+  <data name="BookSix" xml:space="preserve">
+    <value>Vos propres tarifs, que vous réglez vous-même</value>
   </data>
   <data name="AgendaTitle" xml:space="preserve">
     <value>Toute votre équipe dans un seul agenda</value>

@@ -84,7 +84,8 @@ public sealed class BrevoShopRequestMailer(
             L["ShopApprovedEmailSubject", shopName],
             BrevoEmail.Paragraph(L["ShopApprovedEmailIntro", shopName, L["AppName"].Value]) +
             // How a barber gets in is the same as for one who was invited.
-            BrevoEmail.Paragraph(L["InviteEmailSignIn", appAddress])));
+            BrevoEmail.Paragraph(L["InviteEmailSignIn", appAddress]) +
+            BrevoEmail.Paragraph(L["ShopApprovedEmailSetup"])));
 
     public Task<bool> TurnedDownAsync(string email, string shopName, string? contactEmail, string language) =>
         SendAsync(language, () => new BrevoEmail(

@@ -19,6 +19,11 @@
     ViewData["Title"] = L["AppointmentsTitle"].Value;
     ViewData["Covered"] = Model.JustBooked is not null;
 
+    // The price list stands beside the booking on a tablet, under what the customer has there. On a
+    // phone it comes last, with a link to it at the top.
+    var showPrices = !disabled && Model.Prices.Count > 0;
+    var split = Model.Upcoming.Count > 0 || showPrices;
+
     // Back to the step before: a customer who chose with whom can choose again.
     var chooseAgain = Url.Action("Index", new { shopId, privateVisit = privateRoute });
     var steps = Model.Barbers.Count > 0
@@ -66,7 +71,7 @@
     </div>
 }
 
-<div class="@(Model.Upcoming.Count > 0 ? "split" : "wide-page")">
+<div class="@(split ? "split" : "wide-page")">
     @if (Model.Upcoming.Count > 0)
     {
         <section class="split-side" aria-labelledby="mine-heading">
@@ -107,10 +112,14 @@
         </section>
     }
 
-    <section class="@(Model.Upcoming.Count > 0 ? "split-main" : null)" aria-label="@L["BookTitle"]">
+    <section class="@(split ? "split-main" : null)" aria-label="@L["BookTitle"]">
         @if (Model.JustBooked is null)
         {
             <partial name="_Messages" />
+        }
+        @if (showPrices)
+        {
+            <p class="d-md-none"><a class="btn btn-sm btn-outline-secondary" href="#prices"><icon name="tag" />@L["PricesTitle"]</a></p>
         }
 
         @if (disabled)
@@ -222,6 +231,22 @@
             }
         }
     </section>
+
+    @if (showPrices)
+    {
+        <section class="split-extra @(Model.Upcoming.Count > 0 ? null : "is-first")" aria-labelledby="prices">
+            <h2 id="prices" class="side-title">@L["PricesTitle"]</h2>
+            <ul class="list-group">
+                @foreach (var item in Model.Prices)
+                {
+                    <li class="list-group-item price-row">
+                        <span class="price-name">@item.Name</span>
+                        <span class="accent price-amount">@Prices.Show(item.Price, L)</span>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
 </div>
 
 @section Overlay {

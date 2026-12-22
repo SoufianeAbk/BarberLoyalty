@@ -40,11 +40,11 @@ public class ShopRequestMailerTests
     }
 
     [Theory]
-    [InlineData("en", "Knip & Co is approved", "Good news: Knip & Co is now on Loyalty Card", "Then sign in with this email address.")]
-    [InlineData("nl", "Knip & Co is goedgekeurd", "Goed nieuws: Knip & Co staat nu op Loyalty Card", "Meld je daarna aan met dit e-mailadres.")]
-    [InlineData("fr", "Knip & Co est accepté", "Knip & Co est maintenant sur Loyalty Card", "Connectez-vous ensuite avec cette adresse e-mail.")]
+    [InlineData("en", "Knip & Co is approved", "Good news: Knip & Co is now on Loyalty Card", "Then sign in with this email address.", "your prices and loyalty card under Settings")]
+    [InlineData("nl", "Knip & Co is goedgekeurd", "Goed nieuws: Knip & Co staat nu op Loyalty Card", "Meld je daarna aan met dit e-mailadres.", "je prijzen en klantenkaart bij Instellingen")]
+    [InlineData("fr", "Knip & Co est accepté", "Knip & Co est maintenant sur Loyalty Card", "Connectez-vous ensuite avec cette adresse e-mail.", "vos tarifs et votre carte de fidélité dans Réglages")]
     public async Task The_approval_says_how_to_get_in_in_the_language_of_the_request(
-        string language, string subject, string intro, string signIn)
+        string language, string subject, string intro, string signIn, string setup)
     {
         // The platform admin, who approves it, may use another language.
         using var spoken = new SpokenLanguage("nl");
@@ -56,6 +56,7 @@ public class ShopRequestMailerTests
         Assert.Contains(intro, Text());
         Assert.Contains(AppAddress, Text());
         Assert.Contains(signIn, Text());
+        Assert.Contains(setup, Text());
     }
 
     [Theory]

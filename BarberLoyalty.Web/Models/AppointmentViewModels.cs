@@ -29,6 +29,9 @@ public sealed record AppointmentsViewModel(
 
     public DateOnly Today { get; init; }
 
+    // What the shop does and what that costs, to read while booking. Empty when it lists nothing.
+    public IReadOnlyList<PriceListItem> Prices { get; init; } = [];
+
     // The first free time of each barber, by their number. Only filled while choosing one.
     public IReadOnlyDictionary<int, FirstFreeTime> FirstFree { get; init; } =
         new Dictionary<int, FirstFreeTime>();

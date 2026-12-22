@@ -24,7 +24,8 @@ The app is a platform for several barbershops. Never build anything for "the" sh
 
 - A shop is one barbershop. It has a name, its own customers, its own loyalty program (points needed and reward) and its own agenda (opening hours, closed days, barbers and appointments).
 - A shop can list its barbers. Each barber has an own agenda within the shop's opening hours, with fixed days off and leave. A customer books with one of them or with no preference. A shop that lists none has one agenda. A barber in this list is only a name, not a login.
-- Everything that belongs to a shop carries its `ShopId`: visits, visit codes, point changes, appointments, opening hours, closed days, booking settings, barbers and their leave. Queries on that data are scoped to one shop by default.
+- A shop can keep a price list: what it does and what that costs. Its customers see it when they book. A booking does not say what it is for, and always takes the shop's one length.
+- Everything that belongs to a shop carries its `ShopId`: visits, visit codes, point changes, appointments, opening hours, closed days, booking settings, barbers and their leave, prices. Queries on that data are scoped to one shop by default.
 - A customer has one account for the whole platform and one card per shop. Scanning a shop's visit code for the first time, after a confirmation, joins that shop.
 - A shop only sees its own customers and what they did at that shop, never another shop's data.
 - Roles: platform admin (the `Admin:Email` setting), shop admin (the barber of one shop, invited by email by the platform admin) and customer. The platform admin manages shops, not customers.
@@ -113,6 +114,7 @@ Phases 1 to 7 are done. The platform phases follow `docs/multi-shop.md`, which h
 13. **Several barbers.** A shop lists its barbers, a customer chooses one or has no preference, and each barber has days off. Built before phase 12.
 14. **Loyalty Card and dark mode.** The app is called Loyalty Card, and has a light and a dark theme with a button in the header.
 15. **The website Barber Loyalty.** A separate site in Dutch, French and English that presents Loyalty Card to barbershops: home, features, about us, contact. Light and dark like the app.
+16. **Price list.** A shop sets its own prices under Settings, and its customers see them when they book.
 
 ## Working rules
 

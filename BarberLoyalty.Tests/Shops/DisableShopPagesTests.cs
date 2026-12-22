@@ -295,8 +295,8 @@ public class DisableShopPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Equal(BookingStatus.Booked, result.Status);
     }
 
-    // What a visit does not make yet: a point change, opening hours, a closed day, an appointment
-    // and a barber with a holiday.
+    // What a visit does not make yet: a point change, opening hours, a closed day, an appointment,
+    // a barber with a holiday and a price.
     private async Task AddOneOfEverythingAsync(int shopId, string customerId)
     {
         await OpenEveryDayAsync(shopId);
@@ -310,6 +310,8 @@ public class DisableShopPagesTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Equal(BarberResult.Saved, await barbers.AddAsync("Amir"));
         var barber = Assert.Single(await barbers.ListAsync());
         Assert.Equal(LeaveResult.Added, await barbers.AddLeaveAsync(barber.Id, Tomorrow.AddDays(6), Tomorrow.AddDays(7)));
+        Assert.Equal(
+            PriceResult.Saved, await scope.ServiceProvider.GetRequiredService<PriceListService>().AddAsync("Haircut", 20));
     }
 
     // Counts something of one shop.

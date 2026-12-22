@@ -20,6 +20,7 @@ namespace BarberLoyalty.Web.Controllers;
 public sealed class AppointmentsController(
     BookingService bookings,
     BarberService barbers,
+    PriceListService prices,
     UserManager<ApplicationUser> users,
     TimeProvider clock,
     IStringLocalizer<SharedResource> L) : Controller
@@ -63,6 +64,7 @@ public sealed class AppointmentsController(
         {
             ChoosingBarber = choosing,
             Today = ShopCalendar.DayOf(now),
+            Prices = await prices.ListAsync(cancellationToken),
             FirstFree = choosing && !atLimit
                 ? await bookings.GetFirstFreeTimesAsync(cancellationToken)
                 : new Dictionary<int, FirstFreeTime>(),

@@ -1,0 +1,26 @@
+@model PriceForm
+@{
+    var nameError = ViewData.ModelState[nameof(PriceForm.Name)]?.Errors.FirstOrDefault()?.ErrorMessage;
+    var priceError = ViewData.ModelState[nameof(PriceForm.Price)]?.Errors.FirstOrDefault()?.ErrorMessage;
+}
+<div class="price-fields">
+    <div>
+        <label for="name" class="form-label">@L["PriceNameLabel"]</label>
+        <input id="name" name="Name" type="text" value="@Model.Name" class="form-control form-control-lg @(nameError is null ? null : "is-invalid")"
+               maxlength="@PriceListItem.MaxNameLength" placeholder="@L["PriceNamePlaceholder"]" required autocomplete="off"
+               aria-describedby="@(nameError is null ? null : "name-error")" />
+        @if (nameError is not null)
+        {
+            <div id="name-error" class="invalid-feedback d-block" role="alert">@nameError</div>
+        }
+    </div>
+    <div>
+        <label for="price" class="form-label">@L["PriceLabel"]</label>
+        <input id="price" name="Price" type="text" inputmode="decimal" value="@Model.Price" class="form-control form-control-lg @(priceError is null ? null : "is-invalid")"
+               maxlength="12" required autocomplete="off" aria-describedby="@(priceError is null ? null : "price-error")" />
+        @if (priceError is not null)
+        {
+            <div id="price-error" class="invalid-feedback d-block" role="alert">@priceError</div>
+        }
+    </div>
+</div>

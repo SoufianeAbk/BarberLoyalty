@@ -246,6 +246,10 @@ public class TwoShopsTests(DatabaseFixture database) : IClassFixture<DatabaseFix
             await OpenOnTuesdaysAsync(shop);
             await BookAsync(shop, customer, "10:00");
             await CloseAsync(shop, Tuesday.AddDays(7));
+            await using var db = database.CreateContext(DatabaseFixture.InShop(shop.Id));
+            Assert.Equal(
+                PriceResult.Saved,
+                await new PriceListService(db, DatabaseFixture.InShop(shop.Id)).AddAsync("Haircut", 20));
         }
 
         await using var nowhere = database.CreateContext(new CurrentShop());
@@ -259,6 +263,7 @@ public class TwoShopsTests(DatabaseFixture database) : IClassFixture<DatabaseFix
         await ShowsAsync(nowhere.OpeningHours, inTwo.OpeningHours, two);
         await ShowsAsync(nowhere.ClosedDays, inTwo.ClosedDays, two);
         await ShowsAsync(nowhere.BookingSettings, inTwo.BookingSettings, two);
+        await ShowsAsync(nowhere.PriceListItems, inTwo.PriceListItems, two);
     }
 
     // The test above lists the tables there are now. This one also catches the next one.

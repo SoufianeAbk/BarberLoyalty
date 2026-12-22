@@ -40,6 +40,7 @@ Zolang `Contact:Email` of een van de twee Brevo-instellingen ontbreekt, zegt het
 ## Teksten en beelden
 
 - De teksten staan in `BarberLoyalty.Site/Resources`: `SiteTexts.resx` (Engels), `SiteTexts.nl.resx` en `SiteTexts.fr.resx`. Een test controleert dat elke tekst in de drie talen bestaat.
+- Wat de app een kapperszaak kost, staat op Home bij "Wat kost het?" (`FaqPriceText`): voorlopig niets, en minstens twee maanden vooraf melden als dat verandert. Dat is hetzelfde als in [de overeenkomst](overeenkomst-kapperszaak.md). Verandert het ene, pas dan ook het andere aan.
 - De beelden van de app staan in `wwwroot/images/app`, voor elke taal in licht en donker. Ze tonen een verzonnen zaak met verzonnen namen. Verandert de app zichtbaar, maak ze dan opnieuw. Gebruik nooit schermen met gegevens van echte klanten.
 - De afbeeldingen voor sociale media staan in `wwwroot/images/share`, 1200 bij 630 pixels.
 
