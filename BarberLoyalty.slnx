@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="BarberLoyalty.Site.Tests/BarberLoyalty.Site.Tests.csproj" />
+  <Project Path="BarberLoyalty.Site/BarberLoyalty.Site.csproj" />
   <Project Path="BarberLoyalty.Tests/BarberLoyalty.Tests.csproj" />
   <Project Path="BarberLoyalty.Web/BarberLoyalty.Web.csproj" />
 </Solution>

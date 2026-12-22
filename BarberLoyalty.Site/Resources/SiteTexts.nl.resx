@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SiteName" xml:space="preserve">
+    <value>Barber Loyalty</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Loyalty Card</value>
+  </data>
+  <data name="NavHome" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="NavFeatures" xml:space="preserve">
+    <value>Functies</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>Over ons</value>
+  </data>
+  <data name="NavContact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="NavPrivacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="MainNavigation" xml:space="preserve">
+    <value>Hoofdmenu</value>
+  </data>
+  <data name="FooterNavigation" xml:space="preserve">
+    <value>Meer pagina’s</value>
+  </data>
+  <data name="SkipLink" xml:space="preserve">
+    <value>Naar de inhoud</value>
+  </data>
+  <data name="LanguageSwitch" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="DarkMode" xml:space="preserve">
+    <value>Donkere modus</value>
+  </data>
+  <data name="OpenApp" xml:space="preserve">
+    <value>Open de app</value>
+  </data>
+  <data name="RegisterShop" xml:space="preserve">
+    <value>Meld je kapperszaak aan</value>
+  </data>
+  <data name="GetInTouch" xml:space="preserve">
+    <value>Neem contact op</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Digitale klantenkaart voor kapperszaken</value>
+  </data>
+  <data name="HomeDescription" xml:space="preserve">
+    <value>Loyalty Card vervangt de papieren stempelkaart in je kapperszaak. Klanten scannen een code, sparen punten en boeken hun volgende knipbeurt in dezelfde app.</value>
+  </data>
+  <data name="HeroTitle" xml:space="preserve">
+    <value>De klantenkaart die niemand verliest</value>
+  </data>
+  <data name="HeroText" xml:space="preserve">
+    <value>Loyalty Card vervangt de papieren stempelkaart in je zaak. Je klant scant een code aan de kassa, krijgt een punt en boekt de volgende knipbeurt in dezelfde app.</value>
+  </data>
+  <data name="FactPhones" xml:space="preserve">
+    <value>Voor iPhone en Android, zonder app store</value>
+  </data>
+  <data name="FactLanguages" xml:space="preserve">
+    <value>In het Nederlands, Frans en Engels</value>
+  </data>
+  <data name="FactDevice" xml:space="preserve">
+    <value>Op de tablet of telefoon die je al hebt</value>
+  </data>
+  <data name="DemoTitle" xml:space="preserve">
+    <value>Maak de kaart zelf vol</value>
+  </data>
+  <data name="DemoText" xml:space="preserve">
+    <value>Elk bezoek is één punt. Is de kaart vol, dan is het volgende bezoek gratis en begint de kaart opnieuw. Jij kiest hoeveel punten er nodig zijn en wat je klant krijgt.</value>
+  </data>
+  <data name="DemoShop" xml:space="preserve">
+    <value>Jouw kapperszaak</value>
+  </data>
+  <data name="DemoButton" xml:space="preserve">
+    <value>Bezoek toevoegen</value>
+  </data>
+  <data name="DemoFree" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="DemoOneToGo" xml:space="preserve">
+    <value>Nog 1 bezoek, dan is de volgende knipbeurt gratis.</value>
+  </data>
+  <data name="DemoToGo" xml:space="preserve">
+    <value>Nog {0} bezoeken, dan is de volgende knipbeurt gratis.</value>
+  </data>
+  <data name="DemoFull" xml:space="preserve">
+    <value>De kaart is vol: de volgende knipbeurt is gratis.</value>
+  </data>
+  <data name="DemoReward" xml:space="preserve">
+    <value>Gratis knipbeurt! De kaart begint opnieuw.</value>
+  </data>
+  <data name="PaperLost" xml:space="preserve">
+    <value>Geen vergeten kaarten</value>
+  </data>
+  <data name="PaperLostText" xml:space="preserve">
+    <value>De kaart hoort bij het account van je klant. Een nieuwe telefoon? Aanmelden en de punten staan er.</value>
+  </data>
+  <data name="PaperDouble" xml:space="preserve">
+    <value>Geen dubbele stempels</value>
+  </data>
+  <data name="PaperDoubleText" xml:space="preserve">
+    <value>Er telt één bezoek per klant per dag, en elke code werkt maar één keer.</value>
+  </data>
+  <data name="PaperMove" xml:space="preserve">
+    <value>Geen verloren punten</value>
+  </data>
+  <data name="PaperMoveText" xml:space="preserve">
+    <value>De punten van de papieren kaart zet je zelf over op de nieuwe kaart.</value>
+  </data>
+  <data name="HowTitle" xml:space="preserve">
+    <value>Eén bezoek, drie stappen</value>
+  </data>
+  <data name="HowPress" xml:space="preserve">
+    <value>Je drukt op Nieuw bezoek</value>
+  </data>
+  <data name="HowPressText" xml:space="preserve">
+    <value>Er verschijnt een QR-code op je scherm. Die werkt één keer, 60 seconden lang.</value>
+  </data>
+  <data name="HowScan" xml:space="preserve">
+    <value>Je klant scant de code</value>
+  </data>
+  <data name="HowScanText" xml:space="preserve">
+    <value>In de app, met de camera van de telefoon. Werkt de camera niet, dan typt je klant een korte code.</value>
+  </data>
+  <data name="HowSee" xml:space="preserve">
+    <value>Jullie zien allebei het resultaat</value>
+  </data>
+  <data name="HowSeeText" xml:space="preserve">
+    <value>Op je scherm staan meteen de naam en de nieuwe stand, of dat dit bezoek gratis is.</value>
+  </data>
+  <data name="MoreTitle" xml:space="preserve">
+    <value>Meer dan een klantenkaart</value>
+  </data>
+  <data name="MoreText" xml:space="preserve">
+    <value>De agenda van je zaak zit in dezelfde app.</value>
+  </data>
+  <data name="TileAgenda" xml:space="preserve">
+    <value>Klanten boeken zelf</value>
+  </data>
+  <data name="TileAgendaText" xml:space="preserve">
+    <value>Ze kiezen een vrij moment binnen je openingsuren. Jij ziet elke dag in één oogopslag, per kapper.</value>
+  </data>
+  <data name="TileTeam" xml:space="preserve">
+    <value>Een agenda voor elke kapper</value>
+  </data>
+  <data name="TileTeamText" xml:space="preserve">
+    <value>Met vaste vrije dagen en verlof. Klanten kiezen hun kapper, of wie het eerst vrij is.</value>
+  </data>
+  <data name="TilePrivate" xml:space="preserve">
+    <value>Privébezoeken</value>
+  </data>
+  <data name="TilePrivateText" xml:space="preserve">
+    <value>Voor een knipbeurt bij de klant thuis. Het adres staat bij de afspraak.</value>
+  </data>
+  <data name="TileRules" xml:space="preserve">
+    <value>Je eigen beloning</value>
+  </data>
+  <data name="TileRulesText" xml:space="preserve">
+    <value>Van 1 tot 20 punten, met een beloning in je eigen woorden.</value>
+  </data>
+  <data name="TileTheme" xml:space="preserve">
+    <value>Licht of donker</value>
+  </data>
+  <data name="TileThemeText" xml:space="preserve">
+    <value>Eén knop verandert de hele app, voor jou en voor je klanten.</value>
+  </data>
+  <data name="AllFeatures" xml:space="preserve">
+    <value>Bekijk alle functies</value>
+  </data>
+  <data name="OwnTitle" xml:space="preserve">
+    <value>Jouw klanten blijven jouw klanten</value>
+  </data>
+  <data name="OwnText" xml:space="preserve">
+    <value>Veel kapperszaken kunnen Loyalty Card gebruiken, maar een andere zaak ziet nooit jouw klanten, hun bezoeken of hun afspraken. Er zijn geen reclame en geen tracking in de app, en klanten kunnen hun account zelf verwijderen.</value>
+  </data>
+  <data name="FaqTitle" xml:space="preserve">
+    <value>Goed om te weten</value>
+  </data>
+  <data name="FaqNeed" xml:space="preserve">
+    <value>Wat heb ik nodig?</value>
+  </data>
+  <data name="FaqNeedText" xml:space="preserve">
+    <value>Een tablet of telefoon met internet aan de kassa. Je klanten gebruiken hun eigen telefoon.</value>
+  </data>
+  <data name="FaqInstall" xml:space="preserve">
+    <value>Hoe krijgen klanten de app?</value>
+  </data>
+  <data name="FaqInstallText" xml:space="preserve">
+    <value>Ze openen ze in Safari op een iPhone of in Chrome op Android, en zetten ze op hun beginscherm. Ze maken een account met een naam en een e-mailadres, en melden zich aan met een code die we mailen. Er is geen wachtwoord.</value>
+  </data>
+  <data name="FaqPaper" xml:space="preserve">
+    <value>Wat met de papieren kaarten van nu?</value>
+  </data>
+  <data name="FaqPaperText" xml:space="preserve">
+    <value>Je zoekt de klant op en vult de punten van de papieren kaart in. Vanaf dan telt de app verder.</value>
+  </data>
+  <data name="FaqOffline" xml:space="preserve">
+    <value>Wat als het scannen niet lukt?</value>
+  </data>
+  <data name="FaqOfflineText" xml:space="preserve">
+    <value>Je klant typt de korte code die onder de QR-code staat. Is er op dat moment geen internet? Dan voeg je het punt later zelf toe.</value>
+  </data>
+  <data name="FaqStart" xml:space="preserve">
+    <value>Hoe begin ik?</value>
+  </data>
+  <data name="FaqStartText" xml:space="preserve">
+    <value>Je meldt je kapperszaak aan in de app. We kijken elke aanvraag na en mailen je zodra de jouwe is goedgekeurd. Daarna stel je je openingsuren, het aantal punten en de beloning in.</value>
+  </data>
+  <data name="FaqPrice" xml:space="preserve">
+    <value>Wat kost het?</value>
+  </data>
+  <data name="FaqPriceText" xml:space="preserve">
+    <value>Vraag het ons via de contactpagina. We laten je dan weten wat het voor jouw zaak kost.</value>
+  </data>
+  <data name="CtaTitle" xml:space="preserve">
+    <value>Berg de papieren kaart op</value>
+  </data>
+  <data name="CtaText" xml:space="preserve">
+    <value>Meld je kapperszaak aan, of stel ons eerst je vraag.</value>
+  </data>
+  <data name="CtaTextNoApp" xml:space="preserve">
+    <value>Vertel ons over je kapperszaak, of stel ons je vraag.</value>
+  </data>
+  <data name="FeaturesTitle" xml:space="preserve">
+    <value>Alles in één app</value>
+  </data>
+  <data name="FeaturesDescription" xml:space="preserve">
+    <value>Wat Loyalty Card voor je kapperszaak doet: punten sparen, een gratis bezoek, online boeken, een agenda per kapper en privébezoeken.</value>
+  </data>
+  <data name="FeaturesLead" xml:space="preserve">
+    <value>De klantenkaart, de afspraken en de agenda van je zaak, voor jou aan de kassa en voor je klanten op hun telefoon.</value>
+  </data>
+  <data name="CardTitle" xml:space="preserve">
+    <value>Punten sparen zonder papier</value>
+  </data>
+  <data name="CardOne" xml:space="preserve">
+    <value>Een nieuwe QR-code voor elk bezoek, die één keer werkt en 60 seconden geldig is</value>
+  </data>
+  <data name="CardTwo" xml:space="preserve">
+    <value>De app ziet zelf wanneer een bezoek gratis is</value>
+  </data>
+  <data name="CardThree" xml:space="preserve">
+    <value>Jij kiest het aantal punten, van 1 tot 20, en de beloning</value>
+  </data>
+  <data name="CardFour" xml:space="preserve">
+    <value>Verander je de regels, dan houden kaarten hun punten</value>
+  </data>
+  <data name="BookTitle" xml:space="preserve">
+    <value>Boeken in een paar tikken</value>
+  </data>
+  <data name="BookOne" xml:space="preserve">
+    <value>Een kapper kiezen, of wie het eerst vrij is</value>
+  </data>
+  <data name="BookTwo" xml:space="preserve">
+    <value>Van een uur tot vier weken op voorhand</value>
+  </data>
+  <data name="BookThree" xml:space="preserve">
+    <value>Een bevestiging per e-mail</value>
+  </data>
+  <data name="BookFour" xml:space="preserve">
+    <value>Annuleren in de app tot de afspraak begint</value>
+  </data>
+  <data name="BookFive" xml:space="preserve">
+    <value>In de zaak of bij de klant thuis</value>
+  </data>
+  <data name="AgendaTitle" xml:space="preserve">
+    <value>Je hele team in één agenda</value>
+  </data>
+  <data name="AgendaOne" xml:space="preserve">
+    <value>Eén kolom per kapper, met de namen van wie er komt</value>
+  </data>
+  <data name="AgendaTwo" xml:space="preserve">
+    <value>Openingsuren en een pauze voor elke dag van de week</value>
+  </data>
+  <data name="AgendaThree" xml:space="preserve">
+    <value>Een datum sluiten voor een feestdag, of één moment blokkeren</value>
+  </data>
+  <data name="AgendaFour" xml:space="preserve">
+    <value>Vaste vrije dagen en verlof voor elke kapper</value>
+  </data>
+  <data name="AgendaFive" xml:space="preserve">
+    <value>Privébezoeken samen in één lijst, met het adres</value>
+  </data>
+  <data name="CustomersTitle" xml:space="preserve">
+    <value>Jij blijft de baas</value>
+  </data>
+  <data name="CustomersOne" xml:space="preserve">
+    <value>Een klant opzoeken op naam of e-mailadres</value>
+  </data>
+  <data name="CustomersTwo" xml:space="preserve">
+    <value>Een punt toevoegen of weghalen als er iets misging</value>
+  </data>
+  <data name="CustomersThree" xml:space="preserve">
+    <value>Punten van een papieren kaart overnemen</value>
+  </data>
+  <data name="CustomersFour" xml:space="preserve">
+    <value>Elke wijziging met de hand blijft zichtbaar in de geschiedenis</value>
+  </data>
+  <data name="PhoneTitle" xml:space="preserve">
+    <value>Prettig voor je klanten</value>
+  </data>
+  <data name="PhoneOne" xml:space="preserve">
+    <value>Eén account, met een kaart voor elke zaak waar ze komen</value>
+  </data>
+  <data name="PhoneTwo" xml:space="preserve">
+    <value>Aanmelden met een code per e-mail, zonder wachtwoord</value>
+  </data>
+  <data name="PhoneThree" xml:space="preserve">
+    <value>In het Nederlands, Frans of Engels</value>
+  </data>
+  <data name="PhoneFour" xml:space="preserve">
+    <value>Licht of donker, met één knop</value>
+  </data>
+  <data name="SafeTitle" xml:space="preserve">
+    <value>Zorgvuldig met gegevens</value>
+  </data>
+  <data name="SafeOne" xml:space="preserve">
+    <value>Een zaak ziet alleen haar eigen klanten</value>
+  </data>
+  <data name="SafeTwo" xml:space="preserve">
+    <value>Geen reclame, geen tracking en geen verkoop van gegevens</value>
+  </data>
+  <data name="SafeThree" xml:space="preserve">
+    <value>Klanten kunnen een zaak verlaten of hun account verwijderen in de app</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Over Barber Loyalty</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Barber Loyalty maakt Loyalty Card, de app waarin een kapperszaak vaste klanten beloont en haar agenda bijhoudt.</value>
+  </data>
+  <data name="AboutLead" xml:space="preserve">
+    <value>Wij maken Loyalty Card: één app waarin je kapperszaak vaste klanten beloont en haar agenda bijhoudt.</value>
+  </data>
+  <data name="AboutWhy" xml:space="preserve">
+    <value>Waarom een app in plaats van een papieren kaart</value>
+  </data>
+  <data name="AboutWhyText" xml:space="preserve">
+    <value>Een papieren stempelkaart blijft thuis liggen, wordt nat of valt uit elkaar in een portefeuille. Dan staat een vaste klant zonder kaart aan je kassa en moet jij raden hoeveel stempels er waren. Een telefoon is er bijna altijd bij. De punten staan op de kaart, en niemand hoeft te raden.</value>
+  </data>
+  <data name="AboutOffer" xml:space="preserve">
+    <value>Wat we aanbieden</value>
+  </data>
+  <data name="OfferShop" xml:space="preserve">
+    <value>Voor je zaak</value>
+  </data>
+  <data name="OfferShopText" xml:space="preserve">
+    <value>Een scherm voor aan de kassa: bezoeken registreren, de agenda bekijken, klanten opzoeken en je eigen regels instellen.</value>
+  </data>
+  <data name="OfferCustomer" xml:space="preserve">
+    <value>Voor je klanten</value>
+  </data>
+  <data name="OfferCustomerText" xml:space="preserve">
+    <value>Hun kaart op hun telefoon, en een afspraak wanneer het hun uitkomt, ook als je zaak gesloten is.</value>
+  </data>
+  <data name="OfferUs" xml:space="preserve">
+    <value>Van ons</value>
+  </data>
+  <data name="OfferUsText" xml:space="preserve">
+    <value>Wij houden de app draaiend en kijken elke zaak na die zich aanmeldt. Heb je een vraag, dan schrijf je ons.</value>
+  </data>
+  <data name="AboutValues" xml:space="preserve">
+    <value>Wat we belangrijk vinden</value>
+  </data>
+  <data name="ValueSimple" xml:space="preserve">
+    <value>Snel aan de kassa</value>
+  </data>
+  <data name="ValueSimpleText" xml:space="preserve">
+    <value>Eén knop en één scan. Je hebt geen extra toestel nodig.</value>
+  </data>
+  <data name="ValueOwn" xml:space="preserve">
+    <value>Elke zaak staat op zichzelf</value>
+  </data>
+  <data name="ValueOwnText" xml:space="preserve">
+    <value>Je klanten, je punten en je agenda blijven gescheiden van die van andere zaken.</value>
+  </data>
+  <data name="ValueLess" xml:space="preserve">
+    <value>Zo weinig mogelijk gegevens</value>
+  </data>
+  <data name="ValueLessText" xml:space="preserve">
+    <value>Een naam, een e-mailadres, bezoeken en afspraken. We vragen geen geboortedatum, geen wachtwoord en geen betaalgegevens.</value>
+  </data>
+  <data name="AboutNames" xml:space="preserve">
+    <value>Twee namen</value>
+  </data>
+  <data name="AboutNamesText" xml:space="preserve">
+    <value>Barber Loyalty is wie we zijn en de naam van deze website. Loyalty Card is de app die jij en je klanten gebruiken.</value>
+  </data>
+  <data name="StartTitle" xml:space="preserve">
+    <value>Zo begin je</value>
+  </data>
+  <data name="StartOne" xml:space="preserve">
+    <value>Je maakt een account in de app en vult de gegevens van je kapperszaak in.</value>
+  </data>
+  <data name="StartTwo" xml:space="preserve">
+    <value>We kijken je aanvraag na en mailen je zodra ze is goedgekeurd.</value>
+  </data>
+  <data name="StartThree" xml:space="preserve">
+    <value>Je stelt je openingsuren, je kappers, de punten en de beloning in.</value>
+  </data>
+  <data name="StartFour" xml:space="preserve">
+    <value>Je eerste klant scant de eerste code.</value>
+  </data>
+  <data name="ContactTitle" xml:space="preserve">
+    <value>Contacteer ons</value>
+  </data>
+  <data name="ContactDescription" xml:space="preserve">
+    <value>Stel Barber Loyalty een vraag over Loyalty Card, de digitale klantenkaart voor kapperszaken.</value>
+  </data>
+  <data name="ContactLead" xml:space="preserve">
+    <value>Heb je een vraag over Loyalty Card, of wil je weten of het bij je kapperszaak past? Schrijf ons.</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Je naam</value>
+  </data>
+  <data name="ShopLabel" xml:space="preserve">
+    <value>Je kapperszaak</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>niet verplicht</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Je e-mailadres</value>
+  </data>
+  <data name="MessageLabel" xml:space="preserve">
+    <value>Je vraag</value>
+  </data>
+  <data name="WebsiteLabel" xml:space="preserve">
+    <value>Laat dit veld leeg</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Versturen</value>
+  </data>
+  <data name="ContactPrivacy" xml:space="preserve">
+    <value>We gebruiken wat je invult alleen om je te antwoorden.</value>
+  </data>
+  <data name="SentTitle" xml:space="preserve">
+    <value>Je bericht is verstuurd</value>
+  </data>
+  <data name="SentText" xml:space="preserve">
+    <value>Bedankt. We antwoorden op het e-mailadres dat je hebt ingevuld.</value>
+  </data>
+  <data name="SendAnother" xml:space="preserve">
+    <value>Nog een bericht sturen</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Vul je naam in.</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Vul je e-mailadres in.</value>
+  </data>
+  <data name="EmailWrong" xml:space="preserve">
+    <value>Dit is geen geldig e-mailadres.</value>
+  </data>
+  <data name="MessageRequired" xml:space="preserve">
+    <value>Vul je vraag in.</value>
+  </data>
+  <data name="TextTooLong" xml:space="preserve">
+    <value>Deze tekst heeft hoogstens {1} tekens.</value>
+  </data>
+  <data name="SendFailed" xml:space="preserve">
+    <value>Je bericht kon niet verstuurd worden. Probeer het later opnieuw.</value>
+  </data>
+  <data name="TooManyMessages" xml:space="preserve">
+    <value>Er zijn te veel berichten verstuurd. Probeer het over een uur opnieuw.</value>
+  </data>
+  <data name="ContactEmailSubject" xml:space="preserve">
+    <value>Vraag van {0} via de website</value>
+  </data>
+  <data name="ContactMail" xml:space="preserve">
+    <value>Of per e-mail</value>
+  </data>
+  <data name="ContactReady" xml:space="preserve">
+    <value>Al beslist?</value>
+  </data>
+  <data name="ContactReadyText" xml:space="preserve">
+    <value>Je kunt je kapperszaak meteen aanmelden in de app. We kijken je aanvraag na en mailen je.</value>
+  </data>
+  <data name="ContactCustomer" xml:space="preserve">
+    <value>Ben je klant bij een kapperszaak?</value>
+  </data>
+  <data name="ContactCustomerText" xml:space="preserve">
+    <value>Stel je vraag over punten of afspraken in de zaak zelf. Wij zien je kaart niet.</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>Privacy op deze website</value>
+  </data>
+  <data name="PrivacyDescription" xml:space="preserve">
+    <value>Wat deze website met je gegevens doet.</value>
+  </data>
+  <data name="PrivacyIntro" xml:space="preserve">
+    <value>Deze pagina gaat over de website Barber Loyalty. De app Loyalty Card heeft een eigen privacybeleid.</value>
+  </data>
+  <data name="PrivacyApp" xml:space="preserve">
+    <value>Lees het privacybeleid van de app</value>
+  </data>
+  <data name="PrivacyUpdated" xml:space="preserve">
+    <value>Laatst bijgewerkt: 22 december 2026</value>
+  </data>
+  <data name="PrivacyForm" xml:space="preserve">
+    <value>Het contactformulier</value>
+  </data>
+  <data name="PrivacyFormText" xml:space="preserve">
+    <value>Gebruik je het contactformulier, dan krijgen we je naam, je e-mailadres, je vraag en, als je die invult, de naam van je kapperszaak. We gebruiken dat alleen om je te antwoorden. De website zelf bewaart het niet: Brevo stuurt het naar onze mailbox. Tegen misbruik onthoudt de website een uur lang vanaf welk internetadres een bericht verstuurd werd.</value>
+  </data>
+  <data name="PrivacyCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="PrivacyCookiesText" xml:space="preserve">
+    <value>Kies je zelf licht of donker, dan onthoudt een cookie die keuze tot een jaar na je laatste bezoek. Op de contactpagina beschermt een tweede cookie het formulier tegen misbruik. De website heeft deze twee nodig om te doen wat je vraagt, dus er is geen cookiebanner. Er zijn geen reclamecookies, geen tracking en geen statistieken.</value>
+  </data>
+  <data name="PrivacyRights" xml:space="preserve">
+    <value>Je rechten</value>
+  </data>
+  <data name="PrivacyRightsText" xml:space="preserve">
+    <value>Je kunt ons een kopie vragen van de berichten die je stuurde, of vragen om ze te wissen. Schrijf ons via de contactpagina. Vind je dat er niet goed met je gegevens wordt omgegaan, dan kun je een klacht indienen bij de gegevensbeschermingsautoriteit van je land. In België is dat de Gegevensbeschermingsautoriteit.</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Deze pagina bestaat niet</value>
+  </data>
+  <data name="NotFoundText" xml:space="preserve">
+    <value>Het adres klopt niet, of de pagina is verhuisd.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Er ging iets mis</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>Dat ligt aan ons, niet aan jou. Probeer het zo meteen opnieuw.</value>
+  </data>
+  <data name="BackHome" xml:space="preserve">
+    <value>Naar de startpagina</value>
+  </data>
+  <data name="FooterText" xml:space="preserve">
+    <value>De digitale klantenkaart voor kapperszaken.</value>
+  </data>
+  <data name="AltPhoneCard" xml:space="preserve">
+    <value>De klantenkaart van een klant op een telefoon, met 4 van de 7 punten</value>
+  </data>
+  <data name="AltPhoneBook" xml:space="preserve">
+    <value>Een kapper kiezen in de app op een telefoon</value>
+  </data>
+  <data name="AltPhoneTicket" xml:space="preserve">
+    <value>Een afspraak bevestigen op een telefoon</value>
+  </data>
+  <data name="AltPhoneFree" xml:space="preserve">
+    <value>De telefoon van een klant toont dat dit bezoek gratis is</value>
+  </data>
+  <data name="AltTabletCode" xml:space="preserve">
+    <value>De QR-code van een nieuw bezoek op de tablet aan de kassa</value>
+  </data>
+  <data name="AltTabletFree" xml:space="preserve">
+    <value>De tablet aan de kassa toont de naam van de klant en dat de knipbeurt gratis is</value>
+  </data>
+  <data name="AltTabletAgenda" xml:space="preserve">
+    <value>De agenda van een kapperszaak op een tablet, met een kolom per kapper</value>
+  </data>
+  <data name="SampleNote" xml:space="preserve">
+    <value>De namen op de beelden zijn verzonnen.</value>
+  </data>
+</root>

@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = L["AboutTitle"].Value;
+    ViewData["Description"] = L["AboutDescription"].Value;
+}
+<section class="field head">
+    <div class="pole" aria-hidden="true"></div>
+    <div class="wrap">
+        <h1>@L["AboutTitle"]</h1>
+        <p class="lead">@L["AboutLead"]</p>
+    </div>
+</section>
+
+<section class="wrap band pair">
+    <div>
+        <h2>@L["AboutWhy"]</h2>
+        <p class="lead">@L["AboutWhyText"]</p>
+    </div>
+    <partial name="_Device" model='new Device("tablet-free", L["AltTabletFree"])' />
+</section>
+
+<section class="field">
+    <div class="wrap band">
+        <h2>@L["AboutOffer"]</h2>
+        <div class="panels three-panels">
+            <div class="glass"><icon name="shop" /><h3>@L["OfferShop"]</h3><p>@L["OfferShopText"]</p></div>
+            <div class="glass"><icon name="phone" /><h3>@L["OfferCustomer"]</h3><p>@L["OfferCustomerText"]</p></div>
+            <div class="glass"><icon name="speech" /><h3>@L["OfferUs"]</h3><p>@L["OfferUsText"]</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="wrap band">
+    <h2>@L["AboutValues"]</h2>
+    <dl class="three">
+        <div><dt>@L["ValueSimple"]</dt><dd>@L["ValueSimpleText"]</dd></div>
+        <div><dt>@L["ValueOwn"]</dt><dd>@L["ValueOwnText"]</dd></div>
+        <div><dt>@L["ValueLess"]</dt><dd>@L["ValueLessText"]</dd></div>
+    </dl>
+</section>
+
+<section class="tint">
+    <div class="wrap band">
+        <h2>@L["StartTitle"]</h2>
+        <ol class="start">
+            <li>@L["StartOne"]</li>
+            <li>@L["StartTwo"]</li>
+            <li>@L["StartThree"]</li>
+            <li>@L["StartFour"]</li>
+        </ol>
+    </div>
+</section>
+
+<section class="wrap band own">
+    <h2>@L["AboutNames"]</h2>
+    <p class="lead">@L["AboutNamesText"]</p>
+</section>
+
+<partial name="_Start" />

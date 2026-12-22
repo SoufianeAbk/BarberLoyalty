@@ -1,0 +1,116 @@
+@{
+    var language = SiteLanguages.Current;
+    var page = SitePages.All.FirstOrDefault(known =>
+        known.Controller == (string?)ViewContext.RouteData.Values["controller"]
+        && known.Action == (string?)ViewContext.RouteData.Values["action"]);
+    var root = Settings.Value.Address(Context.Request);
+    var theme = SiteTheme.Chosen(Context.Request) ?? "light";
+    var site = L["SiteName"].Value;
+    var title = page == SitePages.Home ? $"{site} - {ViewData["Title"]}" : $"{ViewData["Title"]} - {site}";
+    SitePage[] menu = [SitePages.Home, SitePages.Features, SitePages.About, SitePages.Contact];
+    string Name(SitePage known) => L[$"Nav{known.Action}"];
+}
+<!DOCTYPE html>
+<html lang="@language" data-theme="@theme">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+    <meta name="theme-color" content="@(theme == "dark" ? "#1a0407" : "#b50010")" data-light="#b50010" data-dark="#1a0407" />
+    <script src="~/js/theme.js" asp-append-version="true"></script>
+    @if (page is null)
+    {
+        <meta name="robots" content="noindex" />
+    }
+    else
+    {
+        <meta name="description" content="@ViewData["Description"]" />
+        <link rel="canonical" href="@(root + SitePages.Path(page))" />
+        @foreach (var (code, _, _) in SiteLanguages.All)
+        {
+            <link rel="alternate" hreflang="@code" href="@(root + SitePages.Path(page, code))" />
+        }
+        @if (page == SitePages.Home)
+        {
+            <link rel="alternate" hreflang="x-default" href="@root/" />
+        }
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="@site" />
+        <meta property="og:title" content="@ViewData["Title"]" />
+        <meta property="og:description" content="@ViewData["Description"]" />
+        <meta property="og:url" content="@(root + SitePages.Path(page))" />
+        <meta property="og:locale" content="@(language switch { "nl" => "nl_BE", "fr" => "fr_BE", _ => "en_GB" })" />
+        <meta property="og:image" content="@root/images/share/share-@(language).jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="@L["HeroTitle"]" />
+        <meta name="twitter:card" content="summary_large_image" />
+    }
+    <link rel="icon" href="~/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="~/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="~/icons/apple-touch-icon.png" />
+    <link rel="preload" href="~/lib/barlow-condensed/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">@L["SkipLink"]</a>
+    <header class="top">
+        <div class="bar">
+            <a class="brand" href="@SitePages.Path(SitePages.Home)">
+                <img src="~/icons/icon-192.png" alt="" width="40" height="40" />
+                <span>@site</span>
+            </a>
+            <nav class="menu" aria-label="@L["MainNavigation"]">
+                @foreach (var item in menu)
+                {
+                    <a href="@SitePages.Path(item)" aria-current="@(item == page ? "page" : null)">@Name(item)</a>
+                }
+            </nav>
+            <nav class="languages" aria-label="@L["LanguageSwitch"]">
+                @foreach (var (code, shortName, name) in SiteLanguages.All)
+                {
+                    <a href="@SitePages.Path(page ?? SitePages.Home, code)" hreflang="@code" lang="@code" title="@name" aria-label="@shortName, @name" aria-current="@(code == language ? "true" : null)">@shortName</a>
+                }
+            </nav>
+            <button class="theme" type="button" data-theme-button aria-pressed="false" aria-label="@L["DarkMode"]" title="@L["DarkMode"]" hidden>
+                <icon name="moon" /><icon name="sun" />
+            </button>
+        </div>
+    </header>
+
+    <main id="content" tabindex="-1">
+        @RenderBody()
+    </main>
+
+    <footer class="foot">
+        <div class="wrap">
+            <div class="foot-brand">
+                <p class="foot-name">@site</p>
+                <p>@L["FooterText"]</p>
+                <p class="small">@L["SampleNote"]</p>
+            </div>
+            <nav aria-label="@L["FooterNavigation"]">
+                @foreach (var item in SitePages.All)
+                {
+                    <a href="@SitePages.Path(item)">@Name(item)</a>
+                }
+            </nav>
+            <div class="foot-links">
+                @if (Settings.Value.App is { } app)
+                {
+                    <a href="@app">@L["OpenApp"]</a>
+                }
+                @if (Settings.Value.Email is { } email)
+                {
+                    <a href="mailto:@email">@email</a>
+                }
+                @foreach (var (name, address) in Settings.Value.Social())
+                {
+                    <a href="@address" rel="noopener">@name</a>
+                }
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

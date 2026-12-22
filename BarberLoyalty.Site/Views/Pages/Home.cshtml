@@ -1,0 +1,148 @@
+@{
+    ViewData["Title"] = L["HomeTitle"].Value;
+    ViewData["Description"] = L["HomeDescription"].Value;
+    const int Needed = 7;
+    const int Now = 4;
+    string[] questions = ["FaqNeed", "FaqInstall", "FaqPaper", "FaqOffline", "FaqStart", "FaqPrice"];
+}
+<section class="field hero">
+    <div class="pole" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+        <div class="hero-text">
+            <p class="product">@L["AppName"]</p>
+            <h1>@L["HeroTitle"]</h1>
+            <p class="lead">@L["HeroText"]</p>
+            <partial name="_Actions" />
+        </div>
+        <div class="stage">
+            <partial name="_Device" model='new Device("tablet-agenda", L["AltTabletAgenda"])' />
+            <partial name="_Device" model='new Device("phone-card", L["AltPhoneCard"])' />
+        </div>
+    </div>
+</section>
+
+<div class="wrap">
+    <ul class="facts">
+        <li><icon name="phone" /><span>@L["FactPhones"]</span></li>
+        <li><icon name="tablet" /><span>@L["FactDevice"]</span></li>
+        <li><icon name="speech" /><span>@L["FactLanguages"]</span></li>
+    </ul>
+</div>
+
+<section class="wrap band">
+    <div class="demo">
+        <div>
+            <h2>@L["DemoTitle"]</h2>
+            <p class="lead">@L["DemoText"]</p>
+            <dl class="reasons">
+                <div><dt>@L["PaperLost"]</dt><dd>@L["PaperLostText"]</dd></div>
+                <div><dt>@L["PaperDouble"]</dt><dd>@L["PaperDoubleText"]</dd></div>
+                <div><dt>@L["PaperMove"]</dt><dd>@L["PaperMoveText"]</dd></div>
+            </dl>
+        </div>
+        @* js/site.js fills the card. Without it, it is a picture of a card with 4 points. *@
+        <div class="card" data-demo data-needed="@Needed" data-points="@Now"
+             data-one="@L["DemoOneToGo"]" data-more="@L["DemoToGo"]" data-full="@L["DemoFull"]" data-reward="@L["DemoReward"]">
+            <p class="card-shop">@L["DemoShop"]</p>
+            <ol class="stamps" aria-hidden="true">
+                @for (var point = 1; point <= Needed; point++)
+                {
+                    <li class="@(point <= Now ? "on" : null)">@point</li>
+                }
+                <li class="free">@L["DemoFree"]</li>
+            </ol>
+            <p class="card-total" aria-hidden="true"><span data-demo-total>@Now</span>/@Needed</p>
+            <p class="card-text" data-demo-text aria-live="polite">@string.Format(L["DemoToGo"].Value, Needed - Now)</p>
+            <button class="button" type="button" data-demo-button hidden>@L["DemoButton"]</button>
+        </div>
+    </div>
+</section>
+
+<section class="tint">
+    <div class="wrap band">
+        <h2>@L["HowTitle"]</h2>
+        <ol class="steps">
+            <li>
+                <partial name="_Device" model='new Device("tablet-code", L["AltTabletCode"])' />
+                <h3>@L["HowPress"]</h3>
+                <p>@L["HowPressText"]</p>
+            </li>
+            <li>
+                <partial name="_Device" model='new Device("phone-free", L["AltPhoneFree"], "cut")' />
+                <h3>@L["HowScan"]</h3>
+                <p>@L["HowScanText"]</p>
+            </li>
+            <li>
+                <partial name="_Device" model='new Device("tablet-free", L["AltTabletFree"])' />
+                <h3>@L["HowSee"]</h3>
+                <p>@L["HowSeeText"]</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section class="field">
+    <div class="wrap band">
+        <div class="heading">
+            <h2>@L["MoreTitle"]</h2>
+            <p class="lead">@L["MoreText"]</p>
+        </div>
+        <div class="tiles">
+            <div class="glass tile-agenda">
+                <h3>@L["TileAgenda"]</h3>
+                <p>@L["TileAgendaText"]</p>
+                <partial name="_Device" model='new Device("tablet-agenda", L["AltTabletAgenda"])' />
+            </div>
+            <div class="glass tile-team">
+                <icon name="users" />
+                <h3>@L["TileTeam"]</h3>
+                <p>@L["TileTeamText"]</p>
+            </div>
+            <div class="glass tile-private">
+                <icon name="home" />
+                <h3>@L["TilePrivate"]</h3>
+                <p>@L["TilePrivateText"]</p>
+            </div>
+            <div class="glass tile-theme">
+                <h3>@L["TileTheme"]</h3>
+                <p>@L["TileThemeText"]</p>
+                <partial name="_Device" model='new Device("phone-book", L["AltPhoneBook"], "split")' />
+            </div>
+            <div class="glass tile-rules">
+                <div>
+                    <h3>@L["TileRules"]</h3>
+                    <p>@L["TileRulesText"]</p>
+                </div>
+                <ol class="stamps small-stamps" aria-hidden="true">
+                    @for (var point = 1; point <= 10; point++)
+                    {
+                        <li class="@(point <= 6 ? "on" : null)">@point</li>
+                    }
+                </ol>
+            </div>
+        </div>
+        <p class="actions"><a class="button" href="@SitePages.Path(SitePages.Features)">@L["AllFeatures"]</a></p>
+    </div>
+</section>
+
+<section class="wrap band own">
+    <h2>@L["OwnTitle"]</h2>
+    <p class="lead">@L["OwnText"]</p>
+</section>
+
+<section class="tint">
+    <div class="wrap band faq">
+        <h2>@L["FaqTitle"]</h2>
+        <div>
+            @foreach (var question in questions)
+            {
+                <details open="@(question == questions[0])">
+                    <summary>@L[question]</summary>
+                    <p>@L[$"{question}Text"]</p>
+                </details>
+            }
+        </div>
+    </div>
+</section>
+
+<partial name="_Start" />

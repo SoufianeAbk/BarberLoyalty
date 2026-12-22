@@ -1,0 +1,80 @@
+@model ContactForm
+@{
+    ViewData["Title"] = L["ContactTitle"].Value;
+    ViewData["Description"] = L["ContactDescription"].Value;
+    var sent = ViewData["Sent"] is true;
+}
+<section class="field head">
+    <div class="pole" aria-hidden="true"></div>
+    <div class="wrap">
+        <h1>@L["ContactTitle"]</h1>
+        <p class="lead">@L["ContactLead"]</p>
+    </div>
+</section>
+
+<section class="wrap contact">
+    @if (sent)
+    {
+        <div class="sheet" role="status">
+            <h2>@L["SentTitle"]</h2>
+            <p class="lead">@L["SentText"]</p>
+            <p class="actions"><a class="button" href="@SitePages.Path(SitePages.Contact)">@L["SendAnother"]</a></p>
+        </div>
+    }
+    else
+    {
+        <form class="sheet" method="post" action="@SitePages.Path(SitePages.Contact)" novalidate>
+            @Html.AntiForgeryToken()
+            <div class="errors" role="alert" asp-validation-summary="ModelOnly"></div>
+            <div class="two-fields">
+                <div>
+                    <label asp-for="Name">@L["NameLabel"]</label>
+                    <input asp-for="Name" type="text" maxlength="@ContactForm.MaxName" autocomplete="name" aria-describedby="name-error" />
+                    <span id="name-error" class="error" asp-validation-for="Name"></span>
+                </div>
+                <div>
+                    <label asp-for="Shop">@L["ShopLabel"] <span class="small">(@L["Optional"])</span></label>
+                    <input asp-for="Shop" type="text" maxlength="@ContactForm.MaxName" autocomplete="organization" aria-describedby="shop-error" />
+                    <span id="shop-error" class="error" asp-validation-for="Shop"></span>
+                </div>
+            </div>
+            <div>
+                <label asp-for="Email">@L["EmailLabel"]</label>
+                <input asp-for="Email" type="email" maxlength="@ContactForm.MaxEmail" autocomplete="email" aria-describedby="email-error" />
+                <span id="email-error" class="error" asp-validation-for="Email"></span>
+            </div>
+            <div>
+                <label asp-for="Message">@L["MessageLabel"]</label>
+                <textarea asp-for="Message" rows="6" maxlength="@ContactForm.MaxMessage" aria-describedby="message-error"></textarea>
+                <span id="message-error" class="error" asp-validation-for="Message"></span>
+            </div>
+            <div class="trap" aria-hidden="true">
+                <label asp-for="Website">@L["WebsiteLabel"]</label>
+                <input asp-for="Website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="small">@L["ContactPrivacy"] <a href="@SitePages.Path(SitePages.Privacy)">@L["NavPrivacy"]</a></p>
+            <button class="button" type="submit">@L["Send"]</button>
+        </form>
+    }
+    <div class="beside">
+        @if (Settings.Value.RegisterShop is { } register)
+        {
+            <div>
+                <h2>@L["ContactReady"]</h2>
+                <p>@L["ContactReadyText"]</p>
+                <p><a class="button second" href="@register">@L["RegisterShop"]</a></p>
+            </div>
+        }
+        @if (Settings.Value.Email is { } email)
+        {
+            <div>
+                <h2>@L["ContactMail"]</h2>
+                <p><a href="mailto:@email">@email</a></p>
+            </div>
+        }
+        <div>
+            <h2>@L["ContactCustomer"]</h2>
+            <p>@L["ContactCustomerText"]</p>
+        </div>
+    </div>
+</section>

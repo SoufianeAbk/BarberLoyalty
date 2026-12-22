@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = L["PrivacyTitle"].Value;
+    ViewData["Description"] = L["PrivacyDescription"].Value;
+}
+<section class="field head">
+    <div class="pole" aria-hidden="true"></div>
+    <div class="wrap">
+        <h1>@L["PrivacyTitle"]</h1>
+        <p class="lead">@L["PrivacyIntro"]</p>
+    </div>
+</section>
+
+<section class="wrap band prose">
+    @if (Settings.Value.App is { } app)
+    {
+        <p><a href="@app/Home/Privacy">@L["PrivacyApp"]</a></p>
+    }
+    <h2>@L["PrivacyForm"]</h2>
+    <p>@L["PrivacyFormText"]</p>
+    <h2>@L["PrivacyCookies"]</h2>
+    <p>@L["PrivacyCookiesText"]</p>
+    <h2>@L["PrivacyRights"]</h2>
+    <p>@L["PrivacyRightsText"] <a href="@SitePages.Path(SitePages.Contact)">@L["NavContact"]</a></p>
+    <p class="small">@L["PrivacyUpdated"]</p>
+</section>
