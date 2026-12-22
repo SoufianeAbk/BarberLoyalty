@@ -124,7 +124,7 @@
                                 <a class="nav-link" asp-area="Admin" asp-controller="Customers" asp-action="Index" aria-current="@Here("Admin", "Customers")"><icon name="users" />@L["NavCustomers"]</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="Admin" asp-controller="Settings" asp-action="Index" aria-current="@Here("Admin", "Settings")"><icon name="settings" />@L["NavSettings"]</a>
+                                <a class="nav-link" asp-area="Admin" asp-controller="Settings" asp-action="Index" aria-current="@(Here("Admin", "Settings") ?? Here("Admin", "Prices"))"><icon name="settings" />@L["NavSettings"]</a>
                             </li>
                             @* The switch to the customer side, for a barber who is a customer elsewhere. *@
                             <li class="nav-item">

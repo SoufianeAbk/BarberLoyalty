@@ -1192,6 +1192,9 @@
   <data name="ShopApprovedEmailIntro" xml:space="preserve">
     <value>Bonne nouvelle&#160;: {0} est maintenant sur {1}, et vous pouvez le gérer.</value>
   </data>
+  <data name="ShopApprovedEmailSetup" xml:space="preserve">
+    <value>Réglez ensuite vos heures d’ouverture dans Agenda, puis vos tarifs et votre carte de fidélité dans Réglages. Les clients ne peuvent réserver qu’une fois vos heures d’ouverture réglées.</value>
+  </data>
   <data name="ShopTurnedDownEmailSubject" xml:space="preserve">
     <value>Votre demande pour {0}</value>
   </data>
@@ -1441,5 +1444,59 @@
   </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>p. ex. camille@example.com</value>
+  </data>
+  <data name="PricesTitle" xml:space="preserve">
+    <value>Tarifs</value>
+  </data>
+  <data name="PricesIntro" xml:space="preserve">
+    <value>Les clients voient vos tarifs quand ils prennent rendez-vous.</value>
+  </data>
+  <data name="PricesEmpty" xml:space="preserve">
+    <value>Aucun tarif pour l’instant. Jusque-là, les clients ne voient pas de liste.</value>
+  </data>
+  <data name="PriceNameLabel" xml:space="preserve">
+    <value>Prestation</value>
+  </data>
+  <data name="PriceNamePlaceholder" xml:space="preserve">
+    <value>p. ex. Coupe</value>
+  </data>
+  <data name="PriceLabel" xml:space="preserve">
+    <value>Prix en euros</value>
+  </data>
+  <data name="PriceAdd" xml:space="preserve">
+    <value>Ajouter le tarif</value>
+  </data>
+  <data name="PriceSave" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="PriceEditTitle" xml:space="preserve">
+    <value>Modifier le tarif</value>
+  </data>
+  <data name="PriceRemove" xml:space="preserve">
+    <value>Retirer de la liste</value>
+  </data>
+  <data name="PriceAdded" xml:space="preserve">
+    <value>Tarif ajouté&#160;: {0}.</value>
+  </data>
+  <data name="PriceSaved" xml:space="preserve">
+    <value>Tarif enregistré&#160;: {0}.</value>
+  </data>
+  <data name="PriceRemoved" xml:space="preserve">
+    <value>Tarif retiré&#160;: {0}.</value>
+  </data>
+  <data name="PriceNameInvalid" xml:space="preserve">
+    <value>Indiquez la prestation, en {0} caractères au maximum.</value>
+  </data>
+  <data name="PriceNameTaken" xml:space="preserve">
+    <value>Cette prestation est déjà dans votre liste.</value>
+  </data>
+  <data name="PriceInvalid" xml:space="preserve">
+    <value>Saisissez un montant, par exemple 20 ou 20,50.</value>
+  </data>
+  <data name="PriceListFull" xml:space="preserve">
+    <value>La liste contient {0} lignes au maximum. Retirez-en une d’abord.</value>
+  </data>
+  <data name="PriceInEuros" xml:space="preserve">
+    <value>{0}&#160;€</value>
   </data>
 </root>

@@ -1190,6 +1190,9 @@
   <data name="ShopApprovedEmailIntro" xml:space="preserve">
     <value>Goed nieuws: {0} staat nu op {1}, en je kunt de zaak beheren.</value>
   </data>
+  <data name="ShopApprovedEmailSetup" xml:space="preserve">
+    <value>Stel daarna je openingsuren in bij Agenda, en je prijzen en klantenkaart bij Instellingen. Klanten kunnen pas boeken als je openingsuren hebt.</value>
+  </data>
   <data name="ShopTurnedDownEmailSubject" xml:space="preserve">
     <value>Je aanvraag voor {0}</value>
   </data>
@@ -1439,5 +1442,59 @@
   </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>bv. jan@example.com</value>
+  </data>
+  <data name="PricesTitle" xml:space="preserve">
+    <value>Prijslijst</value>
+  </data>
+  <data name="PricesIntro" xml:space="preserve">
+    <value>Klanten zien je prijzen wanneer ze een afspraak maken.</value>
+  </data>
+  <data name="PricesEmpty" xml:space="preserve">
+    <value>Nog geen prijzen toegevoegd. Tot dan zien klanten geen prijslijst.</value>
+  </data>
+  <data name="PriceNameLabel" xml:space="preserve">
+    <value>Wat je doet</value>
+  </data>
+  <data name="PriceNamePlaceholder" xml:space="preserve">
+    <value>bv. Knipbeurt</value>
+  </data>
+  <data name="PriceLabel" xml:space="preserve">
+    <value>Prijs in euro</value>
+  </data>
+  <data name="PriceAdd" xml:space="preserve">
+    <value>Prijs toevoegen</value>
+  </data>
+  <data name="PriceSave" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="PriceEditTitle" xml:space="preserve">
+    <value>Prijs aanpassen</value>
+  </data>
+  <data name="PriceRemove" xml:space="preserve">
+    <value>Uit de prijslijst halen</value>
+  </data>
+  <data name="PriceAdded" xml:space="preserve">
+    <value>{0} staat in de prijslijst.</value>
+  </data>
+  <data name="PriceSaved" xml:space="preserve">
+    <value>{0} is opgeslagen.</value>
+  </data>
+  <data name="PriceRemoved" xml:space="preserve">
+    <value>{0} staat niet meer in de prijslijst.</value>
+  </data>
+  <data name="PriceNameInvalid" xml:space="preserve">
+    <value>Typ wat je doet, in hoogstens {0} tekens.</value>
+  </data>
+  <data name="PriceNameTaken" xml:space="preserve">
+    <value>Dit staat al in je prijslijst.</value>
+  </data>
+  <data name="PriceInvalid" xml:space="preserve">
+    <value>Typ een bedrag, bijvoorbeeld 20 of 20,50.</value>
+  </data>
+  <data name="PriceListFull" xml:space="preserve">
+    <value>In de prijslijst passen {0} regels. Haal er eerst een uit.</value>
+  </data>
+  <data name="PriceInEuros" xml:space="preserve">
+    <value>€&#160;{0}</value>
   </data>
 </root>

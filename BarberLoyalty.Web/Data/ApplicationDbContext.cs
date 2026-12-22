@@ -32,6 +32,8 @@ namespace BarberLoyalty.Web.Data
 
         public DbSet<BarberLeave> BarberLeaves => Set<BarberLeave>();
 
+        public DbSet<PriceListItem> PriceListItems => Set<PriceListItem>();
+
         public DbSet<OpeningHours> OpeningHours => Set<OpeningHours>();
 
         public DbSet<ClosedDay> ClosedDays => Set<ClosedDay>();
@@ -133,6 +135,12 @@ namespace BarberLoyalty.Web.Data
                     .OnDelete(DeleteBehavior.Cascade);
             });
 
+            builder.Entity<PriceListItem>(item =>
+            {
+                // Customers find a price by its name, so a shop uses each name once.
+                item.HasIndex(i => new { i.ShopId, i.Name }).IsUnique();
+            });
+
             builder.Entity<Appointment>(appointment =>
             {
                 // A time can be taken once in the agenda of each barber. No filter, so that in a
@@ -186,6 +194,7 @@ namespace BarberLoyalty.Web.Data
             BelongsToAShop<Appointment>(builder);
             BelongsToAShop<Barber>(builder);
             BelongsToAShop<BarberLeave>(builder);
+            BelongsToAShop<PriceListItem>(builder);
             BelongsToAShop<OpeningHours>(builder);
             BelongsToAShop<ClosedDay>(builder);
             BelongsToAShop<BookingSettings>(builder);

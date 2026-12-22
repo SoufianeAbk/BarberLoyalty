@@ -220,13 +220,13 @@
     <value>How do I start?</value>
   </data>
   <data name="FaqStartText" xml:space="preserve">
-    <value>You register your barbershop in the app. We check every request and email you when yours is approved. Then you set your opening hours, the number of points and the reward.</value>
+    <value>You register your barbershop in the app. We check every request and email you when yours is approved. Then you set your opening hours, your prices, the number of points and the reward.</value>
   </data>
   <data name="FaqPrice" xml:space="preserve">
     <value>What does it cost?</value>
   </data>
   <data name="FaqPriceText" xml:space="preserve">
-    <value>Ask us through the contact page. We then tell you what it costs for your barbershop.</value>
+    <value>Nothing for now. If that changes, we tell you at least two months ahead, and you can stop before you pay anything.</value>
   </data>
   <data name="CtaTitle" xml:space="preserve">
     <value>Put the paper card away</value>
@@ -278,6 +278,9 @@
   </data>
   <data name="BookFive" xml:space="preserve">
     <value>In the shop or at the customer’s home</value>
+  </data>
+  <data name="BookSix" xml:space="preserve">
+    <value>Your own price list, with prices you set yourself</value>
   </data>
   <data name="AgendaTitle" xml:space="preserve">
     <value>Your whole team in one agenda</value>

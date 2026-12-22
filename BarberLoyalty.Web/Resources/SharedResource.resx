@@ -1190,6 +1190,9 @@
   <data name="ShopApprovedEmailIntro" xml:space="preserve">
     <value>Good news: {0} is now on {1}, and you can run it.</value>
   </data>
+  <data name="ShopApprovedEmailSetup" xml:space="preserve">
+    <value>Once you are in, set your opening hours under Agenda, and your prices and loyalty card under Settings. Customers can only book once you have opening hours.</value>
+  </data>
   <data name="ShopTurnedDownEmailSubject" xml:space="preserve">
     <value>Your request for {0}</value>
   </data>
@@ -1439,5 +1442,59 @@
   </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>e.g. jordan@example.com</value>
+  </data>
+  <data name="PricesTitle" xml:space="preserve">
+    <value>Price list</value>
+  </data>
+  <data name="PricesIntro" xml:space="preserve">
+    <value>Customers see your prices when they book an appointment.</value>
+  </data>
+  <data name="PricesEmpty" xml:space="preserve">
+    <value>No prices added yet. Until then customers see no price list.</value>
+  </data>
+  <data name="PriceNameLabel" xml:space="preserve">
+    <value>What you do</value>
+  </data>
+  <data name="PriceNamePlaceholder" xml:space="preserve">
+    <value>e.g. Haircut</value>
+  </data>
+  <data name="PriceLabel" xml:space="preserve">
+    <value>Price in euros</value>
+  </data>
+  <data name="PriceAdd" xml:space="preserve">
+    <value>Add price</value>
+  </data>
+  <data name="PriceSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="PriceEditTitle" xml:space="preserve">
+    <value>Change price</value>
+  </data>
+  <data name="PriceRemove" xml:space="preserve">
+    <value>Remove from the price list</value>
+  </data>
+  <data name="PriceAdded" xml:space="preserve">
+    <value>{0} is on the price list.</value>
+  </data>
+  <data name="PriceSaved" xml:space="preserve">
+    <value>{0} is saved.</value>
+  </data>
+  <data name="PriceRemoved" xml:space="preserve">
+    <value>{0} is no longer on the price list.</value>
+  </data>
+  <data name="PriceNameInvalid" xml:space="preserve">
+    <value>Type what you do, in at most {0} characters.</value>
+  </data>
+  <data name="PriceNameTaken" xml:space="preserve">
+    <value>This is already on your price list.</value>
+  </data>
+  <data name="PriceInvalid" xml:space="preserve">
+    <value>Type an amount, such as 20 or 20.50.</value>
+  </data>
+  <data name="PriceListFull" xml:space="preserve">
+    <value>The price list has room for {0} lines. Remove one first.</value>
+  </data>
+  <data name="PriceInEuros" xml:space="preserve">
+    <value>€{0}</value>
   </data>
 </root>
