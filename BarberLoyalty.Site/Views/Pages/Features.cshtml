@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = L["FeaturesTitle"].Value;
+    ViewData["Description"] = L["FeaturesDescription"].Value;
+}
+<section class="field head">
+    <div class="pole" aria-hidden="true"></div>
+    <div class="wrap">
+        <h1>@L["FeaturesTitle"]</h1>
+        <p class="lead">@L["FeaturesLead"]</p>
+    </div>
+</section>
+
+<section class="wrap band pair">
+    <div>
+        <h2>@L["CardTitle"]</h2>
+        <partial name="_List" model='new[] { "CardOne", "CardTwo", "CardThree", "CardFour" }' />
+    </div>
+    <div class="stage">
+        <partial name="_Device" model='new Device("tablet-code", L["AltTabletCode"])' />
+        <partial name="_Device" model='new Device("phone-card", L["AltPhoneCard"])' />
+    </div>
+</section>
+
+<section class="tint">
+    <div class="wrap band pair turned">
+        <div class="phones">
+            <partial name="_Device" model='new Device("phone-book", L["AltPhoneBook"])' />
+            <partial name="_Device" model='new Device("phone-ticket", L["AltPhoneTicket"])' />
+        </div>
+        <div>
+            <h2>@L["BookTitle"]</h2>
+            <partial name="_List" model='new[] { "BookOne", "BookTwo", "BookThree", "BookFour", "BookFive" }' />
+        </div>
+    </div>
+</section>
+
+<section class="wrap band pair wide-picture">
+    <div>
+        <h2>@L["AgendaTitle"]</h2>
+        <partial name="_List" model='new[] { "AgendaOne", "AgendaTwo", "AgendaThree", "AgendaFour", "AgendaFive" }' />
+    </div>
+    <partial name="_Device" model='new Device("tablet-agenda", L["AltTabletAgenda"])' />
+</section>
+
+<section class="field">
+    <div class="wrap band panels">
+        <div class="glass">
+            <h2>@L["CustomersTitle"]</h2>
+            <partial name="_List" model='new[] { "CustomersOne", "CustomersTwo", "CustomersThree", "CustomersFour" }' />
+        </div>
+        <div class="glass">
+            <h2>@L["SafeTitle"]</h2>
+            <partial name="_List" model='new[] { "SafeOne", "SafeTwo", "SafeThree" }' />
+        </div>
+    </div>
+</section>
+
+<section class="wrap band pair turned">
+    <partial name="_Device" model='new Device("phone-card", L["AltPhoneCard"], "split")' />
+    <div>
+        <h2>@L["PhoneTitle"]</h2>
+        <partial name="_List" model='new[] { "PhoneOne", "PhoneTwo", "PhoneThree", "PhoneFour" }' />
+    </div>
+</section>
+
+<partial name="_Start" />

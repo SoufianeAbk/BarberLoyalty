@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SiteName" xml:space="preserve">
+    <value>Barber Loyalty</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Loyalty Card</value>
+  </data>
+  <data name="NavHome" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="NavFeatures" xml:space="preserve">
+    <value>Fonctionnalités</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>À propos</value>
+  </data>
+  <data name="NavContact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="NavPrivacy" xml:space="preserve">
+    <value>Confidentialité</value>
+  </data>
+  <data name="MainNavigation" xml:space="preserve">
+    <value>Menu principal</value>
+  </data>
+  <data name="FooterNavigation" xml:space="preserve">
+    <value>Autres pages</value>
+  </data>
+  <data name="SkipLink" xml:space="preserve">
+    <value>Aller au contenu</value>
+  </data>
+  <data name="LanguageSwitch" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="DarkMode" xml:space="preserve">
+    <value>Mode sombre</value>
+  </data>
+  <data name="OpenApp" xml:space="preserve">
+    <value>Ouvrir l’application</value>
+  </data>
+  <data name="RegisterShop" xml:space="preserve">
+    <value>Inscrire votre salon</value>
+  </data>
+  <data name="GetInTouch" xml:space="preserve">
+    <value>Nous contacter</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Carte de fidélité numérique pour salons de coiffure</value>
+  </data>
+  <data name="HomeDescription" xml:space="preserve">
+    <value>Loyalty Card remplace la carte à tampons en papier de votre salon de coiffure. Vos clients scannent un code, cumulent des points et réservent leur prochaine coupe dans la même application.</value>
+  </data>
+  <data name="HeroTitle" xml:space="preserve">
+    <value>La carte de fidélité que personne ne perd</value>
+  </data>
+  <data name="HeroText" xml:space="preserve">
+    <value>Loyalty Card remplace la carte à tampons en papier de votre salon. Votre client scanne un code au comptoir, reçoit un point et réserve sa prochaine coupe dans la même application.</value>
+  </data>
+  <data name="FactPhones" xml:space="preserve">
+    <value>Pour iPhone et Android, sans app store</value>
+  </data>
+  <data name="FactLanguages" xml:space="preserve">
+    <value>En néerlandais, en français et en anglais</value>
+  </data>
+  <data name="FactDevice" xml:space="preserve">
+    <value>Sur la tablette ou le téléphone que vous avez déjà</value>
+  </data>
+  <data name="DemoTitle" xml:space="preserve">
+    <value>Remplissez la carte vous-même</value>
+  </data>
+  <data name="DemoText" xml:space="preserve">
+    <value>Chaque visite vaut un point. Quand la carte est pleine, la visite suivante est gratuite et la carte recommence. Vous choisissez le nombre de points et ce que votre client reçoit.</value>
+  </data>
+  <data name="DemoShop" xml:space="preserve">
+    <value>Votre salon</value>
+  </data>
+  <data name="DemoButton" xml:space="preserve">
+    <value>Ajouter une visite</value>
+  </data>
+  <data name="DemoFree" xml:space="preserve">
+    <value>Offert</value>
+  </data>
+  <data name="DemoOneToGo" xml:space="preserve">
+    <value>Encore 1 visite, puis la prochaine coupe est gratuite.</value>
+  </data>
+  <data name="DemoToGo" xml:space="preserve">
+    <value>Encore {0} visites, puis la prochaine coupe est gratuite.</value>
+  </data>
+  <data name="DemoFull" xml:space="preserve">
+    <value>La carte est pleine&#160;: la prochaine coupe est gratuite.</value>
+  </data>
+  <data name="DemoReward" xml:space="preserve">
+    <value>Coupe gratuite&#160;! La carte recommence.</value>
+  </data>
+  <data name="PaperLost" xml:space="preserve">
+    <value>Plus de carte oubliée</value>
+  </data>
+  <data name="PaperLostText" xml:space="preserve">
+    <value>La carte est liée au compte de votre client. Nouveau téléphone&#160;? Il se connecte et retrouve ses points.</value>
+  </data>
+  <data name="PaperDouble" xml:space="preserve">
+    <value>Plus de double tampon</value>
+  </data>
+  <data name="PaperDoubleText" xml:space="preserve">
+    <value>Une seule visite par client et par jour compte, et chaque code ne sert qu’une fois.</value>
+  </data>
+  <data name="PaperMove" xml:space="preserve">
+    <value>Aucun point perdu</value>
+  </data>
+  <data name="PaperMoveText" xml:space="preserve">
+    <value>Vous reportez vous-même les points de la carte en papier sur la nouvelle.</value>
+  </data>
+  <data name="HowTitle" xml:space="preserve">
+    <value>Une visite, trois étapes</value>
+  </data>
+  <data name="HowPress" xml:space="preserve">
+    <value>Vous appuyez sur Nouvelle visite</value>
+  </data>
+  <data name="HowPressText" xml:space="preserve">
+    <value>Un code QR apparaît sur votre écran. Il sert une seule fois, pendant 60 secondes.</value>
+  </data>
+  <data name="HowScan" xml:space="preserve">
+    <value>Votre client scanne le code</value>
+  </data>
+  <data name="HowScanText" xml:space="preserve">
+    <value>Dans l’application, avec l’appareil photo du téléphone. S’il ne fonctionne pas, il y a un code court à saisir.</value>
+  </data>
+  <data name="HowSee" xml:space="preserve">
+    <value>Vous voyez tous les deux le résultat</value>
+  </data>
+  <data name="HowSeeText" xml:space="preserve">
+    <value>Votre écran affiche aussitôt le nom et le nouveau total, ou que cette visite est gratuite.</value>
+  </data>
+  <data name="MoreTitle" xml:space="preserve">
+    <value>Plus qu’une carte de fidélité</value>
+  </data>
+  <data name="MoreText" xml:space="preserve">
+    <value>L’agenda de votre salon se trouve dans la même application.</value>
+  </data>
+  <data name="TileAgenda" xml:space="preserve">
+    <value>Vos clients réservent eux-mêmes</value>
+  </data>
+  <data name="TileAgendaText" xml:space="preserve">
+    <value>Ils choisissent un moment libre pendant vos heures d’ouverture. Vous voyez chaque journée d’un coup d’œil, par coiffeur.</value>
+  </data>
+  <data name="TileTeam" xml:space="preserve">
+    <value>Un agenda par coiffeur</value>
+  </data>
+  <data name="TileTeamText" xml:space="preserve">
+    <value>Avec jours de repos et congés. Vos clients choisissent leur coiffeur, ou le premier disponible.</value>
+  </data>
+  <data name="TilePrivate" xml:space="preserve">
+    <value>Visites privées</value>
+  </data>
+  <data name="TilePrivateText" xml:space="preserve">
+    <value>Pour une coupe au domicile du client. L’adresse figure avec le rendez-vous.</value>
+  </data>
+  <data name="TileRules" xml:space="preserve">
+    <value>Votre propre récompense</value>
+  </data>
+  <data name="TileRulesText" xml:space="preserve">
+    <value>De 1 à 20 points, avec une récompense décrite dans vos propres mots.</value>
+  </data>
+  <data name="TileTheme" xml:space="preserve">
+    <value>Clair ou sombre</value>
+  </data>
+  <data name="TileThemeText" xml:space="preserve">
+    <value>Un seul bouton change toute l’application, pour vous et pour vos clients.</value>
+  </data>
+  <data name="AllFeatures" xml:space="preserve">
+    <value>Voir toutes les fonctionnalités</value>
+  </data>
+  <data name="OwnTitle" xml:space="preserve">
+    <value>Vos clients restent vos clients</value>
+  </data>
+  <data name="OwnText" xml:space="preserve">
+    <value>De nombreux salons peuvent utiliser Loyalty Card, mais un autre salon ne voit jamais vos clients, leurs visites ni leurs rendez-vous. L’application ne contient ni publicité ni suivi, et vos clients peuvent supprimer eux-mêmes leur compte.</value>
+  </data>
+  <data name="FaqTitle" xml:space="preserve">
+    <value>Bon à savoir</value>
+  </data>
+  <data name="FaqNeed" xml:space="preserve">
+    <value>De quoi ai-je besoin&#160;?</value>
+  </data>
+  <data name="FaqNeedText" xml:space="preserve">
+    <value>Une tablette ou un téléphone avec Internet au comptoir. Vos clients utilisent leur propre téléphone.</value>
+  </data>
+  <data name="FaqInstall" xml:space="preserve">
+    <value>Comment les clients obtiennent-ils l’application&#160;?</value>
+  </data>
+  <data name="FaqInstallText" xml:space="preserve">
+    <value>Ils l’ouvrent dans Safari sur iPhone ou dans Chrome sur Android, puis l’ajoutent à leur écran d’accueil. Ils créent un compte avec un nom et une adresse e-mail, et se connectent avec un code que nous envoyons par e-mail. Il n’y a pas de mot de passe.</value>
+  </data>
+  <data name="FaqPaper" xml:space="preserve">
+    <value>Que deviennent les cartes en papier actuelles&#160;?</value>
+  </data>
+  <data name="FaqPaperText" xml:space="preserve">
+    <value>Vous recherchez le client et saisissez les points de sa carte en papier. Ensuite, l’application prend le relais.</value>
+  </data>
+  <data name="FaqOffline" xml:space="preserve">
+    <value>Et si le scan ne fonctionne pas&#160;?</value>
+  </data>
+  <data name="FaqOfflineText" xml:space="preserve">
+    <value>Votre client saisit le code court affiché sous le code QR. Pas d’Internet à ce moment-là&#160;? Vous ajoutez le point vous-même plus tard.</value>
+  </data>
+  <data name="FaqStart" xml:space="preserve">
+    <value>Comment commencer&#160;?</value>
+  </data>
+  <data name="FaqStartText" xml:space="preserve">
+    <value>Vous inscrivez votre salon dans l’application. Nous examinons chaque demande et vous écrivons dès que la vôtre est acceptée. Ensuite, vous réglez vos heures d’ouverture, le nombre de points et la récompense.</value>
+  </data>
+  <data name="FaqPrice" xml:space="preserve">
+    <value>Combien cela coûte-t-il&#160;?</value>
+  </data>
+  <data name="FaqPriceText" xml:space="preserve">
+    <value>Demandez-le-nous via la page de contact. Nous vous dirons ce que cela coûte pour votre salon.</value>
+  </data>
+  <data name="CtaTitle" xml:space="preserve">
+    <value>Rangez la carte en papier</value>
+  </data>
+  <data name="CtaText" xml:space="preserve">
+    <value>Inscrivez votre salon, ou posez-nous d’abord votre question.</value>
+  </data>
+  <data name="CtaTextNoApp" xml:space="preserve">
+    <value>Parlez-nous de votre salon, ou posez-nous votre question.</value>
+  </data>
+  <data name="FeaturesTitle" xml:space="preserve">
+    <value>Tout dans une seule application</value>
+  </data>
+  <data name="FeaturesDescription" xml:space="preserve">
+    <value>Ce que Loyalty Card fait pour votre salon&#160;: points de fidélité, visite gratuite, réservation en ligne, agenda par coiffeur et visites privées.</value>
+  </data>
+  <data name="FeaturesLead" xml:space="preserve">
+    <value>La carte de fidélité, les réservations et l’agenda de votre salon, pour vous au comptoir et pour vos clients sur leur téléphone.</value>
+  </data>
+  <data name="CardTitle" xml:space="preserve">
+    <value>La fidélité sans papier</value>
+  </data>
+  <data name="CardOne" xml:space="preserve">
+    <value>Un nouveau code QR à chaque visite, valable une seule fois et pendant 60 secondes</value>
+  </data>
+  <data name="CardTwo" xml:space="preserve">
+    <value>L’application voit elle-même quand une visite est gratuite</value>
+  </data>
+  <data name="CardThree" xml:space="preserve">
+    <value>Vous choisissez le nombre de points, de 1 à 20, et la récompense</value>
+  </data>
+  <data name="CardFour" xml:space="preserve">
+    <value>Si vous changez les règles, les cartes gardent leurs points</value>
+  </data>
+  <data name="BookTitle" xml:space="preserve">
+    <value>Réserver en quelques gestes</value>
+  </data>
+  <data name="BookOne" xml:space="preserve">
+    <value>Choisir un coiffeur, ou le premier disponible</value>
+  </data>
+  <data name="BookTwo" xml:space="preserve">
+    <value>D’une heure à quatre semaines à l’avance</value>
+  </data>
+  <data name="BookThree" xml:space="preserve">
+    <value>Une confirmation par e-mail</value>
+  </data>
+  <data name="BookFour" xml:space="preserve">
+    <value>Annulation dans l’application jusqu’au début du rendez-vous</value>
+  </data>
+  <data name="BookFive" xml:space="preserve">
+    <value>Au salon ou au domicile du client</value>
+  </data>
+  <data name="AgendaTitle" xml:space="preserve">
+    <value>Toute votre équipe dans un seul agenda</value>
+  </data>
+  <data name="AgendaOne" xml:space="preserve">
+    <value>Une colonne par coiffeur, avec le nom des clients attendus</value>
+  </data>
+  <data name="AgendaTwo" xml:space="preserve">
+    <value>Heures d’ouverture et pause pour chaque jour de la semaine</value>
+  </data>
+  <data name="AgendaThree" xml:space="preserve">
+    <value>Fermer une date pour un jour férié, ou bloquer un seul moment</value>
+  </data>
+  <data name="AgendaFour" xml:space="preserve">
+    <value>Jours de repos et congés pour chaque coiffeur</value>
+  </data>
+  <data name="AgendaFive" xml:space="preserve">
+    <value>Les visites privées dans une seule liste, avec l’adresse</value>
+  </data>
+  <data name="CustomersTitle" xml:space="preserve">
+    <value>Vous gardez la main</value>
+  </data>
+  <data name="CustomersOne" xml:space="preserve">
+    <value>Retrouver un client par son nom ou son adresse e-mail</value>
+  </data>
+  <data name="CustomersTwo" xml:space="preserve">
+    <value>Ajouter ou retirer un point en cas d’erreur</value>
+  </data>
+  <data name="CustomersThree" xml:space="preserve">
+    <value>Reprendre les points d’une carte en papier</value>
+  </data>
+  <data name="CustomersFour" xml:space="preserve">
+    <value>Chaque modification manuelle reste visible dans l’historique</value>
+  </data>
+  <data name="PhoneTitle" xml:space="preserve">
+    <value>Agréable pour vos clients</value>
+  </data>
+  <data name="PhoneOne" xml:space="preserve">
+    <value>Un seul compte, avec une carte pour chaque salon fréquenté</value>
+  </data>
+  <data name="PhoneTwo" xml:space="preserve">
+    <value>Connexion avec un code reçu par e-mail, sans mot de passe</value>
+  </data>
+  <data name="PhoneThree" xml:space="preserve">
+    <value>En néerlandais, en français ou en anglais</value>
+  </data>
+  <data name="PhoneFour" xml:space="preserve">
+    <value>Clair ou sombre, avec un seul bouton</value>
+  </data>
+  <data name="SafeTitle" xml:space="preserve">
+    <value>Respect des données</value>
+  </data>
+  <data name="SafeOne" xml:space="preserve">
+    <value>Un salon ne voit que ses propres clients</value>
+  </data>
+  <data name="SafeTwo" xml:space="preserve">
+    <value>Ni publicité, ni suivi, ni vente de données</value>
+  </data>
+  <data name="SafeThree" xml:space="preserve">
+    <value>Les clients peuvent quitter un salon ou supprimer leur compte dans l’application</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>À propos de Barber Loyalty</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Barber Loyalty crée Loyalty Card, l’application avec laquelle un salon de coiffure récompense ses clients fidèles et tient son agenda.</value>
+  </data>
+  <data name="AboutLead" xml:space="preserve">
+    <value>Nous créons Loyalty Card&#160;: une seule application pour récompenser vos clients fidèles et tenir l’agenda de votre salon.</value>
+  </data>
+  <data name="AboutWhy" xml:space="preserve">
+    <value>Pourquoi une application plutôt qu’une carte en papier</value>
+  </data>
+  <data name="AboutWhyText" xml:space="preserve">
+    <value>Une carte à tampons en papier reste à la maison, prend l’eau ou se déchire dans un portefeuille. Un client fidèle se retrouve alors sans carte au comptoir, et vous devez deviner combien de tampons il avait. Le téléphone, lui, est presque toujours là. Les points sont sur la carte, et personne n’a rien à deviner.</value>
+  </data>
+  <data name="AboutOffer" xml:space="preserve">
+    <value>Ce que nous proposons</value>
+  </data>
+  <data name="OfferShop" xml:space="preserve">
+    <value>Pour votre salon</value>
+  </data>
+  <data name="OfferShopText" xml:space="preserve">
+    <value>Un écran pour le comptoir&#160;: enregistrer les visites, consulter l’agenda, retrouver un client et fixer vos propres règles.</value>
+  </data>
+  <data name="OfferCustomer" xml:space="preserve">
+    <value>Pour vos clients</value>
+  </data>
+  <data name="OfferCustomerText" xml:space="preserve">
+    <value>Leur carte sur leur téléphone, et un rendez-vous quand cela leur convient, même quand votre salon est fermé.</value>
+  </data>
+  <data name="OfferUs" xml:space="preserve">
+    <value>De notre côté</value>
+  </data>
+  <data name="OfferUsText" xml:space="preserve">
+    <value>Nous assurons le fonctionnement de l’application et examinons chaque salon qui s’inscrit. Une question&#160;? Écrivez-nous.</value>
+  </data>
+  <data name="AboutValues" xml:space="preserve">
+    <value>Ce qui compte pour nous</value>
+  </data>
+  <data name="ValueSimple" xml:space="preserve">
+    <value>Rapide au comptoir</value>
+  </data>
+  <data name="ValueSimpleText" xml:space="preserve">
+    <value>Un bouton et un scan. Aucun appareil supplémentaire n’est nécessaire.</value>
+  </data>
+  <data name="ValueOwn" xml:space="preserve">
+    <value>Chaque salon est indépendant</value>
+  </data>
+  <data name="ValueOwnText" xml:space="preserve">
+    <value>Vos clients, vos points et votre agenda restent séparés de ceux des autres salons.</value>
+  </data>
+  <data name="ValueLess" xml:space="preserve">
+    <value>Le moins de données possible</value>
+  </data>
+  <data name="ValueLessText" xml:space="preserve">
+    <value>Un nom, une adresse e-mail, des visites et des rendez-vous. Nous ne demandons ni date de naissance, ni mot de passe, ni données de paiement.</value>
+  </data>
+  <data name="AboutNames" xml:space="preserve">
+    <value>Deux noms</value>
+  </data>
+  <data name="AboutNamesText" xml:space="preserve">
+    <value>Barber Loyalty, c’est nous, et c’est le nom de ce site. Loyalty Card est l’application que vous et vos clients utilisez.</value>
+  </data>
+  <data name="StartTitle" xml:space="preserve">
+    <value>Comment commencer</value>
+  </data>
+  <data name="StartOne" xml:space="preserve">
+    <value>Vous créez un compte dans l’application et indiquez les informations de votre salon.</value>
+  </data>
+  <data name="StartTwo" xml:space="preserve">
+    <value>Nous examinons votre demande et vous écrivons dès qu’elle est acceptée.</value>
+  </data>
+  <data name="StartThree" xml:space="preserve">
+    <value>Vous réglez vos heures d’ouverture, vos coiffeurs, les points et la récompense.</value>
+  </data>
+  <data name="StartFour" xml:space="preserve">
+    <value>Votre premier client scanne le premier code.</value>
+  </data>
+  <data name="ContactTitle" xml:space="preserve">
+    <value>Contactez-nous</value>
+  </data>
+  <data name="ContactDescription" xml:space="preserve">
+    <value>Posez une question à Barber Loyalty sur Loyalty Card, la carte de fidélité numérique pour salons de coiffure.</value>
+  </data>
+  <data name="ContactLead" xml:space="preserve">
+    <value>Vous avez une question sur Loyalty Card, ou vous voulez savoir si elle convient à votre salon&#160;? Écrivez-nous.</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Votre nom</value>
+  </data>
+  <data name="ShopLabel" xml:space="preserve">
+    <value>Votre salon</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>facultatif</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Votre adresse e-mail</value>
+  </data>
+  <data name="MessageLabel" xml:space="preserve">
+    <value>Votre question</value>
+  </data>
+  <data name="WebsiteLabel" xml:space="preserve">
+    <value>Laissez ce champ vide</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="ContactPrivacy" xml:space="preserve">
+    <value>Nous utilisons ces informations uniquement pour vous répondre.</value>
+  </data>
+  <data name="SentTitle" xml:space="preserve">
+    <value>Votre message a été envoyé</value>
+  </data>
+  <data name="SentText" xml:space="preserve">
+    <value>Merci. Nous vous répondrons à l’adresse e-mail que vous avez indiquée.</value>
+  </data>
+  <data name="SendAnother" xml:space="preserve">
+    <value>Envoyer un autre message</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Indiquez votre nom.</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Indiquez votre adresse e-mail.</value>
+  </data>
+  <data name="EmailWrong" xml:space="preserve">
+    <value>Cette adresse e-mail n’est pas valide.</value>
+  </data>
+  <data name="MessageRequired" xml:space="preserve">
+    <value>Indiquez votre question.</value>
+  </data>
+  <data name="TextTooLong" xml:space="preserve">
+    <value>Ce texte compte au maximum {1} caractères.</value>
+  </data>
+  <data name="SendFailed" xml:space="preserve">
+    <value>Votre message n’a pas pu être envoyé. Réessayez plus tard.</value>
+  </data>
+  <data name="TooManyMessages" xml:space="preserve">
+    <value>Trop de messages ont été envoyés. Réessayez dans une heure.</value>
+  </data>
+  <data name="ContactEmailSubject" xml:space="preserve">
+    <value>Question de {0} via le site</value>
+  </data>
+  <data name="ContactMail" xml:space="preserve">
+    <value>Ou par e-mail</value>
+  </data>
+  <data name="ContactReady" xml:space="preserve">
+    <value>Déjà décidé&#160;?</value>
+  </data>
+  <data name="ContactReadyText" xml:space="preserve">
+    <value>Vous pouvez inscrire votre salon directement dans l’application. Nous examinons votre demande et vous écrivons.</value>
+  </data>
+  <data name="ContactCustomer" xml:space="preserve">
+    <value>Vous êtes client d’un salon&#160;?</value>
+  </data>
+  <data name="ContactCustomerText" xml:space="preserve">
+    <value>Posez votre question sur vos points ou vos rendez-vous directement au salon. Nous ne voyons pas votre carte.</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>Confidentialité sur ce site</value>
+  </data>
+  <data name="PrivacyDescription" xml:space="preserve">
+    <value>Ce que ce site fait de vos données.</value>
+  </data>
+  <data name="PrivacyIntro" xml:space="preserve">
+    <value>Cette page concerne le site Barber Loyalty. L’application Loyalty Card a sa propre politique de confidentialité.</value>
+  </data>
+  <data name="PrivacyApp" xml:space="preserve">
+    <value>Lire la politique de confidentialité de l’application</value>
+  </data>
+  <data name="PrivacyUpdated" xml:space="preserve">
+    <value>Dernière mise à jour&#160;: 22 décembre 2026</value>
+  </data>
+  <data name="PrivacyForm" xml:space="preserve">
+    <value>Le formulaire de contact</value>
+  </data>
+  <data name="PrivacyFormText" xml:space="preserve">
+    <value>Si vous utilisez le formulaire de contact, nous recevons votre nom, votre adresse e-mail, votre question et, si vous l’indiquez, le nom de votre salon. Nous nous en servons uniquement pour vous répondre. Le site lui-même ne conserve rien&#160;: Brevo transmet le message à notre boîte mail. Pour éviter les abus, le site retient pendant une heure l’adresse Internet d’où un message a été envoyé.</value>
+  </data>
+  <data name="PrivacyCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="PrivacyCookiesText" xml:space="preserve">
+    <value>Si vous choisissez vous-même le mode clair ou sombre, un cookie retient ce choix jusqu’à un an après votre dernière visite. Sur la page de contact, un deuxième cookie protège le formulaire contre les abus. Le site a besoin de ces deux cookies pour faire ce que vous lui demandez&#160;: il n’y a donc pas de bandeau cookies. Il n’y a ni cookies publicitaires, ni suivi, ni statistiques.</value>
+  </data>
+  <data name="PrivacyRights" xml:space="preserve">
+    <value>Vos droits</value>
+  </data>
+  <data name="PrivacyRightsText" xml:space="preserve">
+    <value>Vous pouvez nous demander une copie des messages que vous avez envoyés, ou leur suppression. Écrivez-nous via la page de contact. Si vous estimez que vos données ne sont pas bien traitées, vous pouvez introduire une plainte auprès de l’autorité de protection des données de votre pays. En Belgique, il s’agit de l’Autorité de protection des données.</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>Cette page n’existe pas</value>
+  </data>
+  <data name="NotFoundText" xml:space="preserve">
+    <value>L’adresse est incorrecte, ou la page a été déplacée.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Une erreur s’est produite</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>Cela vient de nous, pas de vous. Réessayez dans un instant.</value>
+  </data>
+  <data name="BackHome" xml:space="preserve">
+    <value>Vers la page d’accueil</value>
+  </data>
+  <data name="FooterText" xml:space="preserve">
+    <value>La carte de fidélité numérique pour salons de coiffure.</value>
+  </data>
+  <data name="AltPhoneCard" xml:space="preserve">
+    <value>La carte de fidélité d’un client sur un téléphone, avec 4 points sur 7</value>
+  </data>
+  <data name="AltPhoneBook" xml:space="preserve">
+    <value>Le choix d’un coiffeur dans l’application sur un téléphone</value>
+  </data>
+  <data name="AltPhoneTicket" xml:space="preserve">
+    <value>La confirmation d’un rendez-vous sur un téléphone</value>
+  </data>
+  <data name="AltPhoneFree" xml:space="preserve">
+    <value>Le téléphone d’un client indique que cette visite est gratuite</value>
+  </data>
+  <data name="AltTabletCode" xml:space="preserve">
+    <value>Le code QR d’une nouvelle visite sur la tablette du comptoir</value>
+  </data>
+  <data name="AltTabletFree" xml:space="preserve">
+    <value>La tablette du comptoir affiche le nom du client et la coupe gratuite</value>
+  </data>
+  <data name="AltTabletAgenda" xml:space="preserve">
+    <value>L’agenda d’un salon sur une tablette, avec une colonne par coiffeur</value>
+  </data>
+  <data name="SampleNote" xml:space="preserve">
+    <value>Les noms sur les images sont fictifs.</value>
+  </data>
+</root>

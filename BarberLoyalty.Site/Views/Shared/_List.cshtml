@@ -1,0 +1,7 @@
+@model IEnumerable<string>
+<ul class="ticks">
+    @foreach (var key in Model)
+    {
+        <li><icon name="check" /><span>@L[key]</span></li>
+    }
+</ul>

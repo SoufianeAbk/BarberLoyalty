@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SiteName" xml:space="preserve">
+    <value>Barber Loyalty</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Loyalty Card</value>
+  </data>
+  <data name="NavHome" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="NavFeatures" xml:space="preserve">
+    <value>Features</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>About us</value>
+  </data>
+  <data name="NavContact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="NavPrivacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="MainNavigation" xml:space="preserve">
+    <value>Main menu</value>
+  </data>
+  <data name="FooterNavigation" xml:space="preserve">
+    <value>More pages</value>
+  </data>
+  <data name="SkipLink" xml:space="preserve">
+    <value>Skip to the content</value>
+  </data>
+  <data name="LanguageSwitch" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="DarkMode" xml:space="preserve">
+    <value>Dark mode</value>
+  </data>
+  <data name="OpenApp" xml:space="preserve">
+    <value>Open the app</value>
+  </data>
+  <data name="RegisterShop" xml:space="preserve">
+    <value>Register your barbershop</value>
+  </data>
+  <data name="GetInTouch" xml:space="preserve">
+    <value>Get in touch</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Digital loyalty card for barbershops</value>
+  </data>
+  <data name="HomeDescription" xml:space="preserve">
+    <value>Loyalty Card replaces the paper stamp card in your barbershop. Customers scan a code, collect points and book their next haircut in the same app.</value>
+  </data>
+  <data name="HeroTitle" xml:space="preserve">
+    <value>The loyalty card nobody loses</value>
+  </data>
+  <data name="HeroText" xml:space="preserve">
+    <value>Loyalty Card replaces the paper stamp card in your barbershop. Your customer scans a code at the counter, gets a point, and books the next haircut in the same app.</value>
+  </data>
+  <data name="FactPhones" xml:space="preserve">
+    <value>For iPhone and Android, without an app store</value>
+  </data>
+  <data name="FactLanguages" xml:space="preserve">
+    <value>In Dutch, French and English</value>
+  </data>
+  <data name="FactDevice" xml:space="preserve">
+    <value>On the tablet or phone you already have</value>
+  </data>
+  <data name="DemoTitle" xml:space="preserve">
+    <value>Fill the card yourself</value>
+  </data>
+  <data name="DemoText" xml:space="preserve">
+    <value>Every visit is one point. When the card is full, the next visit is free and the card starts again. You choose how many points it takes and what your customer gets.</value>
+  </data>
+  <data name="DemoShop" xml:space="preserve">
+    <value>Your barbershop</value>
+  </data>
+  <data name="DemoButton" xml:space="preserve">
+    <value>Add a visit</value>
+  </data>
+  <data name="DemoFree" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="DemoOneToGo" xml:space="preserve">
+    <value>1 more visit, then the next haircut is free.</value>
+  </data>
+  <data name="DemoToGo" xml:space="preserve">
+    <value>{0} more visits, then the next haircut is free.</value>
+  </data>
+  <data name="DemoFull" xml:space="preserve">
+    <value>The card is full: the next haircut is free.</value>
+  </data>
+  <data name="DemoReward" xml:space="preserve">
+    <value>Free haircut! The card starts again.</value>
+  </data>
+  <data name="PaperLost" xml:space="preserve">
+    <value>No forgotten cards</value>
+  </data>
+  <data name="PaperLostText" xml:space="preserve">
+    <value>The card belongs to the customer’s account. A new phone? Sign in and the points are there.</value>
+  </data>
+  <data name="PaperDouble" xml:space="preserve">
+    <value>No double stamps</value>
+  </data>
+  <data name="PaperDoubleText" xml:space="preserve">
+    <value>One visit per customer per day counts, and every code works only once.</value>
+  </data>
+  <data name="PaperMove" xml:space="preserve">
+    <value>No lost points</value>
+  </data>
+  <data name="PaperMoveText" xml:space="preserve">
+    <value>You put the points from the paper card on the new card yourself.</value>
+  </data>
+  <data name="HowTitle" xml:space="preserve">
+    <value>One visit, three steps</value>
+  </data>
+  <data name="HowPress" xml:space="preserve">
+    <value>You press New visit</value>
+  </data>
+  <data name="HowPressText" xml:space="preserve">
+    <value>A QR code appears on your screen. It works once, for 60 seconds.</value>
+  </data>
+  <data name="HowScan" xml:space="preserve">
+    <value>Your customer scans the code</value>
+  </data>
+  <data name="HowScanText" xml:space="preserve">
+    <value>In the app, with the camera of the phone. If the camera does not work, there is a short code to type.</value>
+  </data>
+  <data name="HowSee" xml:space="preserve">
+    <value>You both see the result</value>
+  </data>
+  <data name="HowSeeText" xml:space="preserve">
+    <value>Your screen shows the name and the new total at once, or that this visit is free.</value>
+  </data>
+  <data name="MoreTitle" xml:space="preserve">
+    <value>More than a loyalty card</value>
+  </data>
+  <data name="MoreText" xml:space="preserve">
+    <value>The agenda of your shop is in the same app.</value>
+  </data>
+  <data name="TileAgenda" xml:space="preserve">
+    <value>Customers book themselves</value>
+  </data>
+  <data name="TileAgendaText" xml:space="preserve">
+    <value>They choose a free time within your opening hours. You see each day at a glance, per barber.</value>
+  </data>
+  <data name="TileTeam" xml:space="preserve">
+    <value>An agenda for each barber</value>
+  </data>
+  <data name="TileTeamText" xml:space="preserve">
+    <value>With fixed days off and leave. Customers choose their barber, or whoever is free first.</value>
+  </data>
+  <data name="TilePrivate" xml:space="preserve">
+    <value>Private visits</value>
+  </data>
+  <data name="TilePrivateText" xml:space="preserve">
+    <value>For a haircut at the customer’s home. The address is with the appointment.</value>
+  </data>
+  <data name="TileRules" xml:space="preserve">
+    <value>Your own reward</value>
+  </data>
+  <data name="TileRulesText" xml:space="preserve">
+    <value>From 1 to 20 points, with a reward in your own words.</value>
+  </data>
+  <data name="TileTheme" xml:space="preserve">
+    <value>Light or dark</value>
+  </data>
+  <data name="TileThemeText" xml:space="preserve">
+    <value>One button changes the whole app, for you and for your customers.</value>
+  </data>
+  <data name="AllFeatures" xml:space="preserve">
+    <value>See all features</value>
+  </data>
+  <data name="OwnTitle" xml:space="preserve">
+    <value>Your customers stay your customers</value>
+  </data>
+  <data name="OwnText" xml:space="preserve">
+    <value>Many barbershops can use Loyalty Card, but another shop never sees your customers, their visits or their appointments. There are no ads and no tracking in the app, and customers can delete their own account.</value>
+  </data>
+  <data name="FaqTitle" xml:space="preserve">
+    <value>Good to know</value>
+  </data>
+  <data name="FaqNeed" xml:space="preserve">
+    <value>What do I need?</value>
+  </data>
+  <data name="FaqNeedText" xml:space="preserve">
+    <value>A tablet or phone with internet at the counter. Your customers use their own phone.</value>
+  </data>
+  <data name="FaqInstall" xml:space="preserve">
+    <value>How do customers get the app?</value>
+  </data>
+  <data name="FaqInstallText" xml:space="preserve">
+    <value>They open it in Safari on an iPhone or in Chrome on Android, and put it on the home screen. They create an account with a name and an email address, and sign in with a code that we email. There is no password.</value>
+  </data>
+  <data name="FaqPaper" xml:space="preserve">
+    <value>What about the paper cards my customers have now?</value>
+  </data>
+  <data name="FaqPaperText" xml:space="preserve">
+    <value>You look up the customer and fill in the points of the paper card. From then on the app counts.</value>
+  </data>
+  <data name="FaqOffline" xml:space="preserve">
+    <value>What if the scan does not work?</value>
+  </data>
+  <data name="FaqOfflineText" xml:space="preserve">
+    <value>Your customer types the short code under the QR code. Is there no internet at that moment? Then you add the point yourself later.</value>
+  </data>
+  <data name="FaqStart" xml:space="preserve">
+    <value>How do I start?</value>
+  </data>
+  <data name="FaqStartText" xml:space="preserve">
+    <value>You register your barbershop in the app. We check every request and email you when yours is approved. Then you set your opening hours, the number of points and the reward.</value>
+  </data>
+  <data name="FaqPrice" xml:space="preserve">
+    <value>What does it cost?</value>
+  </data>
+  <data name="FaqPriceText" xml:space="preserve">
+    <value>Ask us through the contact page. We then tell you what it costs for your barbershop.</value>
+  </data>
+  <data name="CtaTitle" xml:space="preserve">
+    <value>Put the paper card away</value>
+  </data>
+  <data name="CtaText" xml:space="preserve">
+    <value>Register your barbershop, or ask us your question first.</value>
+  </data>
+  <data name="CtaTextNoApp" xml:space="preserve">
+    <value>Tell us about your barbershop, or ask us your question.</value>
+  </data>
+  <data name="FeaturesTitle" xml:space="preserve">
+    <value>Everything in one app</value>
+  </data>
+  <data name="FeaturesDescription" xml:space="preserve">
+    <value>What Loyalty Card does for your barbershop: loyalty points, a free visit, online booking, an agenda per barber and private visits.</value>
+  </data>
+  <data name="FeaturesLead" xml:space="preserve">
+    <value>The loyalty card, the bookings and the agenda of your barbershop, for you at the counter and for your customers on their phone.</value>
+  </data>
+  <data name="CardTitle" xml:space="preserve">
+    <value>Loyalty points without paper</value>
+  </data>
+  <data name="CardOne" xml:space="preserve">
+    <value>A new QR code for every visit, that works once and for 60 seconds</value>
+  </data>
+  <data name="CardTwo" xml:space="preserve">
+    <value>The app sees by itself when a visit is free</value>
+  </data>
+  <data name="CardThree" xml:space="preserve">
+    <value>You choose the number of points, from 1 to 20, and the reward</value>
+  </data>
+  <data name="CardFour" xml:space="preserve">
+    <value>If you change the rules, cards keep the points they have</value>
+  </data>
+  <data name="BookTitle" xml:space="preserve">
+    <value>Booking in a few taps</value>
+  </data>
+  <data name="BookOne" xml:space="preserve">
+    <value>Choose a barber, or whoever is free first</value>
+  </data>
+  <data name="BookTwo" xml:space="preserve">
+    <value>From one hour to four weeks ahead</value>
+  </data>
+  <data name="BookThree" xml:space="preserve">
+    <value>A confirmation by email</value>
+  </data>
+  <data name="BookFour" xml:space="preserve">
+    <value>Cancelling in the app until the appointment starts</value>
+  </data>
+  <data name="BookFive" xml:space="preserve">
+    <value>In the shop or at the customer’s home</value>
+  </data>
+  <data name="AgendaTitle" xml:space="preserve">
+    <value>Your whole team in one agenda</value>
+  </data>
+  <data name="AgendaOne" xml:space="preserve">
+    <value>One column for each barber, with the names of who is coming</value>
+  </data>
+  <data name="AgendaTwo" xml:space="preserve">
+    <value>Opening hours and a break for each day of the week</value>
+  </data>
+  <data name="AgendaThree" xml:space="preserve">
+    <value>Close a date for a holiday, or block a single time</value>
+  </data>
+  <data name="AgendaFour" xml:space="preserve">
+    <value>Fixed days off and leave for each barber</value>
+  </data>
+  <data name="AgendaFive" xml:space="preserve">
+    <value>Private visits together in one list, with the address</value>
+  </data>
+  <data name="CustomersTitle" xml:space="preserve">
+    <value>You stay in charge</value>
+  </data>
+  <data name="CustomersOne" xml:space="preserve">
+    <value>Find a customer by name or email address</value>
+  </data>
+  <data name="CustomersTwo" xml:space="preserve">
+    <value>Add or remove a point when something went wrong</value>
+  </data>
+  <data name="CustomersThree" xml:space="preserve">
+    <value>Take over the points from a paper card</value>
+  </data>
+  <data name="CustomersFour" xml:space="preserve">
+    <value>Every change by hand stays visible in the history</value>
+  </data>
+  <data name="PhoneTitle" xml:space="preserve">
+    <value>Pleasant for your customers</value>
+  </data>
+  <data name="PhoneOne" xml:space="preserve">
+    <value>One account, with a card for each barbershop they visit</value>
+  </data>
+  <data name="PhoneTwo" xml:space="preserve">
+    <value>Signing in with a code by email, without a password</value>
+  </data>
+  <data name="PhoneThree" xml:space="preserve">
+    <value>In Dutch, French or English</value>
+  </data>
+  <data name="PhoneFour" xml:space="preserve">
+    <value>Light or dark, with one button</value>
+  </data>
+  <data name="SafeTitle" xml:space="preserve">
+    <value>Careful with data</value>
+  </data>
+  <data name="SafeOne" xml:space="preserve">
+    <value>A shop only sees its own customers</value>
+  </data>
+  <data name="SafeTwo" xml:space="preserve">
+    <value>No ads, no tracking and no selling of data</value>
+  </data>
+  <data name="SafeThree" xml:space="preserve">
+    <value>Customers can leave a shop or delete their account in the app</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>About Barber Loyalty</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Barber Loyalty makes Loyalty Card, the app in which a barbershop rewards regular customers and keeps its agenda.</value>
+  </data>
+  <data name="AboutLead" xml:space="preserve">
+    <value>We make Loyalty Card: one app in which your barbershop rewards regular customers and keeps its agenda.</value>
+  </data>
+  <data name="AboutWhy" xml:space="preserve">
+    <value>Why an app instead of a paper card</value>
+  </data>
+  <data name="AboutWhyText" xml:space="preserve">
+    <value>A paper stamp card stays at home, gets wet or falls apart in a wallet. Then a regular customer is at your counter without a card, and you have to guess how many stamps there were. A phone almost always comes along. The points are on the card, and nobody has to guess.</value>
+  </data>
+  <data name="AboutOffer" xml:space="preserve">
+    <value>What we offer</value>
+  </data>
+  <data name="OfferShop" xml:space="preserve">
+    <value>For your shop</value>
+  </data>
+  <data name="OfferShopText" xml:space="preserve">
+    <value>A screen for the counter: record visits, see the agenda, look up customers and set your own rules.</value>
+  </data>
+  <data name="OfferCustomer" xml:space="preserve">
+    <value>For your customers</value>
+  </data>
+  <data name="OfferCustomerText" xml:space="preserve">
+    <value>Their card on their phone, and an appointment whenever it suits them, also when your shop is closed.</value>
+  </data>
+  <data name="OfferUs" xml:space="preserve">
+    <value>From us</value>
+  </data>
+  <data name="OfferUsText" xml:space="preserve">
+    <value>We keep the app running and check every shop that registers. If you have a question, you write to us.</value>
+  </data>
+  <data name="AboutValues" xml:space="preserve">
+    <value>What we care about</value>
+  </data>
+  <data name="ValueSimple" xml:space="preserve">
+    <value>Fast at the counter</value>
+  </data>
+  <data name="ValueSimpleText" xml:space="preserve">
+    <value>One button and one scan. You need no extra device.</value>
+  </data>
+  <data name="ValueOwn" xml:space="preserve">
+    <value>Every shop stands on its own</value>
+  </data>
+  <data name="ValueOwnText" xml:space="preserve">
+    <value>Your customers, your points and your agenda are kept apart from those of other shops.</value>
+  </data>
+  <data name="ValueLess" xml:space="preserve">
+    <value>As little data as possible</value>
+  </data>
+  <data name="ValueLessText" xml:space="preserve">
+    <value>A name, an email address, visits and appointments. We ask for no date of birth, no password and no payment details.</value>
+  </data>
+  <data name="AboutNames" xml:space="preserve">
+    <value>Two names</value>
+  </data>
+  <data name="AboutNamesText" xml:space="preserve">
+    <value>Barber Loyalty is who we are and the name of this website. Loyalty Card is the app that you and your customers use.</value>
+  </data>
+  <data name="StartTitle" xml:space="preserve">
+    <value>How you start</value>
+  </data>
+  <data name="StartOne" xml:space="preserve">
+    <value>You create an account in the app and fill in the details of your barbershop.</value>
+  </data>
+  <data name="StartTwo" xml:space="preserve">
+    <value>We check your request and email you when it is approved.</value>
+  </data>
+  <data name="StartThree" xml:space="preserve">
+    <value>You set your opening hours, your barbers, the points and the reward.</value>
+  </data>
+  <data name="StartFour" xml:space="preserve">
+    <value>Your first customer scans the first code.</value>
+  </data>
+  <data name="ContactTitle" xml:space="preserve">
+    <value>Contact us</value>
+  </data>
+  <data name="ContactDescription" xml:space="preserve">
+    <value>Ask Barber Loyalty a question about Loyalty Card, the digital loyalty card for barbershops.</value>
+  </data>
+  <data name="ContactLead" xml:space="preserve">
+    <value>Do you have a question about Loyalty Card, or do you want to know if it suits your barbershop? Write to us.</value>
+  </data>
+  <data name="NameLabel" xml:space="preserve">
+    <value>Your name</value>
+  </data>
+  <data name="ShopLabel" xml:space="preserve">
+    <value>Your barbershop</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>optional</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Your email address</value>
+  </data>
+  <data name="MessageLabel" xml:space="preserve">
+    <value>Your question</value>
+  </data>
+  <data name="WebsiteLabel" xml:space="preserve">
+    <value>Leave this field empty</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="ContactPrivacy" xml:space="preserve">
+    <value>We only use what you fill in to answer you.</value>
+  </data>
+  <data name="SentTitle" xml:space="preserve">
+    <value>Your message has been sent</value>
+  </data>
+  <data name="SentText" xml:space="preserve">
+    <value>Thank you. We will answer at the email address you filled in.</value>
+  </data>
+  <data name="SendAnother" xml:space="preserve">
+    <value>Send another message</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Fill in your name.</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>Fill in your email address.</value>
+  </data>
+  <data name="EmailWrong" xml:space="preserve">
+    <value>This is not a valid email address.</value>
+  </data>
+  <data name="MessageRequired" xml:space="preserve">
+    <value>Fill in your question.</value>
+  </data>
+  <data name="TextTooLong" xml:space="preserve">
+    <value>This text has at most {1} characters.</value>
+  </data>
+  <data name="SendFailed" xml:space="preserve">
+    <value>Your message could not be sent. Try again later.</value>
+  </data>
+  <data name="TooManyMessages" xml:space="preserve">
+    <value>Too many messages were sent. Try again in an hour.</value>
+  </data>
+  <data name="ContactEmailSubject" xml:space="preserve">
+    <value>Question from {0} through the website</value>
+  </data>
+  <data name="ContactMail" xml:space="preserve">
+    <value>Or by email</value>
+  </data>
+  <data name="ContactReady" xml:space="preserve">
+    <value>Already decided?</value>
+  </data>
+  <data name="ContactReadyText" xml:space="preserve">
+    <value>You can register your barbershop in the app right away. We check your request and email you.</value>
+  </data>
+  <data name="ContactCustomer" xml:space="preserve">
+    <value>Are you a customer of a barbershop?</value>
+  </data>
+  <data name="ContactCustomerText" xml:space="preserve">
+    <value>Ask your question about points or appointments in the shop itself. We do not see your card.</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>Privacy on this website</value>
+  </data>
+  <data name="PrivacyDescription" xml:space="preserve">
+    <value>What this website does with your data.</value>
+  </data>
+  <data name="PrivacyIntro" xml:space="preserve">
+    <value>This page is about the website Barber Loyalty. The app Loyalty Card has its own privacy policy.</value>
+  </data>
+  <data name="PrivacyApp" xml:space="preserve">
+    <value>Read the privacy policy of the app</value>
+  </data>
+  <data name="PrivacyUpdated" xml:space="preserve">
+    <value>Last updated: 22 December 2026</value>
+  </data>
+  <data name="PrivacyForm" xml:space="preserve">
+    <value>The contact form</value>
+  </data>
+  <data name="PrivacyFormText" xml:space="preserve">
+    <value>If you use the contact form, we receive your name, your email address, your question and, if you fill it in, the name of your barbershop. We use this only to answer you. The website itself does not store it: Brevo sends it to our mailbox. To prevent misuse, the website remembers for one hour from which internet address a message was sent.</value>
+  </data>
+  <data name="PrivacyCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="PrivacyCookiesText" xml:space="preserve">
+    <value>If you choose light or dark yourself, a cookie remembers that choice until a year after your last visit. On the contact page, a second cookie protects the form against misuse. The website needs these two to do what you ask, so there is no cookie banner. There are no advertising cookies, no tracking and no statistics.</value>
+  </data>
+  <data name="PrivacyRights" xml:space="preserve">
+    <value>Your rights</value>
+  </data>
+  <data name="PrivacyRightsText" xml:space="preserve">
+    <value>You can ask us for a copy of the messages you sent, or ask us to delete them. Write to us through the contact page. If you think your data is not handled well, you can complain to the data protection authority of your country. In Belgium that is the Data Protection Authority.</value>
+  </data>
+  <data name="NotFoundTitle" xml:space="preserve">
+    <value>This page does not exist</value>
+  </data>
+  <data name="NotFoundText" xml:space="preserve">
+    <value>The address is wrong, or the page has moved.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="ErrorText" xml:space="preserve">
+    <value>That is our fault, not yours. Try again in a moment.</value>
+  </data>
+  <data name="BackHome" xml:space="preserve">
+    <value>To the home page</value>
+  </data>
+  <data name="FooterText" xml:space="preserve">
+    <value>The digital loyalty card for barbershops.</value>
+  </data>
+  <data name="AltPhoneCard" xml:space="preserve">
+    <value>The loyalty card of a customer on a phone, with 4 of 7 points</value>
+  </data>
+  <data name="AltPhoneBook" xml:space="preserve">
+    <value>Choosing a barber in the app on a phone</value>
+  </data>
+  <data name="AltPhoneTicket" xml:space="preserve">
+    <value>Confirming an appointment on a phone</value>
+  </data>
+  <data name="AltPhoneFree" xml:space="preserve">
+    <value>The phone of a customer shows that this visit is free</value>
+  </data>
+  <data name="AltTabletCode" xml:space="preserve">
+    <value>The QR code of a new visit on the tablet at the counter</value>
+  </data>
+  <data name="AltTabletFree" xml:space="preserve">
+    <value>The tablet at the counter shows the name of the customer and that the haircut is free</value>
+  </data>
+  <data name="AltTabletAgenda" xml:space="preserve">
+    <value>The agenda of a barbershop on a tablet, with a column for each barber</value>
+  </data>
+  <data name="SampleNote" xml:space="preserve">
+    <value>The names in the pictures are made up.</value>
+  </data>
+</root>

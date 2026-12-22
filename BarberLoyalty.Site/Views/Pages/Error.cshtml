@@ -1,0 +1,16 @@
+@model int
+@{
+    var missing = Model == 404;
+    ViewData["Title"] = L[missing ? "NotFoundTitle" : "ErrorTitle"].Value;
+}
+<section class="field head alone">
+    <div class="pole" aria-hidden="true"></div>
+    <div class="wrap">
+        <h1>@ViewData["Title"]</h1>
+        <p class="lead">@L[missing ? "NotFoundText" : "ErrorText"]</p>
+        <p class="actions">
+            <a class="button" href="@SitePages.Path(SitePages.Home)">@L["BackHome"]</a>
+            <a class="button second" href="@SitePages.Path(SitePages.Contact)">@L["GetInTouch"]</a>
+        </p>
+    </div>
+</section>

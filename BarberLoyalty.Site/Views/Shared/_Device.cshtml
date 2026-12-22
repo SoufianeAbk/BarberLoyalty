@@ -1,0 +1,9 @@
+@model Device
+@{
+    var (width, height) = Model.Size;
+}
+@* Only the picture of the theme on screen is loaded: the other one is not displayed. *@
+<div class="device @(Model.IsPhone ? "phone" : "tablet") @Model.Look">
+    <img class="in-light" src="~/images/app/@(Model.Picture)-@(SiteLanguages.Current)-light.webp" asp-append-version="true" width="@width" height="@height" alt="@Model.Alt" loading="lazy" decoding="async" />
+    <img class="in-dark" src="~/images/app/@(Model.Picture)-@(SiteLanguages.Current)-dark.webp" asp-append-version="true" width="@width" height="@height" alt="@(Model.Look == "split" ? "" : Model.Alt)" loading="lazy" decoding="async" />
+</div>

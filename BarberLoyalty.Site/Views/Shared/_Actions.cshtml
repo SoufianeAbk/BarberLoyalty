@@ -1,0 +1,12 @@
+@* The way to start: register in the app when its address is known, and always the contact page. *@
+<p class="actions">
+    @if (Settings.Value.RegisterShop is { } register)
+    {
+        <a class="button" href="@register">@L["RegisterShop"]</a>
+        <a class="button second" href="@SitePages.Path(SitePages.Contact)">@L["GetInTouch"]</a>
+    }
+    else
+    {
+        <a class="button" href="@SitePages.Path(SitePages.Contact)">@L["GetInTouch"]</a>
+    }
+</p>
