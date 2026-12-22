@@ -1,15 +1,15 @@
-# Overeenkomst BarberLoyalty en kapperszaak
+# Overeenkomst Loyalty Card en kapperszaak
 
 > **Concept, geen juridisch advies.** Laat deze tekst nakijken door een jurist voor je ze gebruikt, en vul in wat tussen [vierkante haken] staat. Haal dit kader weg uit de versie die je laat tekenen.
 
 **Tussen**
 
-- **het platform**: [naam van wie BarberLoyalty beheert], [adres], [ondernemingsnummer, als je er een hebt], [e-mailadres];
+- **het platform**: [naam van wie Loyalty Card beheert], [adres], [ondernemingsnummer, als je er een hebt], [e-mailadres];
 - **de zaak**: [naam van de kapperszaak], [adres], [ondernemingsnummer], [e-mailadres].
 
 ## 1. Waarover het gaat
 
-BarberLoyalty is een app met een digitale klantenkaart en een agenda voor kapperszaken. Het platform laat de zaak de app gebruiken voor haar eigen klanten.
+Loyalty Card is een app met een digitale klantenkaart en een agenda voor kapperszaken. Het platform laat de zaak de app gebruiken voor haar eigen klanten.
 
 ## 2. Wat het platform doet
 

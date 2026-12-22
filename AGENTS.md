@@ -1,4 +1,6 @@
-# BarberLoyalty
+# Loyalty Card and Barber Loyalty
+
+**Loyalty Card** is the app: what customers and barbers see is always called that. **Barber Loyalty** is the name of the separate website that promotes the app to barbershops. The code, the projects, the database and the Azure app keep their first name, `BarberLoyalty`.
 
 Digital loyalty card platform for barbershops, replacing paper cards. Many barbershops use the same app: each shop has its own customers, its own loyalty program and its own admin, and a customer keeps one card per shop. Customers install it as a Progressive Web App (PWA) on iPhone and Android. A shop's admin (the barber) uses it on a tablet or phone at the counter.
 
@@ -6,7 +8,7 @@ The app started as a one-shop app and the goal is to offer it to more barbershop
 
 ## Stack
 
-- .NET 11, ASP.NET Core MVC. One web project, `BarberLoyalty.Web`, for customer and admin pages
+- .NET 11, ASP.NET Core MVC. `BarberLoyalty.Web` is the app, for customer and admin pages. `BarberLoyalty.Site` is the website (phase 15): no database, and nothing shared with the app
 - Tests: `BarberLoyalty.Tests` (xUnit)
 - Entity Framework Core. SQL Server LocalDB in development, Azure SQL in production
 - ASP.NET Core Identity (the solution comes from the MVC template with Individual Accounts)
@@ -70,6 +72,13 @@ If two phones scan the same code, only one may succeed. Limit attempts on the ba
   - Android: Chrome, "Install app".
 - Tell customers to register inside the installed app, because on iPhone its storage is separate from Safari.
 
+## Light and dark
+
+- Light is white and red, dark is black and red. Both keep the frosted glass.
+- The app and the website follow the device until someone presses the button in the header. The choice is kept in a cookie for a year.
+- A colour that differs gets a name with a light and a dark value at the top of the stylesheet. Rules further down use only those names.
+- A QR code stays black on solid white, also in the dark.
+
 ## Privacy
 
 - Store only name, email, which shops a customer joined, and visit records.
@@ -102,6 +111,8 @@ Phases 1 to 7 are done. The platform phases follow `docs/multi-shop.md`, which h
 11. **Privacy and legal.** A privacy policy that fits shops and the platform, and text for the agreement with each shop. Check the Dutch and French of everything new.
 12. **Capacity.** Size Azure (App Service and database) by the number of shops, plus backups and monitoring. Ask before creating anything that costs money. Waits for the launch.
 13. **Several barbers.** A shop lists its barbers, a customer chooses one or has no preference, and each barber has days off. Built before phase 12.
+14. **Loyalty Card and dark mode.** The app is called Loyalty Card, and has a light and a dark theme with a button in the header.
+15. **The website Barber Loyalty.** A separate site in Dutch, French and English that presents Loyalty Card to barbershops: home, features, about us, contact. Light and dark like the app.
 
 ## Working rules
 

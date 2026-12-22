@@ -54,16 +54,25 @@
         && (privateVisit is null || privateVisit == (Context.Request.Query["privateVisit"] == "true"))
             ? "page"
             : null;
+
+    // Light or dark, when someone chose it. Otherwise js/theme.js asks the phone.
+    var theme = Themes.Chosen(Context.Request);
+
+    // Where the language and the light or dark button bring someone back. The answer to a form has
+    // no address of its own to go back to.
+    var backTo = HttpMethods.IsGet(Context.Request.Method)
+        ? $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}"
+        : "/";
 }
 <!DOCTYPE html>
-<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" @(theme is null ? null : Html.Raw($"data-bs-theme=\"{theme}\""))>
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - @L["AppName"]</title>
 
     <link rel="manifest" href="~/manifest.webmanifest" />
-    <meta name="theme-color" content="#cf0014" />
+    <meta name="theme-color" content="#cf0014" data-light="#cf0014" data-dark="#b50010" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="@L["AppName"]" />
     <link rel="apple-touch-icon" href="~/icons/apple-touch-icon.png" asp-append-version="true" />
@@ -74,6 +83,9 @@
     <link rel="preload" href="~/lib/barlow-condensed/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @* Not at the end of the page like the others: it decides between light and dark before the page
+       is drawn. *@
+    <script src="~/js/theme.js" asp-append-version="true"></script>
 </head>
 <body class="d-flex flex-column min-vh-100">
     @{
@@ -163,6 +175,15 @@
                         </li>
                     </ul>
                 }
+                @* On every page, also for visitors. See js/theme.js. *@
+                <form method="post" asp-area="" asp-controller="Theme" asp-action="Set" class="theme-switch" data-theme-form>
+                    <input type="hidden" name="returnUrl" value="@backTo" />
+                    <button type="submit" name="theme" value="@(theme == Themes.Dark ? Themes.Light : Themes.Dark)"
+                            class="theme-button" aria-label="@L["DarkMode"]" title="@L["DarkMode"]" aria-pressed="false" data-theme-button>
+                        <span class="only-light"><icon name="moon" /></span>
+                        <span class="only-dark"><icon name="sun" /></span>
+                    </button>
+                </form>
             </div>
         </nav>
         @if (IsSectionDefined("Steps"))
@@ -199,7 +220,7 @@
                 {
                     var current = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
                     <form method="post" asp-area="" asp-controller="Language" asp-action="Set" class="container mt-2">
-                        <input type="hidden" name="returnUrl" value="@($"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}")" />
+                        <input type="hidden" name="returnUrl" value="@backTo" />
                         <div class="d-flex flex-wrap justify-content-center gap-2 small" role="group" aria-label="@L["LanguageSwitch"]">
                             @foreach (var (code, name) in Languages.All)
                             {

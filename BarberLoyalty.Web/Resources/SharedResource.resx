@@ -14,7 +14,7 @@
   </resheader>
 
   <data name="AppName" xml:space="preserve">
-    <value>BarberLoyalty</value>
+    <value>Loyalty Card</value>
   </data>
   <data name="MainNavigation" xml:space="preserve">
     <value>Main navigation</value>
@@ -378,7 +378,7 @@
     <value>You are offline</value>
   </data>
   <data name="OfflineText" xml:space="preserve">
-    <value>BarberLoyalty needs an internet connection to show your card and to record your visit. Check your connection and try again.</value>
+    <value>Loyalty Card needs an internet connection to show your card and to record your visit. Check your connection and try again.</value>
   </data>
   <data name="OfflineRetry" xml:space="preserve">
     <value>Try again</value>
@@ -414,6 +414,9 @@
   <data name="LanguageSwitch" xml:space="preserve">
     <value>Language</value>
   </data>
+  <data name="DarkMode" xml:space="preserve">
+    <value>Dark mode</value>
+  </data>
 
   <data name="InstallTitle" xml:space="preserve">
     <value>Install the app</value>
@@ -422,7 +425,7 @@
     <value>How to install the app</value>
   </data>
   <data name="InstallIntro" xml:space="preserve">
-    <value>Put BarberLoyalty on your Home Screen. It then opens like any other app, and your card is one tap away.</value>
+    <value>Put Loyalty Card on your Home Screen. It then opens like any other app, and your card is one tap away.</value>
   </data>
   <data name="InstalledNote" xml:space="preserve">
     <value>You are using the installed app, so there is nothing to install.</value>
@@ -443,7 +446,7 @@
     <value>Keep “Open as Web App” switched on, then tap Add.</value>
   </data>
   <data name="InstallIphoneStep5" xml:space="preserve">
-    <value>Open BarberLoyalty from your Home Screen.</value>
+    <value>Open Loyalty Card from your Home Screen.</value>
   </data>
   <data name="InstallAndroidTitle" xml:space="preserve">
     <value>Android</value>
@@ -458,7 +461,7 @@
     <value>Tap “Install app” and confirm.</value>
   </data>
   <data name="InstallAndroidStep4" xml:space="preserve">
-    <value>Open BarberLoyalty from your Home Screen or your list of apps.</value>
+    <value>Open Loyalty Card from your Home Screen or your list of apps.</value>
   </data>
   <data name="InstallAccountTitle" xml:space="preserve">
     <value>Create your account inside the installed app</value>
@@ -480,22 +483,22 @@
     <value>Privacy policy</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
-    <value>BarberLoyalty is a digital loyalty card for barbershops. It replaces the paper card and lets you book appointments. This page explains which data is kept, who is responsible for it, and what you can do about it.</value>
+    <value>Loyalty Card is a digital loyalty card for barbershops. It replaces the paper card and lets you book appointments. This page explains which data is kept, who is responsible for it, and what you can do about it.</value>
   </data>
   <data name="PrivacyUpdated" xml:space="preserve">
-    <value>Last updated: 10 December 2026</value>
+    <value>Last updated: 22 December 2026</value>
   </data>
   <data name="PrivacyWhoTitle" xml:space="preserve">
     <value>Who is responsible</value>
   </data>
   <data name="PrivacyWhoPlatform" xml:space="preserve">
-    <value>{0} runs BarberLoyalty and is responsible for your account: your name, your email address and signing in. You have one account for all barbershops.</value>
+    <value>{0} runs Loyalty Card and is responsible for your account: your name, your email address and signing in. You have one account for all barbershops.</value>
   </data>
   <data name="PrivacyWhoPlatformUnnamed" xml:space="preserve">
-    <value>The people who run BarberLoyalty are responsible for your account: your name, your email address and signing in. You have one account for all barbershops.</value>
+    <value>The people who run Loyalty Card are responsible for your account: your name, your email address and signing in. You have one account for all barbershops.</value>
   </data>
   <data name="PrivacyWhoShops" xml:space="preserve">
-    <value>Each barbershop where you have a card is responsible for what it keeps about you: your card, your visits and your appointments there. BarberLoyalty looks after this for the shop, and only does with it what is needed to run the app.</value>
+    <value>Each barbershop where you have a card is responsible for what it keeps about you: your card, your visits and your appointments there. Loyalty Card looks after this for the shop, and only does with it what is needed to run the app.</value>
   </data>
   <data name="PrivacyQuestionsPlatform" xml:space="preserve">
     <value>Questions about your account? Email</value>
@@ -552,7 +555,7 @@
     <value>A barbershop sees only its own customers: your name, email address, visits, point changes and appointments there, including the address of a private visit. It can fix your points, cancel an appointment or remove you from the shop. It cannot see your cards at other shops. Other customers cannot see anything about you: for them, a time you booked is simply not free.</value>
   </data>
   <data name="PrivacySeeOperator" xml:space="preserve">
-    <value>The app shows the people who run BarberLoyalty how many customers and visits each shop has, not who they are. They can reach the database itself, and only do so to keep the app running and to fix problems.</value>
+    <value>The app shows the people who run Loyalty Card how many customers and visits each shop has, not who they are. They can reach the database itself, and only do so to keep the app running and to fix problems.</value>
   </data>
   <data name="PrivacySeeServices" xml:space="preserve">
     <value>The app runs on Microsoft Azure in the European Union, so Microsoft stores the data. The emails with your sign-in code and about your appointments are sent by Brevo, a French company, which receives your email address and what is in the email. Both only do this to run the app.</value>
@@ -561,13 +564,13 @@
     <value>Cookies and storage on your phone</value>
   </data>
   <data name="PrivacyCookiesText" xml:space="preserve">
-    <value>The app uses a cookie to keep you signed in. It stays valid for about half a year while you use the app, or until you sign out. A second cookie protects the forms against misuse. If you choose a language yourself, a third cookie remembers that choice for a year. The app needs these cookies to do what you ask, so there is no cookie banner. It has no advertising cookies, no tracking and no analytics. The installed app also keeps one page on your phone, the “You are offline” page, which holds nothing personal.</value>
+    <value>The app uses a cookie to keep you signed in. It stays valid for about half a year while you use the app, or until you sign out. A second cookie protects the forms against misuse. If you choose a language yourself, a third cookie remembers that choice for a year. A fourth does the same if you switch between light and dark yourself. The app needs these cookies to do what you ask, so there is no cookie banner. It has no advertising cookies, no tracking and no analytics. The installed app also keeps one page on your phone, the “You are offline” page, which holds nothing personal.</value>
   </data>
   <data name="PrivacyHowLongTitle" xml:space="preserve">
     <value>How long it is kept</value>
   </data>
   <data name="PrivacyHowLongText" xml:space="preserve">
-    <value>Your account is kept until you delete it. What a barbershop keeps about you goes when you leave that shop, when the shop removes you, or when you delete your account. When a barbershop stops using BarberLoyalty, it is switched off at once, and after 30 days everything it kept is deleted.</value>
+    <value>Your account is kept until you delete it. What a barbershop keeps about you goes when you leave that shop, when the shop removes you, or when you delete your account. When a barbershop stops using Loyalty Card, it is switched off at once, and after 30 days everything it kept is deleted.</value>
   </data>
   <data name="PrivacyHowLongMore" xml:space="preserve">
     <value>A cancelled appointment is removed at once, and a past one after about a month. Backups of the database, kept in case something breaks, can still hold your data for up to 7 days after it was removed. A sign-in code works for 10 minutes. To stop misuse, the server also remembers for one day how many sign-in codes were asked for an email address and from which internet address. That is only kept in its memory, not in the database. Brevo keeps its own record of the emails it sent, for as long as its rules say.</value>
@@ -582,7 +585,7 @@
     <value>You can also delete your whole account at any time: choose “Delete my account” at the bottom of your card. Your name, email address and everything the barbershops keep about you are then removed for good.</value>
   </data>
   <data name="PrivacyRightsText" xml:space="preserve">
-    <value>You can ask a barbershop for a copy of what it keeps about you, or to correct it, and ask the people who run BarberLoyalty the same about your account. If you think your data is not handled well, you can complain to the data protection authority of your country. In Belgium that is the Data Protection Authority.</value>
+    <value>You can ask a barbershop for a copy of what it keeps about you, or to correct it, and ask the people who run Loyalty Card the same about your account. If you think your data is not handled well, you can complain to the data protection authority of your country. In Belgium that is the Data Protection Authority.</value>
   </data>
 
   <data name="AccountSectionTitle" xml:space="preserve">
@@ -1179,7 +1182,7 @@
     <value>A barbershop wants to join</value>
   </data>
   <data name="ShopRequestEmailText" xml:space="preserve">
-    <value>A barbershop asked to be added to BarberLoyalty. Open the app and go to Shops to see the request, and to approve it or turn it down.</value>
+    <value>A barbershop asked to be added to Loyalty Card. Open the app and go to Shops to see the request, and to approve it or turn it down.</value>
   </data>
   <data name="ShopApprovedEmailSubject" xml:space="preserve">
     <value>{0} is approved</value>
@@ -1197,7 +1200,7 @@
     <value>Questions about this? Write to {0}.</value>
   </data>
   <data name="PrivacyKeepShopRequests" xml:space="preserve">
-    <value>If you ask to add your barbershop, the app keeps the name, address and phone number of the shop, so that the people who run BarberLoyalty can check your request. They see your name and email address with it. Once approved, the details stay with your shop, and you can change them in its settings. A request that is turned down is deleted, and so is a waiting one when you delete your account.</value>
+    <value>If you ask to add your barbershop, the app keeps the name, address and phone number of the shop, so that the people who run Loyalty Card can check your request. They see your name and email address with it. Once approved, the details stay with your shop, and you can change them in its settings. A request that is turned down is deleted, and so is a waiting one when you delete your account.</value>
   </data>
   <data name="ShopIsDisabled" xml:space="preserve">
     <value>Disabled</value>
@@ -1260,7 +1263,7 @@
     <value>Sorry! You cannot book another time there in the app for now.</value>
   </data>
   <data name="ShopDeleteDue" xml:space="preserve">
-    <value>Has it stopped using BarberLoyalty? Then delete it on {0}: the privacy policy says its data goes after 30 days.</value>
+    <value>Has it stopped using Loyalty Card? Then delete it on {0}: the privacy policy says its data goes after 30 days.</value>
   </data>
   <data name="TeamTitle" xml:space="preserve">
     <value>Barbers</value>

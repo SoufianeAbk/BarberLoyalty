@@ -33,7 +33,12 @@ html {
 
 /* One family of bright reds, down to almost white. White text only goes on --red-500 or
    darker, where it stays easy to read. The same reds are repeated in Views/Home/Offline.cshtml,
-   the manifest and the icons, which cannot use these names. */
+   the manifest and the icons, which cannot use these names.
+
+   Light is white and red, dark is black and red. The reds are the same in both. Every other colour
+   has a name for what it is for, with its light value here and its dark value in the block after
+   this one: a rule further down never says for itself what is light or dark. The attribute on the
+   page is set by js/theme.js. */
 :root {
   --red-900: #99000d;
   --red-800: #b50010;
@@ -47,6 +52,37 @@ html {
   --ink: #261619;
   --ink-soft: #6f585c;
 
+  /* Red letters on a pane: what counts, headings, the largest numbers and the smallest words. */
+  --accent: var(--red-700);
+  --heading: var(--red-900);
+  --accent-large: var(--red-600);
+  --accent-small: var(--red-800);
+
+  /* The page: the header, the fade under it, and what lies over that fade. */
+  --page: #fff;
+  --header: linear-gradient(180deg, var(--red-700) 0%, var(--red-500) 100%);
+  --header-glow: rgba(255, 255, 255, 0.18);
+  --fade: linear-gradient(180deg,
+    var(--red-500) 0%,
+    #ec2734 12%,
+    #ef4450 25%,
+    #f36a74 38%,
+    #f7949b 52%,
+    #fbbdc1 66%,
+    #fde0e2 80%,
+    var(--red-50) 90%,
+    #fff 100%);
+  --glow-one: rgba(255, 143, 149, 0.45);
+  --glow-two: rgba(234, 21, 36, 0.2);
+  --page-foot: linear-gradient(0deg, var(--red-100) 0, rgba(255, 244, 244, 0.85) 5rem, rgba(255, 244, 244, 0) 12rem);
+
+  /* What a pane throws on the page behind it, as red, green, blue. */
+  --shade: 153, 0, 13;
+
+  /* The page on screen, in the menu and in the steps. */
+  --here: rgba(255, 255, 255, 0.95);
+  --here-ink: var(--red-800);
+
   /* The letters of titles, names, times and points: narrow, bold capitals. Until the font is
      there, or for letters it does not have, a device uses a narrow typeface of its own. */
   --display: "Barlow Condensed", "DIN Condensed", "Avenir Next Condensed", "sans-serif-condensed", "Roboto Condensed",
@@ -55,15 +91,78 @@ html {
   /* The room between the edge of a pane and what is on it. */
   --pad: 1.15rem;
 
+  /* The sheet of a page, a ticket, and the footer. --solid is what they become where nothing may
+     shine through. */
+  --sheet: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0, rgba(255, 255, 255, 0.78) 8rem, rgba(255, 255, 255, 0.72) 100%);
+  --sheet-rim: rgba(255, 255, 255, 0.65);
+  --ticket: linear-gradient(180deg, rgba(255, 255, 255, 0.93), rgba(255, 244, 244, 0.88));
+  --footer: rgba(255, 255, 255, 0.5);
+  --footer-rim: rgba(255, 255, 255, 0.8);
+  --side: linear-gradient(180deg, rgba(255, 244, 244, 0.5) 0%, rgba(255, 143, 149, 0.28) 100%);
+  --veil: rgba(153, 0, 13, 0.3);
+  --solid: #fff;
+
+  /* The bright line along the top of a pane, and the ring around a round picture. */
+  --gleam: rgba(255, 255, 255, 0.9);
+  --ring: rgba(255, 255, 255, 0.95);
+
+  /* The round pane under the emblem. */
+  --round: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14));
+  --round-rim: rgba(255, 255, 255, 0.65);
+
+  /* A pane that must stand out from the glass it lies on. */
+  --note: #fff;
+  --switch: rgba(255, 255, 255, 0.92);
+
+  /* A touch of red: under the pointer, pressed, a taken row, a band from edge to edge. */
+  --tint: rgba(255, 225, 227, 0.75);
+  --tint-pressed: var(--red-100);
+  --tint-row: rgba(255, 143, 149, 0.25);
+  --band: linear-gradient(90deg, rgba(255, 143, 149, 0.16), rgba(255, 143, 149, 0.4) 50%, rgba(255, 143, 149, 0.16));
+
+  /* The main button when it cannot be pressed. */
+  --main-disabled: var(--red-300);
+
+  /* Clear glass: the quieter buttons. */
+  --clear: rgba(255, 255, 255, 0.55);
+  --clear-hover: rgba(255, 244, 244, 0.85);
+  --clear-rim: rgba(255, 255, 255, 0.9);
+  --clear-edge: rgba(207, 0, 20, 0.14);
+  --clear-red: var(--red-300);
+
+  /* Deleting must not look like the red main button: the opposite of the page. */
+  --delete: #2b1114;
+  --delete-hover: #000;
+  --delete-ink: #fff;
+  --delete-line: #b9a6a9;
+
+  /* Fields. */
+  --field: rgba(255, 255, 255, 0.8);
+  --field-focus: rgba(255, 255, 255, 0.92);
+  --field-line: rgba(153, 0, 13, 0.2);
+  --field-hint: #92777b;
+  --disabled: #a99497;
+
+  /* Messages keep their green and amber. */
+  --good: rgba(209, 231, 221, 0.9);
+  --careful: rgba(255, 243, 205, 0.9);
+  --scan-good: rgba(240, 250, 244, 0.92);
+  --scan-careful: rgba(255, 250, 235, 0.92);
+
+  /* The small pill on an appointment. */
+  --badge: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 225, 227, 0.55));
+  --badge-line: rgba(207, 0, 20, 0.25);
+
   /* The one pane of glass of every window and table on the sheet. */
   --glass-pane: linear-gradient(165deg, rgba(255, 244, 244, 0.85) 0%, rgba(255, 255, 255, 0.55) 75%);
   --glass-rim: rgba(255, 255, 255, 0.85);
   --glass-line: rgba(207, 0, 20, 0.1);
   --glass-shade:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 var(--gleam),
     0 0 0 1px rgba(207, 0, 20, 0.1),
-    0 0.9rem 1.75rem -1.25rem rgba(153, 0, 13, 0.5);
+    0 0.9rem 1.75rem -1.25rem rgba(var(--shade), 0.5);
 
+  --bs-body-bg: var(--page);
   --bs-primary: var(--red-700);
   --bs-primary-rgb: 207, 0, 20;
   --bs-body-color: var(--ink);
@@ -75,6 +174,107 @@ html {
   --bs-link-color-rgb: 207, 0, 20;
   --bs-link-hover-color: var(--red-800);
   --bs-link-hover-color-rgb: 181, 0, 16;
+}
+
+/* Black and red. The panes are dark glass with a light rim, and red letters are lighter than in
+   the light, because the bright red is hard to read on black. */
+[data-bs-theme="dark"] {
+  --line: rgba(255, 255, 255, 0.14);
+  --ink: #f8eeee;
+  --ink-soft: #c9b0b3;
+
+  --accent: #ff7a81;
+  --heading: #ff9ca1;
+  --accent-large: #ff5a64;
+  --accent-small: #ffb6ba;
+
+  --page: #0b0506;
+  --header: linear-gradient(180deg, #b50010 0%, #8c000c 100%);
+  --header-glow: rgba(255, 255, 255, 0.12);
+  --fade: linear-gradient(180deg,
+    #8c000c 0%,
+    #7c000b 12%,
+    #690109 26%,
+    #520208 42%,
+    #390307 58%,
+    #230406 74%,
+    #140506 88%,
+    #0b0506 100%);
+  --glow-one: rgba(234, 21, 36, 0.3);
+  --glow-two: rgba(207, 0, 20, 0.26);
+  --page-foot: linear-gradient(0deg, rgba(153, 0, 13, 0.4) 0, rgba(80, 0, 8, 0.2) 5rem, rgba(11, 5, 6, 0) 12rem);
+
+  --shade: 0, 0, 0;
+
+  --here: rgba(11, 5, 6, 0.78);
+  --here-ink: #fff;
+
+  --sheet: linear-gradient(180deg, rgba(20, 10, 12, 0.76) 0, rgba(20, 10, 12, 0.68) 8rem, rgba(22, 12, 14, 0.6) 100%);
+  --sheet-rim: rgba(255, 255, 255, 0.16);
+  --ticket: linear-gradient(180deg, rgba(34, 17, 20, 0.92), rgba(20, 10, 12, 0.9));
+  --footer: rgba(255, 255, 255, 0.07);
+  --footer-rim: rgba(255, 255, 255, 0.16);
+  --side: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(234, 21, 36, 0.16) 100%);
+  --veil: rgba(11, 5, 6, 0.6);
+  --solid: #170c0e;
+
+  --gleam: rgba(255, 255, 255, 0.14);
+  --ring: rgba(255, 255, 255, 0.2);
+
+  --round: linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+  --round-rim: rgba(255, 255, 255, 0.24);
+
+  --note: rgba(255, 255, 255, 0.07);
+  --switch: rgba(20, 10, 12, 0.8);
+
+  --tint: rgba(234, 21, 36, 0.2);
+  --tint-pressed: rgba(234, 21, 36, 0.32);
+  --tint-row: rgba(234, 21, 36, 0.22);
+  --band: linear-gradient(90deg, rgba(234, 21, 36, 0.1), rgba(234, 21, 36, 0.32) 50%, rgba(234, 21, 36, 0.1));
+
+  --main-disabled: #6d2a30;
+
+  --clear: rgba(255, 255, 255, 0.08);
+  --clear-hover: rgba(255, 255, 255, 0.15);
+  --clear-rim: rgba(255, 255, 255, 0.2);
+  --clear-edge: rgba(0, 0, 0, 0.3);
+  --clear-red: rgba(255, 122, 129, 0.55);
+
+  --delete: #f8eeee;
+  --delete-hover: #fff;
+  --delete-ink: #2b1114;
+  --delete-line: rgba(255, 255, 255, 0.4);
+
+  --field: rgba(0, 0, 0, 0.34);
+  --field-focus: rgba(0, 0, 0, 0.5);
+  --field-line: rgba(255, 255, 255, 0.26);
+  --field-hint: #a78e91;
+  --disabled: #8d7679;
+
+  --good: rgba(17, 66, 43, 0.75);
+  --careful: rgba(84, 61, 5, 0.75);
+  --scan-good: rgba(15, 52, 35, 0.8);
+  --scan-careful: rgba(66, 49, 8, 0.8);
+
+  --badge: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(234, 21, 36, 0.24));
+  --badge-line: rgba(255, 122, 129, 0.45);
+
+  --glass-pane: linear-gradient(165deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.045) 75%);
+  --glass-rim: rgba(255, 255, 255, 0.15);
+  --glass-line: rgba(255, 255, 255, 0.11);
+  --glass-shade:
+    inset 0 1px 0 var(--gleam),
+    0 0.9rem 1.75rem -1.25rem rgba(var(--shade), 0.9);
+
+  --bs-secondary-rgb: 201, 176, 179;
+  --bs-secondary-color: rgba(248, 238, 238, 0.72);
+  --bs-body-color-rgb: 248, 238, 238;
+  --bs-danger-rgb: 255, 138, 145;
+  --bs-success-rgb: 104, 214, 158;
+  --bs-link-color: var(--accent);
+  --bs-link-color-rgb: 255, 122, 129;
+  --bs-link-hover-color: var(--heading);
+  --bs-link-hover-color-rgb: 255, 156, 161;
 }
 
 @media (min-width: 768px) {
@@ -129,7 +329,7 @@ html {
 }
 
 .accent {
-  color: var(--red-700);
+  color: var(--accent);
   font-size: 1.35rem;
   line-height: 1.15;
   white-space: nowrap;
@@ -168,8 +368,8 @@ html {
   background: linear-gradient(145deg, var(--red-800) 0%, var(--red-600) 60%, var(--red-500) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 0 0 0.25rem rgba(255, 255, 255, 0.95),
-    0 0.9rem 1.5rem -0.5rem rgba(153, 0, 13, 0.55);
+    0 0 0 0.25rem var(--ring),
+    0 0.9rem 1.5rem -0.5rem rgba(var(--shade), 0.55);
   color: #fff;
   font-size: 2.75rem;
   letter-spacing: 0.02em;
@@ -186,8 +386,8 @@ html {
   height: 2.75rem;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 0 0 0.15rem rgba(255, 255, 255, 0.95),
-    0 0.5rem 0.9rem -0.35rem rgba(153, 0, 13, 0.55);
+    0 0 0 0.15rem var(--ring),
+    0 0.5rem 0.9rem -0.35rem rgba(var(--shade), 0.55);
   font-size: 1.25rem;
 }
 
@@ -198,8 +398,8 @@ html {
   color: #fff;
   background:
     url("../images/wallpaper.svg") center bottom / 15rem,
-    radial-gradient(70% 7rem at 92% 0%, rgba(255, 255, 255, 0.18), transparent),
-    linear-gradient(180deg, var(--red-700) 0%, var(--red-500) 100%);
+    radial-gradient(70% 7rem at 92% 0%, var(--header-glow), transparent),
+    var(--header);
 }
 
 /* The header and the page use the width of a tablet. */
@@ -225,6 +425,7 @@ html {
 }
 
 .app-header .navbar > .container {
+  position: relative;
   /* On a phone the name in the middle, with the links in the middle under it. */
   flex-direction: column;
   align-items: center;
@@ -238,10 +439,15 @@ html {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 0.9rem 1.75rem -1.1rem rgba(153, 0, 13, 0.85);
+    0 0.9rem 1.75rem -1.1rem rgba(var(--shade), 0.85);
   /* Blur only: stronger colours behind the glass would change the red of the header. */
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
+}
+
+/* A page without a title in the header: the bar keeps its lower edge. */
+.app-header:not(:has(> .container)) {
+  padding-bottom: 0.5rem;
 }
 
 /* On a tablet the name on the left and the links on the right. */
@@ -275,16 +481,7 @@ html {
   right: 0;
   left: 0;
   height: min(32rem, 100%);
-  background: linear-gradient(180deg,
-    var(--red-500) 0%,
-    #ec2734 12%,
-    #ef4450 25%,
-    #f36a74 38%,
-    #f7949b 52%,
-    #fbbdc1 66%,
-    #fde0e2 80%,
-    var(--red-50) 90%,
-    #fff 100%);
+  background: var(--fade);
 }
 
 /*
@@ -300,9 +497,9 @@ html {
   inset: 0;
   background:
     url("../images/wallpaper.svg") center top / 15rem,
-    radial-gradient(14rem 14rem at 0% 22rem, rgba(255, 143, 149, 0.45), transparent 70%),
-    radial-gradient(18rem 18rem at 100% 34rem, rgba(234, 21, 36, 0.2), transparent 70%),
-    linear-gradient(0deg, var(--red-100) 0, rgba(255, 244, 244, 0.85) 5rem, rgba(255, 244, 244, 0) 12rem);
+    radial-gradient(14rem 14rem at 0% 22rem, var(--glow-one), transparent 70%),
+    radial-gradient(18rem 18rem at 100% 34rem, var(--glow-two), transparent 70%),
+    var(--page-foot);
   pointer-events: none;
 }
 
@@ -334,10 +531,10 @@ html {
 }
 
 .page-art::before {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14));
+  background: var(--round);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.65),
-    0 1.25rem 2.5rem -1rem rgba(153, 0, 13, 0.4);
+    inset 0 0 0 1px var(--round-rim),
+    0 1.25rem 2.5rem -1rem rgba(var(--shade), 0.4);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -350,7 +547,9 @@ html {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  max-width: 100%;
+  /* As much room on the left as the button takes on the right, so that the name stays in the
+     middle. */
+  max-width: calc(100% - 7.5rem);
   margin: 0;
   padding: 0;
   color: #fff;
@@ -378,7 +577,53 @@ html {
   font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1.3;
+  /* Two lines of the same length on a phone, so that the name of the app stays in one piece. */
+  text-wrap: balance;
   text-transform: uppercase;
+}
+
+/* The button for light or dark: on a phone in the corner next to the name, on a tablet after the
+   links. It shows what it changes to. */
+.theme-switch {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.75rem;
+}
+
+.theme-button {
+  display: grid;
+  place-items: center;
+  width: 3.15rem;
+  height: 3.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(var(--shade), 0.32);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.theme-button:hover {
+  background: rgba(var(--shade), 0.5);
+}
+
+[data-bs-theme="dark"] .only-light,
+html:not([data-bs-theme="dark"]) .only-dark {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .theme-switch {
+    position: static;
+    margin-left: auto;
+  }
+
+  .theme-button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 /* On a phone every link is an icon with its name under it, as many next to each other as fit. */
@@ -448,8 +693,38 @@ html {
   }
 }
 
+/* A smaller tablet, or one held upright: a little closer together, so that the links of a customer stay on one
+   line next to the name of the shop. */
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .app-header .navbar > .container {
+    column-gap: 0.75rem;
+  }
+
+  .app-header .navbar-brand {
+    max-width: 13.5rem;
+  }
+
+  .app-header .nav-link {
+    padding-inline: 0.4rem;
+    font-size: 0.86rem;
+  }
+}
+
+/* Someone who runs a shop and the platform has the most links: a little closer together they still
+   fit on one line of a tablet on its side. */
+@media (min-width: 768px) {
+  .app-menu:has(> :nth-child(8)) {
+    gap: 0.1rem;
+  }
+
+  .app-menu:has(> :nth-child(8)) .nav-link {
+    padding-inline: 0.42rem;
+    font-size: 0.86rem;
+  }
+}
+
 /* With a few links there is room for the icon in front of the name. */
-@media (min-width: 992px) {
+@media (min-width: 1100px) {
   .app-menu:not(:has(> :nth-child(7))) .nav-link {
     flex-direction: row;
     gap: 0.45rem;
@@ -464,15 +739,15 @@ html {
 }
 
 .app-header .nav-link:hover {
-  background: rgba(153, 0, 13, 0.3);
+  background: rgba(var(--shade), 0.3);
   color: #fff;
 }
 
 /* The page on screen. */
 .app-header .nav-link[aria-current] {
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 0.6rem 1.1rem -0.7rem rgba(153, 0, 13, 0.9);
-  color: var(--red-800);
+  background: var(--here);
+  box-shadow: 0 0.6rem 1.1rem -0.7rem rgba(var(--shade), 0.9);
+  color: var(--here-ink);
 }
 
 /* The steps of something that takes more than one page: one wide pill for each. */
@@ -498,7 +773,7 @@ html {
   height: 100%;
   padding: 0.35rem 0.6rem;
   border-radius: 999px;
-  background: rgba(153, 0, 13, 0.32);
+  background: rgba(var(--shade), 0.32);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
   color: #fff;
   font-weight: 600;
@@ -508,13 +783,13 @@ html {
 }
 
 a.step:hover {
-  background: rgba(153, 0, 13, 0.5);
+  background: rgba(var(--shade), 0.5);
 }
 
 .step.is-current {
-  background: #fff;
-  box-shadow: 0 0.75rem 1.5rem -0.9rem rgba(153, 0, 13, 0.95);
-  color: var(--red-800);
+  background: var(--here);
+  box-shadow: 0 0.75rem 1.5rem -0.9rem rgba(var(--shade), 0.95);
+  color: var(--here-ink);
 }
 
 /* The title of a page, in white on the red. The soft shade keeps it easy to read over the
@@ -522,7 +797,7 @@ a.step:hover {
 .hero {
   padding-top: 1.1rem;
   padding-bottom: 1.1rem;
-  text-shadow: 0 0.05em 0.4em rgba(153, 0, 13, 0.7);
+  text-shadow: 0 0.05em 0.4em rgba(var(--shade), 0.7);
 }
 
 .hero h1 {
@@ -582,7 +857,7 @@ a.step:hover {
   margin-bottom: 0.8rem;
   padding: 0.3rem 1rem 0.3rem 0.75rem;
   border-radius: 999px;
-  background: rgba(153, 0, 13, 0.32);
+  background: rgba(var(--shade), 0.32);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
   font-weight: 600;
   text-decoration: none;
@@ -590,7 +865,7 @@ a.step:hover {
 }
 
 .back-link:hover {
-  background: rgba(153, 0, 13, 0.5);
+  background: rgba(var(--shade), 0.5);
 }
 
 /* The page itself is a pane of frosted glass over that fade. It is whitest at its top, where the
@@ -598,12 +873,12 @@ a.step:hover {
 .surface {
   margin: 0.75rem auto 0;
   padding: var(--pad);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--sheet-rim);
   border-radius: 1.5rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0, rgba(255, 255, 255, 0.78) 8rem, rgba(255, 255, 255, 0.72) 100%) border-box;
+  background: var(--sheet) border-box;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1.5rem 3rem -1.5rem rgba(153, 0, 13, 0.4);
+    inset 0 1px 0 var(--gleam),
+    0 1.5rem 3rem -1.5rem rgba(var(--shade), 0.4);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
@@ -705,7 +980,7 @@ a.step:hover {
     border: 0 solid;
     border-image: linear-gradient(180deg, var(--red-300), var(--red-600) 45%, var(--red-900)) 1;
     border-right-width: 4px;
-    background: linear-gradient(180deg, rgba(255, 244, 244, 0.5) 0%, rgba(255, 143, 149, 0.28) 100%);
+    background: var(--side);
   }
 
   .split.is-side-last:not(:has(#backup-form[hidden]))::before {
@@ -789,7 +1064,7 @@ a.step:hover {
   margin: 0 auto 1.25rem;
   border-radius: 50%;
   background: url("../images/emblem.svg") center / contain no-repeat;
-  box-shadow: 0 1.25rem 2.25rem -1rem rgba(153, 0, 13, 0.55);
+  box-shadow: 0 1.25rem 2.25rem -1rem rgba(var(--shade), 0.55);
 }
 
 /* The start of the first pages: the picture of the app next to the title. */
@@ -803,12 +1078,12 @@ a.step:hover {
 .welcome img {
   flex: none;
   border-radius: 1.1rem;
-  box-shadow: 0 0.9rem 1.5rem -0.7rem rgba(153, 0, 13, 0.7);
+  box-shadow: 0 0.9rem 1.5rem -0.7rem rgba(var(--shade), 0.7);
 }
 
 .welcome h1 {
   margin-bottom: 0.25rem;
-  color: var(--red-900);
+  color: var(--heading);
   font-size: 2rem;
 }
 
@@ -854,11 +1129,11 @@ a.tile:hover,
 .barber-card:hover,
 .time-card:hover,
 .day-tile:hover {
-  background-color: rgba(255, 225, 227, 0.75);
+  background-color: var(--tint);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 var(--gleam),
     0 0 0 2px var(--red-500),
-    0 1.1rem 1.9rem -1.2rem rgba(153, 0, 13, 0.7);
+    0 1.1rem 1.9rem -1.2rem rgba(var(--shade), 0.7);
   color: var(--ink);
 }
 
@@ -886,7 +1161,7 @@ a.tile:active,
 }
 
 .surface .group-title {
-  color: var(--red-700);
+  color: var(--accent);
 }
 
 .group-title::after {
@@ -950,7 +1225,7 @@ a.tile:active,
 }
 
 .tile > .icon {
-  color: var(--red-700);
+  color: var(--accent);
 }
 
 .tile-tall {
@@ -989,7 +1264,7 @@ a.tile:active,
 }
 
 .feature-card > .icon {
-  color: var(--red-700);
+  color: var(--accent);
   font-size: 1.35rem;
 }
 
@@ -1001,7 +1276,7 @@ a.tile:active,
 }
 
 .notice > .icon {
-  color: var(--red-700);
+  color: var(--accent);
   font-size: 1.35rem;
 }
 
@@ -1058,7 +1333,7 @@ a.tile:active,
 
 .form-note > .icon {
   margin-top: 0.1rem;
-  color: var(--red-700);
+  color: var(--accent);
 }
 
 /* The button that saves a long form stays in sight. */
@@ -1087,7 +1362,7 @@ a.tile:active,
   grid-template-columns: 1fr 1fr;
   gap: 0.3rem;
   padding: 0.3rem;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--switch);
   text-shadow: none;
 }
 
@@ -1106,11 +1381,11 @@ a.tile:active,
 }
 
 .place-choice a:not([aria-current]) {
-  color: var(--red-900);
+  color: var(--heading);
 }
 
 .place-choice a:not([aria-current]):hover {
-  background: rgba(255, 225, 227, 0.75);
+  background: var(--tint);
 }
 
 .place-choice a[aria-current],
@@ -1143,13 +1418,13 @@ a.tile:active,
   padding: 1.1rem var(--pad);
   border: 0 solid var(--red-500);
   border-block-width: 2px;
-  background: linear-gradient(90deg, rgba(255, 143, 149, 0.16), rgba(255, 143, 149, 0.4) 50%, rgba(255, 143, 149, 0.16));
+  background: var(--band);
   color: var(--ink);
   text-align: center;
 }
 
 .any-barber:hover {
-  background-color: rgba(255, 143, 149, 0.3);
+  background-color: var(--tint-row);
   color: var(--ink);
 }
 
@@ -1157,13 +1432,13 @@ a.tile:active,
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--red-900);
+  color: var(--heading);
   font-size: 1.5rem;
   font-weight: 700;
 }
 
 .any-barber-title .icon {
-  color: var(--red-600);
+  color: var(--accent-large);
 }
 
 .barber-grid {
@@ -1209,7 +1484,7 @@ a.tile:active,
 
 .barber-free {
   margin-top: -0.35rem;
-  color: var(--red-800);
+  color: var(--accent-small);
   font-weight: 700;
 }
 
@@ -1247,7 +1522,7 @@ a.tile:active,
 }
 
 .day-number {
-  color: var(--red-700);
+  color: var(--accent);
   font-size: 1.9rem;
   line-height: 1.05;
 }
@@ -1322,7 +1597,7 @@ a.tile:active,
 }
 
 .time-value {
-  color: var(--red-700);
+  color: var(--accent);
   font-size: 1.9rem;
   line-height: 1;
 }
@@ -1338,12 +1613,12 @@ a.tile:active,
   width: 100%;
   max-width: 31rem;
   padding: 1.75rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--footer-rim);
   border-radius: 1.6rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.93), rgba(255, 244, 244, 0.88)) border-box;
+  background: var(--ticket) border-box;
   box-shadow:
-    inset 0 1px 0 #fff,
-    0 2rem 3.5rem -1.5rem rgba(153, 0, 13, 0.6);
+    inset 0 1px 0 var(--gleam),
+    0 2rem 3.5rem -1.5rem rgba(var(--shade), 0.6);
   text-align: center;
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -1353,7 +1628,7 @@ a.tile:active,
   display: block;
   margin: 0 auto 1rem;
   border-radius: 1rem;
-  box-shadow: 0 0.9rem 1.5rem -0.7rem rgba(153, 0, 13, 0.7);
+  box-shadow: 0 0.9rem 1.5rem -0.7rem rgba(var(--shade), 0.7);
 }
 
 .avatar.ticket-logo {
@@ -1373,7 +1648,7 @@ a.tile:active,
 
 .ticket-number {
   margin-bottom: 0.4rem;
-  color: var(--red-600);
+  color: var(--accent-large);
   font-size: 5.5rem;
   line-height: 0.95;
 }
@@ -1391,7 +1666,7 @@ a.tile:active,
 
 .ticket-title {
   margin-bottom: 0.6rem;
-  color: var(--red-900);
+  color: var(--heading);
   font-size: 2.3rem;
 }
 
@@ -1415,15 +1690,15 @@ a.tile:active,
   margin: 1.1rem 0;
   padding: 1rem 1.1rem;
   border-radius: 1.1rem;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(207, 0, 20, 0.1), 0 0.9rem 1.5rem -1.1rem rgba(153, 0, 13, 0.6);
+  background: var(--note);
+  box-shadow: 0 0 0 1px rgba(207, 0, 20, 0.1), 0 0.9rem 1.5rem -1.1rem rgba(var(--shade), 0.6);
   color: var(--ink-soft);
   font-size: 0.95rem;
   text-align: left;
 }
 
 .ticket-note > .icon {
-  color: var(--red-700);
+  color: var(--accent);
   font-size: 1.7rem;
 }
 
@@ -1440,7 +1715,7 @@ a.tile:active,
   place-items: center;
   padding: 1.25rem;
   overflow-y: auto;
-  background: rgba(153, 0, 13, 0.3);
+  background: var(--veil);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -1545,12 +1820,12 @@ body:has(> .ticket-overlay) {
 
 /* A customer is coming: easy to find between the free times. */
 .agenda-list .is-booked {
-  background: rgba(255, 143, 149, 0.25);
+  background: var(--tint-row);
   box-shadow: inset 0.3rem 0 0 var(--red-600);
 }
 
 .surface h2 {
-  color: var(--red-900);
+  color: var(--heading);
 }
 
 .surface a:not(.btn):not([class]) {
@@ -1585,10 +1860,10 @@ body:has(> .ticket-overlay) {
   margin: 0 auto;
   padding: 0.75rem 0;
   border-radius: 1.5rem;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--footer);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
-    0 1rem 2.25rem -1.25rem rgba(153, 0, 13, 0.45);
+    inset 0 0 0 1px var(--footer-rim),
+    0 1rem 2.25rem -1.25rem rgba(var(--shade), 0.45);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -1612,8 +1887,8 @@ body:has(> .ticket-overlay) {
 
 .lang-button {
   --bs-btn-color: var(--ink-soft);
-  --bs-btn-hover-color: var(--red-800);
-  --bs-btn-hover-bg: rgba(255, 255, 255, 0.75);
+  --bs-btn-hover-color: var(--heading);
+  --bs-btn-hover-bg: var(--clear-hover);
   --bs-btn-border-radius: 2rem;
   --bs-btn-padding-x: 0.85rem;
   text-decoration: none;
@@ -1669,7 +1944,7 @@ body:has(> .ticket-overlay) {
   --bs-btn-active-bg: var(--red-800);
   --bs-btn-active-border-color: rgba(255, 255, 255, 0.32);
   --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: var(--red-300);
+  --bs-btn-disabled-bg: var(--main-disabled);
   --bs-btn-disabled-border-color: rgba(255, 255, 255, 0.32);
   /* Shades over the colour, so that hover and press still change it. */
   background-image:
@@ -1682,64 +1957,67 @@ body:has(> .ticket-overlay) {
 }
 
 .btn-outline-primary {
-  --bs-btn-color: var(--red-700);
-  --bs-btn-bg: rgba(255, 255, 255, 0.55);
-  --bs-btn-border-color: var(--red-300);
-  --bs-btn-hover-color: var(--red-800);
-  --bs-btn-hover-bg: rgba(255, 244, 244, 0.85);
+  --bs-btn-color: var(--accent);
+  --bs-btn-bg: var(--clear);
+  --bs-btn-border-color: var(--clear-red);
+  --bs-btn-hover-color: var(--heading);
+  --bs-btn-hover-bg: var(--clear-hover);
   --bs-btn-hover-border-color: var(--red-500);
-  --bs-btn-active-color: var(--red-900);
-  --bs-btn-active-bg: var(--red-100);
+  --bs-btn-active-color: var(--heading);
+  --bs-btn-active-bg: var(--tint-pressed);
   --bs-btn-active-border-color: var(--red-500);
-  box-shadow: 0 0.6rem 1.25rem -0.8rem rgba(153, 0, 13, 0.45);
+  box-shadow: 0 0.6rem 1.25rem -0.8rem rgba(var(--shade), 0.45);
 }
 
 /* The quieter choice next to a red button. */
 .btn-outline-secondary {
-  --bs-btn-color: var(--red-900);
-  --bs-btn-bg: rgba(255, 255, 255, 0.55);
-  --bs-btn-border-color: rgba(255, 255, 255, 0.9);
-  --bs-btn-hover-color: var(--red-900);
-  --bs-btn-hover-bg: rgba(255, 244, 244, 0.85);
-  --bs-btn-hover-border-color: var(--red-300);
-  --bs-btn-active-color: var(--red-900);
-  --bs-btn-active-bg: var(--red-100);
-  --bs-btn-active-border-color: var(--red-300);
-  --bs-btn-disabled-color: #a99497;
-  --bs-btn-disabled-bg: rgba(255, 255, 255, 0.4);
-  --bs-btn-disabled-border-color: rgba(255, 255, 255, 0.7);
+  --bs-btn-color: var(--heading);
+  --bs-btn-bg: var(--clear);
+  --bs-btn-border-color: var(--clear-rim);
+  --bs-btn-hover-color: var(--heading);
+  --bs-btn-hover-bg: var(--clear-hover);
+  --bs-btn-hover-border-color: var(--clear-red);
+  --bs-btn-active-color: var(--heading);
+  --bs-btn-active-bg: var(--tint-pressed);
+  --bs-btn-active-border-color: var(--clear-red);
+  --bs-btn-disabled-color: var(--disabled);
+  --bs-btn-disabled-bg: var(--clear);
+  --bs-btn-disabled-border-color: var(--clear-rim);
   box-shadow:
-    0 0 0 1px rgba(207, 0, 20, 0.14),
-    0 0.6rem 1.25rem -0.8rem rgba(153, 0, 13, 0.45);
+    0 0 0 1px var(--clear-edge),
+    0 0.6rem 1.25rem -0.8rem rgba(var(--shade), 0.45);
 }
 
 /* Red is the colour of every main button here, so deleting looks different: near black. */
 .btn-danger {
-  --bs-btn-bg: #2b1114;
-  --bs-btn-border-color: #2b1114;
-  --bs-btn-hover-bg: #000;
-  --bs-btn-hover-border-color: #000;
-  --bs-btn-active-bg: #000;
-  --bs-btn-active-border-color: #000;
+  --bs-btn-color: var(--delete-ink);
+  --bs-btn-bg: var(--delete);
+  --bs-btn-border-color: var(--delete);
+  --bs-btn-hover-color: var(--delete-ink);
+  --bs-btn-hover-bg: var(--delete-hover);
+  --bs-btn-hover-border-color: var(--delete-hover);
+  --bs-btn-active-color: var(--delete-ink);
+  --bs-btn-active-bg: var(--delete-hover);
+  --bs-btn-active-border-color: var(--delete-hover);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.25),
     0 0.75rem 1.5rem -0.75rem rgba(43, 17, 20, 0.65);
 }
 
 .btn-outline-danger {
-  --bs-btn-color: #2b1114;
-  --bs-btn-bg: rgba(255, 255, 255, 0.55);
-  --bs-btn-border-color: #b9a6a9;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #2b1114;
-  --bs-btn-hover-border-color: #2b1114;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #2b1114;
-  --bs-btn-active-border-color: #2b1114;
+  --bs-btn-color: var(--delete);
+  --bs-btn-bg: var(--clear);
+  --bs-btn-border-color: var(--delete-line);
+  --bs-btn-hover-color: var(--delete-ink);
+  --bs-btn-hover-bg: var(--delete);
+  --bs-btn-hover-border-color: var(--delete);
+  --bs-btn-active-color: var(--delete-ink);
+  --bs-btn-active-bg: var(--delete);
+  --bs-btn-active-border-color: var(--delete);
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-select:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--red-500);
+  box-shadow: 0 0 0 0.1rem var(--page), 0 0 0 0.25rem var(--red-500);
 }
 
 /* On the red header the focus ring is white. */
@@ -1747,7 +2025,7 @@ body:has(> .ticket-overlay) {
   box-shadow: none;
 }
 
-.app-header a:focus-visible, .app-header .btn-link.nav-link:focus-visible {
+.app-header a:focus-visible, .app-header button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
   border-radius: 2px;
@@ -1756,10 +2034,10 @@ body:has(> .ticket-overlay) {
 /* Fields, lists and boxes: see-through white with a soft shade. The edge of a field is a see-through
    dark red, so that it also shows where the glass behind it is pink. */
 .form-control, .form-select {
-  border-color: rgba(153, 0, 13, 0.2);
+  border-color: var(--field-line);
   border-radius: 0.85rem;
-  background-color: rgba(255, 255, 255, 0.8);
-  box-shadow: inset 0 1px 3px rgba(153, 0, 13, 0.08);
+  background-color: var(--field);
+  box-shadow: inset 0 1px 3px rgba(var(--shade), 0.08);
 }
 
 .form-control-lg, .form-select-lg {
@@ -1768,7 +2046,7 @@ body:has(> .ticket-overlay) {
 }
 
 .form-control::placeholder {
-  color: #92777b;
+  color: var(--field-hint);
 }
 
 .form-label {
@@ -1788,7 +2066,7 @@ body:has(> .ticket-overlay) {
 
 .form-control:focus, .form-select:focus {
   border-color: var(--red-500);
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: var(--field-focus);
 }
 
 /* Lists, cards and tables are that same pane. The glass is the pane as a whole: its rows are
@@ -1799,9 +2077,9 @@ body:has(> .ticket-overlay) {
   --bs-list-group-border-radius: 1.15rem;
   --bs-list-group-action-color: var(--ink);
   --bs-list-group-action-hover-color: var(--ink);
-  --bs-list-group-action-hover-bg: rgba(255, 244, 244, 0.85);
+  --bs-list-group-action-hover-bg: var(--clear-hover);
   --bs-list-group-action-active-color: var(--ink);
-  --bs-list-group-action-active-bg: var(--red-100);
+  --bs-list-group-action-active-bg: var(--tint-pressed);
   border: 1px solid var(--glass-rim);
   background: var(--glass-pane);
   box-shadow: var(--glass-shade);
@@ -1820,7 +2098,7 @@ body:has(> .ticket-overlay) {
 }
 
 .card {
-  --bs-card-bg: rgba(255, 255, 255, 0.55);
+  --bs-card-bg: var(--clear);
   --bs-card-border-color: var(--glass-rim);
   --bs-card-border-radius: 1.15rem;
   --bs-card-inner-border-radius: 1.1rem;
@@ -1857,16 +2135,16 @@ body:has(> .ticket-overlay) {
 .alert {
   --bs-alert-border-radius: 1rem;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 1px 0 var(--gleam),
     0 0.9rem 1.75rem -1.25rem rgba(38, 22, 25, 0.45);
 }
 
 .alert-success {
-  --bs-alert-bg: rgba(209, 231, 221, 0.9);
+  --bs-alert-bg: var(--good);
 }
 
 .alert-warning {
-  --bs-alert-bg: rgba(255, 243, 205, 0.9);
+  --bs-alert-bg: var(--careful);
 }
 
 /* Short messages: one narrow column. */
@@ -1891,7 +2169,7 @@ body:has(> .ticket-overlay) {
 }
 
 .install-steps li::marker {
-  color: var(--red-700);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -1908,7 +2186,7 @@ body:has(> .ticket-overlay) {
 .camera {
   overflow: hidden;
   margin-bottom: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--footer-rim);
   border-radius: 1rem;
   background: #000;
   box-shadow: 0 1rem 2rem -1rem rgba(38, 22, 25, 0.55);
@@ -1932,12 +2210,12 @@ body:has(> .ticket-overlay) {
    much pink behind them would turn both grey. */
 .scan-result.is-ok {
   border-color: var(--bs-success);
-  background: rgba(240, 250, 244, 0.92);
+  background: var(--scan-good);
 }
 
 .scan-result.is-refused {
   border-color: var(--bs-warning);
-  background: rgba(255, 250, 235, 0.92);
+  background: var(--scan-careful);
 }
 
 /* The card of a customer: seven stamps and the free visit, white on red. */
@@ -2035,8 +2313,8 @@ body:has(> .ticket-overlay) {
   border-radius: 1.25rem;
   background: #fff;
   box-shadow:
-    0 0 0 0.4rem rgba(255, 255, 255, 0.5),
-    0 1.25rem 2.5rem -1.25rem rgba(153, 0, 13, 0.6);
+    0 0 0 0.4rem var(--footer),
+    0 1.25rem 2.5rem -1.25rem rgba(var(--shade), 0.6);
 }
 
 .visit-qr svg {
@@ -2045,7 +2323,7 @@ body:has(> .ticket-overlay) {
 
 .backup-code {
   margin-bottom: 0.25rem;
-  color: var(--red-600);
+  color: var(--accent-large);
   font-size: 4rem;
   letter-spacing: 0.08em;
   line-height: 1.1;
@@ -2065,11 +2343,11 @@ body:has(> .ticket-overlay) {
   display: inline-block;
   padding: 0.05rem 0.55rem;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 225, 227, 0.55));
+  background: var(--badge);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(207, 0, 20, 0.25);
-  color: var(--red-800);
+    inset 0 1px 0 var(--gleam),
+    inset 0 0 0 1px var(--badge-line);
+  color: var(--accent-small);
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.5;
@@ -2089,7 +2367,7 @@ body:has(> .ticket-overlay) {
 }
 
 .result-progress {
-  color: var(--red-700);
+  color: var(--accent);
   font-size: 5.5rem;
   line-height: 1;
 }
@@ -2134,11 +2412,11 @@ body:has(> .ticket-overlay) {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .surface,
   .footer-glass {
-    background: rgba(255, 255, 255, 0.96);
+    background: var(--solid);
   }
 
   .app-header .navbar > .container {
-    background: rgba(153, 0, 13, 0.35);
+    background: rgba(var(--shade), 0.35);
   }
 }
 
@@ -2156,12 +2434,15 @@ body:has(> .ticket-overlay) {
 
 /* For people who ask their phone or computer for less see-through. */
 @media (prefers-reduced-transparency: reduce) {
-  :root {
-    --glass-pane: #fff;
+  :root,
+  [data-bs-theme="dark"] {
+    --glass-pane: var(--solid);
+    --switch: var(--solid);
+    --note: var(--solid);
   }
 
   .ticket-overlay {
-    background: var(--red-100);
+    background: var(--page);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -2169,19 +2450,19 @@ body:has(> .ticket-overlay) {
   .surface,
   .ticket,
   .footer-glass {
-    background: #fff;
+    background: var(--solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
   .app-header .navbar > .container {
-    background: rgba(153, 0, 13, 0.55);
+    background: rgba(var(--shade), 0.55);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
   .visit-badge,
   .tag {
-    background: var(--red-100);
+    background: var(--solid);
   }
 }

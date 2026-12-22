@@ -63,12 +63,12 @@ public class TwoShopsPagesTests(RunningApp app) : IClassFixture<RunningApp>
         var forVisitor = await visitor.PageAsync("/");
 
         Assert.Contains("class=\"brand-name\">Zaak Links</span>", forBarber);
-        Assert.Contains("Powered by BarberLoyalty", forBarber);
+        Assert.Contains("Powered by Loyalty Card", forBarber);
         Assert.DoesNotContain("Zaak Rechts", forBarber);
         Assert.Contains("class=\"brand-name\">Zaak Rechts</span>", forNeighbour);
         Assert.DoesNotContain("Zaak Links", forNeighbour);
         Assert.Contains("class=\"brand-name\">Zaak Links</span>", forCustomer);
-        Assert.Contains("class=\"brand-name\">BarberLoyalty</span>", forVisitor);
+        Assert.Contains("class=\"brand-name\">Loyalty Card</span>", forVisitor);
         Assert.DoesNotContain("Powered by", forVisitor);
     }
 

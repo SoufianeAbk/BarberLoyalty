@@ -12,7 +12,8 @@ public class ManifestTests
     [Fact]
     public void App_opens_standalone_on_the_start_page()
     {
-        Assert.Equal("BarberLoyalty", Manifest.GetProperty("name").GetString());
+        Assert.Equal("Loyalty Card", Manifest.GetProperty("name").GetString());
+        Assert.Equal("Loyalty Card", Manifest.GetProperty("short_name").GetString());
         Assert.Equal("/", Manifest.GetProperty("start_url").GetString());
         Assert.Equal("standalone", Manifest.GetProperty("display").GetString());
     }

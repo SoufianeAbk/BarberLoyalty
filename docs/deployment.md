@@ -1,4 +1,4 @@
-# BarberLoyalty op Azure zetten
+# Loyalty Card op Azure zetten
 
 Dit maakt een **gratis testomgeving**: de app draait op een adres dat eindigt op `azurewebsites.net`, met een gratis database, en Brevo verstuurt de aanmeldcodes. Niets in deze stappen kost geld. Een eigen domein en betaalde plannen komen later, en alleen als je daar opnieuw ja op zegt.
 

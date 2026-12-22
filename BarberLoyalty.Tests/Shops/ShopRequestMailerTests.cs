@@ -40,9 +40,9 @@ public class ShopRequestMailerTests
     }
 
     [Theory]
-    [InlineData("en", "Knip & Co is approved", "Good news: Knip & Co is now on BarberLoyalty", "Then sign in with this email address.")]
-    [InlineData("nl", "Knip & Co is goedgekeurd", "Goed nieuws: Knip & Co staat nu op BarberLoyalty", "Meld je daarna aan met dit e-mailadres.")]
-    [InlineData("fr", "Knip & Co est accepté", "Knip & Co est maintenant sur BarberLoyalty", "Connectez-vous ensuite avec cette adresse e-mail.")]
+    [InlineData("en", "Knip & Co is approved", "Good news: Knip & Co is now on Loyalty Card", "Then sign in with this email address.")]
+    [InlineData("nl", "Knip & Co is goedgekeurd", "Goed nieuws: Knip & Co staat nu op Loyalty Card", "Meld je daarna aan met dit e-mailadres.")]
+    [InlineData("fr", "Knip & Co est accepté", "Knip & Co est maintenant sur Loyalty Card", "Connectez-vous ensuite avec cette adresse e-mail.")]
     public async Task The_approval_says_how_to_get_in_in_the_language_of_the_request(
         string language, string subject, string intro, string signIn)
     {
@@ -59,9 +59,9 @@ public class ShopRequestMailerTests
     }
 
     [Theory]
-    [InlineData("en", "Your request for Knip & Co", "We have not added Knip & Co to BarberLoyalty.", "Write to vragen@example.test.")]
-    [InlineData("nl", "Je aanvraag voor Knip & Co", "We hebben Knip & Co niet toegevoegd aan BarberLoyalty.", "Schrijf naar vragen@example.test.")]
-    [InlineData("fr", "Votre demande pour Knip & Co", "Nous n’avons pas ajouté Knip & Co à BarberLoyalty.", "Écrivez à vragen@example.test.")]
+    [InlineData("en", "Your request for Knip & Co", "We have not added Knip & Co to Loyalty Card.", "Write to vragen@example.test.")]
+    [InlineData("nl", "Je aanvraag voor Knip & Co", "We hebben Knip & Co niet toegevoegd aan Loyalty Card.", "Schrijf naar vragen@example.test.")]
+    [InlineData("fr", "Votre demande pour Knip & Co", "Nous n’avons pas ajouté Knip & Co à Loyalty Card.", "Écrivez à vragen@example.test.")]
     public async Task The_refusal_says_where_to_ask_about_it(string language, string subject, string intro, string contact)
     {
         Assert.True(await Mailer().TurnedDownAsync(Recipient, "Knip & Co", "vragen@example.test", language));

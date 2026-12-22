@@ -28,7 +28,7 @@ public class LanguageTests(RunningApp app) : IClassFixture<RunningApp>
 
         var page = Decode(await visitor.PageAsync("/"));
 
-        Assert.Contains($"<html lang=\"{language}\">", page);
+        Assert.Contains($"<html lang=\"{language}\"", page);
         Assert.Contains($"<h1 class=\"h2\">{title}</h1>", page);
     }
 
@@ -38,7 +38,7 @@ public class LanguageTests(RunningApp app) : IClassFixture<RunningApp>
         using var visitor = app.NewBrowser();
         visitor.Speaks("fr-BE");
         var french = await visitor.PageAsync("/Account/Login");
-        Assert.Contains("<html lang=\"fr\">", french);
+        Assert.Contains("<html lang=\"fr\"", french);
         // The language in use is marked for screen readers and in bold.
         Assert.Matches("value=\"fr\" lang=\"fr\"[^>]*aria-current=\"true\"", french);
 
@@ -53,7 +53,7 @@ public class LanguageTests(RunningApp app) : IClassFixture<RunningApp>
         Assert.Contains("httponly", cookie);
         Assert.Contains("samesite=lax", cookie);
         var dutch = Decode(await visitor.PageAsync("/Account/Login"));
-        Assert.Contains("<html lang=\"nl\">", dutch);
+        Assert.Contains("<html lang=\"nl\"", dutch);
         Assert.Contains("Vul je e-mailadres in.", dutch);
     }
 
@@ -149,13 +149,13 @@ public class LanguageTests(RunningApp app) : IClassFixture<RunningApp>
     }
 
     [Fact]
-    public async Task The_privacy_policy_in_every_language_names_the_cookie_of_the_language_choice()
+    public async Task The_privacy_policy_in_every_language_names_the_cookies_of_the_choices_someone_makes()
     {
         var sentences = new Dictionary<string, string>
         {
-            ["en"] = "a third cookie remembers that choice for a year",
-            ["nl"] = "dan onthoudt een derde cookie die keuze een jaar lang",
-            ["fr"] = "un troisième cookie retient ce choix pendant un an",
+            ["en"] = "a third cookie remembers that choice for a year. A fourth does the same if you switch between light and dark",
+            ["nl"] = "dan onthoudt een derde cookie die keuze een jaar lang. Een vierde doet hetzelfde als je zelf licht of donker kiest",
+            ["fr"] = "un troisième cookie retient ce choix pendant un an. Un quatrième fait de même si vous choisissez vous-même le mode clair ou sombre",
         };
 
         foreach (var (language, sentence) in sentences)
