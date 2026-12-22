@@ -1,20 +1,18 @@
-// Light or dark. This runs in the head of every page, before anything is drawn, so that a dark
-// page never flashes white first. The colours are in css/site.css.
+// Dark, or light for whoever chose that. The server already puts it on the page. This runs in the
+// head, before anything is drawn, for a page that the browser kept from before the choice, and it
+// makes the button work. The colours are in css/site.css.
 (() => {
     "use strict";
 
     const page = document.documentElement;
-    const device = window.matchMedia("(prefers-color-scheme: dark)");
 
-    // What was chosen with the button: "light", "dark", or nothing to follow the phone.
-    const chosen = () => /(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie)?.[1];
+    // What was chosen with the button, and dark until then, whatever the phone is set to. The same
+    // rule as in Themes.cs.
+    const current = () => /(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie)?.[1] ?? "dark";
 
     const show = () => {
-        const choice = chosen();
-        const theme = choice ?? (device.matches ? "dark" : "light");
+        const theme = current();
         page.dataset.bsTheme = theme;
-        // For the offline page of the installed app (see site.js).
-        page.dataset.theme = choice ?? "device";
 
         // The bar with the time, at the top of a phone.
         const bar = document.querySelector("meta[name=theme-color]");
@@ -25,7 +23,6 @@
     };
 
     show();
-    device.addEventListener("change", show);
     document.addEventListener("DOMContentLoaded", show);
     // Going back can bring up a page as it was before the button was pressed on another one.
     window.addEventListener("pageshow", show);

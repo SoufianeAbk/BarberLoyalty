@@ -8,7 +8,7 @@
 dotnet run --project BarberLoyalty.Site
 ```
 
-Open daarna <http://localhost:5097>. Een bericht uit het contactformulier verschijnt dan in de console en wordt niet gemaild. De knop "Meld je kapperszaak aan" gaat naar de app op `http://localhost:5096`, dus die werkt alleen als je de app ook start.
+Open daarna <http://localhost:5097>. Een bericht uit het contactformulier verschijnt dan in de console en wordt niet gemaild. "Open de app" (in het menu en onderaan) en de knop "Meld je kapperszaak aan" gaan naar de app op `http://localhost:5096`, dus die werken alleen als je de app ook start.
 
 ## Pagina's
 
@@ -29,7 +29,7 @@ Alles hieronder is leeg tot je het invult, en wat leeg is, komt niet op de websi
 | Instelling | Waarvoor |
 |---|---|
 | `Site:Url` | Het adres van de website zelf, bijvoorbeeld `https://www.voorbeeld.be`. Nodig voor zoekmachines en voor gedeelde links |
-| `Site:AppUrl` | Het adres van de app. Zonder dit adres zijn er geen knoppen naar de app, alleen naar de contactpagina |
+| `Site:AppUrl` | Het adres van de app, voor "Open de app" in het menu en onderaan, en voor "Meld je kapperszaak aan". Zonder dit adres staan die links en knoppen niet op de website, alleen die naar de contactpagina |
 | `Site:ContactEmail` | Een e-mailadres dat iedereen mag zien, naast het formulier |
 | `Site:InstagramUrl`, `Site:FacebookUrl`, `Site:TikTokUrl` | Links onderaan elke pagina |
 | `Contact:Email` | De mailbox die de berichten van het formulier krijgt. Dit adres staat nergens op de website |

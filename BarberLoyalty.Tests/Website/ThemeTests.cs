@@ -9,23 +9,55 @@ public class ThemeTests(RunningApp app) : IClassFixture<RunningApp>
     private static readonly string Styles = File.ReadAllText(Path.Combine(TestPaths.WebRoot, "css", "site.css"));
 
     [Fact]
-    public async Task Every_page_has_the_button_and_follows_the_phone_until_it_is_pressed()
+    public async Task Every_page_has_the_button_and_is_dark_until_it_is_pressed()
     {
         using var visitor = app.NewBrowser();
         using var customer = app.NewBrowser();
+        var barber = await app.AdminAsync();
         await customer.RegisterAsync("Nele", $"{Guid.NewGuid():N}@example.test");
 
         foreach (var page in new[]
         {
             await visitor.PageAsync("/"), await visitor.PageAsync("/Account/Login"), await visitor.PageAsync("/Home/Privacy"),
             await customer.PageAsync("/Cards"), await customer.PageAsync("/Scan"),
+            await barber.PageAsync("/Admin/Visits"), await barber.PageAsync("/Admin/Settings"),
         })
         {
             Assert.Single(Regex.Matches(page, "action=\"/Theme/Set\""));
             Assert.Contains("aria-label=\"Dark mode\"", page);
-            // Nothing chosen: the script asks the phone.
-            Assert.DoesNotContain("data-bs-theme", page);
+            // Nothing chosen: dark for a visitor, a customer and a barber, from the server already.
+            Assert.Contains("<html lang=\"en\" data-bs-theme=\"dark\">", page);
+            Assert.Contains("<meta name=\"theme-color\" content=\"#b50010\"", page);
+            // The button says that dark is on, and offers light.
+            Assert.Matches("name=\"theme\" value=\"light\"[^>]*aria-pressed=\"true\"", page);
         }
+    }
+
+    [Theory]
+    [InlineData("theme=purple")]
+    [InlineData("theme=")]
+    public async Task A_cookie_that_says_something_else_counts_as_no_choice(string cookie)
+    {
+        using var visitor = app.NewBrowser();
+
+        var request = new HttpRequestMessage(HttpMethod.Get, "/Account/Login");
+        request.Headers.Add("Cookie", cookie);
+        var page = await (await visitor.SendAsync(request)).Content.ReadAsStringAsync();
+
+        Assert.Contains("<html lang=\"en\" data-bs-theme=\"dark\">", page);
+        Assert.DoesNotContain("purple", page);
+    }
+
+    // The app is dark whatever the phone or tablet is set to, so nothing may ask for that setting.
+    [Fact]
+    public void Nothing_follows_the_setting_of_the_phone()
+    {
+        var script = File.ReadAllText(Path.Combine(TestPaths.WebRoot, "js", "theme.js"));
+
+        Assert.DoesNotContain("prefers-color-scheme", script);
+        Assert.DoesNotContain("prefers-color-scheme", Styles);
+        // The same rule as the server, for a page that comes from the memory of the browser.
+        Assert.Contains("?? \"dark\"", script);
     }
 
     [Fact]
@@ -94,10 +126,9 @@ public class ThemeTests(RunningApp app) : IClassFixture<RunningApp>
     }
 
     [Fact]
-    public async Task The_offline_page_is_dark_when_that_was_chosen_and_otherwise_asks_the_phone()
+    public async Task The_offline_page_is_dark_until_light_is_chosen()
     {
         using var visitor = app.NewBrowser();
-        const string asksThePhone = "@media (prefers-color-scheme: dark)";
         const string darkSheet = "--sheet: rgba(20, 10, 12, .7)";
 
         var nothingChosen = await visitor.PageAsync("/Home/Offline");
@@ -107,10 +138,9 @@ public class ThemeTests(RunningApp app) : IClassFixture<RunningApp>
         await visitor.PostAsync("/Theme/Set", page, ("theme", "light"), ("returnUrl", "/"));
         var light = await visitor.PageAsync("/Home/Offline");
 
-        Assert.Contains(asksThePhone, nothingChosen);
         Assert.Contains(darkSheet, nothingChosen);
-        Assert.DoesNotContain(asksThePhone, dark);
-        Assert.Contains(darkSheet, dark);
+        Assert.DoesNotContain("prefers-color-scheme", nothingChosen);
+        Assert.Equal(nothingChosen, dark);
         Assert.DoesNotContain(darkSheet, light);
     }
 

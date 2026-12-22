@@ -304,6 +304,12 @@ a {
   font-size: 0.95rem;
 }
 
+/* The way out of the website, to the app, has a rim around it. */
+.menu .to-app {
+  margin-left: 6px;
+  border: 1px solid var(--line);
+}
+
 .menu a:hover,
 .languages a:hover {
   background: var(--line);
@@ -1203,7 +1209,14 @@ textarea {
   }
 }
 
-@media (max-width: 920px) {
+/* The longest menu is the French one: on a tablet on its side it needs every pixel. */
+@media (max-width: 1070px) {
+  .menu a {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 1000px) {
   /* Two rows: the name and the buttons, and under them the menu. */
   .top {
     position: absolute;
@@ -1230,7 +1243,9 @@ textarea {
   .head {
     padding-top: 176px;
   }
+}
 
+@media (max-width: 920px) {
   /* The pole stands along the edge, so that no text has to cross it. */
   .pole {
     right: 0;
@@ -1374,6 +1389,22 @@ textarea {
   }
 }
 
+/* Phones: the link to the app gets a row of its own under the menu. */
+@media (max-width: 560px) {
+  .menu {
+    flex-wrap: wrap;
+  }
+
+  .menu .to-app {
+    flex-basis: 100%;
+    margin: 4px 0 0;
+  }
+
+  .with-app ~ main :is(.hero, .head) {
+    padding-top: 224px;
+  }
+}
+
 /* Small phones: the longest menu is the French one. */
 @media (max-width: 430px) {
   .menu a {
@@ -1402,7 +1433,7 @@ textarea {
   }
 }
 
-@media (max-width: 339px) {
+@media (max-width: 359px) {
   .brand img {
     display: none;
   }

@@ -18,6 +18,17 @@ public class ManifestTests
         Assert.Equal("standalone", Manifest.GetProperty("display").GetString());
     }
 
+    // The first thing the installed app shows, before the page is there. White would flash.
+    [Fact]
+    public void App_starts_on_the_black_and_red_of_the_dark_theme()
+    {
+        var styles = File.ReadAllText(Path.Combine(TestPaths.WebRoot, "css", "site.css"));
+        var dark = styles[styles.IndexOf("\n[data-bs-theme=\"dark\"] {", StringComparison.Ordinal)..];
+
+        Assert.Contains($"--page: {Manifest.GetProperty("background_color").GetString()};", dark[..dark.IndexOf("\n}", StringComparison.Ordinal)]);
+        Assert.Equal("#b50010", Manifest.GetProperty("theme_color").GetString());
+    }
+
     [Theory]
     [InlineData("192x192", "any")]
     [InlineData("512x512", "any")]

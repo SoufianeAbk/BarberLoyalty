@@ -7,11 +7,11 @@
     // Only on https and on localhost; elsewhere the browser has no service workers.
     if ("serviceWorker" in navigator) {
         const start = () => {
-            // The worker keeps the offline page in the language of the app, light or dark as
+            // The worker keeps the offline page in the language of the app, dark or light as
             // chosen. Another language or choice gives the script another address, so the browser
             // installs the worker again and with it fetches that page anew.
             const language = encodeURIComponent(document.documentElement.lang);
-            const theme = encodeURIComponent(document.documentElement.dataset.theme);
+            const theme = encodeURIComponent(document.documentElement.dataset.bsTheme);
             navigator.serviceWorker
                 .register(`/sw.js?lang=${language}&theme=${theme}`, { updateViaCache: "none" })
                 .catch((error) => console.error("The service worker could not start.", error));

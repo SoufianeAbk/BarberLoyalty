@@ -9,6 +9,8 @@
     var title = page == SitePages.Home ? $"{site} - {ViewData["Title"]}" : $"{ViewData["Title"]} - {site}";
     SitePage[] menu = [SitePages.Home, SitePages.Features, SitePages.About, SitePages.Contact];
     string Name(SitePage known) => L[$"Nav{known.Action}"];
+    // Where the app runs: the same link in the menu and at the bottom, and in neither when unknown.
+    var app = Settings.Value.App;
 }
 <!DOCTYPE html>
 <html lang="@language" data-theme="@theme">
@@ -55,7 +57,7 @@
 </head>
 <body>
     <a class="skip" href="#content">@L["SkipLink"]</a>
-    <header class="top">
+    <header class="top@(app is null ? null : " with-app")">
         <div class="bar">
             <a class="brand" href="@SitePages.Path(SitePages.Home)">
                 <img src="~/icons/icon-192.png" alt="" width="40" height="40" />
@@ -65,6 +67,10 @@
                 @foreach (var item in menu)
                 {
                     <a href="@SitePages.Path(item)" aria-current="@(item == page ? "page" : null)">@Name(item)</a>
+                }
+                @if (app is not null)
+                {
+                    <a class="to-app" href="@app">@L["OpenApp"]</a>
                 }
             </nav>
             <nav class="languages" aria-label="@L["LanguageSwitch"]">
@@ -97,7 +103,7 @@
                 }
             </nav>
             <div class="foot-links">
-                @if (Settings.Value.App is { } app)
+                @if (app is not null)
                 {
                     <a href="@app">@L["OpenApp"]</a>
                 }

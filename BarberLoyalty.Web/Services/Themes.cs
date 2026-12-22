@@ -1,7 +1,8 @@
 namespace BarberLoyalty.Web.Services;
 
-// Light (white and red) or dark (black and red). Until someone presses the button in the header,
-// the app does what the phone or tablet does. The colours themselves are in css/site.css.
+// Dark (black and red) or light (white and red). The app opens in the dark for everyone, whatever
+// the phone or tablet is set to, and turns light only when someone presses the button in the
+// header. The colours themselves are in css/site.css.
 public static class Themes
 {
     public const string Light = "light";
@@ -12,7 +13,7 @@ public static class Themes
 
     public static bool IsSupported(string? theme) => theme is Light or Dark;
 
-    // What was chosen with the button, or null to follow the phone.
-    public static string? Chosen(HttpRequest request) =>
-        request.Cookies[CookieName] is { } theme && IsSupported(theme) ? theme : null;
+    // What was chosen with the button, and dark until then.
+    public static string Of(HttpRequest request) =>
+        request.Cookies[CookieName] is { } theme && IsSupported(theme) ? theme : Dark;
 }
