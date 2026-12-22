@@ -5,8 +5,8 @@
 @{
     Layout = null;
 
-    // Dark as chosen with the button, or as the phone is when nobody pressed it.
-    var theme = Themes.Chosen(Context.Request);
+    // Dark, unless someone chose light with the button.
+    var theme = Themes.Of(Context.Request);
     const string dark = """
         --ink: #f8eeee; --ink-soft: #c9b0b3; --heading: #ff9ca1;
         --glow-one: rgba(234, 21, 36, .3); --glow-two: rgba(207, 0, 20, .26);
@@ -35,10 +35,6 @@
         @if (theme == Themes.Dark)
         {
             <text>:root { @Html.Raw(dark) }</text>
-        }
-        else if (theme is null)
-        {
-            <text>@@media (prefers-color-scheme: dark) { :root { @Html.Raw(dark) } }</text>
         }
         body {
             margin: 0;

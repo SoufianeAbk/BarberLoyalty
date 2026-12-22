@@ -157,6 +157,24 @@ public sealed class PageTests(RunningSite site) : IClassFixture<RunningSite>
         Assert.DoesNotContain(">Facebook<", page);
     }
 
+    // The menu at the top and the links at the bottom lead to the same place.
+    [Theory]
+    [InlineData("/nl", "Open de app")]
+    [InlineData("/fr/a-propos", "Ouvrir l’application")]
+    [InlineData("/en/contact", "Open the app")]
+    public async Task The_menu_ends_with_the_same_link_to_the_app_as_the_bottom_of_the_page(string address, string name)
+    {
+        await using var published = await StartAsync("--Site:AppUrl=https://app.example.test/");
+        var page = WebUtility.HtmlDecode(await published.Site.NewBrowser().ReadPageAsync(address));
+
+        var menu = Regex.Match(page, "<nav class=\"menu\".*?</nav>", RegexOptions.Singleline).Value;
+        var bottom = Regex.Match(page, "<footer.*?</footer>", RegexOptions.Singleline).Value;
+        var links = Regex.Matches(menu, "<a [^>]*href=\"([^\"]*)\"[^>]*>([^<]*)</a>");
+        Assert.Equal(5, links.Count);
+        Assert.Equal(("https://app.example.test", name), (links[4].Groups[1].Value, links[4].Groups[2].Value));
+        Assert.Contains($"<a href=\"https://app.example.test\">{name}</a>", bottom);
+    }
+
     [Theory]
     [InlineData("dark", "dark")]
     [InlineData("light", "light")]

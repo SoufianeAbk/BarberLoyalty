@@ -76,7 +76,9 @@ If two phones scan the same code, only one may succeed. Limit attempts on the ba
 ## Light and dark
 
 - Light is white and red, dark is black and red. Both keep the frosted glass.
-- The app and the website follow the device until someone presses the button in the header. The choice is kept in a cookie for a year.
+- The app is dark for everyone, customer and barber, whatever the device is set to, until someone presses the button in the header. Light is a choice.
+- The website follows the device until someone presses its button.
+- Both keep the choice in a cookie for a year.
 - A colour that differs gets a name with a light and a dark value at the top of the stylesheet. Rules further down use only those names.
 - A QR code stays black on solid white, also in the dark.
 
